@@ -7,7 +7,7 @@ This folder contains the check of the site and the two scripts of the migration 
 | `check_site.py` | Checks the data files, the pages and the links of the site. |
 | `check_limits.json` | The highest allowed value of each counter of `check_site.py`. |
 | `protected_strings.txt` | Wording that must stay in the pages. |
-| `shared_links_allow.txt` | Addresses that more than one publication may use. |
+| `shared_links_allow.txt` | Addresses of links and covers that more than one publication may use. |
 | `parse_pubs.py`, `parse_profile.py` | The migration scripts, kept as a record. |
 
 Day to day:
@@ -62,6 +62,9 @@ Counters over `assets/publications.json`:
 | Counter | A case is |
 |---|---|
 | `shared_url` | an address that more than one entry uses and that is absent from `shared_links_allow.txt` |
+| `shared_image` | a cover that more than one entry uses and that is absent from `shared_links_allow.txt` |
+| `link_twice_in_entry` | an address that one entry lists more than once |
+| `label_twice_in_entry` | a label that one entry gives to more than one link, so that the reader cannot tell the links apart |
 | `venue_double_pipe` | an entry with `\|\|` in its venue |
 | `venue_space_before_comma` | an entry with a space before a comma in its venue |
 | `venue_link_words` | an entry whose venue contains a file size, a shop sentence ("Buy at", "Available at"), HTML, or a link word such as "paper", "slides" or "PDF" at the end of a part |
@@ -70,7 +73,7 @@ Counters over `assets/publications.json`:
 | `pub_http` | a link or an image with a plain `http://` address |
 | `url_whitespace` | a link whose address contains white space |
 | `url_empty` | a link whose address is empty or only `https://` |
-| `badge_cover` | an entry whose image is a badge (`images/best.png`, `images/invited.png`, `images/invitedpaper.png` or a DOI badge) |
+| `badge_cover` | an entry whose image is a badge or a logo (`images/best.png`, `images/invited.png`, `images/invitedpaper.png`, `images/googlepatentslogo.png` or a DOI badge) |
 
 Counters over the pages, the style sheets, the scripts, the search index and the feed:
 
@@ -126,7 +129,7 @@ To change a protected wording on purpose, change the page and the list in the sa
 
 ### shared_links_allow.txt
 
-The file lists the addresses that more than one publication may use, for example the page of a book for each of its chapters. It contains one address per line, written exactly as in `assets/publications.json`. Lines that start with `#` are comments. The list is empty at present.
+The file lists the addresses that more than one publication may use, for example the page of one journal issue for each of its papers, or the cover of one book for each of its chapters. It holds the addresses of links and of covers, one address per line, written exactly as in `assets/publications.json`. Lines that start with `#` are comments. A comment above each address names the entries that share it and the reason.
 
 ## The migration scripts
 

@@ -2,3 +2,20 @@
 # (for example the recording of one meeting, or one journal issue).
 # One address per line, exactly as it stands in the data file.
 # scripts/check_site.py counts every other address that more than one entry uses.
+# The list holds the addresses of links and of covers.
+
+# Links
+
+# One paper listed as a book chapter (p0019) and as a conference paper (p0179).
+http://link.springer.com/chapter/10.1007/978-3-319-41661-8_64
+# Three papers of one journal issue (p0091, p0092, p0093): the page of the issue.
+http://www.dline.info/jcl/v1n3.php
+
+# Covers
+
+# One volume with the same chapter in Polish, English and Japanese (p0002, p0003, p0004).
+images/dziady.jpg
+# Two chapters of one book (p0007, p0008).
+https://media.springernature.com/w306/springer-static/cover/book/978-3-030-25719-4.jpg
+# Two articles of one magazine issue (p0398, p0399).
+images/hyoshi5301.jpg
