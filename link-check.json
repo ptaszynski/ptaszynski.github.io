@@ -1,0 +1,21 @@
+{
+  "checked": "2026-12-25",
+  "checked_at": "2026-12-25T16:35:23Z",
+  "complete": true,
+  "addresses": 345,
+  "counts": {
+    "ok": 191,
+    "dead": 22,
+    "refused": 99,
+    "error": 33,
+    "blocked": 0
+  },
+  "plain_http": 93,
+  "plain_http_with_https": 53,
+  "unpublished": {
+    "data": 161,
+    "photos": 25
+  },
+  "run": "https://github.com/ptaszynski/ptaszynski.github.io/actions/runs/51814185644",
+  "commit": "b5c4a2865302ab3096c9bbd39977c7f019a6fa59"
+}
