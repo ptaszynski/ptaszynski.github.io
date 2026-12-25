@@ -59,7 +59,17 @@
 			border: 1px solid var(--line-strong);
 			border-radius: var(--radius);
 		}
-		.pubs-search input:focus {
+		.pubs-search select {
+			padding: .5rem .55rem;
+			font-family: var(--font-sans);
+			font-size: .9rem;
+			color: var(--ink);
+			background: var(--bg);
+			border: 1px solid var(--line-strong);
+			border-radius: var(--radius);
+		}
+		.pubs-search input:focus,
+		.pubs-search select:focus {
 			outline: 2px solid var(--accent);
 			outline-offset: 1px;
 			border-color: var(--accent);
@@ -107,6 +117,12 @@
 			border-bottom: 1px solid var(--line);
 			scroll-margin-top: 8rem;
 		}
+		.pub-section__count {
+			font-weight: 400;
+			color: var(--muted);
+			text-transform: none;
+			letter-spacing: 0;
+		}
 
 		.pub-year {
 			font-family: var(--font-sans);
@@ -130,6 +146,7 @@
 			padding: .55rem 0;
 			border-bottom: 1px dashed var(--line);
 			align-items: start;
+			scroll-margin-top: 9rem;
 		}
 		.pub:last-child { border-bottom: 0; }
 		.pub__cover {
@@ -161,14 +178,27 @@
 			font-size: .92rem;
 			margin: 0 0 .1rem;
 			line-height: 1.35;
+			/* A title keeps its printed capitals. The general style of h3 would turn it into capitals. */
+			text-transform: none;
+			letter-spacing: normal;
 		}
 		.pub__title em { font-style: italic; font-weight: 600; }
+		/* The parallel title in the other language. */
+		.pub__title-alt {
+			font-family: var(--font-sans);
+			font-size: .84rem;
+			color: var(--ink-soft);
+			margin: 0 0 .1rem;
+			line-height: 1.35;
+		}
 		.pub__authors {
 			font-size: .82rem;
 			color: var(--ink-soft);
 			margin: 0 0 .1rem;
 			line-height: 1.4;
 		}
+		/* The author line in the second script. */
+		.pub__authors--alt { font-size: .78rem; color: var(--muted); }
 		.pub__authors strong {
 			color: var(--ink);
 			background: var(--accent-bg);
@@ -197,6 +227,25 @@
 			background: var(--accent-bg);
 			border-radius: 999px;
 			font-size: .7rem;
+		}
+		/* Notes of an entry: award, invited talk, language of the paper. */
+		.pub__note {
+			font-size: .68rem;
+			padding: .05rem .45rem;
+			border: 1px solid var(--line-strong);
+			border-radius: 999px;
+			color: var(--ink-soft);
+			line-height: 1.4;
+		}
+		.pub__note--award {
+			color: var(--accent);
+			border-color: var(--accent);
+			background: var(--accent-bg);
+			font-weight: 600;
+		}
+		.pub__note--invited {
+			color: var(--accent);
+			border-color: var(--accent-soft);
 		}
 		.pub__link {
 			color: var(--accent);
@@ -286,11 +335,29 @@
 			font-weight: 600;
 		}
 
+		/* A sentence above the list: one entry is shown, or the address named a value that the list does not have. */
+		.pubs-remark {
+			font-family: var(--font-sans);
+			font-size: .85rem;
+			color: var(--ink-soft);
+			background: var(--accent-bg);
+			border-left: 3px solid var(--accent);
+			border-radius: var(--radius);
+			padding: .45rem .7rem;
+			margin: .6rem 0;
+		}
+
 		.pubs-empty {
 			text-align: center;
 			padding: 3rem 1rem;
 			color: var(--muted);
 			font-style: italic;
+		}
+
+		/* On narrow screens the header of the site stays at the top of the window,
+		   so a section that an address names (#t-journal) stops below it. */
+		@media (max-width: 820px) {
+			#main .pub-section, #main .pub-year { scroll-margin-top: 9.5rem; }
 		}
 
 		@media (max-width: 600px) {
@@ -317,6 +384,9 @@
 	<div class="pubs-toolbar" role="search">
 		<div class="pubs-search">
 			<input type="search" id="pubs-q" placeholder="Search title, author, venue…" aria-label="Search publications">
+			<select id="pubs-year" aria-label="Filter by year">
+				<option value="all">All years</option>
+			</select>
 		</div>
 		<div class="pubs-count"><span id="pubs-shown">…</span> shown</div>
 		<div class="pubs-filters" id="pubs-filters" role="group" aria-label="Filter by type">
@@ -332,313 +402,293 @@
 
 <div data-include="footer"></div>
 
+<script src="assets/bibtex.js"></script>
 <script>
 (function () {
 	"use strict";
 
 	const TYPE_META = {
-		book:         { label: "Books & Chapters",         emoji: "📚" },
-		journal:      { label: "Journals",                 emoji: "📰" },
+		book:         { label: "Books & Chapters",          emoji: "📚" },
+		journal:      { label: "Journals",                  emoji: "📰" },
 		conference:   { label: "International Conferences", emoji: "🌐" },
-		local:        { label: "Local / Workshops",        emoji: "🏛" },
-		patent:       { label: "Patents & Standards",      emoji: "📜" },
-		dissertation: { label: "Dissertations",            emoji: "🎓" },
-		other:        { label: "Other",                    emoji: "✦" },
+		local:        { label: "Local / Workshops",         emoji: "🏛" },
+		talk:         { label: "Talks & Lectures",          emoji: "🎤" },
+		patent:       { label: "Patents & Standards",       emoji: "📜" },
+		dissertation: { label: "Dissertations",             emoji: "🎓" },
+		other:        { label: "Other",                     emoji: "✦" },
 	};
-	const TYPE_ORDER = ["book", "journal", "conference", "local", "patent", "dissertation", "other"];
+	const TYPE_ORDER = ["book", "journal", "conference", "local", "talk", "patent", "dissertation", "other"];
 
 	const state = {
 		all: [],
 		filter: "all",   // "all" or one of TYPE_ORDER
+		year: "all",     // "all" or a year as text
 		query: "",
+		id: "",          // the id of the one entry to show, from the address ?id=p0102
+		remark: "",      // a sentence about a value of the address that the list does not have
+		bib: null,       // { keys, records } from assets/bibtex.js
 	};
 
 	const el = (sel) => document.querySelector(sel);
-	const fmt = (s) => (s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-	function highlightSelf(authors) {
-		if (!authors) return "";
-		return fmt(authors).replace(/(Michal[ae]? Pta[sz][zh]y[nń]ski|Michał Ptaszyński|Michal E\. Ptaszynski)/g,
-			"<strong>$1</strong>");
+	// Every value of the data file passes through esc() before it is written into the page.
+	const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+	const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ESC[c]);
+
+	// Only http(s) addresses and addresses inside the site are written into the page.
+	// The test reads the address as the browser reads it: a browser removes tabs,
+	// line breaks and leading control characters, so "java\tscript:" is a script address.
+	function safeUrl(u) {
+		const url = String(u == null ? "" : u).trim();
+		if (!url) return "";
+		let parsed;
+		try { parsed = new URL(url, document.baseURI); } catch (_) { return ""; }
+		if (/^https?:\/\//i.test(url)) return parsed.protocol === "http:" || parsed.protocol === "https:" ? url : "";
+		// An address without a scheme stays on the host of the page.
+		if (/^[a-z][a-z0-9+.\-]*:/i.test(url) || /^[\\/]{2}/.test(url) || /^\/\\/.test(url)) return "";
+		return parsed.protocol === location.protocol && parsed.host === location.host ? url : "";
 	}
 
-	// ---- BibTeX generation -------------------------------------
+	// An entry with a type that this page does not know is shown under "Other".
+	const typeOf = (p) => (TYPE_ORDER.includes(p.type) ? p.type : "other");
 
-	const BIBTEX_TYPE = {
-		book: "inbook",          // covers both authored book and chapter
-		journal: "article",
-		conference: "inproceedings",
-		local: "inproceedings",
-		patent: "misc",
-		dissertation: "phdthesis",
-		other: "misc",
-	};
+	// ---- Search ------------------------------------------------
 
-	const STOPWORDS = new Set("a,an,the,of,on,in,for,and,or,to,with,from,by,is,are,as,at,its,using,based,study,analysis,approach,model,models,method,methods,toward,towards,using".split(","));
-
-	function asciiSlug(s, maxLen = 20) {
-		// Strip diacritics, then non-alphanumerics
-		const norm = (s || "").normalize("NFKD").replace(/[̀-ͯ]/g, "");
-		return norm.replace(/[^A-Za-z0-9]+/g, "").slice(0, maxLen);
+	// The search compares texts without capitals, diacritics and hyphens,
+	// so "Ptaszyński" finds "Ptaszynski" and "low resource" finds "low-resource".
+	const PLAIN = { "ł": "l", "ø": "o", "đ": "d", "ß": "ss", "æ": "ae", "œ": "oe", "ı": "i" };
+	function fold(s) {
+		return String(s == null ? "" : s).toLowerCase()
+			.replace(/[łøđßæœı]/g, (c) => PLAIN[c])
+			.normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
+			.replace(/[\u002d\u00ad\u2010-\u2015\u2212]/g, "");
 	}
 
-	function firstAuthorSurname(authors) {
-		if (!authors) return "Anon";
-		// First author = first comma-or-"and"-separated chunk
-		const first = authors.split(/\s*,\s*|\s+(?:and|&)\s+/i)[0].trim();
-		if (!first) return "Anon";
-		// CJK names: surname comes first
-		if (/^[぀-ヿ一-鿿]/.test(first)) {
-			const tok = first.split(/[\s・]+/)[0];
-			return asciiSlug(tok, 25) || "Anon";
+	const HAY = new Map();
+	function hayOf(p) {
+		let hay = HAY.get(p);
+		if (hay == null) {
+			const type = typeOf(p);
+			hay = fold([p.title, p.title_alt, p.authors, p.authors_alt, p.venue, p.year, p.note, p.doi,
+				TYPE_META[type].label, type].filter((v) => v != null).join(" "));
+			HAY.set(p, hay);
 		}
-		// "LASTNAME, First" form (rare in this data, but supported)
-		const toks = first.split(/\s+/);
-		// Pick all-uppercase token as surname if exactly one exists
-		const upper = toks.filter(t => t.length >= 3 && t === t.toUpperCase());
-		if (upper.length === 1) return asciiSlug(upper[0], 25) || "Anon";
-		// Default: last whitespace token (Western convention)
-		const surname = toks[toks.length - 1] || first;
-		return asciiSlug(surname, 25) || "Anon";
+		return hay;
 	}
 
-	function firstSignificantTitleWord(title) {
-		const words = (title || "").split(/\s+/);
-		for (const w of words) {
-			const clean = w.replace(/[^A-Za-z]/g, "");
-			if (clean.length >= 3 && !STOPWORDS.has(clean.toLowerCase())) {
-				return clean.charAt(0).toUpperCase() + clean.slice(1).toLowerCase();
+	// A hyphen of the query divides two words: "low-resource" and "low resource"
+	// find the same entries. The full-width hyphen of a Japanese keyboard
+	// becomes a plain hyphen first.
+	function matchQuery(p, q) {
+		const tokens = fold(String(q == null ? "" : q).normalize("NFKD").replace(/[\u002d\u00ad\u2010-\u2015\u2212]/g, " ")).split(/\s+/).filter(Boolean);
+		if (!tokens.length) return true;
+		const hay = hayOf(p);
+		return tokens.every((tok) => hay.includes(tok));
+	}
+
+	// ---- One entry ---------------------------------------------
+
+	// The name of the owner of the site is marked in every form in which the
+	// entries print it: "Michal Ptaszynski", "PTASZYNSKI Michal", "M. Ptaszynski",
+	// "Michał Ptaszyński", "プタシンスキ・ミハウ", "ミハウ プタシンスキ".
+	// Names are divided by a comma or a semicolon, by "and" or "&" (also after
+	// a comma), by a slash between spaces, and by the opening of a bracket
+	// with a label: "Name (Advisors: Name, Name)".
+	const NAME_SEP = /(\s*[(（][^:：)）]*[:：]\s*|\s*[,，、;；]\s*(?:(?:and|&)\s+)?|\s+(?:and|&|\/|／)\s+)/i;
+	const isOwner = (name) => /ptaszynski/.test(fold(name)) || /プタシンスキ/.test(name);
+
+	function markAuthors(authors) {
+		// True while a bracket without a label is open: "Another Name (with A, B)".
+		// A bracket with a label ("(Advisors: A, B)") is opened by the separator
+		// and does not count, so the names in it are marked as usual.
+		let open = false;
+		return String(authors || "").split(NAME_SEP).map((piece, i) => {
+			if (i % 2) return esc(piece);
+			const inside = open;
+			for (const c of piece) {
+				if (c === "(" || c === "（") open = true;
+				else if (c === ")" || c === "）") open = false;
 			}
-		}
-		// Fallback: first non-empty
-		for (const w of words) {
-			const c = w.replace(/[^A-Za-z]/g, "");
-			if (c) return c.charAt(0).toUpperCase() + c.slice(1).toLowerCase();
-		}
-		return "Paper";
+			if (inside || !isOwner(piece)) return esc(piece);
+			// "Name (Editors)", "Name)", "Name et al." and "Name (Ed.) et al.": the words after the name stay unmarked.
+			const tail = (/(?:\s+et\s+al\.?|\s*[(（][^)）]*[)）]?|\s*[)）])*\s*$/i.exec(piece) || [""])[0];
+			const name = piece.slice(0, piece.length - tail.length);
+			// "Another Name (with Michal Ptaszynski)": the owner stands in the bracket, so no name is marked.
+			if (!isOwner(name)) return esc(piece);
+			return "<strong>" + esc(name) + "</strong>" + esc(tail);
+		}).join("");
 	}
 
-	function bibKey(p) {
-		const sur = firstAuthorSurname(p.authors);
-		const yr = p.year || "nd";
-		const tw = firstSignificantTitleWord(p.title);
-		return `${sur}${yr}${tw}`;
+	// The notes of an entry ("Best Paper Award; In Japanese") become small labels.
+	function noteClass(note) {
+		if (/award|prize|best\s|賞/i.test(note)) return "pub__note pub__note--award";
+		if (/invited|keynote|招待|基調/i.test(note)) return "pub__note pub__note--invited";
+		return "pub__note";
 	}
 
-	function bibAuthors(authors) {
-		// Handle comma-separated and "X, Y, and Z" / "X and Y" English-style separators.
-		// Each name "First Middle Last" → "Last, First Middle".
-		if (!authors) return "";
-		return authors
-			.split(/\s*,\s*|\s+(?:and|&)\s+/i)
-			.map(s => s.trim().replace(/^(?:and|&)\s+/i, "").replace(/[:：;]+$/, ""))
-			.filter(Boolean)
-			.map(name => {
-				const parts = name.split(/\s+/);
-				if (parts.length === 1) return parts[0];
-				const surname = parts.pop();
-				return `${surname}, ${parts.join(" ")}`;
-			})
-			.join(" and ");
-	}
-
-	function bibEscape(v) {
-		// BibTeX-safe: keep braces minimal; escape stray % and #
-		return String(v).replace(/[%#&$_]/g, (c) => "\\" + c);
-	}
-
-	function bestUrl(p) {
-		if (!p.links || !p.links.length) return null;
-		// Prefer DOI / Springer / official publisher over PDF dumps
-		const priority = [/doi\.org/i, /link\.springer/i, /sciencedirect/i,
-		                  /mdpi\.com/i, /aclanthology/i, /ieeexplore/i,
-		                  /tandfonline/i, /onlinelibrary\.wiley/i, /dl\.acm\.org/i];
-		for (const re of priority) {
-			const m = p.links.find(l => re.test(l.url || ""));
-			if (m) return m.url;
-		}
-		// An image in images/ (a certificate or a poster) is no address of the publication.
-		const own = p.links.filter(l => !/^images\//i.test(l.url || ""));
-		return own.length ? own[0].url : null;
-	}
-
-	function extractDoi(text) {
-		const m = (text || "").match(/10\.\d{4,9}\/[-._;()/:A-Z0-9]+/i);
-		return m ? m[0].replace(/[.,;)]+$/, "") : null;
-	}
-
-	// Parse a free-form venue string into structured BibTeX fields.
-	function parseVenue(venue) {
-		const out = {};
-		if (!venue) return out;
-		const s = venue.replace(/\|\|[^|]*\|\|?/g, " ").replace(/\s+/g, " ").trim();
-
-		// ISBN (10 or 13 digits, hyphens OK)
-		const isbn = s.match(/ISBN[:\s]*((?:97[89][\d\-\s]{10,17}|[\d\-\s]{9,12}[\dXx]))/i);
-		if (isbn) {
-			const digits = isbn[1].replace(/[^\dXx]/g, "");
-			if (digits.length === 10 || digits.length === 13) out.isbn = digits;
-		}
-		// DOI
-		const doi = s.match(/10\.\d{4,9}\/[-._;()/:A-Z0-9]+/i);
-		if (doi) out.doi = doi[0].replace(/[.,;)]+$/, "");
-		// Volume: require dot after "Vol"/"v" so "Voluminous"/"Volga" can't match
-		const vol = s.match(/\b(?:Vol\.|Volume|v\.)\s*(\d+)/i);
-		if (vol) out.volume = vol[1];
-		// Number / Issue: same — require dot/space terminator so "November" can't match "No"
-		const num = s.match(/\b(?:No\.|Number|Issue|Iss\.)\s+([\w-]+)/i);
-		if (num) out.number = num[1];
-		// Pages: "pp. 1-31" or "pp. 1–31" or "p. 12"
-		const pages = s.match(/\bpp?\.\s*(\d+(?:\s*[-–—~]\s*\d+)?)/i);
-		if (pages) out.pages = pages[1].replace(/\s*[-–—~]\s*/, "--");
-		// Month
-		const mon = s.match(/\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\b/);
-		if (mon) out.month = mon[1].slice(0, 3).toLowerCase();
-		// Address: "City, ..., USA/Japan/UK/Germany/France/Poland/China/Spain/Italy"
-		const addr = s.match(/([A-ZŁŚŻŹĆĘÓŃĄ][\w'.\-]+(?:\s+[A-ZŁŚŻŹĆĘÓŃĄ][\w'.\-]+)*(?:,\s*[A-ZŁŚŻŹĆĘÓŃĄ][\w'.\-]+(?:\s+[A-ZŁŚŻŹĆĘÓŃĄ][\w'.\-]+)*)?,\s*(?:USA|Japan|UK|United Kingdom|United States|Germany|France|Poland|China|Spain|Italy|Canada|Australia|India|Korea|Singapore|Brazil|Mexico|Russia|Sweden|Norway|Finland|Netherlands|Belgium|Switzerland|Austria|Portugal|Greece|Turkey|Argentina))/);
-		if (addr) out.address = addr[1];
-
-		// Venue NAME: strip "In Proceedings of/the" prefix, then take everything up to first comma / dot followed by Vol/Issue/pp/ISBN/year
-		let name = s.replace(/^In\s+(Proceedings\s+of\s+(The|the)?\s+)?/i, "");
-		name = name.split(/\s*[,.]\s*(?=Vol\.?|Volume|v\.|No\.?|Number|Issue|Iss\.?|pp?\.|paper\s*ID|ID\.|ISBN|publ\.|publi(?:shed|cation)|Pages?\b|\(\s*Impact|\b\d{4}\b)/i)[0];
-		name = name.replace(/^["'\s]+|["'\s,.]+$/g, "").trim();
-		out.name = name;
-
-		return out;
-	}
-
-	function generateBibtex(p) {
-		if (p.bibtex) return p.bibtex.trim();  // explicit override wins
-		const type = BIBTEX_TYPE[p.type] || "misc";
-		const key = bibKey(p);
-		const v = parseVenue(p.venue);
-		const fields = [];
-		const push = (k, val) => (val != null && val !== "") && fields.push(`  ${k} = {${bibEscape(val)}}`);
-		push("author", bibAuthors(p.authors));
-		push("title",  p.title);
-		push("year",   p.year);
-		const venueField =
-			type === "article"       ? "journal" :
-			type === "inproceedings" ? "booktitle" :
-			type === "inbook"        ? "booktitle" :
-			type === "phdthesis"     ? "school" : "howpublished";
-		push(venueField, v.name || p.venue);
-		push("volume",  v.volume);
-		push("number",  v.number);
-		push("pages",   v.pages);
-		push("month",   v.month);
-		push("address", v.address);
-		push("isbn",    v.isbn);
-		const doi = v.doi || extractDoi((p.links || []).map(l => l.url || "").join(" "));
-		if (doi) push("doi", doi);
-		const url = bestUrl(p);
-		if (url) push("url", url);
-		return `@${type}{${key},\n${fields.join(",\n")}\n}`;
+	function renderNotes(note) {
+		return String(note || "").split(/\s*;\s+/).filter(Boolean)
+			.map((n) => `<span class="${noteClass(n)}">${esc(n)}</span>`).join("");
 	}
 
 	function renderPub(p) {
-		const cover = p.image
-			? `<div class="pub__cover"><img src="${fmt(p.image)}" alt="" loading="lazy" onerror="var box=this.parentNode;if(box){box.classList.add('pub__cover--empty');box.textContent=this.dataset.fallback||'';}" data-fallback="${(TYPE_META[p.type]||{}).emoji||''}"></div>`
-			: `<div class="pub__cover pub__cover--empty">${(TYPE_META[p.type]||{}).emoji||""}</div>`;
+		const type = typeOf(p);
+		const emoji = TYPE_META[type].emoji;
+		const image = safeUrl(p.image);
+		const cover = image
+			? `<div class="pub__cover"><img src="${esc(image)}" alt="" loading="lazy" data-fallback="${esc(emoji)}"></div>`
+			: `<div class="pub__cover pub__cover--empty">${emoji}</div>`;
 
-		const links = (p.links || []).map(l =>
-			`<a class="pub__link" href="${fmt(l.url)}" rel="noopener">${fmt(l.label)} ↗</a>`
-		).join("");
+		const links = (Array.isArray(p.links) ? p.links : []).map((l) => {
+			const url = safeUrl(l && l.url);
+			return url ? `<a class="pub__link" href="${esc(url)}" rel="noopener">${esc(l.label)} ↗</a>` : "";
+		}).join("");
 
-		const year = p.year ? `<span class="pub__year">${p.year}</span>` : "";
-		const bib = generateBibtex(p);
-		const bibBtn =
+		const year = p.year ? `<span class="pub__year">${esc(p.year)}</span>` : "";
+		const record = state.bib ? state.bib.records[p.id] : "";
+		const bibBtn = !record ? "" :
 			`<span class="pub__bib-wrap">` +
-				`<button type="button" class="pub__bib-btn" aria-describedby="bib-${fmt(p.id)}" aria-label="Copy BibTeX to clipboard"><svg class="pub__bib-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h8a2 2 0 0 1 2 2v12"/><rect x="5" y="3" width="10" height="16" rx="1"/></svg>BibTeX</button>` +
-				`<span class="pub__bib-card" id="bib-${fmt(p.id)}" role="tooltip"><code>${fmt(bib)}</code><span class="pub__bib-card__hint">click to copy</span></span>` +
+				`<button type="button" class="pub__bib-btn" aria-describedby="bib-${esc(p.id)}" aria-label="Copy BibTeX to clipboard"><svg class="pub__bib-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h8a2 2 0 0 1 2 2v12"/><rect x="5" y="3" width="10" height="16" rx="1"/></svg>BibTeX</button>` +
+				`<span class="pub__bib-card" id="bib-${esc(p.id)}" role="tooltip"><code>${esc(record)}</code><span class="pub__bib-card__hint">click to copy</span></span>` +
 			`</span>`;
 
 		return `
-			<article class="pub" data-type="${p.type}" data-year="${p.year || ''}">
+			<article class="pub" id="${esc(p.id)}" data-type="${esc(type)}" data-year="${esc(p.year || "")}">
 				${cover}
 				<div class="pub__body">
-					<h3 class="pub__title">${fmt(p.title)}</h3>
-					<p class="pub__authors">${highlightSelf(p.authors)}</p>
-					${p.venue ? `<p class="pub__venue">${fmt(p.venue)}</p>` : ""}
-					<div class="pub__meta">${year}${links}${bibBtn}</div>
+					<h3 class="pub__title">${esc(p.title)}</h3>
+					${p.title_alt ? `<p class="pub__title-alt">${esc(p.title_alt)}</p>` : ""}
+					${p.authors ? `<p class="pub__authors">${markAuthors(p.authors)}</p>` : ""}
+					${p.authors_alt ? `<p class="pub__authors pub__authors--alt">${markAuthors(p.authors_alt)}</p>` : ""}
+					${p.venue ? `<p class="pub__venue">${esc(p.venue)}</p>` : ""}
+					<div class="pub__meta">${year}${renderNotes(p.note)}${links}${bibBtn}</div>
 				</div>
 			</article>
 		`;
 	}
 
-	function matchQuery(p, q) {
-		if (!q) return true;
-		const hay = (p.title + " " + p.authors + " " + p.venue + " " + (p.year || ""))
-			.toLowerCase();
-		return q.toLowerCase().split(/\s+/).every(tok => hay.includes(tok));
-	}
+	// ---- The list ----------------------------------------------
 
 	function render() {
 		const list = el("#pubs-list");
-		const filtered = state.all.filter(p =>
-			(state.filter === "all" || p.type === state.filter) && matchQuery(p, state.query)
-		);
+		const shown = state.id
+			? state.all.filter((p) => p.id === state.id)
+			: state.all.filter((p) =>
+				(state.filter === "all" || typeOf(p) === state.filter) &&
+				(state.year === "all" || String(p.year) === state.year) &&
+				matchQuery(p, state.query));
 
-		if (!filtered.length) {
-			list.innerHTML = `<p class="pubs-empty">No publications match your filters.</p>`;
+		let remark = state.remark;
+		if (state.id) remark = `One entry is shown. <a href="publications.htm">Show all publications</a>`;
+		let html = remark ? `<p class="pubs-remark" role="status">${remark}</p>` : "";
+
+		if (!shown.length) {
+			list.innerHTML = html + `<p class="pubs-empty">No publications match your filters.</p>`;
 			el("#pubs-shown").textContent = "0";
 			return;
 		}
 
 		// Group by type for headings; respect TYPE_ORDER
-		const groups = {};
-		filtered.forEach(p => { (groups[p.type] = groups[p.type] || []).push(p); });
+		const groups = Object.create(null);
+		shown.forEach((p) => { const t = typeOf(p); (groups[t] = groups[t] || []).push(p); });
 
-		let html = "";
-		TYPE_ORDER.forEach(t => {
+		TYPE_ORDER.forEach((t) => {
 			if (!groups[t] || !groups[t].length) return;
-			html += `<h2 class="pub-section" id="t-${t}">${TYPE_META[t].emoji} ${TYPE_META[t].label} <span style="font-weight:400; color:var(--muted); text-transform:none; letter-spacing:0;">· ${groups[t].length}</span></h2>`;
+			html += `<h2 class="pub-section" id="t-${t}">${TYPE_META[t].emoji} ${esc(TYPE_META[t].label)} <span class="pub-section__count">· ${groups[t].length}</span></h2>`;
 			// Sort newest-first, then insert a year divider whenever the year changes.
 			const items = groups[t].slice().sort((a, b) => (b.year || 0) - (a.year || 0));
 			let curYear = null;
-			items.forEach(p => {
+			items.forEach((p) => {
 				const y = p.year || "—";
 				if (y !== curYear) {
 					curYear = y;
-					html += `<div class="pub-year">${y}</div>`;
+					html += `<div class="pub-year">${esc(y)}</div>`;
 				}
 				html += renderPub(p);
 			});
 		});
 
 		list.innerHTML = html;
-		el("#pubs-shown").textContent = filtered.length;
+		el("#pubs-shown").textContent = shown.length;
+	}
+
+	// A change of the search, of a type or of the year ends the view of one entry.
+	function userChanged() {
+		state.id = "";
+		state.remark = "";
+		render();
+	}
+
+	// The chips, the year list and the search box show the state.
+	function syncControls() {
+		document.querySelectorAll("#pubs-filters .filter-btn").forEach((b) => {
+			b.classList.toggle("is-active", b.dataset.type === state.filter);
+		});
+		el("#pubs-year").value = state.year;
+		el("#pubs-q").value = state.query;
 	}
 
 	function buildFilters() {
-		const counts = { all: state.all.length };
-		state.all.forEach(p => { counts[p.type] = (counts[p.type] || 0) + 1; });
+		const counts = Object.create(null);
+		counts.all = state.all.length;
+		state.all.forEach((p) => { const t = typeOf(p); counts[t] = (counts[t] || 0) + 1; });
 		const wrap = el("#pubs-filters");
 		const all = `<button class="filter-btn is-active" data-type="all" type="button">All · ${counts.all}</button>`;
-		const typed = TYPE_ORDER.filter(t => counts[t]).map(t =>
-			`<button class="filter-btn" data-type="${t}" type="button">${TYPE_META[t].label} · ${counts[t]}</button>`
+		const typed = TYPE_ORDER.filter((t) => counts[t]).map((t) =>
+			`<button class="filter-btn" data-type="${t}" type="button">${esc(TYPE_META[t].label)} · ${counts[t]}</button>`
 		).join("");
 		wrap.innerHTML = all + typed;
 
 		wrap.addEventListener("click", (e) => {
 			const btn = e.target.closest(".filter-btn");
 			if (!btn) return;
-			wrap.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("is-active"));
-			btn.classList.add("is-active");
+			readSearch();
 			state.filter = btn.dataset.type;
-			render();
+			syncControls();
+			userChanged();
 		});
 	}
 
+	function buildYears() {
+		const years = Array.from(new Set(state.all.map((p) => p.year).filter(Boolean))).sort((a, b) => b - a);
+		const select = el("#pubs-year");
+		select.innerHTML = `<option value="all">All years</option>` +
+			years.map((y) => `<option value="${esc(y)}">${esc(y)}</option>`).join("");
+		select.addEventListener("change", () => {
+			readSearch();
+			state.year = select.value;
+			userChanged();
+		});
+	}
+
+	// The list follows the search box a moment after the last key. A click on a
+	// chip or a choice of a year reads the box at once, so a text that still
+	// waits for its turn is not lost.
+	let searchTimer = 0;
+	function readSearch() {
+		clearTimeout(searchTimer);
+		state.query = el("#pubs-q").value.trim();
+	}
+
 	function bindSearch() {
-		let t;
-		el("#pubs-q").addEventListener("input", (e) => {
-			clearTimeout(t);
-			t = setTimeout(() => {
-				state.query = e.target.value.trim();
-				render();
+		el("#pubs-q").addEventListener("input", () => {
+			clearTimeout(searchTimer);
+			searchTimer = setTimeout(() => {
+				readSearch();
+				userChanged();
 			}, 120);
 		});
+	}
+
+	// A cover that does not load gives way to the sign of its type.
+	function bindCovers() {
+		el("#pubs-list").addEventListener("error", (e) => {
+			const img = e.target;
+			const box = img && img.tagName === "IMG" ? img.parentNode : null;
+			if (!box || !box.classList.contains("pub__cover")) return;
+			box.classList.add("pub__cover--empty");
+			box.textContent = img.dataset.fallback || "";
+		}, true);
 	}
 
 	function positionBibCard(btn) {
@@ -732,27 +782,62 @@
 		});
 	}
 
+	// The address can name a search (?q=), a type (?type=journal), a year
+	// (?year=2024) and one entry (?id=p0102). The pages of the site use these
+	// forms to link into the list. A value that the list does not have is
+	// named in a remark, and the list is shown without it.
 	function applyUrlQuery() {
-		// Honor ?q=... so research-page citation links can deep-link
-		// into a pre-filtered Publications view. Also accepts ?type=...
-		// for type-filter deep-links.
 		const params = new URLSearchParams(location.search);
-		const q = params.get("q");
-		if (q) {
-			state.query = q;
-			const input = el("#pubs-q");
-			if (input) input.value = q;
+		const remarks = [];
+
+		// One entry: the other values of the address are left out, so the
+		// controls show the state of the full list.
+		const id = (params.get("id") || "").trim();
+		if (id && state.all.some((p) => p.id === id)) { state.id = id; return; }
+		if (id) remarks.push(`This list has no entry with the id “${esc(id)}”.`);
+
+		const q = (params.get("q") || "").trim();
+		if (q) state.query = q;
+
+		const type = (params.get("type") || "").trim();
+		if (type && type.toLowerCase() !== "all") {
+			const known = TYPE_ORDER.find((t) => t === type.toLowerCase() && state.all.some((p) => typeOf(p) === t));
+			if (known) state.filter = known;
+			else remarks.push(`This list has no type “${esc(type)}”, so the entries of all types are shown.`);
 		}
-		const type = params.get("type");
-		if (type) state.filter = type;
+
+		const year = (params.get("year") || "").trim();
+		if (year && year.toLowerCase() !== "all") {
+			if (state.all.some((p) => String(p.year) === year)) state.year = year;
+			else remarks.push(`This list has no entry of the year “${esc(year)}”, so the entries of all years are shown.`);
+		}
+
+		state.remark = remarks.join(" ");
+	}
+
+	// The browser looks for the anchor of the address (#t-journal, #p0102)
+	// before the list exists, so the page jumps to it after the first drawing.
+	function scrollToHash() {
+		if (location.hash.length < 2) return;
+		let target = null;
+		try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (_) { /* a malformed anchor */ }
+		if (!target) return;
+		const jump = () => target.scrollIntoView({ behavior: "instant", block: "start" });
+		jump();
+		// The toolbar takes its compact form after the first jump and the list
+		// moves up, so the page jumps once more when that form is drawn.
+		requestAnimationFrame(() => requestAnimationFrame(jump));
 	}
 
 	function bindToolbarCompact() {
 		const toolbar = el(".pubs-toolbar");
 		if (!toolbar) return;
 		const input = el("#pubs-q");
+		// Two limits: the compact toolbar is lower than the full one and the list
+		// moves up with it, so one limit would switch the form on and off without end.
 		const onScroll = () => {
-			toolbar.classList.toggle("is-compact", window.scrollY > 150);
+			if (window.scrollY > 150) toolbar.classList.add("is-compact");
+			else if (window.scrollY < 40) toolbar.classList.remove("is-compact");
 		};
 		window.addEventListener("scroll", onScroll, { passive: true });
 		// While typing/searching, keep the filters reachable.
@@ -768,18 +853,23 @@
 			const r = await fetch("assets/publications.json", { cache: "no-cache" });
 			if (!r.ok) throw new Error("HTTP " + r.status);
 			const data = await r.json();
-			state.all = data.publications || [];
+			state.all = (data.publications || []).filter((p) => p && typeof p === "object");
+			// The BibTeX records come from assets/bibtex.js. Without that file the list is shown without them.
+			try { state.bib = window.PubBibtex ? window.PubBibtex.build(state.all) : null; }
+			catch (e) { state.bib = null; console.error(e); }
 			el("#pubs-status").textContent = ` ${state.all.length} entries total.`;
 			buildFilters();
+			buildYears();
 			bindSearch();
 			bindBibtex();
+			bindCovers();
 			bindToolbarCompact();
 			applyUrlQuery();
-			// Reflect filter state in the chip UI after applyUrlQuery may have set it.
-			document.querySelectorAll("#pubs-filters .filter-btn").forEach(b => {
-				b.classList.toggle("is-active", b.dataset.type === state.filter);
-			});
+			syncControls();
 			render();
+			scrollToHash();
+			// An anchor that changes while the page is open: the same jump.
+			window.addEventListener("hashchange", scrollToHash);
 		} catch (e) {
 			el("#pubs-list").innerHTML =
 				`<p class="pubs-empty">Couldn’t load publications data. ` +

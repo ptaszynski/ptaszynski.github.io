@@ -51,7 +51,8 @@
 			outline-offset: 1px;
 			border-color: var(--accent);
 		}
-		.admin-row .hint {
+		.admin-row .hint,
+		#preview-out .hint {
 			font-family: var(--font-sans);
 			font-size: .75rem;
 			color: var(--muted);
@@ -218,6 +219,7 @@
 				<option value="journal" selected>Journal article</option>
 				<option value="conference">International conference</option>
 				<option value="local">Local conference / workshop</option>
+				<option value="talk">Talk / lecture</option>
 				<option value="patent">Patent / standard</option>
 				<option value="dissertation">Dissertation</option>
 				<option value="other">Other</option>
@@ -232,17 +234,45 @@
 			<textarea id="f-title" rows="2" required placeholder="Paper title (no surrounding quotes)"></textarea>
 		</div>
 		<div class="admin-row">
+			<label for="f-title-alt">Parallel title</label>
+			<div>
+				<textarea id="f-title-alt" rows="2" placeholder="The title in the other language (optional)"></textarea>
+				<p class="hint">Optional. For a publication that prints its title in two languages. The page shows this title under the main title.</p>
+			</div>
+		</div>
+		<div class="admin-row">
 			<label for="f-authors">Authors</label>
 			<div>
 				<textarea id="f-authors" rows="2" required placeholder="First Last, First Middle Last, …"></textarea>
-				<p class="hint">Comma-separated. Each author as <em>First Middle Last</em>. The BibTeX generator converts to <em>Last, First</em>.</p>
+				<p class="hint">Comma-separated, as printed in the publication. BibTeX reads the last word of a name as the family name. Where the family name comes first, write it in capitals (<em>PTASZYNSKI Michal</em>). A name in Japanese script stays whole.</p>
+			</div>
+		</div>
+		<div class="admin-row">
+			<label for="f-authors-alt">Authors, second script</label>
+			<div>
+				<textarea id="f-authors-alt" rows="2" placeholder="The author line in the second script (optional)"></textarea>
+				<p class="hint">Optional. For a publication that prints its author line in two scripts. The page shows this line under the authors.</p>
 			</div>
 		</div>
 		<div class="admin-row">
 			<label for="f-venue">Venue</label>
 			<div>
 				<textarea id="f-venue" rows="3" placeholder="Journal name, Vol., Issue, pages, ISBN/DOI, dates"></textarea>
-				<p class="hint">Anything that goes after the title. Include vol/issue, pages, DOI, ISBN, dates, impact factor, etc.</p>
+				<p class="hint">Bibliographic text only: journal or event, volume, issue, pages, date, place, publisher, ISBN. The DOI and the notes have their own fields, and every link goes into the list of links.</p>
+			</div>
+		</div>
+		<div class="admin-row">
+			<label for="f-note">Notes</label>
+			<div>
+				<input id="f-note" type="text" placeholder="Best Paper Award; In Japanese (optional)">
+				<p class="hint">Optional. Award, invited talk or paper, reprint, language of the paper. Separate two or more notes with a semicolon and a space. The page shows each note as a small label, and BibTeX receives them as <code>note</code>.</p>
+			</div>
+		</div>
+		<div class="admin-row">
+			<label for="f-doi">DOI</label>
+			<div>
+				<input id="f-doi" type="text" placeholder="10.1109/T-AFFC.2010.3 (optional)" spellcheck="false">
+				<p class="hint">Optional. The DOI without the address part. BibTeX reads the DOI from this field only.</p>
 			</div>
 		</div>
 		<div class="admin-row">
@@ -268,7 +298,7 @@
 			<label>BibTeX override</label>
 			<div>
 				<textarea id="f-bibtex" rows="4" placeholder="Leave blank to auto-generate from the fields above"></textarea>
-				<p class="hint">Optional. If you paste a BibTeX entry here, it'll override the auto-generator on the public page.</p>
+				<p class="hint">Optional. If you paste a BibTeX entry here, it'll override the auto-generator on the public page. “Preview JSON” shows the record that the generator builds from the fields above.</p>
 			</div>
 		</div>
 
@@ -282,6 +312,9 @@
 		<div id="preview-out" hidden>
 			<h3>Preview</h3>
 			<div class="preview-box" id="preview-json"></div>
+			<h3>BibTeX</h3>
+			<div class="preview-box" id="preview-bibtex"></div>
+			<p class="hint">The key receives an ending such as <code>-2</code> when an older entry has the same key.</p>
 		</div>
 	</section>
 
@@ -289,6 +322,7 @@
 
 <div data-include="footer"></div>
 
+<script src="../assets/bibtex.js"></script>
 <script>
 (function () {
 	"use strict";
@@ -420,6 +454,10 @@
 		$("#links-rows").appendChild(row);
 	}
 
+	const WS = "\\s\\u001c-\\u001f\\u0085\\u200b\\ufeff";
+	const WS_RUN = new RegExp("[" + WS + "]+", "g");
+	const WS_ENDS = new RegExp("^[" + WS + "]+|[" + WS + "]+$", "g");
+
 	function readForm() {
 		const links = [];
 		$("#links-rows").querySelectorAll(".links-row").forEach(row => {
@@ -428,15 +466,24 @@
 			const url   = inputs[1].value.trim();
 			if (url) links.push({ label: label || "Link", url });
 		});
-		const e = {
-			type:    $("#f-type").value,
-			year:    parseInt($("#f-year").value, 10) || null,
-			authors: $("#f-authors").value.trim().replace(/\s+/g, " "),
-			title:   $("#f-title").value.trim().replace(/\s+/g, " "),
-			venue:   $("#f-venue").value.trim().replace(/\s+/g, " "),
-			image:   $("#f-image").value.trim() || null,
-			links,
-		};
+		// The same class of white space as in scripts/check_site.py: trim() and
+		// Python's strip() do not remove the same characters.
+		const text = (sel) => $(sel).value.replace(WS_RUN, " ").replace(WS_ENDS, "");
+		// The fields in the order of the data file. An optional field that is empty is left out.
+		const e = { type: $("#f-type").value, year: parseInt($("#f-year").value, 10) || null };
+		e.authors = text("#f-authors");
+		if (text("#f-authors-alt")) e.authors_alt = text("#f-authors-alt");
+		e.title = text("#f-title");
+		if (text("#f-title-alt")) e.title_alt = text("#f-title-alt");
+		e.venue = text("#f-venue");
+		// Two or more notes are divided by "; ". An empty part is left out.
+		const note = text("#f-note").split(";").map((part) => part.replace(WS_ENDS, "")).filter(Boolean).join("; ");
+		if (note) e.note = note;
+		// "https://doi.org/10.1/x" and "doi:10.1/x" are stored as "10.1/x".
+		const doi = $("#f-doi").value.replace(WS_RUN, "").replace(/^(?:https?:\/\/(?:dx\.)?doi\.org\/|doi:)/i, "");
+		if (doi) e.doi = doi;
+		e.image = $("#f-image").value.trim() || null;
+		e.links = links;
 		const bib = $("#f-bibtex").value.trim();
 		if (bib) e.bibtex = bib;
 		return e;
@@ -444,10 +491,56 @@
 
 	function validateEntry(e) {
 		const errs = [];
+		// The whole text in one pair of quotation marks: the first and the last
+		// character are a pair, and neither of these two marks stands between them.
+		// A quoted word in another kind of mark inside the pair changes nothing.
+		// One final full stop is left out, a straight and a curly mark are a pair,
+		// and an apostrophe between two letters is no mark (scripts/check_site.py
+		// has the same rule).
+		const pairs = { '"': '"”', "'": "'’", "“": "”\"", "”": "”", "„": "”“\"", "‘": "’'", "’": "’", "«": "»", "»": "«", "「": "」", "『": "』", "《": "》", "〈": "〉", "＂": "＂" };
+		const quotedWhole = (text) => {
+			let t = String(text || "").replace(WS_ENDS, "");
+			if (/[.。．]$/.test(t)) t = t.slice(0, -1).replace(WS_ENDS, "");
+			if (t.length < 2 || !pairs[t[0]] || !pairs[t[0]].includes(t[t.length - 1])) return false;
+			const inner = Array.from(t.slice(1, -1));
+			return !inner.some((c, i) => (c === t[0] || c === t[t.length - 1]) &&
+				!(/['’]/.test(c) && i > 0 && i < inner.length - 1 && /\p{L}/u.test(inner[i - 1]) && /\p{L}/u.test(inner[i + 1])));
+		};
 		if (!e.title) errs.push("Title is required.");
+		else if (quotedWhole(e.title)) errs.push("Write the title without quotation marks around it.");
+		if (quotedWhole(e.title_alt)) errs.push("Write the parallel title without quotation marks around it.");
 		if (!e.authors) errs.push("Authors is required.");
 		if (!e.year || e.year < 1980 || e.year > 2100) errs.push("Year must be between 1980 and 2100.");
+		if (e.doi && !/^10\.\d{4,9}\/\S+$/.test(e.doi)) errs.push("The DOI must have the form 10.1234/abc.");
+		else if (e.doi && (/[.,;:]$/.test(e.doi) || (e.doi.endsWith(")") && e.doi.split("(").length < e.doi.split(")").length))) {
+			errs.push("The DOI ends with a punctuation mark that is no part of it.");
+		}
+		if (/\|\|/.test(e.venue)) errs.push("Write the venue without “||”.");
+		if (e.bibtex && !/^@[A-Za-z]+\s*\{/.test(e.bibtex)) errs.push("The BibTeX override must begin with a record such as @article{.");
 		return errs;
+	}
+
+	// The place of a new entry in the file: above the first entry of its type
+	// that is not newer. Every other entry keeps its place. The page shows the
+	// types in the order of TYPE_ORDER and sorts each type by year.
+	const TYPE_ORDER = ["book", "journal", "conference", "local", "talk", "patent", "dissertation", "other"];
+	function insertEntry(pubs, entry) {
+		const list = pubs.slice();
+		let at = list.findIndex(p => p.type === entry.type && (p.year || 0) <= entry.year);
+		if (at < 0) {
+			// Older than every entry of its type: below the last entry of the type.
+			let last = -1;
+			list.forEach((p, i) => { if (p.type === entry.type) last = i; });
+			if (last >= 0) at = last + 1;
+		}
+		if (at < 0) {
+			// The first entry of its type: above the first entry of a later type.
+			const rank = TYPE_ORDER.indexOf(entry.type);
+			at = list.findIndex(p => TYPE_ORDER.indexOf(p.type) > rank);
+			if (at < 0) at = list.length;
+		}
+		list.splice(at, 0, entry);
+		return list;
 	}
 
 	// ---------- UI binding ----------
@@ -485,17 +578,28 @@
 		clearBanner("#auth-status");
 	}
 
+	// The entry in the order of the fields of the data file: ..., image, links, id, bibtex.
+	function withId(e, id) {
+		const { bibtex, ...rest } = e;
+		return Object.assign({}, rest, { id }, bibtex ? { bibtex } : {});
+	}
+
 	function onPreview() {
 		const e = readForm();
 		const errs = validateEntry(e);
 		if (errs.length) { setBanner("#form-status", "err", errs.join("<br>")); return; }
 		clearBanner("#form-status");
-		const preview = { id: "p????", ...e };
+		const preview = withId(e, "p????");
 		$("#preview-out").hidden = false;
 		$("#preview-json").textContent = JSON.stringify(preview, null, 2);
+		// The record that the public page builds for this entry (assets/bibtex.js).
+		let record = "";
+		try { record = window.PubBibtex ? window.PubBibtex.build([preview]).records[preview.id] : ""; } catch (_) { record = ""; }
+		$("#preview-bibtex").textContent = record || "The BibTeX generator (assets/bibtex.js) did not load.";
 	}
 
-	function onReset() {
+	// After a save, the form is reset and the message about the save stays.
+	function onReset(keepStatus) {
 		if (!confirm("Reset all fields?")) return;
 		document.querySelectorAll("#form-section input, #form-section textarea, #form-section select").forEach(f => {
 			if (f.id === "f-type") f.value = "journal";
@@ -505,7 +609,7 @@
 		$("#links-rows").innerHTML = "";
 		addLinkRow();
 		$("#preview-out").hidden = true;
-		clearBanner("#form-status");
+		if (keepStatus !== true) clearBanner("#form-status");
 	}
 
 	async function onSubmit() {
@@ -524,20 +628,12 @@
 			catch (_) { throw new Error(`Couldn't parse remote JSON — it may have been edited manually with a syntax error.`); }
 			payload.publications = payload.publications || [];
 			const id = nextId(payload.publications);
-			const entry = { id, ...e };
+			const entry = withId(e, id);
 
-			// Insert newest-first within the same type
-			const sameType = payload.publications.filter(p => p.type === entry.type);
-			const others   = payload.publications.filter(p => p.type !== entry.type);
-			sameType.unshift(entry);
-			payload.publications = [...others.filter(p => p.type < entry.type),
-			                        ...sameType,
-			                        ...others.filter(p => p.type > entry.type)];
-			// Simpler: just prepend, the runtime sorts by year anyway via filter chips.
-			// Re-prepend to keep top-of-file readable:
-			payload.publications = [entry, ...payload.publications.filter(p => p.id !== id)];
+			payload.publications = insertEntry(payload.publications, entry);
 
-			const newText = JSON.stringify(payload, null, 2) + "\n";
+			// The file keeps its form: two spaces, and the end of the file as it was.
+			const newText = JSON.stringify(payload, null, 2) + (text.endsWith("\n") ? "\n" : "");
 			setBanner("#form-status", "warn", `Committing as <code>${id}</code>…`);
 			const res = await ghPut(r, PUB_PATH, b, t, newText, sha,
 				`Add publication ${id}: ${entry.title.slice(0, 60)}`);
@@ -545,8 +641,8 @@
 			setBanner("#form-status", "ok",
 				`Saved as <strong>${id}</strong>. ` +
 				(commitUrl ? `<a href="${commitUrl}" rel="noopener" target="_blank">View commit ↗</a>` : "") +
-				` &middot; <a href="../publications.htm#t-${entry.type}">View publications page ↗</a>`);
-			onReset();
+				` &middot; <a href="../publications.htm?id=${id}">View the entry on the publications page ↗</a>`);
+			onReset(true);
 		} catch (err) {
 			setBanner("#form-status", "err", `Save failed: ${err.message}`);
 		} finally {
