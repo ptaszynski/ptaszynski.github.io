@@ -56,7 +56,8 @@ TRANSLATED_PAGES = ("index.html", "profile.htm", "research.htm", "demos.htm", "c
 PUB_TYPES = ("book", "journal", "conference", "local", "patent", "dissertation", "other")
 PUB_FIELDS = ("id", "type", "year", "authors", "title", "venue", "image", "links")
 # Images that mark an award or an invitation. They are not covers.
-BADGE_IMAGES = {"images/best.png", "images/invited.png", "images/invitedpaper.png"}
+BADGE_IMAGES = {"images/best.png", "images/invited.png", "images/invitedpaper.png",
+                "images/googlepatentslogo.png"}
 
 # Folders of the old site that are not published (see .gitignore). Links into
 # them are counted on their own, and the repository never tracks a file there,
@@ -619,6 +620,20 @@ def count_publications(site, res, entries):
               for u, ids in users.items() if len(ids) > 1 and u not in allow and u]
     res.counter("shared_url", "address used by more than one entry (outside scripts/shared_links_allow.txt)", shared)
 
+    covers, twice_url, twice_label = {}, [], []
+    for e in entries:
+        if isinstance(e.get("image"), str) and e["image"].strip():
+            covers.setdefault(e["image"].strip(), set()).add(e.get("id"))
+        urls = [link["url"].strip() for link in links_of(e)]
+        labels = [link["label"].strip() for link in links_of(e)]
+        twice_url += ["%s: %s" % (e.get("id"), u) for u in sorted(set(urls)) if u and urls.count(u) > 1]
+        twice_label += ["%s: '%s'" % (e.get("id"), l) for l in sorted(set(labels)) if l and labels.count(l) > 1]
+    res.counter("shared_image", "cover used by more than one entry (outside scripts/shared_links_allow.txt)",
+                ["%s (%s)" % (i, ", ".join(sorted(str(x) for x in ids)))
+                 for i, ids in covers.items() if len(ids) > 1 and i not in allow])
+    res.counter("link_twice_in_entry", "address that one entry lists more than once", twice_url)
+    res.counter("label_twice_in_entry", "label that one entry gives to more than one link", twice_label)
+
     def venue(e):
         return e.get("venue") if isinstance(e.get("venue"), str) else ""
 
@@ -685,7 +700,7 @@ def count_publications(site, res, entries):
     res.counter("pub_http", "link or image with a plain http:// address in assets/publications.json", http)
     res.counter("url_whitespace", "address with white space in assets/publications.json", white)
     res.counter("url_empty", "address that is empty or only 'https://' in assets/publications.json", empty)
-    res.counter("badge_cover", "badge used as cover",
+    res.counter("badge_cover", "badge or logo used as cover",
                 ["%s: %s" % (e.get("id"), e["image"]) for e in entries if isinstance(e.get("image"), str)
                  and (site_path(e["image"]) in BADGE_IMAGES or "/badge/" in e["image"])])
 
@@ -969,7 +984,8 @@ def neutral_addresses(addresses):
 
     Each language version links its own Wikipedia articles, so only their number
     is compared. The parameter hl of an address only sets the language of the
-    target page, so it is left out.
+    target page, so it is left out. KAKEN shows every project in English (/en/)
+    and in Japanese (/ja/), so both forms count as the same address.
     """
     found, wikipedia = set(), set()
     for address in addresses:
@@ -979,7 +995,10 @@ def neutral_addresses(addresses):
             wikipedia.add(address)
             continue
         query = "&".join(q for q in parts.query.split("&") if q and not q.startswith("hl="))
-        found.add(urlunsplit((parts.scheme, parts.netloc, parts.path, query, parts.fragment)))
+        path = parts.path
+        if host == "kaken.nii.ac.jp":
+            path = re.sub(r"^/(?:en|ja)/", "/", path)
+        found.add(urlunsplit((parts.scheme, parts.netloc, path, query, parts.fragment)))
     if wikipedia:
         found.add("%d address(es) at wikipedia.org" % len(wikipedia))
     return found
@@ -1025,7 +1044,7 @@ def check_languages(site, res, pages, local_refs, external_refs):
     res.counter("lang_id_diff", "id that one language version has and another lacks", id_diff)
     res.counter("lang_external_link_diff",
                 "external address that one language version has and another lacks "
-                "(Wikipedia articles by number, the parameter hl left out)", ext_diff)
+                "(Wikipedia articles by number, the parameter hl and the language of a KAKEN page left out)", ext_diff)
 
 
 def month_key(value):

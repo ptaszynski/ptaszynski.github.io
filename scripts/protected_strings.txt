@@ -5,6 +5,8 @@
 #
 # Sources: the lines that he added to the pages after the migration of May 2026
 # (git diff 5f2ae14 7330dc2), and his edits of profile.htm of December 2026.
+# The last section protects four links of assets/publications.json that the old
+# homepage does not have.
 #
 # Format: a line [path] starts the section of a file (path from the root of the
 # repository). Every other line is one protected string. A string must occur in
@@ -183,14 +185,20 @@ kofiwidget2.init('Support me on Ko-fi', '#72a4f2', 'X7L61ZU4Q9');kofiwidget2.dra
 文部科学省（MEXT）「グローバルCOE（GCOE）プログラム」による。
 <strong>ティーチング・アシスタント</strong>
 （担当科目：1. マイクロプロセッサ、2. 自然言語処理システム）。
-# KAKEN project numbers with links (the same links as in profile.htm)
-<a href="https://kaken.nii.ac.jp/en/grant/KAKENHI-PROJECT-20K11093/">20K11093</a>
-<a href="https://kaken.nii.ac.jp/en/grant/KAKENHI-PROJECT-17K00324/">17K00324</a>
-<a href="https://kaken.nii.ac.jp/en/grant/KAKENHI-PROJECT-15K16044/">15K16044</a>
-<a href="https://kaken.nii.ac.jp/en/grant/KAKENHI-PROJECT-25880003/">25880003</a>
-<a href="https://kaken.nii.ac.jp/en/grant/KAKENHI-PROJECT-24600001/">24600001</a>
-<a href="https://kaken.nii.ac.jp/en/grant/KAKENHI-PROJECT-10F00358/">10F00358</a>
-<a href="https://kaken.nii.ac.jp/en/grant/KAKENHI-PROJECT-20500833/">20500833</a>
+# Teaching: Japanese course names (his answers of December 2026)
+<strong>アドバンストデータサイエンス特論 I（博士1年）</strong>
+<strong>アドバンストデータサイエンス特論 II（博士1年）</strong>
+<strong>データサイエンス特論 I（修士1年）</strong>
+<strong>データサイエンス特論 II（修士1年）</strong>
+旧科目名は「データサイエンス特論 III」（2025年に名称変更）。
+# KAKEN project numbers with links (the Japanese pages of KAKEN, his answer of December 2026)
+<a href="https://kaken.nii.ac.jp/ja/grant/KAKENHI-PROJECT-20K11093/">20K11093</a>
+<a href="https://kaken.nii.ac.jp/ja/grant/KAKENHI-PROJECT-17K00324/">17K00324</a>
+<a href="https://kaken.nii.ac.jp/ja/grant/KAKENHI-PROJECT-15K16044/">15K16044</a>
+<a href="https://kaken.nii.ac.jp/ja/grant/KAKENHI-PROJECT-25880003/">25880003</a>
+<a href="https://kaken.nii.ac.jp/ja/grant/KAKENHI-PROJECT-24600001/">24600001</a>
+<a href="https://kaken.nii.ac.jp/ja/grant/KAKENHI-PROJECT-10F00358/">10F00358</a>
+<a href="https://kaken.nii.ac.jp/ja/grant/KAKENHI-PROJECT-20500833/">20500833</a>
 
 [ja/research.htm]
 # Support banner
@@ -284,3 +292,10 @@ W ramach Programu Global Centers of Excellence (GCOE) finansowanego przez japoń
 <a rel="me" href="https://gumroad.com/michalptaszynski" title="Gumroad">
 <a rel="me" href="https://patronite.pl/ptaszynski" title="Patronite">
 kofiwidget2.init('Support me on Ko-fi', '#72a4f2', 'X7L61ZU4Q9');kofiwidget2.draw();
+
+[assets/publications.json]
+# Links that he added after the migration of May 2026 (p0091: HUSCAP and arXiv, p0095: IEEE Xplore and DOI)
+"url": "https://eprints.lib.hokudai.ac.jp/dspace/handle/2115/63640"
+"url": "https://arxiv.org/abs/2203.02116"
+"url": "https://ieeexplore.ieee.org/document/5520657"
+"url": "https://doi.org/10.1109/T-AFFC.2010.3"

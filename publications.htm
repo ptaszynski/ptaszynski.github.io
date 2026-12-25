@@ -457,7 +457,9 @@
 			const m = p.links.find(l => re.test(l.url || ""));
 			if (m) return m.url;
 		}
-		return p.links[0].url;
+		// An image in images/ (a certificate or a poster) is no address of the publication.
+		const own = p.links.filter(l => !/^images\//i.test(l.url || ""));
+		return own.length ? own[0].url : null;
 	}
 
 	function extractDoi(text) {
@@ -536,7 +538,7 @@
 
 	function renderPub(p) {
 		const cover = p.image
-			? `<div class="pub__cover"><img src="${fmt(p.image)}" alt="" loading="lazy" onerror="this.parentNode.classList.add('pub__cover--empty');this.remove();this.parentNode.textContent=this.parentNode.dataset.fallback||''" data-fallback="${(TYPE_META[p.type]||{}).emoji||''}"></div>`
+			? `<div class="pub__cover"><img src="${fmt(p.image)}" alt="" loading="lazy" onerror="var box=this.parentNode;if(box){box.classList.add('pub__cover--empty');box.textContent=this.dataset.fallback||'';}" data-fallback="${(TYPE_META[p.type]||{}).emoji||''}"></div>`
 			: `<div class="pub__cover pub__cover--empty">${(TYPE_META[p.type]||{}).emoji||""}</div>`;
 
 		const links = (p.links || []).map(l =>
