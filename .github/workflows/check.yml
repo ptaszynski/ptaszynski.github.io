@@ -1,0 +1,36 @@
+# Runs the checks of the site on every pull request and on every push to the
+# work branch and to the live branch. See scripts/README.md.
+name: Check site
+
+on:
+  pull_request:
+  push:
+    branches:
+      - improvement
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: check (Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # 3.9 is the oldest version that the script supports. ubuntu-24.04 is
+          # the newest image for which setup-python offers a build of Python 3.9.
+          - python: '3.9'
+            os: ubuntu-24.04
+          - python: '3.x'
+            os: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Run scripts/check_site.py
+        run: python3 scripts/check_site.py
