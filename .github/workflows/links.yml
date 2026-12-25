@@ -6,7 +6,7 @@ on:
   schedule:
     # 03:17 UTC on the 2nd day of every month
     - cron: '17 3 2 * *'
-  # Temporary, for a test run. Removed before the merge.
+  # Temporary, for the full check after the repairs. Removed before the merge.
   push:
     branches:
       - '*/project-thread-r4ixda'
@@ -59,10 +59,7 @@ jobs:
           echo "REPORT_BRANCH=$REPORT_BRANCH" >> "$GITHUB_ENV"
 
       - name: Request every external address
-        # Temporary, for a test run: the candidate addresses, and the report goes to the test branch.
-        run: |
-          echo "REPORT_BRANCH=reports-test" >> "$GITHUB_ENV"
-          python3 scripts/check_links.py run --out "$RUNNER_TEMP/report" --addresses link-candidates.txt
+        run: python3 scripts/check_links.py run --out "$RUNNER_TEMP/report" --limit "$LIMIT"
 
       - name: Commit the report to the report branch
         run: |
@@ -89,6 +86,10 @@ jobs:
           git -c user.name="$owner" -c user.email="$owner@users.noreply.github.com" \
             commit --quiet -m "Link check of $(date -u +%Y-%m-%d)"
           git push --quiet origin "HEAD:refs/heads/$REPORT_BRANCH"
+
+      # Temporary: the branch of the test reports is no longer needed.
+      - name: Delete the branch of the test reports
+        run: git push --quiet origin --delete reports-test || true
 
       - name: Show the short report
         if: always()
