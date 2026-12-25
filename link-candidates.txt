@@ -1,14 +1,8 @@
-# Temporary: candidate addresses of the third test run. Removed before the merge.
-https://www.jstage.jst.go.jp/article/pjsai/JSAI2013/0/JSAI2013_2039in/_article/-char/ja/
-https://www.jstage.jst.go.jp/article/pjsai/JSAI2019/0/JSAI2019_2E4OS903/_article/-char/ja/
-https://www.jstage.jst.go.jp/article/pjsai/JSAI2019/0/JSAI2019_2E4OS904/_article/-char/ja/
-https://www.jstage.jst.go.jp/article/pjsai/JSAI2019/0/JSAI2019_3Rin238/_article/-char/ja/
-https://www.jstage.jst.go.jp/article/jissj/13/2/13_41/_article/-char/ja/
-https://www.jstage.jst.go.jp/article/sit/2025/0/2025_A-3-1/_article/-char/ja/
-https://www.jstage.jst.go.jp/article/sit/2025/0/2025_A-3-3/_article/-char/ja/
-https://www.jstage.jst.go.jp/article/jsmeshd/2023/0/2023_A-1-1/_article/-char/ja/
-https://www.jstage.jst.go.jp/article/jjsai/32/3/32_333/_article/-char/ja/
-http://www.aamas-conference.org/Proceedings/aamas2010/pdf/02%20Extended%20Abstracts/Red/R-33.pdf
-https://www.ifaamas.org/Proceedings/aamas2010/pdf/02%20Extended%20Abstracts/Red/R-33.pdf
-https://www.ifaamas.org/Proceedings/aamas09/pdf/02_Extended_Abstract/B_SP_0365.pdf
-https://www.ifaamas.org/
+# Temporary: candidate addresses of the fourth test run. Removed before the merge.
+https://www.jstage.jst.go.jp/article/pjsai/JSAI2013/0/JSAI2013_2039in/_article/-char/en
+https://www.aamas-conference.org/Proceedings/aamas2010/pdf/02%20Extended%20Abstracts/Red/R-33.pdf
+https://www.aamas-conference.org/Proceedings/aamas09/pdf/02_Extended_Abstract/B_SP_0365.pdf
+http://www.aamas-conference.org/Proceedings/aamas09/pdf/02_Extended_Abstract/B_SP_0365.pdf
+http://www.ifaamas.org/Proceedings/aamas09/pdf/02_Extended_Abstract/B_SP_0365.pdf
+https://www.jstage.jst.go.jp/article/imt/5/1/5_1_216/_article
+https://doi.org/10.11185/imt.5.216
