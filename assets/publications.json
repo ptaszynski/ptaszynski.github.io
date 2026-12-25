@@ -386,7 +386,7 @@
     {
       "type": "book",
       "year": 2010,
-      "authors": "Michal Ptaszynski, Pawel Dybala, Shinsuke Higuhi, Wenhan Shi, Rafal Rzepka and Kenji Araki",
+      "authors": "Michal Ptaszynski, Pawel Dybala, Shinsuke Higuchi, Wenhan Shi, Rafal Rzepka and Kenji Araki",
       "title": "Towards Socialized Machines: Emotions and Sense of Humour in Conversational Agents",
       "venue": "Chapter in Web Intelligence and Intelligent Agents, In-Tech, Vienna, Austria, 2010, ISBN: 978-953-7619-85-5",
       "image": "images/671_big.png",
@@ -401,7 +401,7 @@
         }
       ],
       "id": "p0017",
-      "bibtex": "@incollection{Ptaszynski2010Socialized,\n  author = {Michal Ptaszynski and Pawel Dybala and Shinsuke Higuhi and Wenhan Shi and Rafal Rzepka and Kenji Araki},\n  title = {Towards Socialized Machines: Emotions and Sense of Humour in Conversational Agents},\n  booktitle = {Web Intelligence and Intelligent Agents},\n  publisher = {In-Tech},\n  address = {Vienna, Austria},\n  isbn = {978-953-7619-85-5},\n  year = {2010},\n  url = {http://www.intechopen.com/download/pdf/pdfs_id/9601}\n}"
+      "bibtex": "@incollection{Ptaszynski2010Socialized,\n  author = {Michal Ptaszynski and Pawel Dybala and Shinsuke Higuchi and Wenhan Shi and Rafal Rzepka and Kenji Araki},\n  title = {Towards Socialized Machines: Emotions and Sense of Humour in Conversational Agents},\n  booktitle = {Web Intelligence and Intelligent Agents},\n  publisher = {In-Tech},\n  address = {Vienna, Austria},\n  isbn = {978-953-7619-85-5},\n  year = {2010},\n  url = {http://www.intechopen.com/download/pdf/pdfs_id/9601}\n}"
     },
     {
       "type": "journal",
@@ -2030,7 +2030,7 @@
       "year": 2023,
       "authors": "Zhenzhen Liu, Fumito Masui, Michal Ptaszynski",
       "title": "Comparison of Japanese and Chinese Tourists’ Motivations to Tourism Spots in Japan based on Statistical Analysis of Tourist Reviews",
-      "venue": "7th World Research Summit for Hospitality and Tourism, 8-11 December 2023, Rosen College of Hospitality Management, Orlando Florida, USA",
+      "venue": "7th World Research Summit for Hospitality and Tourism, 8-11 December 2023, Rosen College of Hospitality Management, Orlando, Florida, USA",
       "image": null,
       "links": [],
       "id": "p0124"
@@ -2074,22 +2074,6 @@
       "image": null,
       "links": [],
       "id": "p0128"
-    },
-    {
-      "type": "conference",
-      "year": 2023,
-      "authors": "Michal Ptaszynski",
-      "title": "The reality of dealing with bullying and harassment in Japan",
-      "venue": "Land of the Rising or Setting Sun? Challenges facing Japan in the third decade of the 21st century, May 10th, 2023, Institute of the Middle and Far East, Jagiellonian University, Poland and ONLINE",
-      "note": "Invited talk",
-      "image": null,
-      "links": [
-        {
-          "label": "Slides",
-          "url": "https://t.ly/vCgK"
-        }
-      ],
-      "id": "p0129"
     },
     {
       "type": "conference",
@@ -2345,17 +2329,6 @@
     {
       "type": "conference",
       "year": 2019,
-      "authors": "Michal Ptaszynski",
-      "title": "Automatic Cyberbullying Detection: A ten-year struggle in trying to make Internet a safer place",
-      "venue": "17th International Conference - Cyberspace 2019, 29-30 November, 2019, Masaryk University, Brno, Czech Republic",
-      "note": "Invited talk",
-      "image": null,
-      "links": [],
-      "id": "p0152"
-    },
-    {
-      "type": "conference",
-      "year": 2019,
       "authors": "Yoko Nakajima, Keiya Takagi, Michal Ptaszynski, Hirotoshi Honma and Fumito Masui",
       "title": "A Proposal of Prediction Method Using Word Polarity Information for Future Event Prediction Support System",
       "venue": "Proceedings of 6th International Conference on Advanced Informatics: Concepts, Theory and Applications (ICAICTA 2019), 20-22 September, Yogyakarta, Indonesia",
@@ -2497,18 +2470,6 @@
       "image": null,
       "links": [],
       "id": "p0165"
-    },
-    {
-      "type": "conference",
-      "year": 2018,
-      "authors": "Michal Ptaszynski",
-      "title": "Sztuczna inteligencja i przetwarzanie języków naturalnych w walce z cyberbullyingiem: Metaanaliza dziesięciu lat badań",
-      "title_alt": "Artificial Intelligence and Natural Language Processing in Cyberbullying Mitigation: A Metaanalysis of Ten Years of Research",
-      "venue": "10th Educational Conference Media vs. education - Human as a mediacreator, September 17-18, 2018, Poznań, Poland",
-      "note": "Invited talk",
-      "image": null,
-      "links": [],
-      "id": "p0166"
     },
     {
       "type": "conference",
@@ -3215,22 +3176,6 @@
         }
       ],
       "id": "p0205"
-    },
-    {
-      "type": "conference",
-      "year": 2013,
-      "authors": "Michal Ptaszynski, Taisei Nitta, Fumito Masui, Yasutomo Kimura, Rafal Rzepka, Kenji Araki",
-      "title": "Automatically detecting cyberbullying on the Internet using methods from the fields of Artificial Intelligence and Natural Language Processing",
-      "venue": "The First Symposium on Cyberbullying, E-crimes and Unethical Behavior on the Internet (CBEC), 14th June, 2013, Torun, Poland",
-      "note": "Invited talk",
-      "image": null,
-      "links": [
-        {
-          "label": "Slides",
-          "url": "data/2013.06.14_cyberbullying.pdf"
-        }
-      ],
-      "id": "p0206"
     },
     {
       "type": "conference",
@@ -4700,23 +4645,6 @@
     {
       "type": "local",
       "year": 2017,
-      "authors": "Michal Ptaszynski",
-      "title": "What we talk about when we talk about emotions in robots",
-      "title_alt": "O czym mówimy gdy mówimy o emocjach robotów",
-      "venue": "Emotions of Robots in Narrative of Culture and Technology / Emocje Robotów w Narracjach Kultury i Technologii, 19-20, October, 2017, Krakow, Poland",
-      "note": "Invited talk",
-      "image": null,
-      "links": [
-        {
-          "label": "Slides",
-          "url": "data/2017_Emotions_in_Robots-ptaszynski-final.pdf"
-        }
-      ],
-      "id": "p0310"
-    },
-    {
-      "type": "local",
-      "year": 2017,
       "authors": "Michal Ptaszynski, Yuka Ito, Karol Nowakowski, Hirotoshi Honma, Yoko Nakajima, Fumito Masui",
       "title": "Combining Multiple Dictionaries to Improve Tokenization of Ainu Language",
       "venue": "In Proceedings of The 31st Annual Conference of the Japanese Society for Artificial Intelligence (JSAI 2017), pp. 1-4, paper ID: 1L1-5",
@@ -5592,6 +5520,22 @@
     },
     {
       "type": "talk",
+      "year": 2023,
+      "authors": "Michal Ptaszynski",
+      "title": "The reality of dealing with bullying and harassment in Japan",
+      "venue": "Land of the Rising or Setting Sun? Challenges facing Japan in the third decade of the 21st century, May 10th, 2023, Institute of the Middle and Far East, Jagiellonian University, Poland and ONLINE",
+      "note": "Invited talk",
+      "image": null,
+      "links": [
+        {
+          "label": "Slides",
+          "url": "https://t.ly/vCgK"
+        }
+      ],
+      "id": "p0129"
+    },
+    {
+      "type": "talk",
       "year": 2021,
       "authors": "Michal Ptaszynski",
       "title": "A Decade of Automatic Cyberbullying Detection: How far are we from eradicating Internet harassment?",
@@ -5613,6 +5557,17 @@
         }
       ],
       "id": "p0383"
+    },
+    {
+      "type": "talk",
+      "year": 2019,
+      "authors": "Michal Ptaszynski",
+      "title": "Automatic Cyberbullying Detection: A ten-year struggle in trying to make Internet a safer place",
+      "venue": "17th International Conference - Cyberspace 2019, 29-30 November, 2019, Masaryk University, Brno, Czech Republic",
+      "note": "Invited talk",
+      "image": null,
+      "links": [],
+      "id": "p0152"
     },
     {
       "type": "talk",
@@ -5648,6 +5603,18 @@
     },
     {
       "type": "talk",
+      "year": 2018,
+      "authors": "Michal Ptaszynski",
+      "title": "Sztuczna inteligencja i przetwarzanie języków naturalnych w walce z cyberbullyingiem: Metaanaliza dziesięciu lat badań",
+      "title_alt": "Artificial Intelligence and Natural Language Processing in Cyberbullying Mitigation: A Metaanalysis of Ten Years of Research",
+      "venue": "10th Educational Conference Media vs. education - Human as a mediacreator, September 17-18, 2018, Poznań, Poland",
+      "note": "Invited talk",
+      "image": null,
+      "links": [],
+      "id": "p0166"
+    },
+    {
+      "type": "talk",
       "year": 2017,
       "authors": "Michal Ptaszynski",
       "title": "Capturing Emotions in Context as a way towards Computational Phronesis",
@@ -5670,6 +5637,39 @@
         }
       ],
       "id": "p0390"
+    },
+    {
+      "type": "talk",
+      "year": 2017,
+      "authors": "Michal Ptaszynski",
+      "title": "What we talk about when we talk about emotions in robots",
+      "title_alt": "O czym mówimy gdy mówimy o emocjach robotów",
+      "venue": "Emotions of Robots in Narrative of Culture and Technology / Emocje Robotów w Narracjach Kultury i Technologii, 19-20, October, 2017, Krakow, Poland",
+      "note": "Invited talk",
+      "image": null,
+      "links": [
+        {
+          "label": "Slides",
+          "url": "data/2017_Emotions_in_Robots-ptaszynski-final.pdf"
+        }
+      ],
+      "id": "p0310"
+    },
+    {
+      "type": "talk",
+      "year": 2013,
+      "authors": "Michal Ptaszynski, Taisei Nitta, Fumito Masui, Yasutomo Kimura, Rafal Rzepka, Kenji Araki",
+      "title": "Automatically detecting cyberbullying on the Internet using methods from the fields of Artificial Intelligence and Natural Language Processing",
+      "venue": "The First Symposium on Cyberbullying, E-crimes and Unethical Behavior on the Internet (CBEC), 14th June, 2013, Torun, Poland",
+      "note": "Invited talk",
+      "image": null,
+      "links": [
+        {
+          "label": "Slides",
+          "url": "data/2013.06.14_cyberbullying.pdf"
+        }
+      ],
+      "id": "p0206"
     },
     {
       "type": "talk",
@@ -6146,7 +6146,7 @@
       "year": 2011,
       "authors": "Michal Ptaszynski",
       "title": "Presentation of Doctoral Dissertation （博士論文紹介）: \"Affect Analysis of Textual Input Utterance in Japanese and its Application in Human-Computer Interaction\"",
-      "venue": "Journal of the Japanese Society for Artificial Intelligence, Vol. 26 No. 1 (Jan. 2011), Special Issue: \"Doctorial Theses on Artificial Intelligence\" / Natural Language Processing. 人工知能学会誌, Vol. 26 No. 1 (2011年1月), 特集：「人工知能分野における博士論文」／自然言語処理",
+      "venue": "Journal of the Japanese Society for Artificial Intelligence, Vol. 26 No. 1 (Jan. 2011), Special Issue: \"Doctoral Theses on Artificial Intelligence\" / Natural Language Processing. 人工知能学会誌, Vol. 26 No. 1 (2011年1月), 特集：「人工知能分野における博士論文」／自然言語処理",
       "image": "images/jsaihyousi.JPG",
       "links": [
         {
