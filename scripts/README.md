@@ -176,7 +176,7 @@ python3 scripts/check_links.py dois --out reports
 | Command | Effect |
 |---|---|
 | `list` | Prints every external address with the places that use it, and the number of addresses in `data/` and `photos/`. It sends no request. |
-| `run` | Requests every external address once (HEAD first, then GET), with a pause of 2 seconds between two requests to one host, and follows the redirects. `--limit N` checks a sample of N addresses, and `--only TEXT` checks the addresses that contain TEXT. |
+| `run` | Requests every external address once (HEAD first, then GET), with a pause of 2 seconds between two requests to one host, and follows the redirects. `--limit N` checks a sample of N addresses, and `--only TEXT` checks the addresses that contain TEXT. `--addresses FILE` checks the addresses of a text file (one address per line) in place of the addresses of the site. Use it to test a new address before you put it on the site. |
 | `dois` | Searches Crossref for the DOI of every journal and conference entry without one (`--types` names other types). The request contains the title of the entry alone and no name. |
 
 `run` writes three files into the folder of `--out`:
@@ -185,7 +185,7 @@ python3 scripts/check_links.py dois --out reports
 |---|---|
 | `links.csv` | One row per address: the class, the status, the final address after the redirects, the title of the page, the result of the `https://` form of a plain `http://` address, a copy in the Internet Archive for a dead address, and the places that use the address. The addresses in `data/` and `photos/` have rows of the class `unpublished`. |
 | `links.md` | The short report: the counts, and the dead addresses with their places. |
-| `link-check.json` | The date of the check, the counts, and `complete` (false for a sample). `publications.htm` reads this file. |
+| `link-check.json` | The date of the check, the counts, and `complete` (false for a sample and for a list of addresses from a file). `publications.htm` reads this file. |
 
 The classes of an address:
 
