@@ -10,7 +10,7 @@ All notable changes to the personal homepage.
   266 entries have links (before: 288).
 - Every link has a label that states what the reader receives: `PDF` for the file
   of the paper, the name of the service for a landing page (for example
-  `IEEE Xplore`, `SpringerLink`, `J-STAGE`), and `Slides`, `Poster`, `Video` or
+  `IEEE Xplore`, `SpringerLink`, `ScienceDirect`), and `Slides`, `Poster`, `Video` or
   `Certificate` for the other kinds. Host names and file names no longer appear
   as labels.
 - The addresses that the old homepage attached to a cover (certificates, pages of
