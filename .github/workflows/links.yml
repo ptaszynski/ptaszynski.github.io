@@ -1,0 +1,97 @@
+# Requests every external address of the site once a month and stores the
+# report on the branch `reports`. See scripts/README.md, part "Link check".
+name: Check links
+
+on:
+  schedule:
+    # 03:17 UTC on the 2nd day of every month
+    - cron: '17 3 2 * *'
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: 'Test: check only this number of addresses (empty: all addresses)'
+        required: false
+        default: ''
+      branch:
+        description: 'Branch that receives the report files'
+        required: false
+        default: 'reports'
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: links
+  cancel-in-progress: false
+
+jobs:
+  links:
+    name: check links
+    # Only in the repository of the site itself, never in a fork.
+    if: github.repository == 'ptaszynski/ptaszynski.github.io'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      REPORT_BRANCH: ${{ inputs.branch || 'reports' }}
+      LIMIT: ${{ inputs.limit || '0' }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Choose the report branch
+        run: |
+          # A run can write only to `reports` or to a branch that begins with
+          # `reports-`, and a test with a sample never writes to `reports`.
+          case "$REPORT_BRANCH" in
+            reports|reports-[a-z0-9]*) ;;
+            *) echo "The report branch must be 'reports' or begin with 'reports-'." >&2; exit 1 ;;
+          esac
+          case "$LIMIT" in
+            ''|*[!0-9]*) echo "The limit must be a whole number." >&2; exit 1 ;;
+          esac
+          if [ "$LIMIT" != "0" ] && [ "$REPORT_BRANCH" = "reports" ]; then
+            REPORT_BRANCH=reports-test
+          fi
+          echo "REPORT_BRANCH=$REPORT_BRANCH" >> "$GITHUB_ENV"
+
+      - name: Request every external address
+        run: python3 scripts/check_links.py run --out "$RUNNER_TEMP/report" --limit "$LIMIT"
+
+      - name: Commit the report to the report branch
+        run: |
+          set -eu
+          out="$RUNNER_TEMP/report-branch"
+          if git ls-remote --exit-code --heads origin "$REPORT_BRANCH" > /dev/null; then
+            git fetch --quiet --depth 1 origin "+refs/heads/$REPORT_BRANCH:refs/remotes/origin/$REPORT_BRANCH"
+            git worktree add --quiet -B "$REPORT_BRANCH" "$out" "origin/$REPORT_BRANCH"
+          else
+            # The first run creates the branch from an empty tree, so that it
+            # shares no commit and no file with the branches of the site.
+            git worktree add --quiet --detach "$out"
+            git -C "$out" switch --quiet --orphan "$REPORT_BRANCH"
+          fi
+          cp "$RUNNER_TEMP/report/links.csv" "$RUNNER_TEMP/report/links.md" "$RUNNER_TEMP/report/link-check.json" "$out/"
+          cd "$out"
+          git add links.csv links.md link-check.json
+          if git diff --cached --quiet; then
+            echo "The report is unchanged."
+            exit 0
+          fi
+          # The commit has the identity of the owner of the repository, built at run time.
+          owner="$GITHUB_REPOSITORY_OWNER"
+          git -c user.name="$owner" -c user.email="$owner@users.noreply.github.com" \
+            commit --quiet -m "Link check of $(date -u +%Y-%m-%d)"
+          git push --quiet origin "HEAD:refs/heads/$REPORT_BRANCH"
+
+      - name: Show the short report
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/report/links.md" ]; then cat "$RUNNER_TEMP/report/links.md" >> "$GITHUB_STEP_SUMMARY"; fi
+
+      # GitHub switches a scheduled workflow off after 60 days without activity
+      # in the repository. Every run therefore switches its own workflow on again.
+      - name: Keep the monthly schedule switched on
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/links.yml/enable"
