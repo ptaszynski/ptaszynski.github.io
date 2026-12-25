@@ -178,7 +178,7 @@
           "url": "https://www.morikita.co.jp/books/book/3026"
         },
         {
-          "label": "Amazon JP",
+          "label": "Amazon",
           "url": "http://www.amazon.co.jp/%E5%BF%83%E3%82%92%E4%BA%A4%E3%82%8F%E3%81%99%E4%BA%BA%E5%B7%A5%E7%9F%A5%E8%83%BD-%E8%A8%80%E8%AA%9E%E3%83%BB%E6%84%9F%E6%83%85%E3%83%BB%E5%80%AB%E7%90%86%E3%83%BB%E3%83%A6%E3%83%BC%E3%83%A2%E3%82%A2%E3%83%BB%E5%B8%B8%E8%AD%98-%E8%8D%92%E6%9C%A8-%E5%81%A5%E6%B2%BB/dp/4627818017"
         },
         {
@@ -873,7 +873,7 @@
       "image": null,
       "links": [
         {
-          "label": "MDPI",
+          "label": "PDF",
           "url": "https://www.mdpi.com/2076-3417/11/14/6340/pdf"
         }
       ],
@@ -922,7 +922,7 @@
       "image": null,
       "links": [
         {
-          "label": "MDPI",
+          "label": "PDF",
           "url": "https://www.mdpi.com/2071-1050/13/9/5137/pdf"
         }
       ],
@@ -1582,7 +1582,7 @@
       "image": null,
       "links": [
         {
-          "label": "J-STAGE",
+          "label": "PDF",
           "url": "http://www.jstage.jst.go.jp/article/jsoft/22/1/73/_pdf"
         }
       ],
@@ -1597,7 +1597,7 @@
       "image": null,
       "links": [
         {
-          "label": "J-STAGE",
+          "label": "PDF",
           "url": "https://www.jstage.jst.go.jp/article/imt/5/1/5_1_216/_pdf"
         }
       ],
@@ -1612,7 +1612,7 @@
       "image": null,
       "links": [
         {
-          "label": "J-STAGE",
+          "label": "PDF",
           "url": "http://www.jstage.jst.go.jp/article/tjsai/25/1/114/_pdf"
         }
       ],
@@ -1672,7 +1672,7 @@
       "image": null,
       "links": [
         {
-          "label": "J-STAGE",
+          "label": "PDF",
           "url": "https://www.jstage.jst.go.jp/article/jsoft/21/2/21_2_194/_pdf"
         }
       ],
@@ -1747,7 +1747,7 @@
       "image": null,
       "links": [
         {
-          "label": "ACL Anthology",
+          "label": "PDF",
           "url": "https://aclanthology.org/2025.wmt-1.100.pdf"
         }
       ],
@@ -2991,7 +2991,7 @@
       "image": null,
       "links": [
         {
-          "label": "ScienceDirect",
+          "label": "PDF",
           "url": "http://www.sciencedirect.com/science/article/pii/S1877050914010941/pdf?md5=178cc726252970d0e8bf159c20071a67&pid=1-s2.0-S1877050914010941-main.pdf"
         },
         {
@@ -3090,7 +3090,7 @@
       "image": null,
       "links": [
         {
-          "label": "ACL Anthology",
+          "label": "PDF",
           "url": "http://aclweb.org/anthology/I/I13/I13-1066.pdf"
         }
       ],
@@ -3181,7 +3181,7 @@
       "image": null,
       "links": [
         {
-          "label": "ACL Anthology",
+          "label": "PDF",
           "url": "http://aclweb.org/anthology-new/W/W12/W12-3714.pdf"
         },
         {
@@ -3399,7 +3399,7 @@
       "image": null,
       "links": [
         {
-          "label": "AAAI",
+          "label": "PDF",
           "url": "http://aaai.org/ocs/index.php/FSS/FSS09/paper/download/968/1298"
         },
         {
@@ -3674,7 +3674,7 @@
       "image": null,
       "links": [
         {
-          "label": "ACM Digital Library",
+          "label": "PDF",
           "url": "http://portal.acm.org/ft_gateway.cfm?id=1502728&type=pdf&coll=GUIDE&dl=GUIDE&CFID=71277111&CFTOKEN=37067097"
         }
       ],
@@ -4486,7 +4486,7 @@
       "authors": "Nowakowski Karol, Ptaszynski Michal, 桝井文人",
       "title": "A proposal for a unified corpus of the Ainu language",
       "venue": "情報処理学会 第237回自然言語処理研究会 , 北見, 25-26.09.2018. [優秀研究賞 OUTSTANDING RESEARCH AWARD], [山下記念研究賞 IPSJ Yamashita SIG Research Award]",
-      "image": "images/yamashitaprize-thumb.jpg",
+      "image": "images/karol-ainu-thumb.jpg",
       "links": [
         {
           "label": "Certificate (優秀研究賞)",
@@ -5462,7 +5462,7 @@
       "authors": "||",
       "title": "IEEE/UL Standard for Clinical Internet of Things (IoT) Data and Device Interoperability with TIPPSS—Trust, Identity, Privacy, Protection, Safety, Security",
       "venue": "Developed by: P2933 Working Group of IEEE Engineering in Medicine and Biology Standards Committee || Standard ID: IEEE Std 2933TM-2024/UL 2933:2024 || Standard Access: PDF || Approved: 2024/06/06 by: IEEE SA Standards Board || Published: 2024/09/30 ||",
-      "image": "images/IEEE_SA_P2933_TIPPSS_thumb.png",
+      "image": "images/IEEE_UL_2933-2024_small.png",
       "links": [
         {
           "label": "IEEE Std 2933TM-2024/UL 2933:2024",
@@ -5933,7 +5933,7 @@
       "authors": "Michal Ptaszynski",
       "title": "Quick Report on Doctoral Theses Recommended by IPSJ SIGs （特集研究会推薦博士論文速報）: Affect Analysis of Textual Input Utterance in Japanese and Its Application in Human-Computer Interaction （邦訳：日本語のテキスト入力文の感情解析及びヒューマンコンピュータインタラクションへの応用）",
       "venue": "|| Affect Analysis of Textual Input Utterance in Japanese and Its Application in Human-Computer Interaction || （邦訳：日本語のテキスト入力文の感情解析及びヒューマンコンピュータインタラクションへの応用） || 情報処理 ( Joho Shori ), Vol.53 No.3 Mar. 2012, p. 288. (PDF, 5.59 MB) ||",
-      "image": "images/hyoshi5301.jpg",
+      "image": null,
       "links": [
         {
           "label": "IPSJ Digital Library",
