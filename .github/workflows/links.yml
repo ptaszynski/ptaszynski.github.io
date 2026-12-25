@@ -6,6 +6,10 @@ on:
   schedule:
     # 03:17 UTC on the 2nd day of every month
     - cron: '17 3 2 * *'
+  # Temporary, for the first test runs. Removed before the merge.
+  push:
+    branches:
+      - '*/project-thread-r4ixda'
   workflow_dispatch:
     inputs:
       limit:
@@ -34,7 +38,7 @@ jobs:
     timeout-minutes: 90
     env:
       REPORT_BRANCH: ${{ inputs.branch || 'reports' }}
-      LIMIT: ${{ inputs.limit || '0' }}
+      LIMIT: ${{ inputs.limit || '24' }}
     steps:
       - uses: actions/checkout@v7
 
