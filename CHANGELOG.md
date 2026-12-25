@@ -40,8 +40,8 @@ All notable changes to the personal homepage.
 - Evidence for the new addresses: the reports of the link checks show the
   page or the file itself at 71 of the 108 new addresses, and the redirect of
   doi.org to the publisher at 15 DOI addresses. The other 22 did not show
-  their page to GitHub's network. 16 sites refuse automatic requests
-  or do not answer (403, 429, 202, a robot check page, a time-out). Springer
+  their page to GitHub's network. 16 addresses are refused or get no answer
+  (403, 429, 202, a robot check page, a time-out). Springer
   answers 503 for 3 addresses, the runner does not accept the certificate
   chain of 2 hosts, and 1 shop shows a maintenance notice. Each of these 22
   is the old address with `https://`, the target to which the old address
