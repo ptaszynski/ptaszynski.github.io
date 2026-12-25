@@ -115,11 +115,12 @@
 
 	// Family names in Latin letters for first authors whose name an entry
 	// prints in Japanese script. The left side is the name as printed, without
-	// spaces. Every reading was confirmed by a source that prints the same
-	// person in both scripts: the paper, the record of the publisher, or the
-	// same paper in English in this list. A name that is absent here has no
-	// confirmed reading yet, and its entry keeps the id as key. Add a line
-	// when a new first author appears in Japanese script.
+	// spaces. Every reading comes from a source that prints the person in
+	// Latin letters: the paper, the record of the publisher, the same paper in
+	// English in this list, or another entry of this list by the same group
+	// of authors. A name that is absent here has no confirmed reading yet,
+	// and its entry keeps the id as key. Add a line when a new first author
+	// appears in Japanese script.
 	const KEY_FAMILY = {
 		"安彦智史": "Abiko", "阿部貴駿": "Abe", "荒木健治": "Araki", "荒田真輝": "Arata",
 		"藤本大地": "Fujimoto", "畠山鈴生": "Hatakeyama", "石井直人": "Ishii", "石戸谷公貴": "Ishitoya",
