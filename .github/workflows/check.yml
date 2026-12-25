@@ -34,3 +34,6 @@ jobs:
           python-version: ${{ matrix.python }}
       - name: Run scripts/check_site.py
         run: python3 scripts/check_site.py
+      # Node is part of the runner images. The script needs no package.
+      - name: Run scripts/bibtex_check.js
+        run: node scripts/bibtex_check.js
