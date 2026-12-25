@@ -77,8 +77,12 @@ REFUSED_STATUS = {401, 402, 403, 406, 407, 409, 418, 429, 451, 999}
 DEAD_STATUS = {404, 410}
 CLASSES = ("ok", "dead", "refused", "error", "blocked")
 UNPUBLISHED = ("data", "photos")
-CSV_FIELDS = ["address", "class", "status", "final_address", "redirects", "content_type",
-              "https_class", "https_status", "https_final", "archive", "note", "places", "checked"]
+CSV_FIELDS = ["address", "class", "status", "final_address", "redirects", "redirect_chain", "content_type",
+              "page_title", "https_class", "https_status", "https_final", "archive", "note", "places", "checked"]
+# Words in the title of a page that answers 200 and is an error page all the same.
+SOFT_404_RE = re.compile(r"not found|page not found|404|no longer available|does not exist|"
+                         r"ページが見つかりません|見つかりませんでした|お探しのページ|nie znaleziono", re.I)
+TITLE_RE = re.compile(r"<title[^>]*>(.*?)</title>", re.I | re.S)
 XML_NAMESPACE_HOSTS = {"www.w3.org", "purl.org", "search.yahoo.com", "www.sitemaps.org"}
 
 
@@ -197,12 +201,13 @@ def request_once(uri, method, timeout=TIMEOUT):
     req = urllib.request.Request(uri, method=method, headers=HEADERS)
     try:
         with OPENER.open(req, timeout=timeout) as resp:
+            body = b""
             if method == "GET":
                 try:
-                    resp.read(2048)
+                    body = resp.read(65536)
                 except (OSError, http.client.HTTPException):
                     pass
-            return {"status": resp.status, "headers": resp.headers}
+            return {"status": resp.status, "headers": resp.headers, "body": body}
     except urllib.error.HTTPError as exc:
         headers = exc.headers
         try:
@@ -212,6 +217,30 @@ def request_once(uri, method, timeout=TIMEOUT):
         return {"status": exc.code, "headers": headers}
     except Exception as exc:              # the kinds are told apart in failure_kind
         return {"failure": failure_kind(exc), "detail": ("%s: %s" % (type(exc).__name__, exc))[:200]}
+
+
+def page_title(answer):
+    """The title of an HTML answer, as plain text of at most 150 characters."""
+    body = answer.get("body") or b""
+    if not body:
+        return ""
+    ctype = answer["headers"].get("Content-Type") or ""
+    charset = re.search(r"charset=([\w-]+)", ctype, re.I)
+    names = [charset.group(1)] if charset else []
+    meta = re.search(br"charset=[\"']?([\w-]+)", body[:4096], re.I)
+    if meta:
+        names.append(meta.group(1).decode("ascii", "replace"))
+    text = None
+    for name in names + ["utf-8"]:
+        try:
+            text = body.decode(name)
+            break
+        except (LookupError, UnicodeDecodeError):
+            continue
+    if text is None:
+        text = body.decode("utf-8", "replace")
+    m = TITLE_RE.search(text)
+    return " ".join(cs.html.unescape(m.group(1)).split())[:150] if m else ""
 
 
 def failure_kind(exc):
@@ -246,7 +275,9 @@ def dns_works():
 
 def follow(address, timeout=TIMEOUT, pause=0.0):
     """Request an address and follow its redirects. Returns the row of the report."""
-    row = {"status": "", "final_address": "", "redirects": 0, "content_type": "", "note": ""}
+    row = {"status": "", "final_address": "", "redirects": 0, "redirect_chain": "", "content_type": "",
+           "page_title": "", "note": ""}
+    chain = []
     try:
         uri = to_uri(address)
     except ValueError:
@@ -288,6 +319,8 @@ def follow(address, timeout=TIMEOUT, pause=0.0):
                             "note": join_notes(row["note"], "the target of the redirect does not parse")})
                 return row
             row["redirects"] += 1
+            chain.append("%d %s" % (status, target))
+            row["redirect_chain"] = " -> ".join(chain)
             target_host = (urllib.parse.urlsplit(target).hostname or "").lower()
             if host in DOI_HOSTS and target_host not in DOI_HOSTS:
                 # A DOI works when doi.org answers with a redirect. The publisher is not asked.
@@ -306,8 +339,17 @@ def follow(address, timeout=TIMEOUT, pause=0.0):
         row["content_type"] = (answer["headers"].get("Content-Type") or "").split(";")[0].strip().lower()
         if host in DOI_HOSTS and status == 404:
             row.update({"class": "dead", "note": join_notes(row["note"], "doi.org does not know this DOI")})
+        elif status == 202:
+            # "Accepted" with a page that asks the browser to wait: a wall against automatic requests.
+            row.update({"class": "refused", "note": join_notes(row["note"], "answer 202 in place of the page")})
         elif 200 <= status < 300:
             row["class"] = "ok"
+            if "html" in row["content_type"]:
+                if method == "HEAD":
+                    time.sleep(min(pause, 1.0))
+                    answer = request_once(uri, "GET", timeout)
+                if answer.get("status") == 200:
+                    row["page_title"] = page_title(answer)
         elif status in DEAD_STATUS:
             row["class"] = "dead"
         elif status in REFUSED_STATUS:
@@ -334,6 +376,8 @@ def soft_notes(address, row):
         return ""
     if final and path_depth(address) >= 1 and path_depth(final) == 0:
         notes.append("redirects to the home page of the host")
+    if SOFT_404_RE.search(row.get("page_title") or ""):
+        notes.append("the title of the page reads like an error page")
     path = urllib.parse.urlsplit(address).path.lower()
     ctype = row.get("content_type") or ""
     if path.endswith(".pdf") and ctype and "pdf" not in ctype and "octet-stream" not in ctype:
@@ -393,6 +437,8 @@ def check_host(addresses, pause, timeout, progress):
                 secure = follow("https://" + address[7:], timeout, pause)
             except Exception:
                 secure = {"class": "error", "status": "", "final_address": ""}
+            if secure.get("page_title") and not row.get("page_title"):
+                row["page_title"] = secure["page_title"]
             row["https_class"] = secure["class"]
             row["https_status"] = secure["status"]
             row["https_final"] = secure["final_address"] or ("https://" + address[7:] if secure["class"] == "ok" else "")
@@ -508,7 +554,8 @@ def write_report(folder, external, unpublished, rows, complete, now):
             lines.append("| " + " | ".join(cells) + " |")
         lines.append("")
     soft = sorted(a for a, r in rows.items() if r["class"] == "ok" and
-                  ("home page" in r.get("note", "") or "ends with .pdf" in r.get("note", "")))
+                  ("home page" in r.get("note", "") or "ends with .pdf" in r.get("note", "")
+                   or "error page" in r.get("note", "")))
     if soft:
         lines += ["## Addresses that answer with another page (%d)" % len(soft), "",
                   "| Address | Final address | Remark | Places |", "|---|---|---|---|"]
