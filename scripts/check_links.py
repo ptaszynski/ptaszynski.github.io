@@ -1,0 +1,698 @@
+#!/usr/bin/env python3
+"""Check of the external addresses of the site (standard library only, Python 3.9 or later).
+
+    python3 scripts/check_links.py list                  print every external address with its places
+    python3 scripts/check_links.py run --out reports     request every address and write the report
+    python3 scripts/check_links.py run --limit 20        the same for a sample (a test)
+    python3 scripts/check_links.py dois --out reports    search Crossref for the DOI of entries without one
+
+`run` collects the external addresses of the pages, of assets/publications.json,
+of assets/search-index.json and of feed.xml. It requests each address once
+(HEAD first, then GET), with a pause between two requests to one host, and
+follows redirects. It writes three files into the folder of --out:
+
+    links.csv         one row per address: class, status, final address, places
+    links.md          the short report
+    link-check.json   the date of the last check and the counts
+
+The classes of an address:
+
+    ok        the address answers (2xx), or doi.org answers with a redirect
+    dead      404, 410, or a host name that does not exist
+    refused   401, 403, 429 and similar answers, or no answer in time. Many
+              publishers refuse automatic requests, so such an address is
+              probably alive
+    error     a server error (5xx), a broken certificate, a dropped connection
+    blocked   the network of the machine that ran the check refused the request.
+              Such a row states nothing about the address
+
+For a plain http:// address the script also requests the https:// form, so that
+the report shows whether the same page answers there. For a dead address the
+script asks the Internet Archive for a stored copy, and so it does for an
+address with an error.
+
+The monthly workflow .github/workflows/links.yml runs `run` on GitHub's network
+and commits the three files to the branch `reports`. scripts/README.md
+describes the ways to start a check.
+
+`dois` sends the title of an entry to Crossref (the title alone, no name) and
+writes the candidates to doi_candidates.csv. A candidate is marked "equal" only
+when the normalised titles are equal and the years agree.
+"""
+
+import argparse
+import csv
+import datetime
+import http.client
+import json
+import os
+import re
+import socket
+import ssl
+import sys
+import threading
+import time
+import unicodedata
+import urllib.error
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import check_site as cs  # noqa: E402  (the parser and the classification of references)
+
+CLIENT = "Mozilla/5.0 (compatible; site-link-check/1.0)"
+HEADERS = {
+    "User-Agent": CLIENT,
+    "Accept": "text/html,application/xhtml+xml,application/pdf;q=0.9,*/*;q=0.8",
+    "Accept-Language": "en,ja;q=0.8,pl;q=0.7",
+}
+TIMEOUT = 25
+PAUSE = 2.0
+MAX_REDIRECTS = 10
+MAX_HOSTS_AT_ONCE = 16
+DOI_HOSTS = {"doi.org", "dx.doi.org", "www.doi.org"}
+REFUSED_STATUS = {401, 402, 403, 406, 407, 409, 418, 429, 451, 999}
+DEAD_STATUS = {404, 410}
+CLASSES = ("ok", "dead", "refused", "error", "blocked")
+UNPUBLISHED = ("data", "photos")
+CSV_FIELDS = ["address", "class", "status", "final_address", "redirects", "content_type",
+              "https_class", "https_status", "https_final", "archive", "note", "places", "checked"]
+XML_NAMESPACE_HOSTS = {"www.w3.org", "purl.org", "search.yahoo.com", "www.sitemaps.org"}
+
+
+# --------------------------------------------------------------------------
+# Collection
+# --------------------------------------------------------------------------
+
+def publications(site):
+    data = json.loads(site.text("assets/publications.json"))
+    entries = data.get("publications") if isinstance(data, dict) else data
+    return [e for e in entries or [] if isinstance(e, dict)]
+
+
+def collect(root):
+    """Returns (external, unpublished).
+
+    external: address -> list of places. unpublished: (folder, address) -> list
+    of places, for the links into the folders that are not on the site."""
+    site = cs.Site(root)
+    external, unpublished = {}, {}
+
+    def add(value, from_file, place):
+        try:
+            c = cs.classify(value, from_file, site)
+        except cs.Stop:
+            external.setdefault(value.strip(), []).append(place)
+            return
+        if c["kind"] == "external":
+            external.setdefault(c["url"], []).append(place)
+        elif c["kind"] == "local" and not c.get("outside"):
+            first = c["path"].split("/", 1)[0]
+            if first in UNPUBLISHED and "/" in c["path"]:
+                unpublished.setdefault((first, value.strip()), []).append(place)
+
+    for rel in site.pages():
+        try:
+            page = cs.parse_page(site.text(rel))
+        except Exception:
+            continue                      # check_site.py reports a page that does not parse
+        for ref in page.refs:
+            if ref["tag"] == "link" and re.search(r"\b(?:preconnect|dns-prefetch)\b", ref.get("rel", "")):
+                continue                  # a host name for the browser, no page
+            add(ref["value"], rel, "%s:%d" % (rel, ref["line"]))
+    for rel in sorted(f for f in site.files if f.endswith((".js", ".css"))):
+        if rel.startswith("scripts/"):
+            continue                      # the tools are not part of the pages
+        text = site.text(rel)
+        for n, line in enumerate(text.splitlines(), 1):
+            for m in re.finditer(r"""https?://[^\s"'`<>)\\]+""", line):
+                add(m.group(0).rstrip(".,;"), rel, "%s:%d" % (rel, n))
+    for e in publications(site):
+        ident = e.get("id", "?")
+        image = e.get("image")
+        if isinstance(image, str) and image.strip():
+            add(image, "publications.htm", "%s image" % ident)
+        for link in e.get("links") or []:
+            if isinstance(link, dict) and isinstance(link.get("url"), str) and link["url"].strip():
+                add(link["url"], "publications.htm", "%s link '%s'" % (ident, link.get("label", "")))
+    if "assets/search-index.json" in site.files:
+        try:
+            index = json.loads(site.text("assets/search-index.json"))
+        except ValueError:
+            index = None
+        for title, address in cs.find_addresses(index):
+            add(address, "index.html", "search-index '%s'" % title[:40])
+    if "feed.xml" in site.files:
+        try:
+            feed = ET.fromstring(site.read("feed.xml"))
+        except (ET.ParseError, LookupError, ValueError):
+            feed = None
+        for node in feed.iter() if feed is not None else []:
+            name = node.tag.rsplit("}", 1)[-1]
+            address = node.get("href") or (node.text or "").strip()
+            if name in ("link", "guid", "url", "comments") and re.match(r"^https?://", address or ""):
+                add(address, "index.html", "feed.xml <%s>" % name)
+    for address in list(external):
+        if (urllib.parse.urlsplit(address).hostname or "").lower() in XML_NAMESPACE_HOSTS \
+                and all(p.startswith("feed.xml") for p in external[address]):
+            del external[address]
+    return external, unpublished
+
+
+# --------------------------------------------------------------------------
+# Requests
+# --------------------------------------------------------------------------
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+OPENER = urllib.request.build_opener(NoRedirect)
+
+
+def to_uri(address):
+    """An address that may contain spaces or letters outside ASCII, as a URI."""
+    parts = urllib.parse.urlsplit(address.strip())
+    host = parts.hostname or ""
+    try:
+        host = host.encode("idna").decode("ascii")
+    except UnicodeError:
+        pass
+    netloc = host
+    if parts.port:
+        netloc += ":%d" % parts.port
+    if parts.username:
+        netloc = parts.username + (":" + parts.password if parts.password else "") + "@" + netloc
+    safe = "/%:@!$&'()*+,;=~-._"
+    path = urllib.parse.quote(parts.path, safe=safe)
+    query = urllib.parse.quote(parts.query, safe=safe + "?")
+    return urllib.parse.urlunsplit((parts.scheme, netloc, path or "/", query, ""))
+
+
+def request_once(uri, method, timeout=TIMEOUT):
+    """One request without following redirects. Returns a dict with status or failure."""
+    req = urllib.request.Request(uri, method=method, headers=HEADERS)
+    try:
+        with OPENER.open(req, timeout=timeout) as resp:
+            if method == "GET":
+                try:
+                    resp.read(2048)
+                except (OSError, http.client.HTTPException):
+                    pass
+            return {"status": resp.status, "headers": resp.headers}
+    except urllib.error.HTTPError as exc:
+        headers = exc.headers
+        try:
+            exc.close()
+        except Exception:
+            pass
+        return {"status": exc.code, "headers": headers}
+    except Exception as exc:              # the kinds are told apart in failure_kind
+        return {"failure": failure_kind(exc), "detail": ("%s: %s" % (type(exc).__name__, exc))[:200]}
+
+
+def failure_kind(exc):
+    reason = getattr(exc, "reason", exc)
+    text = ("%s %s" % (exc, reason)).lower()
+    if "tunnel connection failed" in text or "proxy" in text:
+        return "blocked"
+    if isinstance(reason, socket.gaierror) or "name or service not known" in text \
+            or "nodename nor servname" in text or "no address associated" in text \
+            or "name resolution" in text or "getaddrinfo failed" in text:
+        return "unknown host"
+    if isinstance(reason, (socket.timeout, TimeoutError)) or "timed out" in text:
+        return "time-out"
+    if isinstance(reason, ssl.SSLError) or "certificate" in text or "ssl" in text:
+        return "certificate"
+    return "connection"
+
+
+_DNS = {}
+
+
+def dns_works():
+    """False on a machine that cannot resolve a well-known host name (a closed network)."""
+    if "ok" not in _DNS:
+        try:
+            socket.getaddrinfo("github.com", 443)
+            _DNS["ok"] = True
+        except OSError:
+            _DNS["ok"] = False
+    return _DNS["ok"]
+
+
+def follow(address, timeout=TIMEOUT, pause=0.0):
+    """Request an address and follow its redirects. Returns the row of the report."""
+    row = {"status": "", "final_address": "", "redirects": 0, "content_type": "", "note": ""}
+    try:
+        uri = to_uri(address)
+    except ValueError:
+        row.update({"class": "error", "note": "the address does not parse"})
+        return row
+    method = "HEAD"
+    seen = set()
+    while True:
+        host = (urllib.parse.urlsplit(uri).hostname or "").lower()
+        answer = request_once(uri, method, timeout)
+        status = answer.get("status")
+        if status is None and method == "HEAD" and answer["failure"] in ("connection", "time-out"):
+            method = "GET"                # some servers drop a HEAD request
+            continue
+        if status is not None and method == "HEAD" and (status >= 400 or status in (204, 205)):
+            method = "GET"                # some servers answer HEAD with an error and GET with the page
+            time.sleep(min(pause, 1.0))
+            continue
+        if status is None:
+            kind = answer["failure"]
+            if kind == "unknown host" and not dns_works():
+                kind = "blocked"          # this machine resolves no name at all
+            row["note"] = join_notes(row["note"], kind + " (" + answer.get("detail", "") + ")")
+            row["class"] = {"blocked": "blocked", "unknown host": "dead", "time-out": "refused"}.get(kind, "error")
+            row["final_address"] = uri if row["redirects"] else ""
+            return row
+        row["status"] = status
+        if status in (301, 302, 303, 307, 308):
+            location = answer["headers"].get("Location") or ""
+            if not location or row["redirects"] >= MAX_REDIRECTS:
+                row.update({"class": "error", "final_address": uri,
+                            "note": join_notes(row["note"], "redirect without a target or too many redirects")})
+                return row
+            target = urllib.parse.urljoin(uri, location)
+            try:
+                target = to_uri(target)
+            except ValueError:
+                row.update({"class": "error", "final_address": target,
+                            "note": join_notes(row["note"], "the target of the redirect does not parse")})
+                return row
+            row["redirects"] += 1
+            target_host = (urllib.parse.urlsplit(target).hostname or "").lower()
+            if host in DOI_HOSTS and target_host not in DOI_HOSTS:
+                # A DOI works when doi.org answers with a redirect. The publisher is not asked.
+                row.update({"class": "ok", "final_address": target,
+                            "note": join_notes(row["note"], "doi.org redirects to the publisher")})
+                return row
+            if (target, method) in seen:
+                row.update({"class": "error", "final_address": target,
+                            "note": join_notes(row["note"], "redirect loop")})
+                return row
+            seen.add((target, method))
+            uri = target
+            time.sleep(min(pause, 1.0))
+            continue
+        row["final_address"] = uri if row["redirects"] else ""
+        row["content_type"] = (answer["headers"].get("Content-Type") or "").split(";")[0].strip().lower()
+        if host in DOI_HOSTS and status == 404:
+            row.update({"class": "dead", "note": join_notes(row["note"], "doi.org does not know this DOI")})
+        elif 200 <= status < 300:
+            row["class"] = "ok"
+        elif status in DEAD_STATUS:
+            row["class"] = "dead"
+        elif status in REFUSED_STATUS:
+            row["class"] = "refused"
+        else:
+            row["class"] = "error"
+        return row
+
+
+def join_notes(*notes):
+    return "; ".join(n for n in notes if n)
+
+
+def path_depth(uri):
+    parts = urllib.parse.urlsplit(uri)
+    return len([p for p in parts.path.split("/") if p]) + (1 if parts.query else 0)
+
+
+def soft_notes(address, row):
+    """Remarks on an answer that is formally right and may still be wrong."""
+    notes = []
+    final = row.get("final_address") or ""
+    if row.get("class") != "ok" or (urllib.parse.urlsplit(address).hostname or "").lower() in DOI_HOSTS:
+        return ""
+    if final and path_depth(address) >= 1 and path_depth(final) == 0:
+        notes.append("redirects to the home page of the host")
+    path = urllib.parse.urlsplit(address).path.lower()
+    ctype = row.get("content_type") or ""
+    if path.endswith(".pdf") and ctype and "pdf" not in ctype and "octet-stream" not in ctype:
+        notes.append("the address ends with .pdf, and the answer is %s" % ctype)
+    return join_notes(*notes)
+
+
+def archive_copy(address, timeout=TIMEOUT):
+    """The newest stored copy of an address in the Internet Archive, or ''."""
+    query = "https://archive.org/wayback/available?url=" + urllib.parse.quote(address, safe="")
+    try:
+        req = urllib.request.Request(query, headers={"User-Agent": CLIENT})
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            data = json.loads(resp.read().decode("utf-8", "replace"))
+        closest = (data.get("archived_snapshots") or {}).get("closest") or {}
+        if closest.get("available") and closest.get("url"):
+            return closest["url"].replace("http://web.archive.org/", "https://web.archive.org/", 1)
+    except Exception:
+        pass
+    cdx = ("https://web.archive.org/cdx/search/cdx?output=json&limit=-1&filter=statuscode:200"
+           "&fl=timestamp,original&url=" + urllib.parse.quote(address, safe=""))
+    try:
+        req = urllib.request.Request(cdx, headers={"User-Agent": CLIENT})
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            rows = json.loads(resp.read().decode("utf-8", "replace") or "[]")
+        if len(rows) >= 2:
+            stamp, original = rows[-1][0], rows[-1][1]
+            return "https://web.archive.org/web/%s/%s" % (stamp, original)
+    except Exception:
+        pass
+    return ""
+
+
+def check_host(addresses, pause, timeout, progress):
+    """Check the addresses of one host, one after the other."""
+    rows = {}
+    for n, address in enumerate(addresses):
+        if n:
+            time.sleep(pause)
+        try:
+            row = follow(address, timeout, pause)
+        except Exception as exc:          # an address must never stop the whole check
+            row = {"class": "error", "status": "", "final_address": "", "redirects": 0, "content_type": "",
+                   "note": "the check failed (%s: %s)" % (type(exc).__name__, str(exc)[:120])}
+        if row["class"] in ("refused", "error", "dead") and row.get("status") in ("", 429, 500, 502, 503, 504):
+            time.sleep(max(pause, 5.0))   # one second attempt after a pause
+            try:
+                again = follow(address, timeout, pause)
+            except Exception:
+                again = row
+            if again["class"] == "ok" or again.get("status") not in ("", 429, 500, 502, 503, 504):
+                row = again
+        row["note"] = join_notes(row.get("note", ""), soft_notes(address, row))
+        if address.lower().startswith("http://"):
+            time.sleep(pause)
+            try:
+                secure = follow("https://" + address[7:], timeout, pause)
+            except Exception:
+                secure = {"class": "error", "status": "", "final_address": ""}
+            row["https_class"] = secure["class"]
+            row["https_status"] = secure["status"]
+            row["https_final"] = secure["final_address"] or ("https://" + address[7:] if secure["class"] == "ok" else "")
+        rows[address] = row
+        progress()
+    return rows
+
+
+def run_check(external, pause, timeout, with_archive, out=sys.stderr):
+    by_host = {}
+    for address in sorted(external):
+        host = (urllib.parse.urlsplit(address).hostname or "").lower()
+        by_host.setdefault(host, []).append(address)
+    done = [0]
+    lock = threading.Lock()
+
+    def progress():
+        with lock:
+            done[0] += 1
+            if done[0] % 25 == 0 or done[0] == len(external):
+                print("  %d of %d addresses" % (done[0], len(external)), file=out, flush=True)
+
+    rows = {}
+    with ThreadPoolExecutor(max_workers=MAX_HOSTS_AT_ONCE) as pool:
+        for result in pool.map(lambda h: check_host(by_host[h], pause, timeout, progress), sorted(by_host)):
+            rows.update(result)
+    if with_archive:
+        for address in sorted(a for a, r in rows.items() if r["class"] in ("dead", "error")):
+            rows[address]["archive"] = archive_copy(address, timeout)
+            time.sleep(1.0)
+    return rows
+
+
+# --------------------------------------------------------------------------
+# Report
+# --------------------------------------------------------------------------
+
+def md_cell(text):
+    return str(text).replace("|", "\\|").replace("\n", " ")
+
+
+def write_report(folder, external, unpublished, rows, complete, now):
+    os.makedirs(folder, exist_ok=True)
+    day = now.strftime("%Y-%m-%d")
+    counts = {c: 0 for c in CLASSES}
+    for row in rows.values():
+        counts[row["class"]] += 1
+    with open(os.path.join(folder, "links.csv"), "w", encoding="utf-8", newline="") as fh:
+        writer = csv.DictWriter(fh, fieldnames=CSV_FIELDS, lineterminator="\n")
+        writer.writeheader()
+        for address in sorted(rows):
+            row = dict(rows[address])
+            row.update({"address": address, "places": "; ".join(external[address]), "checked": day})
+            writer.writerow({k: row.get(k, "") for k in CSV_FIELDS})
+        for key in sorted(unpublished):
+            writer.writerow({"address": key[1], "class": "unpublished", "checked": day,
+                             "note": "file of the folder %s/, which is not on the site (not requested)" % key[0],
+                             "places": "; ".join(unpublished[key])})
+    folders = {name: sum(len(p) for key, p in unpublished.items() if key[0] == name) for name in UNPUBLISHED}
+    plain_http = sorted(a for a in rows if a.lower().startswith("http://"))
+    https_ready = [a for a in plain_http if rows[a].get("https_class") == "ok"]
+    summary = {
+        "checked": day,
+        "checked_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "complete": bool(complete),
+        "addresses": len(rows),
+        "counts": counts,
+        "plain_http": len(plain_http),
+        "plain_http_with_https": len(https_ready),
+        "unpublished": folders,
+    }
+    server, repo, run_id = (os.environ.get(k, "") for k in ("GITHUB_SERVER_URL", "GITHUB_REPOSITORY", "GITHUB_RUN_ID"))
+    if server and repo and run_id:
+        summary["run"] = "%s/%s/actions/runs/%s" % (server, repo, run_id)
+    if os.environ.get("GITHUB_SHA"):
+        summary["commit"] = os.environ["GITHUB_SHA"]
+    with open(os.path.join(folder, "link-check.json"), "w", encoding="utf-8") as fh:
+        json.dump(summary, fh, indent=2)
+        fh.write("\n")
+
+    lines = ["# Link check of %s" % day, ""]
+    if not complete:
+        lines += ["This run checked a sample of the addresses (a test).", ""]
+    lines += ["%d external addresses of the pages and of the list of publications were requested." % len(rows), "",
+              "| Class | Addresses | Meaning |", "|---|---|---|",
+              "| ok | %d | the address answers, or doi.org redirects to the publisher |" % counts["ok"],
+              "| dead | %d | 404, 410, or a host name that does not exist |" % counts["dead"],
+              "| refused | %d | the site refuses automatic requests or did not answer in time. Probably alive |" % counts["refused"],
+              "| error | %d | server error, broken certificate or dropped connection |" % counts["error"],
+              "| blocked | %d | the network of the check refused the request. States nothing about the address |" % counts["blocked"],
+              "",
+              "%d addresses are plain `http://`. For %d of them the `https://` form answers." % (len(plain_http), len(https_ready)),
+              "",
+              "Links into folders that are not on the site: %s. These links are not requested." %
+              ", ".join("`%s/` %d" % (n, folders[n]) for n in UNPUBLISHED),
+              "", "The file `links.csv` has one row per address, with every place of use.", ""]
+    for cls, title in (("dead", "Dead addresses"), ("error", "Addresses with an error"),
+                       ("refused", "Addresses that refused the request")):
+        chosen = sorted(a for a, r in rows.items() if r["class"] == cls)
+        if not chosen:
+            continue
+        lines += ["## %s (%d)" % (title, len(chosen)), ""]
+        if cls in ("dead", "error"):
+            lines += ["| Address | Status | Places | Copy in the Internet Archive |", "|---|---|---|---|"]
+        else:
+            lines += ["| Address | Status | Places |", "|---|---|---|"]
+        for address in chosen:
+            row = rows[address]
+            status = row.get("status") or row.get("note", "").split(" (")[0]
+            cells = [md_cell(address), md_cell(status), md_cell("; ".join(external[address]))]
+            if cls in ("dead", "error"):
+                cells.append(md_cell(row.get("archive") or ""))
+            lines.append("| " + " | ".join(cells) + " |")
+        lines.append("")
+    soft = sorted(a for a, r in rows.items() if r["class"] == "ok" and
+                  ("home page" in r.get("note", "") or "ends with .pdf" in r.get("note", "")))
+    if soft:
+        lines += ["## Addresses that answer with another page (%d)" % len(soft), "",
+                  "| Address | Final address | Remark | Places |", "|---|---|---|---|"]
+        for address in soft:
+            row = rows[address]
+            lines.append("| " + " | ".join([md_cell(address), md_cell(row.get("final_address", "")),
+                                            md_cell(row.get("note", "")),
+                                            md_cell("; ".join(external[address]))]) + " |")
+        lines.append("")
+    with open(os.path.join(folder, "links.md"), "w", encoding="utf-8") as fh:
+        fh.write("\n".join(lines))
+    return summary
+
+
+# --------------------------------------------------------------------------
+# Crossref
+# --------------------------------------------------------------------------
+
+def normalise_title(text):
+    text = unicodedata.normalize("NFKD", text or "")
+    text = "".join(ch for ch in text if not unicodedata.combining(ch))
+    text = re.sub(r"<[^>]+>", " ", text)
+    return " ".join("".join(ch if ch.isalnum() else " " for ch in text.lower()).split())
+
+
+def crossref_year(item):
+    for key in ("published-print", "published-online", "published", "issued", "created"):
+        parts = (item.get(key) or {}).get("date-parts") or []
+        if parts and parts[0] and parts[0][0]:
+            return int(parts[0][0])
+    return None
+
+
+def crossref_years(item):
+    years = set()
+    for key in ("published-print", "published-online", "published", "issued"):
+        parts = (item.get(key) or {}).get("date-parts") or []
+        if parts and parts[0] and parts[0][0]:
+            years.add(int(parts[0][0]))
+    return years
+
+
+def crossref_search(title, rows=5, timeout=TIMEOUT):
+    query = urllib.parse.urlencode({
+        "query.bibliographic": title, "rows": rows,
+        "select": "DOI,title,author,issued,published-print,published-online,published,container-title,type"})
+    req = urllib.request.Request("https://api.crossref.org/works?" + query,
+                                 headers={"User-Agent": "site-check/1.0", "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return json.loads(resp.read().decode("utf-8")).get("message", {}).get("items", [])
+
+
+def find_dois(root, types, out_folder, pause, limit=None, out=sys.stderr):
+    site = cs.Site(root)
+    entries = [e for e in publications(site) if e.get("type") in types and not e.get("doi")]
+    if limit:
+        entries = entries[:limit]
+    os.makedirs(out_folder, exist_ok=True)
+    fields = ["id", "type", "year", "title", "verdict", "doi", "crossref_title", "crossref_first_author",
+              "crossref_years", "crossref_container", "crossref_type", "searched_with"]
+    counts = {}
+    with open(os.path.join(out_folder, "doi_candidates.csv"), "w", encoding="utf-8", newline="") as fh:
+        writer = csv.DictWriter(fh, fieldnames=fields, lineterminator="\n")
+        writer.writeheader()
+        for n, e in enumerate(entries, 1):
+            titles = [("title", e.get("title") or "")]
+            if e.get("title_alt"):
+                titles.append(("title_alt", e["title_alt"]))
+            wanted = {normalise_title(t) for _, t in titles if normalise_title(t)}
+            best = []
+            failed = ""
+            for which, title in titles:
+                if not title.strip():
+                    continue
+                try:
+                    items = crossref_search(title)
+                except Exception as exc:
+                    failed = "%s: %s" % (type(exc).__name__, exc)
+                    time.sleep(pause * 3)
+                    try:
+                        items = crossref_search(title)
+                        failed = ""
+                    except Exception as exc2:
+                        failed = "%s: %s" % (type(exc2).__name__, exc2)
+                        items = []
+                time.sleep(pause)
+                for item in items:
+                    found = [normalise_title(t) for t in item.get("title") or []]
+                    years = crossref_years(item)
+                    equal = any(f in wanted for f in found)
+                    year = e.get("year")
+                    if equal and year in years:
+                        verdict = "equal"
+                    elif equal and years and min(abs(year - y) for y in years) <= 1:
+                        verdict = "equal title, year differs by one"
+                    elif equal:
+                        verdict = "equal title, other year"
+                    else:
+                        verdict = "other title"
+                    author = (item.get("author") or [{}])[0]
+                    best.append({
+                        "id": e.get("id"), "type": e.get("type"), "year": year, "title": e.get("title"),
+                        "verdict": verdict, "doi": item.get("DOI", ""),
+                        "crossref_title": " / ".join(item.get("title") or []),
+                        "crossref_first_author": author.get("family") or author.get("name") or "",
+                        "crossref_years": " ".join(str(y) for y in sorted(years)),
+                        "crossref_container": " / ".join(item.get("container-title") or []),
+                        "crossref_type": item.get("type", ""), "searched_with": which})
+            order = {"equal": 0, "equal title, year differs by one": 1, "equal title, other year": 2, "other title": 3}
+            best.sort(key=lambda r: order[r["verdict"]])
+            kept = [r for r in best if r["verdict"] != "other title"]
+            seen, unique = set(), []
+            for r in kept:
+                if r["doi"].lower() not in seen:
+                    seen.add(r["doi"].lower())
+                    unique.append(r)
+            if not unique:
+                first = best[0] if best else {"id": e.get("id"), "type": e.get("type"), "year": e.get("year"),
+                                               "title": e.get("title"), "doi": "", "crossref_title": ""}
+                first = dict(first, verdict="request failed: " + failed if failed else
+                             ("no candidate with this title" if best else "no answer"))
+                unique = [first]
+            for r in unique:
+                writer.writerow({k: r.get(k, "") for k in fields})
+                counts[r["verdict"].split(":")[0]] = counts.get(r["verdict"].split(":")[0], 0) + 1
+            fh.flush()
+            if n % 25 == 0 or n == len(entries):
+                print("  %d of %d entries" % (n, len(entries)), file=out, flush=True)
+    return counts
+
+
+# --------------------------------------------------------------------------
+# Commands
+# --------------------------------------------------------------------------
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Check of the external addresses of the site.")
+    parser.add_argument("--root", default=cs.ROOT, help="folder of the site (default: the repository)")
+    sub = parser.add_subparsers(dest="command", required=True)
+    sub.add_parser("list", help="print every external address with its places of use")
+    p_run = sub.add_parser("run", help="request every address and write the report")
+    p_run.add_argument("--out", default="reports", help="folder for the report files (default: reports)")
+    p_run.add_argument("--limit", type=int, default=0, help="check only this number of addresses (a test)")
+    p_run.add_argument("--only", default="", help="check only the addresses that contain this text (a test)")
+    p_run.add_argument("--pause", type=float, default=PAUSE, help="seconds between two requests to one host")
+    p_run.add_argument("--timeout", type=float, default=TIMEOUT, help="seconds to wait for an answer")
+    p_run.add_argument("--no-archive", action="store_true", help="do not ask the Internet Archive for copies")
+    p_doi = sub.add_parser("dois", help="search Crossref by title for entries without a DOI")
+    p_doi.add_argument("--out", default="reports", help="folder for doi_candidates.csv (default: reports)")
+    p_doi.add_argument("--types", default="journal,conference", help="types of entry to search for")
+    p_doi.add_argument("--pause", type=float, default=1.0, help="seconds between two requests")
+    p_doi.add_argument("--limit", type=int, default=0, help="search only for this number of entries (a test)")
+    args = parser.parse_args(argv)
+
+    if args.command == "dois":
+        counts = find_dois(args.root, set(args.types.split(",")), args.out, args.pause, args.limit or None)
+        for verdict in sorted(counts):
+            print("%-40s %d" % (verdict, counts[verdict]))
+        return 0
+
+    external, unpublished = collect(args.root)
+    if args.command == "list":
+        for address in sorted(external):
+            print("%s\t%s" % (address, "; ".join(external[address])))
+        print("%d external addresses, %d uses. %d addresses of unpublished folders."
+              % (len(external), sum(len(p) for p in external.values()), len(unpublished)), file=sys.stderr)
+        return 0
+
+    chosen = dict(external)
+    if args.only:
+        chosen = {a: p for a, p in chosen.items() if args.only in a}
+    if args.limit:
+        # A sample over many hosts: every n-th address of the sorted list.
+        ordered = sorted(chosen)
+        step = max(1, len(ordered) // args.limit)
+        chosen = {a: chosen[a] for a in ordered[::step][:args.limit]}
+    complete = len(chosen) == len(external)
+    print("Checking %d of %d external addresses" % (len(chosen), len(external)), file=sys.stderr, flush=True)
+    rows = run_check(chosen, args.pause, args.timeout, not args.no_archive)
+    now = datetime.datetime.now(datetime.timezone.utc)
+    summary = write_report(args.out, chosen, unpublished if complete else {}, rows, complete, now)
+    print(json.dumps(summary, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
