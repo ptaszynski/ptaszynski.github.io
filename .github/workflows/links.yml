@@ -6,6 +6,10 @@ on:
   schedule:
     # 03:17 UTC on the 2nd day of every month
     - cron: '17 3 2 * *'
+  # Temporary, for a test run. Removed before the merge.
+  push:
+    branches:
+      - '*/project-thread-r4ixda'
   workflow_dispatch:
     inputs:
       limit:
@@ -55,7 +59,10 @@ jobs:
           echo "REPORT_BRANCH=$REPORT_BRANCH" >> "$GITHUB_ENV"
 
       - name: Request every external address
-        run: python3 scripts/check_links.py run --out "$RUNNER_TEMP/report" --limit "$LIMIT"
+        # Temporary, for a test run: the candidate addresses, and the report goes to the test branch.
+        run: |
+          echo "REPORT_BRANCH=reports-test" >> "$GITHUB_ENV"
+          python3 scripts/check_links.py run --out "$RUNNER_TEMP/report" --addresses link-candidates.txt
 
       - name: Commit the report to the report branch
         run: |
