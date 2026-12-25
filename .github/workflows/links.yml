@@ -47,7 +47,10 @@ jobs:
           # A run can write only to `reports` or to a branch that begins with
           # `reports-`, and a test with a sample never writes to `reports`.
           case "$REPORT_BRANCH" in
-            reports|reports-[a-z0-9]*) ;;
+            *[!a-z0-9-]*) echo "The name of the report branch may contain only small letters, digits and hyphens." >&2; exit 1 ;;
+          esac
+          case "$REPORT_BRANCH" in
+            reports|reports-?*) ;;
             *) echo "The report branch must be 'reports' or begin with 'reports-'." >&2; exit 1 ;;
           esac
           case "$LIMIT" in

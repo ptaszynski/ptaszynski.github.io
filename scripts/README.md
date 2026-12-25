@@ -77,10 +77,10 @@ A hard test must always pass.
 - `index.html` has one news list, with as many items as `feed.xml`.
 - Every string of `protected_strings.txt` is present in its file. In an HTML file, a string inside a comment does not count.
 - The repository tracks no file in the folders `data/` and `photos/`. These folders are not published, and a working copy can contain local files there.
-- `.github/workflows/links.yml` has exactly the triggers `schedule` and `workflow_dispatch`, exactly the permissions `contents: write` and `actions: write`, and reads no secret (`secrets.NAME`).
+- `.github/workflows/links.yml` has exactly the triggers `schedule` and `workflow_dispatch` and exactly the permissions `contents: write` and `actions: write` at the top level. A job or a step sets no permissions of its own, and the word `secrets` appears only in comments.
 - A push starts a workflow only for the branches `improvement` and `main`. A session may test a workflow through a temporary push trigger for its own branch. The session removes that trigger before the merge, and this test fails while the trigger exists. The option `--test-run` skips this one test.
-- No file contains a string in the form of a GitHub token (`ghp_` and the related prefixes with 36 characters, or `github_pat_` with 22 or more characters).
-- `publications.htm` contains the block of the link check (`id="link-check"`, with the places for the date, the link to the report and the link to the history), and `assets/site.js` contains the four strings of the block once per language.
+- No file contains a string in the form of a GitHub token (`ghp_` and the related prefixes with 36 characters, or `github_pat_` with 22 or more characters). The test reads the files that git tracks and the files of `.github/workflows`. In a folder that is not a git clone, it reads only the workflow files.
+- `publications.htm` contains the block of the link check (`id="link-check"`, with the places for the date, the link to the report and the link to the history), and `assets/site.js` contains the four strings of the block once per language and calls `bindLinkCheck()`. A block inside an HTML comment does not count.
 - `check_limits.json` is readable.
 
 A file that is not UTF-8 text, or an address that does not parse, stops the script with a message that states the file.
@@ -173,10 +173,12 @@ python3 scripts/check_links.py run --out reports
 python3 scripts/check_links.py dois --out reports
 ```
 
+The folder `reports/` in the folder of the site is named in `.gitignore`, so a local report is not committed by accident.
+
 | Command | Effect |
 |---|---|
 | `list` | Prints every external address with the places that use it, and the number of addresses in `data/` and `photos/`. It sends no request. |
-| `run` | Requests every external address once (HEAD first, then GET), with a pause of 2 seconds between two requests to one host, and follows the redirects. `--limit N` checks a sample of N addresses, and `--only TEXT` checks the addresses that contain TEXT. `--addresses FILE` checks the addresses of a text file (one address per line) in place of the addresses of the site. Use it to test a new address before you put it on the site. |
+| `run` | Requests every external address (HEAD first, then GET) and follows the redirects. The pause is 2 seconds between two addresses of one host and at most 1 second between the requests for one address. An address without an answer, or with the answer 429 or 5xx, is requested a second time after 5 seconds. A plain `http://` address is also requested in its `https://` form. The cookies of a site are kept for the redirects of one address and then dropped. After 3 addresses in a row without any answer of a host, the other addresses of this host get the class `refused` without a request. `--limit N` checks a sample of N addresses, and `--only TEXT` checks the addresses that contain TEXT. `--addresses FILE` checks the addresses of a text file (one address per line) in place of the addresses of the site. Use it to test a new address before you put it on the site. |
 | `dois` | Searches Crossref for the DOI of every journal and conference entry without one (`--types` names other types). The request contains the title of the entry alone and no name. |
 
 `run` writes three files into the folder of `--out`:
@@ -187,13 +189,15 @@ python3 scripts/check_links.py dois --out reports
 | `links.md` | The short report: the counts, and the dead addresses with their places. |
 | `link-check.json` | The date of the check, the counts, and `complete` (false for a sample and for a list of addresses from a file). `publications.htm` reads this file. |
 
+A full run in which no address answers, or in which the network blocks more than half of the addresses, is not a check. `run` then writes the report with `complete` false and ends with an error, and the workflow stores nothing. In `links.csv`, a cell with text of another server that begins with `=`, `+`, `-` or `@` begins with an apostrophe, so a spreadsheet program reads it as text. The column `redirect_chain` shows the addresses without the part after `?`.
+
 The classes of an address:
 
 | Class | Meaning |
 |---|---|
 | `ok` | The address answers with a page. A DOI counts as `ok` when doi.org answers with a redirect to the publisher. |
 | `dead` | The answer is 404 or 410, or the host name does not exist. |
-| `refused` | The server refuses the request (401, 403, 429 and similar answers), or it does not answer in time. Many publishers refuse automatic requests, so such an address is probably alive. Open it in a browser before changing it. |
+| `refused` | The server refuses the request (401, 403, 429 and similar answers), answers 200 with a waiting page for robots ("One moment, please..."), sends the request in a circle of redirects, or does not answer in time. Many publishers refuse automatic requests, so such an address is probably alive. Open it in a browser before changing it. |
 | `error` | A server error (5xx), a broken certificate or a dropped connection. |
 | `blocked` | The network of the machine that ran the check refused the request. Such a row states nothing about the address. |
 | `unpublished` | A link into `data/` or `photos/`. These folders are not published, so the link fails on the live site. |

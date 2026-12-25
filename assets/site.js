@@ -542,7 +542,7 @@
 		const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(typeof value === "string" ? value : "");
 		if (!m) return "";
 		const date = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
-		if (isNaN(date) || date.getUTCMonth() !== +m[2] - 1 || date.getUTCDate() !== +m[3]) return "";
+		if (isNaN(date) || date.getUTCFullYear() !== +m[1] || date.getUTCMonth() !== +m[2] - 1 || date.getUTCDate() !== +m[3]) return "";
 		try {
 			return date.toLocaleDateString(DATE_LOCALE[currentLang()],
 				{ year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });

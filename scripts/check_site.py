@@ -1333,7 +1333,10 @@ def workflow_triggers(text):
             block, child = yaml_block(lines, i)
             triggers, name = {}, None
             for sub_indent, sub in block:
-                if sub_indent == child and sub.startswith("- "):
+                if sub_indent == child and sub.startswith("- ") and name is not None:
+                    # YAML allows the items of a list at the indent of their key (schedule).
+                    triggers[name].append((sub_indent + 1, sub))
+                elif sub_indent == child and sub.startswith("- "):
                     triggers[yaml_scalar(sub[2:])] = []
                 elif sub_indent == child:
                     name = yaml_scalar(sub.partition(":")[0])
@@ -1372,12 +1375,25 @@ def workflow_permissions(text):
     for i, (indent, line) in enumerate(lines):
         key, sep, value = line.partition(":")
         if indent == 0 and sep and yaml_scalar(key) == "permissions":
-            if value.strip():
+            value = value.strip()
+            if value.startswith("{") and value.endswith("}"):
+                pairs = [part.partition(":") for part in value[1:-1].split(",") if part.strip()]
+                return {yaml_scalar(key): yaml_scalar(access) for key, _, access in pairs}
+            if value:
                 return {"(all)": yaml_scalar(value)}
             block, child = yaml_block(lines, i)
             return {yaml_scalar(sub.partition(":")[0]): yaml_scalar(sub.partition(":")[2])
                     for sub_indent, sub in block if sub_indent == child}
     return None
+
+
+def workflow_inner_permissions(text):
+    """True when a job or a step of a workflow file sets permissions of its own.
+
+    GitHub uses the permissions of a job in place of the ones at the top level,
+    so a test of the top level alone would miss them."""
+    return any(indent > 0 and re.match(r"(?:-\s+)?['\"]?permissions['\"]?\s*:", line)
+               for indent, line in yaml_lines(text))
 
 
 def check_workflows(site, res, test_run):
@@ -1392,7 +1408,7 @@ def check_workflows(site, res, test_run):
             text = fh.read().decode("utf-8", "replace")
         found = workflow_triggers(text)
         if found is None:
-            unread.append("%s: the triggers under 'on' could not be read" % rel)
+            unread.append("%s: the triggers under 'on' have a form that this check does not read" % rel)
         triggers[rel] = (found or {}, text)
 
     # The monthly link check.
@@ -1405,12 +1421,16 @@ def check_workflows(site, res, test_run):
         if not ({"schedule", "workflow_dispatch"} <= set(found) <= allowed):
             problems.append("the triggers are %s, expected schedule and workflow_dispatch"
                             % (", ".join(sorted(found)) or "(not found)"))
-        if re.search(r"\bsecrets\s*[.\[]", text):
-            problems.append("the file reads a secret (secrets.NAME)")
+        # The word is searched outside the comments and in any letter case, so that
+        # secrets.NAME, secrets['NAME'] and toJSON(secrets) are all found.
+        if any(re.search(r"\bsecrets\b", line, re.I) for _, line in yaml_lines(text)):
+            problems.append("the file names the context 'secrets' outside a comment")
         permissions = workflow_permissions(text)
         if permissions != {"contents": "write", "actions": "write"}:
             problems.append("the permissions are %s, expected contents: write and actions: write only"
                             % (json.dumps(permissions, sort_keys=True)))
+        if workflow_inner_permissions(text):
+            problems.append("a job or a step sets permissions of its own, and only the top level may set them")
     res.hard_test("%s has the triggers schedule and workflow_dispatch only, the permissions "
                   "contents: write and actions: write only, and reads no secret" % LINKS_WORKFLOW, problems)
 
@@ -1437,8 +1457,17 @@ def check_workflows(site, res, test_run):
 
 def check_tokens(site, res):
     hits = []
-    for rel in sorted(site.files):
-        for match in TOKEN_RE.finditer(site.read(rel)):
+    contents = {rel: site.read(rel) for rel in site.files}
+    # Outside a git clone, the list of files leaves out the folders whose name
+    # begins with a dot, so the workflow files are read from their folder.
+    folder = os.path.join(site.root, WORKFLOW_DIR)
+    for name in (os.listdir(folder) if os.path.isdir(folder) else []):
+        rel = WORKFLOW_DIR + "/" + name
+        if rel not in contents and os.path.isfile(os.path.join(folder, name)):
+            with open(os.path.join(folder, name), "rb") as fh:
+                contents[rel] = fh.read()
+    for rel in sorted(contents):
+        for match in TOKEN_RE.finditer(contents[rel]):
             hits.append("%s: a string in the form of a GitHub token (%s...)"
                         % (rel, match.group(0)[:8].decode("ascii")))
     res.hard_test("no file contains a string in the form of a GitHub token", hits)
@@ -1449,9 +1478,11 @@ def check_link_check_block(site, res):
     if rel not in site.files:
         res.hard_test("publications.htm contains the block of the link check", ["%s is missing" % rel])
         return
-    text = site.text(rel)
+    text = re.sub(r"<!--.*?-->", " ", site.text(rel), flags=re.S)    # a comment is not shown
     script = site.text("assets/site.js") if "assets/site.js" in site.files else ""
     problems = ["%s lacks %s" % (rel, part) for part in LINK_CHECK_BLOCK if part not in text]
+    if not re.search(r"^\s*bindLinkCheck\(\);", script, re.M):
+        problems.append("assets/site.js does not call bindLinkCheck()")
     for name in ("linksChecked", "linksMonthly", "linksReport", "linksHistory"):
         count = len(re.findall(r"^\s*%s\s*:" % name, script, re.M))
         if count != 1 + len(LANGS):

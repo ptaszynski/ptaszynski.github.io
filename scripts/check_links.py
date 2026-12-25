@@ -7,9 +7,9 @@
     python3 scripts/check_links.py dois --out reports    search Crossref for the DOI of entries without one
 
 `run` collects the external addresses of the pages, of assets/publications.json,
-of assets/search-index.json and of feed.xml. It requests each address once
-(HEAD first, then GET), with a pause between two requests to one host, and
-follows redirects. It writes three files into the folder of --out:
+of assets/search-index.json and of feed.xml. It requests each address (HEAD
+first, then GET), with a pause between two addresses of one host, and follows
+redirects. It writes three files into the folder of --out:
 
     links.csv         one row per address: class, status, final address, places
     links.md          the short report
@@ -19,9 +19,9 @@ The classes of an address:
 
     ok        the address answers (2xx), or doi.org answers with a redirect
     dead      404, 410, or a host name that does not exist
-    refused   401, 403, 429 and similar answers, or no answer in time. Many
-              publishers refuse automatic requests, so such an address is
-              probably alive
+    refused   401, 403, 429 and similar answers, a waiting page for robots, a
+              redirect in a circle, or no answer in time. Many publishers
+              refuse automatic requests, so such an address is probably alive
     error     a server error (5xx), a broken certificate, a dropped connection, or a
               name server that did not answer
     blocked   the network of the machine that ran the check refused the request.
@@ -45,11 +45,13 @@ import argparse
 import csv
 import datetime
 import http.client
+import http.cookiejar
 import json
 import os
 import re
 import socket
 import ssl
+import string
 import sys
 import threading
 import time
@@ -73,6 +75,7 @@ TIMEOUT = 25
 PAUSE = 2.0
 MAX_REDIRECTS = 10
 MAX_HOSTS_AT_ONCE = 16
+SILENT_LIMIT = 3          # after this number of addresses without an answer, a host is not asked again
 DOI_HOSTS = {"doi.org", "dx.doi.org", "www.doi.org"}
 REFUSED_STATUS = {401, 402, 403, 406, 407, 409, 418, 429, 451, 999}
 DEAD_STATUS = {404, 410}
@@ -83,6 +86,9 @@ CSV_FIELDS = ["address", "class", "status", "final_address", "redirects", "redir
 # Words in the title of a page that answers 200 and is an error page all the same.
 SOFT_404_RE = re.compile(r"not found|page not found|404|no longer available|does not exist|"
                          r"ページが見つかりません|見つかりませんでした|お探しのページ|nie znaleziono", re.I)
+# Titles of the waiting pages that some sites send to a robot with the status 200.
+WALL_RE = re.compile(r"^\s*(one moment, please|just a moment|checking your browser|"
+                     r"making sure you.re not a bot|attention required)", re.I)
 TITLE_RE = re.compile(r"<title[^>]*>(.*?)</title>", re.I | re.S)
 XML_NAMESPACE_HOSTS = {"www.w3.org", "purl.org", "search.yahoo.com", "www.sitemaps.org"}
 
@@ -95,6 +101,14 @@ def publications(site):
     data = json.loads(site.text("assets/publications.json"))
     entries = data.get("publications") if isinstance(data, dict) else data
     return [e for e in entries or [] if isinstance(e, dict)]
+
+
+def host_of(address):
+    """The host name of an address in small letters, or '' for an address that does not parse."""
+    try:
+        return (urllib.parse.urlsplit(address).hostname or "").lower()
+    except ValueError:
+        return ""
 
 
 def collect(root):
@@ -160,7 +174,7 @@ def collect(root):
             if name in ("link", "guid", "url", "comments") and re.match(r"^https?://", address or ""):
                 add(address, "index.html", "feed.xml <%s>" % name)
     for address in list(external):
-        if (urllib.parse.urlsplit(address).hostname or "").lower() in XML_NAMESPACE_HOSTS \
+        if host_of(address) in XML_NAMESPACE_HOSTS \
                 and all(p.startswith("feed.xml") for p in external[address]):
             del external[address]
     return external, unpublished
@@ -197,11 +211,18 @@ def to_uri(address):
     return urllib.parse.urlunsplit((parts.scheme, netloc, path or "/", query, ""))
 
 
-def request_once(uri, method, timeout=TIMEOUT):
-    """One request without following redirects. Returns a dict with status or failure."""
+def request_once(uri, method, timeout=TIMEOUT, jar=None):
+    """One request without following redirects. Returns a dict with status or failure.
+
+    `jar` keeps the cookies of one address between the steps of its redirects,
+    as a browser does. Some sites set a cookie and redirect to the same address."""
     req = urllib.request.Request(uri, method=method, headers=HEADERS)
+    if jar is not None:
+        jar.add_cookie_header(req)
     try:
         with OPENER.open(req, timeout=timeout) as resp:
+            if jar is not None:
+                jar.extract_cookies(resp, req)
             body = b""
             if method == "GET":
                 try:
@@ -211,6 +232,11 @@ def request_once(uri, method, timeout=TIMEOUT):
             return {"status": resp.status, "headers": resp.headers, "body": body}
     except urllib.error.HTTPError as exc:
         headers = exc.headers
+        if jar is not None:
+            try:
+                jar.extract_cookies(exc, req)
+            except Exception:
+                pass
         try:
             exc.close()
         except Exception:
@@ -247,7 +273,10 @@ def page_title(answer):
 def failure_kind(exc):
     reason = getattr(exc, "reason", exc)
     text = ("%s %s" % (exc, reason)).lower()
-    if "tunnel connection failed" in text or "proxy" in text:
+    if isinstance(reason, ssl.SSLCertVerificationError):
+        return "certificate"          # the text of this error names the host, which can contain any word
+    if "tunnel connection failed" in text or "cannot connect to proxy" in text \
+            or "proxy authentication" in text:
         return "blocked"
     if getattr(reason, "errno", None) == socket.EAI_AGAIN or "temporary failure in name resolution" in text:
         return "name lookup failed"   # the name server did not answer: this says nothing about the host
@@ -288,9 +317,10 @@ def follow(address, timeout=TIMEOUT, pause=0.0):
         return row
     method = "HEAD"
     seen = set()
+    jar = http.cookiejar.CookieJar()      # the cookies of this address only
     while True:
-        host = (urllib.parse.urlsplit(uri).hostname or "").lower()
-        answer = request_once(uri, method, timeout)
+        host = host_of(uri)
+        answer = request_once(uri, method, timeout, jar)
         status = answer.get("status")
         if status is None and method == "HEAD" and answer["failure"] in ("connection", "time-out"):
             method = "GET"                # some servers drop a HEAD request
@@ -306,6 +336,7 @@ def follow(address, timeout=TIMEOUT, pause=0.0):
             row["note"] = join_notes(row["note"], kind + " (" + answer.get("detail", "") + ")")
             row["class"] = {"blocked": "blocked", "unknown host": "dead", "time-out": "refused"}.get(kind, "error")
             row["final_address"] = uri if row["redirects"] else ""
+            row["status"] = ""            # the statuses of the redirects stay in redirect_chain
             return row
         row["status"] = status
         if status in (301, 302, 303, 307, 308):
@@ -314,24 +345,34 @@ def follow(address, timeout=TIMEOUT, pause=0.0):
                 row.update({"class": "error", "final_address": uri,
                             "note": join_notes(row["note"], "redirect without a target or too many redirects")})
                 return row
+            # http.client reads a header as ISO-8859-1. The bytes of a target with
+            # letters outside ASCII are restored here, as the standard library does.
+            location = urllib.parse.quote(location, safe=string.punctuation, encoding="iso-8859-1")
             target = urllib.parse.urljoin(uri, location)
             try:
                 target = to_uri(target)
+                scheme = urllib.parse.urlsplit(target).scheme.lower()
             except ValueError:
                 row.update({"class": "error", "final_address": target,
                             "note": join_notes(row["note"], "the target of the redirect does not parse")})
                 return row
+            if scheme not in ("http", "https"):
+                row.update({"class": "error", "final_address": uri,
+                            "note": join_notes(row["note"], "redirect to an address that is not http or https")})
+                return row
             row["redirects"] += 1
-            chain.append("%d %s" % (status, target))
+            # The report is public, so the chain is stored without the values after "?".
+            chain.append("%d %s" % (status, target.split("?", 1)[0] + ("?..." if "?" in target else "")))
             row["redirect_chain"] = " -> ".join(chain)
-            target_host = (urllib.parse.urlsplit(target).hostname or "").lower()
+            target_host = host_of(target)
             if host in DOI_HOSTS and target_host not in DOI_HOSTS:
                 # A DOI works when doi.org answers with a redirect. The publisher is not asked.
                 row.update({"class": "ok", "final_address": target,
                             "note": join_notes(row["note"], "doi.org redirects to the publisher")})
                 return row
             if (target, method) in seen:
-                row.update({"class": "error", "final_address": target,
+                # The site sends a robot in a circle, with the cookies kept. A browser usually gets the page.
+                row.update({"class": "refused", "final_address": target.split("?", 1)[0],
                             "note": join_notes(row["note"], "redirect loop")})
                 return row
             seen.add((target, method))
@@ -350,9 +391,20 @@ def follow(address, timeout=TIMEOUT, pause=0.0):
             if "html" in row["content_type"]:
                 if method == "HEAD":
                     time.sleep(min(pause, 1.0))
-                    answer = request_once(uri, "GET", timeout)
+                    answer = request_once(uri, "GET", timeout, jar)
+                    second = answer.get("status")
+                    # A browser sends GET, so its answer counts when the two differ.
+                    if second in DEAD_STATUS or second in REFUSED_STATUS or second == 202 or (second or 0) >= 500:
+                        row["status"] = second
+                        row["class"] = ("dead" if second in DEAD_STATUS else
+                                        "error" if second >= 500 else "refused")
+                        row["note"] = join_notes(row["note"], "HEAD answers 200, and GET answers %d" % second)
                 if answer.get("status") == 200:
                     row["page_title"] = page_title(answer)
+                if row["class"] == "ok" and WALL_RE.search(row["page_title"]):
+                    # The site answers a robot with a waiting page in place of the document.
+                    row.update({"class": "refused",
+                                "note": join_notes(row["note"], "answer 200 with a robot check page")})
         elif status in DEAD_STATUS:
             row["class"] = "dead"
         elif status in REFUSED_STATUS:
@@ -367,7 +419,10 @@ def join_notes(*notes):
 
 
 def path_depth(uri):
-    parts = urllib.parse.urlsplit(uri)
+    try:
+        parts = urllib.parse.urlsplit(uri)
+    except ValueError:
+        return 0
     return len([p for p in parts.path.split("/") if p]) + (1 if parts.query else 0)
 
 
@@ -375,13 +430,16 @@ def soft_notes(address, row):
     """Remarks on an answer that is formally right and may still be wrong."""
     notes = []
     final = row.get("final_address") or ""
-    if row.get("class") != "ok" or (urllib.parse.urlsplit(address).hostname or "").lower() in DOI_HOSTS:
+    if row.get("class") != "ok" or host_of(address) in DOI_HOSTS:
         return ""
     if final and path_depth(address) >= 1 and path_depth(final) == 0:
         notes.append("redirects to the home page of the host")
     if SOFT_404_RE.search(row.get("page_title") or ""):
         notes.append("the title of the page reads like an error page")
-    path = urllib.parse.urlsplit(address).path.lower()
+    try:
+        path = urllib.parse.urlsplit(address).path.lower()
+    except ValueError:
+        path = ""
     ctype = row.get("content_type") or ""
     if path.endswith(".pdf") and ctype and "pdf" not in ctype and "octet-stream" not in ctype:
         notes.append("the address ends with .pdf, and the answer is %s" % ctype)
@@ -417,7 +475,15 @@ def archive_copy(address, timeout=TIMEOUT):
 def check_host(addresses, pause, timeout, progress):
     """Check the addresses of one host, one after the other."""
     rows = {}
+    silent = 0                            # addresses in a row without any answer of the host
     for n, address in enumerate(addresses):
+        if silent >= SILENT_LIMIT:
+            # Every further address would cost four time-outs, and the run has a time limit.
+            rows[address] = {"class": "refused", "status": "", "final_address": "", "redirects": 0,
+                             "content_type": "", "note": "not requested: the host did not answer %d "
+                             "addresses in a row" % SILENT_LIMIT}
+            progress()
+            continue
         if n:
             time.sleep(pause)
         try:
@@ -433,6 +499,7 @@ def check_host(addresses, pause, timeout, progress):
                 again = row
             if again["class"] == "ok" or again.get("status") not in ("", 429, 500, 502, 503, 504):
                 row = again
+        timed_out = row.get("status") == "" and row.get("note", "").startswith("time-out")
         row["note"] = join_notes(row.get("note", ""), soft_notes(address, row))
         if address.lower().startswith("http://"):
             time.sleep(pause)
@@ -445,6 +512,9 @@ def check_host(addresses, pause, timeout, progress):
             row["https_class"] = secure["class"]
             row["https_status"] = secure["status"]
             row["https_final"] = secure["final_address"] or ("https://" + address[7:] if secure["class"] == "ok" else "")
+            if secure["class"] == "ok":
+                timed_out = False         # the host answers, only its plain http form is silent
+        silent = silent + 1 if timed_out else 0
         rows[address] = row
         progress()
     return rows
@@ -453,8 +523,7 @@ def check_host(addresses, pause, timeout, progress):
 def run_check(external, pause, timeout, with_archive, out=sys.stderr):
     by_host = {}
     for address in sorted(external):
-        host = (urllib.parse.urlsplit(address).hostname or "").lower()
-        by_host.setdefault(host, []).append(address)
+        by_host.setdefault(host_of(address), []).append(address)
     done = [0]
     lock = threading.Lock()
 
@@ -483,7 +552,14 @@ def md_cell(text):
     return str(text).replace("|", "\\|").replace("\n", " ")
 
 
-def write_report(folder, external, unpublished, rows, complete, now):
+def csv_cell(value):
+    """A cell with text of another server. A spreadsheet program reads a cell
+    that begins with =, +, - or @ as a formula, so such a cell begins with '."""
+    text = str(value)
+    return "'" + text if text[:1] in ("=", "+", "-", "@") else text
+
+
+def write_report(folder, external, unpublished, rows, complete, now, remark=""):
     os.makedirs(folder, exist_ok=True)
     day = now.strftime("%Y-%m-%d")
     counts = {c: 0 for c in CLASSES}
@@ -495,6 +571,8 @@ def write_report(folder, external, unpublished, rows, complete, now):
         for address in sorted(rows):
             row = dict(rows[address])
             row.update({"address": address, "places": "; ".join(external[address]), "checked": day})
+            for key in ("page_title", "note", "content_type"):
+                row[key] = csv_cell(row.get(key, ""))
             writer.writerow({k: row.get(k, "") for k in CSV_FIELDS})
         for key in sorted(unpublished):
             writer.writerow({"address": key[1], "class": "unpublished", "checked": day,
@@ -511,8 +589,9 @@ def write_report(folder, external, unpublished, rows, complete, now):
         "counts": counts,
         "plain_http": len(plain_http),
         "plain_http_with_https": len(https_ready),
-        "unpublished": folders,
     }
+    if complete:
+        summary["unpublished"] = folders  # a sample and a list from a file do not count these links
     server, repo, run_id = (os.environ.get(k, "") for k in ("GITHUB_SERVER_URL", "GITHUB_REPOSITORY", "GITHUB_RUN_ID"))
     if server and repo and run_id:
         summary["run"] = "%s/%s/actions/runs/%s" % (server, repo, run_id)
@@ -524,20 +603,21 @@ def write_report(folder, external, unpublished, rows, complete, now):
 
     lines = ["# Link check of %s" % day, ""]
     if not complete:
-        lines += ["This run checked a sample of the addresses (a test).", ""]
+        lines += [remark or "This run checked a sample of the addresses (a test).", ""]
     lines += ["%d external addresses of the pages and of the list of publications were requested." % len(rows), "",
               "| Class | Addresses | Meaning |", "|---|---|---|",
               "| ok | %d | the address answers, or doi.org redirects to the publisher |" % counts["ok"],
               "| dead | %d | 404, 410, or a host name that does not exist |" % counts["dead"],
-              "| refused | %d | the site refuses automatic requests or did not answer in time. Probably alive |" % counts["refused"],
+              "| refused | %d | the site refuses automatic requests (also with a waiting page or a circle of redirects), or did not answer in time. Probably alive |" % counts["refused"],
               "| error | %d | server error, broken certificate or dropped connection |" % counts["error"],
               "| blocked | %d | the network of the check refused the request. States nothing about the address |" % counts["blocked"],
               "",
               "%d addresses are plain `http://`. For %d of them the `https://` form answers." % (len(plain_http), len(https_ready)),
-              "",
-              "Links into folders that are not on the site: %s. These links are not requested." %
-              ", ".join("`%s/` %d" % (n, folders[n]) for n in UNPUBLISHED),
-              "", "The file `links.csv` has one row per address, with every place of use.", ""]
+              ""]
+    if complete:
+        lines += ["Links into folders that are not on the site: %s. These links are not requested." %
+                  ", ".join("`%s/` %d" % (n, folders[n]) for n in UNPUBLISHED), ""]
+    lines += ["The file `links.csv` has one row per address, with every place of use.", ""]
     for cls, title in (("dead", "Dead addresses"), ("error", "Addresses with an error"),
                        ("refused", "Addresses that refused the request")):
         chosen = sorted(a for a, r in rows.items() if r["class"] == cls)
@@ -660,7 +740,7 @@ def find_dois(root, types, out_folder, pause, limit=None, ids=None, out=sys.stde
                     year = e.get("year")
                     if equal and year in years:
                         verdict = "equal"
-                    elif equal and years and min(abs(year - y) for y in years) <= 1:
+                    elif equal and years and isinstance(year, int) and min(abs(year - y) for y in years) <= 1:
                         verdict = "equal title, year differs by one"
                     elif equal:
                         verdict = "equal title, other year"
@@ -730,7 +810,7 @@ def main(argv=None):
     p_run.add_argument("--only", default="", help="check only the addresses that contain this text (a test)")
     p_run.add_argument("--addresses", default="", help="check the addresses of this text file, one per line, "
                        "in place of the addresses of the site (a test before a repair)")
-    p_run.add_argument("--pause", type=float, default=PAUSE, help="seconds between two requests to one host")
+    p_run.add_argument("--pause", type=float, default=PAUSE, help="seconds between two addresses of one host")
     p_run.add_argument("--timeout", type=float, default=TIMEOUT, help="seconds to wait for an answer")
     p_run.add_argument("--no-archive", action="store_true", help="do not ask the Internet Archive for copies")
     p_doi = sub.add_parser("dois", help="search Crossref by title for entries without a DOI")
@@ -773,8 +853,21 @@ def main(argv=None):
         print("Checking %d of %d external addresses" % (len(chosen), len(external)), file=sys.stderr, flush=True)
     rows = run_check(chosen, args.pause, args.timeout, not args.no_archive)
     now = datetime.datetime.now(datetime.timezone.utc)
-    summary = write_report(args.out, chosen, unpublished if complete else {}, rows, complete, now)
+    # A full run in which the network let (almost) no request out is no check. Its
+    # report is not complete, and the command fails, so the workflow stores nothing.
+    answered = sum(1 for r in rows.values() if r["class"] == "ok")
+    blocked = sum(1 for r in rows.values() if r["class"] == "blocked")
+    no_network = complete and (answered == 0 or blocked * 2 > len(rows))
+    remark = ""
+    if no_network:
+        complete = False
+        remark = ("The network of this run let too few requests out (%d of %d addresses answered, %d were "
+                  "blocked), so this report does not count as a check." % (answered, len(rows), blocked))
+    summary = write_report(args.out, chosen, unpublished if complete else {}, rows, complete, now, remark)
     print(json.dumps(summary, indent=2))
+    if no_network:
+        print(remark, file=sys.stderr)
+        return 1
     return 0
 
 
