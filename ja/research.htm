@@ -282,14 +282,14 @@
 				本研究は 2009 年 9 月、PACLING の懇親会で桝井文人先生から、学校の非公式サイトに書き込まれたネットいじめの収集を続けているという話を伺ったところから始まりました。三重県人権センターが手作業で監視を試みていたものの、対象ページが急増し、教員や PTA の人手では追いつかない状況にありました。「自動でトリアージできないか」という問いは、ごく自然なものでした。
 			</p>
 			<p>
-				最初の手法（AISB 2010）では、ML-Ask により <strong>俗語と暴力的語彙</strong> が最も識別力の高い特徴であることを示し、専用辞書を SVM に投入しました。SVM はやがて性能の頭打ちに達します — 日本語のネットいじめは言葉遊びが多く、語のみでは文脈を捉えきれません。そこで <strong>SO-PMI-IR</strong> に移行しました。鍵となったのは、Turney の手法を単語ではなく <strong>フレーズ</strong> に適用したことです。これで多くの曖昧性が解消され、さらに種語をグループ化することで（Nitta et al., IJCNLP 2013）精度が向上し、最終的に特許として出願されました（<a href="https://astamuse.com/ja/published/JP/No/2015103210" rel="noopener">特開 2015-103210</a>）。
+				最初の手法（AISB 2010）では、ML-Ask により <strong>俗語と暴力的語彙</strong> が最も識別力の高い特徴であることを示し、専用辞書を SVM に投入しました。SVM はやがて性能の頭打ちに達します — 日本語のネットいじめは言葉遊びが多く、語のみでは文脈を捉えきれません。そこで <strong>SO-PMI-IR</strong> に移行しました。鍵となったのは、Turney の手法を単語ではなく <strong>フレーズ</strong> に適用したことです。これで多くの曖昧性が解消され、さらに種語をグループ化することで（Nitta et al., IJCNLP 2013）精度が向上し、最終的に特許として出願されました（<a href="https://patents.google.com/patent/JP2015103210A/ja" rel="noopener">特開 2015-103210</a>）。
 			</p>
 			<p>
 				現在は次の 3 方向で研究を進めています。(1) 公開可能な前処理 — 個人情報を被害者の特定ができない程度に十分マスクし、他研究機関と共有可能なデータ形式にする。(2) 学生プロジェクトと連携した辞書拡張・パラメータ最適化による PMI 法の精緻化。(3) 言語コンビナトリクスに基づくパターンマイニングによる、頻出するネットいじめ表現構造の自動抽出。
 			</p>
 
 			<div class="project__resources">
-				<div><strong>特許</strong><a href="https://astamuse.com/ja/published/JP/No/2015103210" rel="noopener">特開 2015-103210（被害検出のための SO-PMI-IR） ↗</a></div>
+				<div><strong>特許</strong><a href="https://patents.google.com/patent/JP2015103210A/ja" rel="noopener">特開 2015-103210（被害検出のための SO-PMI-IR） ↗</a></div>
 				<div><strong>広報活動</strong>
 					<a href="https://www.facebook.com/AutomaticCyberbullyingDetection/" rel="noopener">Facebook プロジェクトページ</a>
 				</div>

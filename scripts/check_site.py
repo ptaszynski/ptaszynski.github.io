@@ -1074,7 +1074,9 @@ def neutral_addresses(addresses):
     Each language version links its own Wikipedia articles, so only their number
     is compared. The parameter hl of an address only sets the language of the
     target page, so it is left out. KAKEN shows every project in English (/en/)
-    and in Japanese (/ja/), so both forms count as the same address.
+    and in Japanese (/ja/), so both forms count as the same address. Google
+    Patents shows every patent in English (.../en) and in Japanese (.../ja),
+    and these two forms count as the same address too.
     """
     found, wikipedia = set(), set()
     for address in addresses:
@@ -1087,6 +1089,8 @@ def neutral_addresses(addresses):
         path = parts.path
         if host == "kaken.nii.ac.jp":
             path = re.sub(r"^/(?:en|ja)/", "/", path)
+        if host == "patents.google.com":
+            path = re.sub(r"/(?:en|ja)$", "", path)
         found.add(urlunsplit((parts.scheme, parts.netloc, path, query, parts.fragment)))
     if wikipedia:
         found.add("%d address(es) at wikipedia.org" % len(wikipedia))
@@ -1133,7 +1137,7 @@ def check_languages(site, res, pages, local_refs, external_refs):
     res.counter("lang_id_diff", "id that one language version has and another lacks", id_diff)
     res.counter("lang_external_link_diff",
                 "external address that one language version has and another lacks "
-                "(Wikipedia articles by number, the parameter hl and the language of a KAKEN page left out)", ext_diff)
+                "(Wikipedia articles by number, the parameter hl and the language of a KAKEN or Google Patents page left out)", ext_diff)
 
 
 def month_key(value):

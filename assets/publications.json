@@ -223,7 +223,7 @@
         },
         {
           "label": "HMV",
-          "url": "http://www.hmv.co.jp/en/artist_%E8%8D%92%E6%9C%A8%E5%81%A5%E6%B2%BB_000000000668852/item__7064828"
+          "url": "https://www.hmv.co.jp/en/artist_%E8%8D%92%E6%9C%A8%E5%81%A5%E6%B2%BB_000000000668852/item__7064828"
         },
         {
           "label": "7net",
@@ -243,11 +243,11 @@
       "links": [
         {
           "label": "Chapter",
-          "url": "http://link.springer.com/chapter/10.1007/978-3-319-41661-8_64"
+          "url": "https://link.springer.com/chapter/10.1007/978-3-319-41661-8_64"
         },
         {
           "label": "Book (Springer)",
-          "url": "http://www.springer.com/us/book/9783319416601"
+          "url": "https://link.springer.com/book/10.1007/978-3-319-41661-8"
         }
       ],
       "id": "p0019",
@@ -263,7 +263,7 @@
       "links": [
         {
           "label": "Springer",
-          "url": "http://www.springer.com/us/book/9783662472262"
+          "url": "https://link.springer.com/book/10.1007/978-3-662-47227-9"
         },
         {
           "label": "Amazon",
@@ -275,7 +275,7 @@
         }
       ],
       "id": "p0011",
-      "bibtex": "@incollection{Masui2015System,\n  author = {Fumito Masui and Michal Ptaszynski and Ryotaro Kawaishi and Yasunari Maeda and Fumitaro Goto and Hiroshi Masui},\n  title = {A System for Recommendation of Accommodation Facilities Adaptable to User Interest},\n  booktitle = {Tourism Informatics: Towards Novel Knowledge Based Approaches},\n  editor = {Tokuro Matsuo and Kiyota Hashimoto and Hidekazu Iwamoto},\n  series = {Intelligent Systems Reference Library},\n  publisher = {Springer-Verlag},\n  isbn = {978-3-662-47227-9},\n  month = jul,\n  year = {2015},\n  url = {http://www.springer.com/us/book/9783662472262}\n}"
+      "bibtex": "@incollection{Masui2015System,\n  author = {Fumito Masui and Michal Ptaszynski and Ryotaro Kawaishi and Yasunari Maeda and Fumitaro Goto and Hiroshi Masui},\n  title = {A System for Recommendation of Accommodation Facilities Adaptable to User Interest},\n  booktitle = {Tourism Informatics: Towards Novel Knowledge Based Approaches},\n  editor = {Tokuro Matsuo and Kiyota Hashimoto and Hidekazu Iwamoto},\n  series = {Intelligent Systems Reference Library},\n  publisher = {Springer-Verlag},\n  isbn = {978-3-662-47227-9},\n  month = jul,\n  year = {2015},\n  url = {https://link.springer.com/book/10.1007/978-3-662-47227-9}\n}"
     },
     {
       "type": "book",
@@ -286,16 +286,16 @@
       "image": "https://images.tandf.co.uk/common/jackets/crclarge/978146655/9781466557406.jpg",
       "links": [
         {
-          "label": "Taylor and Francis",
-          "url": "http://routledge-ny.com/books/details/9781466557406/"
+          "label": "DOI",
+          "url": "https://doi.org/10.1201/b16413-19"
         },
         {
           "label": "CRC Press",
-          "url": "http://www.crcpress.com/product/isbn/9781466557406"
+          "url": "https://www.routledge.com/Mining-User-Generated-Content/Moens-Li-Chua/p/book/9781466557406"
         }
       ],
       "id": "p0012",
-      "bibtex": "@incollection{Ptaszynski2014Annotating,\n  author = {Michal Ptaszynski and Yoshio Momouchi and Jacek Maciejewski and Pawel Dybala and Rafal Rzepka and Kenji Araki},\n  title = {Annotating {Japanese} Blogs with Syntactic and Affective Information},\n  booktitle = {Mining of User Generated Content and Its Applications},\n  editor = {Marie-Francine Moens and Juanzi Li and Tat-Seng Chua},\n  publisher = {Taylor \\& Francis (CRC Press)},\n  isbn = {9781466557406},\n  month = jan,\n  year = {2014},\n  url = {http://routledge-ny.com/books/details/9781466557406/}\n}"
+      "bibtex": "@incollection{Ptaszynski2014Annotating,\n  author = {Michal Ptaszynski and Yoshio Momouchi and Jacek Maciejewski and Pawel Dybala and Rafal Rzepka and Kenji Araki},\n  title = {Annotating {Japanese} Blogs with Syntactic and Affective Information},\n  booktitle = {Mining of User Generated Content and Its Applications},\n  editor = {Marie-Francine Moens and Juanzi Li and Tat-Seng Chua},\n  publisher = {Taylor \\& Francis (CRC Press)},\n  isbn = {9781466557406},\n  month = jan,\n  year = {2014},\n  url = {https://doi.org/10.1201/b16413-19}\n}"
     },
     {
       "type": "book",
@@ -318,7 +318,7 @@
       "links": [
         {
           "label": "IOS Press",
-          "url": "http://www.booksonline.iospress.nl/Content/View.aspx?piid=30556"
+          "url": "https://ebooks.iospress.nl/volumearticle/28197"
         },
         {
           "label": "Amazon",
@@ -326,11 +326,11 @@
         },
         {
           "label": "Book (IOS Press)",
-          "url": "http://www.booksonline.iospress.nl/Content/View.aspx?piid=30540"
+          "url": "https://ebooks.iospress.nl/ISBN/978-1-61499-049-9"
         }
       ],
       "id": "p0014",
-      "bibtex": "@incollection{Dybala2012Step,\n  author = {Pawel Dybala and Michal Ptaszynski and Kohichi Sayama},\n  title = {A Step Towards Emotion Aware Joking {AI}: Multiagent Humor-Equipped Conversational System},\n  booktitle = {Agents and Ambient Intelligence - Achievements and Challenges in the Intersection of Agent Technology and Ambient Intelligence},\n  editor = {Tibor Bosse},\n  series = {Ambient Intelligence and Smart Environments},\n  volume = {12},\n  publisher = {IOS Press},\n  isbn = {978-1-61499-049-9},\n  month = jun,\n  year = {2012},\n  url = {http://www.booksonline.iospress.nl/Content/View.aspx?piid=30556}\n}"
+      "bibtex": "@incollection{Dybala2012Step,\n  author = {Pawel Dybala and Michal Ptaszynski and Kohichi Sayama},\n  title = {A Step Towards Emotion Aware Joking {AI}: Multiagent Humor-Equipped Conversational System},\n  booktitle = {Agents and Ambient Intelligence - Achievements and Challenges in the Intersection of Agent Technology and Ambient Intelligence},\n  editor = {Tibor Bosse},\n  series = {Ambient Intelligence and Smart Environments},\n  volume = {12},\n  publisher = {IOS Press},\n  isbn = {978-1-61499-049-9},\n  month = jun,\n  year = {2012},\n  url = {https://ebooks.iospress.nl/volumearticle/28197}\n}"
     },
     {
       "type": "book",
@@ -342,7 +342,7 @@
       "links": [
         {
           "label": "Chapter",
-          "url": "http://www.igi-global.com/chapter/science-emoticons-research-framework-state/65062"
+          "url": "https://www.igi-global.com/chapter/science-emoticons-research-framework-state/65062"
         },
         {
           "label": "Amazon",
@@ -350,11 +350,11 @@
         },
         {
           "label": "Kinokuniya（紀伊國屋書店）",
-          "url": "http://bookweb.kinokuniya.co.jp/htm/1466609540.html"
+          "url": "https://www.kinokuniya.co.jp/f/dsg-02-9781466609549"
         }
       ],
       "id": "p0015",
-      "bibtex": "@incollection{Ptaszynski2012Science,\n  author = {Michal Ptaszynski and Jacek Maciejewski and Pawel Dybala and Rafal Rzepka and Kenji Araki and Yoshio Momouchi},\n  title = {Science of Emoticons: Research Framework and State of the Art in Analysis of Kaomoji-type Emoticons},\n  booktitle = {Speech, Image and Language Processing for Human Computer Interaction: Multi-modal Advancements},\n  publisher = {IGI Global Publishing},\n  address = {Hershey, PA, USA},\n  isbn = {978-1-4666-0954-9},\n  month = apr,\n  year = {2012},\n  url = {http://www.igi-global.com/chapter/science-emoticons-research-framework-state/65062}\n}"
+      "bibtex": "@incollection{Ptaszynski2012Science,\n  author = {Michal Ptaszynski and Jacek Maciejewski and Pawel Dybala and Rafal Rzepka and Kenji Araki and Yoshio Momouchi},\n  title = {Science of Emoticons: Research Framework and State of the Art in Analysis of Kaomoji-type Emoticons},\n  booktitle = {Speech, Image and Language Processing for Human Computer Interaction: Multi-modal Advancements},\n  publisher = {IGI Global Publishing},\n  address = {Hershey, PA, USA},\n  isbn = {978-1-4666-0954-9},\n  month = apr,\n  year = {2012},\n  url = {https://www.igi-global.com/chapter/science-emoticons-research-framework-state/65062}\n}"
     },
     {
       "type": "book",
@@ -393,15 +393,15 @@
       "links": [
         {
           "label": "Chapter",
-          "url": "http://www.intechopen.com/download/pdf/pdfs_id/9601"
+          "url": "https://www.intechopen.com/chapters/9601"
         },
         {
           "label": "Book (IntechOpen)",
-          "url": "http://www.intechopen.com/books/show/title/web-intelligence-and-intelligent-agents"
+          "url": "https://www.intechopen.com/books/6123"
         }
       ],
       "id": "p0017",
-      "bibtex": "@incollection{Ptaszynski2010Socialized,\n  author = {Michal Ptaszynski and Pawel Dybala and Shinsuke Higuchi and Wenhan Shi and Rafal Rzepka and Kenji Araki},\n  title = {Towards Socialized Machines: Emotions and Sense of Humour in Conversational Agents},\n  booktitle = {Web Intelligence and Intelligent Agents},\n  publisher = {In-Tech},\n  address = {Vienna, Austria},\n  isbn = {978-953-7619-85-5},\n  year = {2010},\n  url = {http://www.intechopen.com/download/pdf/pdfs_id/9601}\n}"
+      "bibtex": "@incollection{Ptaszynski2010Socialized,\n  author = {Michal Ptaszynski and Pawel Dybala and Shinsuke Higuchi and Wenhan Shi and Rafal Rzepka and Kenji Araki},\n  title = {Towards Socialized Machines: Emotions and Sense of Humour in Conversational Agents},\n  booktitle = {Web Intelligence and Intelligent Agents},\n  publisher = {In-Tech},\n  address = {Vienna, Austria},\n  isbn = {978-953-7619-85-5},\n  year = {2010},\n  url = {https://www.intechopen.com/chapters/9601}\n}"
     },
     {
       "type": "journal",
@@ -1140,7 +1140,7 @@
       "links": [
         {
           "label": "PDF",
-          "url": "http://downloads.hindawi.com/journals/ahci/2019/3081602.pdf"
+          "url": "https://onlinelibrary.wiley.com/doi/epdf/10.1155/2019/3081602"
         }
       ],
       "id": "p0065"
@@ -1186,7 +1186,7 @@
       "links": [
         {
           "label": "PDF",
-          "url": "http://www.ejournals.eu/pliki/art/11535/"
+          "url": "https://www.ejournals.eu/pliki/art/11535/"
         }
       ],
       "id": "p0068"
@@ -1263,7 +1263,7 @@
       "links": [
         {
           "label": "PDF",
-          "url": "https://suw.biblos.pk.edu.pl/downloadResource&mId=2287227"
+          "url": "https://web.archive.org/web/20250410025538/https://suw.biblos.pk.edu.pl/downloadResource&mId=2287227"
         }
       ],
       "id": "p0072"
@@ -1294,7 +1294,7 @@
       "links": [
         {
           "label": "PDF",
-          "url": "http://www.hrpub.org/download/20161130/LLS3-19307934.pdf"
+          "url": "https://www.hrpub.org/download/20161130/LLS3-19307934.pdf"
         }
       ],
       "id": "p0074"
@@ -1324,7 +1324,7 @@
       "links": [
         {
           "label": "PDF",
-          "url": "http://sparc.nfu.edu.tw/~ijeti/download/V6-no2-165-172.pdf"
+          "url": "https://ojs.imeti.org/index.php/IJETI/article/view/124/152"
         }
       ],
       "id": "p0076"
@@ -1354,7 +1354,7 @@
       "links": [
         {
           "label": "IEICE",
-          "url": "http://search.ieice.org/bin/summary.php?id=e99-d_2_514"
+          "url": "https://search.ieice.org/bin/summary.php?id=e99-d_2_514"
         }
       ],
       "id": "p0078"
@@ -1458,7 +1458,7 @@
       "links": [
         {
           "label": "IGI Global",
-          "url": "http://www.igi-global.com/article/content/77839"
+          "url": "https://www.igi-global.com/article/content/77839"
         }
       ],
       "id": "p0085"
@@ -1521,7 +1521,7 @@
       "links": [
         {
           "label": "PDF",
-          "url": "http://downloads.hindawi.com/journals/aai/2011/107310.pdf"
+          "url": "https://downloads.hindawi.com/journals/aai/2011/107310.pdf"
         }
       ],
       "id": "p0089"
@@ -1536,7 +1536,7 @@
       "links": [
         {
           "label": "PDF",
-          "url": "http://www.cscjournals.org/manuscript/Journals/IJCL/volume2/Issue1/IJCL-17.pdf"
+          "url": "https://www.cscjournals.org/manuscript/Journals/IJCL/volume2/Issue1/IJCL-17.pdf"
         }
       ],
       "id": "p0090"
@@ -1649,7 +1649,7 @@
       "links": [
         {
           "label": "PDF",
-          "url": "http://www.jstage.jst.go.jp/article/jsoft/22/1/73/_pdf"
+          "url": "https://www.jstage.jst.go.jp/article/jsoft/22/1/22_1_73/_pdf"
         }
       ],
       "id": "p0096"
@@ -1680,7 +1680,7 @@
       "links": [
         {
           "label": "PDF",
-          "url": "http://www.jstage.jst.go.jp/article/tjsai/25/1/114/_pdf"
+          "url": "https://www.jstage.jst.go.jp/article/tjsai/25/1/25_1_114/_pdf"
         }
       ],
       "id": "p0098"
@@ -1710,7 +1710,7 @@
       "links": [
         {
           "label": "PDF",
-          "url": "http://iospress.metapress.com/content/c6g82l7233r62008/fulltext.pdf"
+          "url": "https://eprints.lib.hokudai.ac.jp/repo/huscap/all/45018/JAISE2-1_31-48.pdf"
         }
       ],
       "id": "p0100"
@@ -1725,7 +1725,7 @@
       "links": [
         {
           "label": "PDF",
-          "url": "http://eprints.lib.hokudai.ac.jp/dspace/bitstream/2115/43082/1/TIS92D-12_2394-2401.pdf"
+          "url": "https://eprints.lib.hokudai.ac.jp/repo/huscap/all/43082/TIS92D-12_2394-2401.pdf"
         }
       ],
       "id": "p0101"
@@ -2678,7 +2678,7 @@
       "links": [
         {
           "label": "SpringerLink",
-          "url": "http://link.springer.com/chapter/10.1007/978-3-319-41661-8_64"
+          "url": "https://link.springer.com/chapter/10.1007/978-3-319-41661-8_64"
         },
         {
           "label": "Slides",
@@ -2815,7 +2815,7 @@
       "links": [
         {
           "label": "Poster",
-          "url": "http://acmsocc.github.io/2015/posters/socc15posters-final28.pdf"
+          "url": "https://acmsocc.org/2015/posters/socc15posters-final28.pdf"
         }
       ],
       "id": "p0186"
@@ -2969,7 +2969,7 @@
       "links": [
         {
           "label": "SDIWC (publisher)",
-          "url": "http://www.sdiwc.net"
+          "url": "https://web.archive.org/web/20160102120729/http://www.sdiwc.net/"
         },
         {
           "label": "PDF",
@@ -3011,7 +3011,7 @@
       "links": [
         {
           "label": "PDF",
-          "url": "http://www.sciencedirect.com/science/article/pii/S1877050914010941/pdf?md5=178cc726252970d0e8bf159c20071a67&pid=1-s2.0-S1877050914010941-main.pdf"
+          "url": "https://www.sciencedirect.com/science/article/pii/S1877050914010941/pdf?md5=178cc726252970d0e8bf159c20071a67&pid=1-s2.0-S1877050914010941-main.pdf"
         },
         {
           "label": "Slides",
@@ -3244,7 +3244,7 @@
       "links": [
         {
           "label": "PDF",
-          "url": "https://kaigi.org/jsai/webprogram/2012/pdf/722.pdf"
+          "url": "https://www.ai-gakkai.or.jp/jsai2012/webprogram/2012/pdf/722.pdf"
         }
       ],
       "id": "p0210"
@@ -3284,7 +3284,7 @@
       "links": [
         {
           "label": "AAAI",
-          "url": "http://www.aaai.org/ocs/index.php/AAAI/AAAI10/paper/view/1828/2140"
+          "url": "https://ojs.aaai.org/index.php/AAAI/article/view/7715"
         },
         {
           "label": "Slides",
@@ -3303,7 +3303,7 @@
       "links": [
         {
           "label": "PDF",
-          "url": "http://www.google.com/url?sa=t&source=web&cd=1&ved=0CBUQFjAA&url=http%3A%2F%2Fwww.aamas-conference.org%2FProceedings%2Faamas2010%2Fpdf%2F02%2520Extended%2520Abstracts%2FRed%2FR-33.pdf&ei=0tb7TJzGCoOGrAevstSlCA&usg=AFQjCNHtIEVnQXM0JkH0ulWtq3jootU2Mw"
+          "url": "https://www.ifaamas.org/Proceedings/aamas2010/pdf/02%20Extended%20Abstracts/Red/R-33.pdf"
         }
       ],
       "id": "p0214"
@@ -3405,7 +3405,7 @@
       "links": [
         {
           "label": "PDF",
-          "url": "http://aaai.org/ocs/index.php/FSS/FSS09/paper/download/968/1298"
+          "url": "https://cdn.aaai.org/ocs/968/968-4260-1-PB.pdf"
         },
         {
           "label": "Slides",
@@ -3522,7 +3522,7 @@
       "links": [
         {
           "label": "PDF",
-          "url": "http://www.ifaamas.org/Proceedings/aamas09/pdf/02_Extended_Abstract/B_SP_0365.pdf"
+          "url": "https://www.ifaamas.org/Proceedings/aamas09/pdf/02_Extended_Abstract/B_SP_0365.pdf"
         }
       ],
       "id": "p0229"
@@ -3536,8 +3536,8 @@
       "image": null,
       "links": [
         {
-          "label": "PDF",
-          "url": "http://www.springerlink.com/content/r742u3576834j161/fulltext.pdf"
+          "label": "DOI",
+          "url": "https://doi.org/10.1007/978-3-642-01129-0_51"
         }
       ],
       "id": "p0230"
@@ -3551,8 +3551,8 @@
       "image": null,
       "links": [
         {
-          "label": "PDF",
-          "url": "http://portal.acm.org/ft_gateway.cfm?id=1502728&type=pdf&coll=GUIDE&dl=GUIDE&CFID=71277111&CFTOKEN=37067097"
+          "label": "DOI",
+          "url": "https://doi.org/10.1145/1502650.1502728"
         }
       ],
       "id": "p0240"
@@ -3660,8 +3660,8 @@
       "image": null,
       "links": [
         {
-          "label": "PDF",
-          "url": "http://www.springerlink.com/content/j21w8072l431678g/fulltext.pdf"
+          "label": "DOI",
+          "url": "https://doi.org/10.1007/978-3-540-89378-3_21"
         }
       ],
       "id": "p0237"
@@ -4652,7 +4652,7 @@
       "links": [
         {
           "label": "PDF",
-          "url": "https://kaigi.org/jsai/webprogram/2017/pdf/474.pdf"
+          "url": "https://www.ai-gakkai.or.jp/jsai2017/webprogram/2017/pdf/474.pdf"
         },
         {
           "label": "Slides",
@@ -4671,7 +4671,7 @@
       "links": [
         {
           "label": "PDF",
-          "url": "https://kaigi.org/jsai/webprogram/2017/pdf/510.pdf"
+          "url": "https://www.ai-gakkai.or.jp/jsai2017/webprogram/2017/pdf/510.pdf"
         }
       ],
       "id": "p0312"
@@ -5048,7 +5048,7 @@
       "links": [
         {
           "label": "PDF",
-          "url": "https://kaigi.org/jsai/webprogram/2013/pdf/462.pdf"
+          "url": "https://www.ai-gakkai.or.jp/jsai2013/webprogram/2013/pdf/462.pdf"
         }
       ],
       "id": "p0336"
@@ -5681,7 +5681,7 @@
       "links": [
         {
           "label": "Lecture announcement",
-          "url": "http://info.wmi.amu.edu.pl/informators/view/227"
+          "url": "https://web.archive.org/web/20191018120717/https://info.wmi.amu.edu.pl/informators/view/227"
         }
       ],
       "id": "p0397"
@@ -5883,7 +5883,7 @@
       "links": [
         {
           "label": "PDF",
-          "url": "https://www.kushiro-ct.ac.jp/library/kiyo/kiyo57/kiyo57.pdf"
+          "url": "https://web.archive.org/web/20241110224221/https://www.kushiro-ct.ac.jp/library/kiyo/kiyo57/kiyo57.pdf"
         }
       ],
       "id": "p0404"
@@ -5949,7 +5949,7 @@
       "links": [
         {
           "label": "PDF",
-          "url": "https://www.kushiro-ct.ac.jp/library/kiyo/kiyo54/06.nakajima.pdf"
+          "url": "https://web.archive.org/web/20221225150628/https://www.kushiro-ct.ac.jp/library/kiyo/kiyo54/06.nakajima.pdf"
         }
       ],
       "id": "p0384"
@@ -5965,7 +5965,7 @@
       "links": [
         {
           "label": "PDF",
-          "url": "https://www.kushiro-ct.ac.jp/library/kiyo/kiyo54/14.nakajima.pdf"
+          "url": "https://web.archive.org/web/20221225140904/https://www.kushiro-ct.ac.jp/library/kiyo/kiyo54/14.nakajima.pdf"
         }
       ],
       "id": "p0385"
@@ -5991,7 +5991,7 @@
       "links": [
         {
           "label": "PDF",
-          "url": "https://www.kushiro-ct.ac.jp/library/kiyo/kiyo53/07.nakajima.pdf"
+          "url": "https://web.archive.org/web/20221225140731/https://www.kushiro-ct.ac.jp/library/kiyo/kiyo53/07.nakajima.pdf"
         }
       ],
       "id": "p0387"
@@ -6021,8 +6021,12 @@
       "image": null,
       "links": [
         {
-          "label": "JSAI repository",
-          "url": "https://jsai.ixsq.nii.ac.jp/ej/?action=pages_view_main&active_action=repository_view_main_item_detail&item_id=8766&item_no=1&page_id=13&block_id=23"
+          "label": "DOI",
+          "url": "https://doi.org/10.11517/jjsai.32.3_333"
+        },
+        {
+          "label": "JSAI repository (permanent link)",
+          "url": "http://id.nii.ac.jp/1004/00008697/"
         }
       ],
       "id": "p0391"
@@ -6037,12 +6041,8 @@
       "image": "images/32-3_cover.jpg",
       "links": [
         {
-          "label": "JSAI repository",
-          "url": "https://jsai.ixsq.nii.ac.jp/ej/?action=pages_view_main&active_action=repository_view_main_item_detail&item_id=8767&item_no=1&page_id=13&block_id=23"
-        },
-        {
-          "label": "JSAI repository (permanent link)",
-          "url": "http://id.nii.ac.jp/1004/00008697/"
+          "label": "DOI",
+          "url": "https://doi.org/10.11517/jjsai.32.3_342"
         }
       ],
       "id": "p0392"
@@ -6057,8 +6057,8 @@
       "image": null,
       "links": [
         {
-          "label": "JSAI repository",
-          "url": "https://jsai.ixsq.nii.ac.jp/ej/?action=pages_view_main&active_action=repository_view_main_item_detail&item_id=8768&item_no=1&page_id=13&block_id=23"
+          "label": "DOI",
+          "url": "https://doi.org/10.11517/jjsai.32.3_350"
         }
       ],
       "id": "p0393"
@@ -6073,8 +6073,8 @@
       "image": null,
       "links": [
         {
-          "label": "JSAI repository",
-          "url": "https://jsai.ixsq.nii.ac.jp/ej/?action=pages_view_main&active_action=repository_view_main_item_detail&item_id=8769&item_no=1&page_id=13&block_id=23"
+          "label": "DOI",
+          "url": "https://doi.org/10.11517/jjsai.32.3_356"
         }
       ],
       "id": "p0394"
@@ -6104,7 +6104,7 @@
       "links": [
         {
           "label": "PDF",
-          "url": "http://www.kushiro-ct.ac.jp/library/kiyo/kiyo49/8nakajima.pdf"
+          "url": "https://web.archive.org/web/20240416085805/https://www.kushiro-ct.ac.jp/library/kiyo/kiyo49/8nakajima.pdf"
         }
       ],
       "id": "p0396"
@@ -6151,7 +6151,7 @@
       "links": [
         {
           "label": "CiNii",
-          "url": "http://ci.nii.ac.jp/naid/110008143684/en"
+          "url": "https://cir.nii.ac.jp/crid/1390285697603965568?lang=en"
         }
       ],
       "id": "p0401"
