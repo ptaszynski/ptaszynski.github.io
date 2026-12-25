@@ -1,6 +1,6 @@
 # Scripts
 
-This folder contains the two checks of the site and the two scripts of the migration of May 2026.
+This folder contains the two checks of the site, the check of the external addresses and the two scripts of the migration of May 2026.
 
 | File | Purpose |
 |---|---|
@@ -9,6 +9,7 @@ This folder contains the two checks of the site and the two scripts of the migra
 | `protected_strings.txt` | Wording that must stay in the pages. |
 | `shared_links_allow.txt` | Addresses of links and covers that more than one publication may use. |
 | `bibtex_check.js` | Builds the BibTeX record of every publication with `assets/bibtex.js` and tests the records. |
+| `check_links.py` | Requests every external address of the site and writes a report. It also searches Crossref for missing DOIs. |
 | `parse_pubs.py`, `parse_profile.py` | The migration scripts, kept as a record. |
 
 Day to day:
@@ -59,6 +60,7 @@ The script prints every test with its result. The last line starts with `RESULT:
 | `--lower-limits` | Stores the present value of every counter that is below its limit. |
 | `--add-limit NAME` | Stores the present value as the first limit of the counter `NAME`, which has no limit yet. `--add-limit all` does this for every such counter. |
 | `--root DIR` | Checks the copy of the site in the folder `DIR`. |
+| `--test-run` | For the test of a workflow on a work branch: skips the test of the push triggers, and allows `links.yml` the temporary trigger `push`. |
 
 The script reads the list of files from git (tracked files and new files outside the patterns of `.gitignore`). Outside a git clone, the script reads the folder itself and skips the test of the unpublished folders.
 
@@ -75,6 +77,10 @@ A hard test must always pass.
 - `index.html` has one news list, with as many items as `feed.xml`.
 - Every string of `protected_strings.txt` is present in its file. In an HTML file, a string inside a comment does not count.
 - The repository tracks no file in the folders `data/` and `photos/`. These folders are not published, and a working copy can contain local files there.
+- `.github/workflows/links.yml` has exactly the triggers `schedule` and `workflow_dispatch` and exactly the permissions `contents: write` and `actions: write` at the top level. A job or a step sets no permissions of its own, and the word `secrets` appears only in comments.
+- A push starts a workflow only for the branches `improvement` and `main`. A workflow may be tested through a temporary push trigger for one work branch. That trigger is removed before the merge, and this test fails while the trigger exists. The option `--test-run` skips this one test.
+- No file contains a string in the form of a GitHub token (`ghp_` and the related prefixes with 36 characters, or `github_pat_` with 22 or more characters). The test reads the files that git tracks and the files of `.github/workflows`. In a folder that is not a git clone, it reads only the workflow files.
+- `publications.htm` contains the block of the link check (`id="link-check"`, with the places for the date, the link to the report and the link to the history), and `assets/site.js` contains the four strings of the block once per language and calls `bindLinkCheck()`. A block inside an HTML comment does not count.
 - `check_limits.json` is readable.
 
 A file that is not UTF-8 text, or an address that does not parse, stops the script with a message that states the file.
@@ -120,7 +126,7 @@ Counters that compare the language versions and the news:
 |---|---|
 | `lang_local_link_diff` | a local link that the English page has and the Japanese or Polish page lacks, or the reverse |
 | `lang_id_diff` | an id that the English page has and the Japanese or Polish page lacks, or the reverse |
-| `lang_external_link_diff` | an external address that one language version has and another lacks. Each language links its own Wikipedia articles, so only their number is compared. The parameter `hl` of an address is left out. KAKEN shows every project in English (`/en/`) and in Japanese (`/ja/`), so both forms count as the same address. |
+| `lang_external_link_diff` | an external address that one language version has and another lacks. Each language links its own Wikipedia articles, so only their number is compared. The parameter `hl` of an address is left out. KAKEN shows every project in English (`/en/`) and in Japanese (`/ja/`), so both forms count as the same address. The same rule holds for the two forms of a Google Patents page (`.../en` and `.../ja`). |
 | `news_feed_diff` | a news item whose date or text differs between `index.html` and `feed.xml`. The texts are compared without their markup. |
 | `news_lang_diff` | a Japanese or Polish home page whose news dates differ from the English home page |
 
@@ -157,6 +163,61 @@ To change a protected wording on purpose, change the page and the list in the sa
 
 The file lists the addresses that more than one publication may use, for example the page of one journal issue for each of its papers, or the cover of one book for each of its chapters. It holds the addresses of links and of covers, one address per line, written exactly as in `assets/publications.json`. Lines that start with `#` are comments. A comment above each address names the entries that share it and the reason.
 
+## check_links.py and the monthly link check
+
+`check_links.py` needs Python 3.9 or later and no extra package. It reads the site with the functions of `check_site.py`.
+
+```bash
+python3 scripts/check_links.py list
+python3 scripts/check_links.py run --out reports
+python3 scripts/check_links.py dois --out reports
+```
+
+The folder `reports/` in the folder of the site is named in `.gitignore`, so a local report is not committed by accident.
+
+| Command | Effect |
+|---|---|
+| `list` | Prints every external address with the places that use it, and the number of addresses in `data/` and `photos/`. It sends no request. |
+| `run` | Requests every external address (HEAD first, then GET) and follows the redirects. The pause is 2 seconds between two addresses of one host and at most 1 second between the requests for one address. An address without an answer, or with the answer 429 or 5xx, is requested a second time after 5 seconds. A plain `http://` address is also requested in its `https://` form. The cookies of a site are kept for the redirects of one address and then dropped. After 3 addresses in a row without any answer of a host, the other addresses of this host get the class `refused` without a request. `--limit N` checks a sample of N addresses, and `--only TEXT` checks the addresses that contain TEXT. `--addresses FILE` checks the addresses of a text file (one address per line) in place of the addresses of the site. Use it to test a new address before you put it on the site. |
+| `dois` | Searches Crossref for the DOI of every journal and conference entry without one (`--types` names other types). The request contains the title of the entry alone and no name. |
+
+`run` writes three files into the folder of `--out`:
+
+| File | Content |
+|---|---|
+| `links.csv` | One row per address: the class, the status, the final address after the redirects, the title of the page, the result of the `https://` form of a plain `http://` address, a copy in the Internet Archive for a dead address, and the places that use the address. In a complete report, the addresses in `data/` and `photos/` have rows of the class `unpublished`. |
+| `links.md` | The short report: the counts, and the dead addresses with their places. |
+| `link-check.json` | The date of the check, the counts, and `complete` (false for a sample and for a list of addresses from a file). `publications.htm` reads this file. |
+
+A full run in which no address answers, or in which the network blocks more than half of the addresses, is not a check. `run` then writes the report with `complete` false and ends with an error, and the workflow stores nothing. In `links.csv`, a cell with text of another server that begins with `=`, `+`, `-` or `@` begins with an apostrophe, so a spreadsheet program reads it as text. The column `redirect_chain` shows the addresses without the part after `?`.
+
+The classes of an address:
+
+| Class | Meaning |
+|---|---|
+| `ok` | The address answers with a page. A DOI counts as `ok` when doi.org answers with a redirect to the publisher. |
+| `dead` | The answer is 404 or 410, or the host name does not exist. |
+| `refused` | The server refuses the request (401, 403, 429 and similar answers), answers 200 with a waiting page for robots ("One moment, please..."), sends the request in a circle of redirects, or does not answer in time. Many publishers refuse automatic requests, so such an address is probably alive. Open it in a browser before changing it. |
+| `error` | A server error (5xx), a broken certificate or a dropped connection. |
+| `blocked` | The network of the machine that ran the check refused the request. Such a row states nothing about the address. |
+| `unpublished` | A link into `data/` or `photos/`. These folders are not published, so the link fails on the live site. |
+
+### Ways to start a check
+
+1. The schedule. `.github/workflows/links.yml` runs on the 2nd day of every month at 03:17 UTC, on GitHub's network. It commits the three report files to the branch `reports`, which contains only the reports and shares no commit with the site. The commit has the name of the owner of the repository. A scheduled run uses the workflow file of `main`.
+2. By hand on GitHub. Open the tab "Actions", choose "Check links" and press "Run workflow". Leave both fields as they are for a full check. The field `limit` checks a sample (a test), and a sample writes to the branch `reports-test` and never to `reports`.
+3. On your own computer: `python3 scripts/check_links.py run --out /tmp/links`. The result describes the network of this computer. Some publishers answer a home network and refuse GitHub's network, or the other way round.
+
+`publications.htm` shows the line "Links last checked" with the date of the last complete check, a link to `links.md` on the branch `reports`, and a link to the history of the runs. The page reads `link-check.json` from `raw.githubusercontent.com` and sends no request to `api.github.com`. The page has no button that starts a check.
+
+GitHub switches a scheduled workflow off after 60 days without activity in the repository. Every run therefore ends by switching its own workflow on again.
+
+### After a check
+
+- Repair a `dead` address in `assets/publications.json` or in the page that `links.csv` names. Replace it with the current address of the same document, or with the copy in the Internet Archive that the column `archive` names. Do not remove a link without a replacement.
+- Change a plain `http://` address to `https://` when the column `https_class` says `ok`.
+- A DOI from `dois` is added only when the row says `equal` (equal normalised titles and the same year), the type of the Crossref record fits the entry, and the first author agrees. Add the DOI in the field `doi` and as a link with the label `DOI` and the address `https://doi.org/` followed by the DOI.
+
 ## bibtex_check.js and assets/bibtex.js
 
 `assets/bibtex.js` builds the BibTeX record of every entry. `publications.htm` shows the record on the BibTeX card of the entry, and the admin page shows the record in its preview. `bibtex_check.js` builds all records with the same file and tests them. The script needs Node and no package and changes no file unless it is called with `--dump`.
@@ -176,7 +237,7 @@ The last line starts with `RESULT: pass` or `RESULT: FAIL`. GitHub runs this che
 ### How a record is built
 
 - An entry of the type `journal` becomes `@article`, and an entry of the type `conference` or `local` becomes `@inproceedings`. A `book` becomes `@incollection` when its venue begins with "Chapter in" or "In:", and `@book` otherwise. A `dissertation` becomes `@phdthesis` or `@mastersthesis`. A `talk` or a `patent` becomes `@misc` with the venue in `howpublished`. An entry of the type `other` becomes `@article` when its venue has a volume, and `@misc` otherwise.
-- The key consists of the family name of the first author, the year and the first content word of the title, for example `Ptaszynski2010Affect`. Articles, prepositions, question words, modal verbs and a few general words (`using`, `study`, `analysis`) are no content words. A word of two capital letters counts (`AI`). A word of two or three capital letters also counts when its small form is one of these words (`IT`, `WHO`), unless it is an article, a link word or a negation printed in capitals (`NOT`, `THE`), or half of the words of the title or more are printed in capitals. A name with a hyphen after a short or capital first part is joined (`ML-Ask` becomes `MLAsk`). Entries with the same key receive `-2`, `-3` in the order of their ids, so the key of an older entry stays the same when a new entry is added. When the title has no word in Latin letters, the word comes from the parallel title. When the parallel title has no such word either, the id of the entry stands in the place of the word. When the entry prints its first author in Japanese script, the key is the id of the entry.
+- The key consists of the family name of the first author, the year and the first content word of the title, for example `Ptaszynski2010Affect`. Articles, prepositions, question words, modal verbs and a few general words (`using`, `study`, `analysis`) are no content words. A word of two capital letters counts (`AI`). A word of two or three capital letters also counts when its small form is one of these words (`IT`, `WHO`), unless it is an article, a link word or a negation printed in capitals (`NOT`, `THE`), or half of the words of the title or more are printed in capitals. A name with a hyphen after a short or capital first part is joined (`ML-Ask` becomes `MLAsk`). Entries with the same key receive `-2`, `-3` in the order of their ids, so the key of an older entry stays the same when a new entry is added. When the title has no word in Latin letters, the word comes from the parallel title. When the parallel title has no such word either, the id of the entry stands in the place of the word. When the entry prints its first author in Japanese script, the family name comes from the table `KEY_FAMILY` in `assets/bibtex.js`, which contains the reading in Latin letters of 27 names (`Nakajima2021Development`, `Araki2016p0010`). Each reading was confirmed by the paper, by the record of the publisher, or by an entry of this list that prints the same person in Latin letters. `KEY_FAMILY_OF_ENTRY` contains the reading for one entry whose paper prints another reading than the table (p0316, `Ryu2016Shopping`). A name that is absent from the table has no confirmed reading, and its entry has its id as key (17 entries). p0371 has no author line and also has its id as key. Add a line to the table when a new first author appears in Japanese script.
 - The authors stay as printed and are joined with `and`. A name in Japanese script stays whole, in braces. A family name in capitals (`PTASZYNSKI Michal`) becomes `Ptaszynski, Michal`. The list `FAMILY_FIRST` in `assets/bibtex.js` contains the names that some entries print with the family name first in ordinary letters (`Masui Fumito`). Add a name to this list when a new entry prints it in this order.
 - Braces keep the capitals of a title when a BibTeX style lowers them. The braces stand around a word with a capital after its first letter (`PolEval`), around a name of the list `PROPER` in `assets/bibtex.js` (`Japanese`, `Ainu`, `Twitter`), around a capital word after `?`, `!`, a full stop or a dash, around a capital word that follows a quotation mark at the start of the title or after a colon, around a capital word before a version number that ends with `.0` (`Society 5.0`), around both words of a name of the lists `PROPER_AFTER` and `PROPER_BEFORE` (`Big Five`, `the Net`), and around the Latin words of a Japanese title. In a title of which at least half of the longer words begin with a small letter, every later word with a capital is taken as a name. The longer words are the words of four or more letters after the first word, and a text with fewer than three of them is not judged. A title and its subtitle can differ in case, so each part between colons and dashes is judged by itself (`Automatic Cyberbullying Detection: What we know after 10 years of research?` has a first part in title case). Two names joined by a slash receive braces each (`{IEEE}/{UL}`). Add a name to `PROPER` when a new title contains a proper name that the list lacks.
 - The venue is split at its commas. The parts before the first part with a known form (volume, issue, pages, date, paper ID, ISBN) are the name of the journal or of the event. A place at the end of the venue becomes `address`. At the end of the name of an event, a part joins the address when the part after it is a country, a region or the letters of a state ("Kohala Coast, Hawai'i", "Chofu, Tokyo", "Montréal, QC, Canada"), or when the part itself is a town of the list `CITIES`. A part with a word for a hall, a host or a part of an event ("Hall", "University", "Posters", "Main Track", 会館) is no place. An event that was held only online has no `address`, and a hybrid event has the place that the venue names ("Poznan, Poland and ONLINE", "Hybrid, Tokyo, Japan"). A text beside the word "online" counts as a place only when each of its parts is a place or a university. Before the first date of the venue, the last part must also be a known place, so the name of a track such as "Virtual and Augmented Reality" stays whole. After the first date, a hall beside the word "online" ("Sapporo Convention Center & Online") is left out, and the town before it is the address. Pages in two forms ("pp. 30-49 (194-213)") give the pages of the volume, which stand in the brackets, when the two ranges have the same length. A book series and a publisher that the venue of a conference paper names become `series` and `publisher`.

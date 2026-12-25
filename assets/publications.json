@@ -22,8 +22,13 @@
       "authors": "Kouassi Kouakou Kan Maxime, Michal Ptaszynski, Fumito Masui, Tanjim Mahmud, Tsuyoshi Gotoda, Hirofumi Arai, Chao-Hui Feng, Jun Watanabe",
       "title": "Causal Analysis of Machine Deviations on Espresso Sensory Quality",
       "venue": "Artificial Intelligence for Sustainability and Global Security, Editors: Eunika Mercier-Laurent, Gülgün Kayakutlu, Iwona Chomiak-Orsa, Lukasz Przysucha, Dominique Verdejo, Artificial Intelligence for Sustainability Workshop (AI4S 2025), Revised Selected Papers, publ. 20 April 2026, ISBN: 978-3-032-21183-5, Springer",
+      "doi": "10.1007/978-3-032-21184-2_4",
       "image": null,
       "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1007/978-3-032-21184-2_4"
+        },
         {
           "label": "Springer",
           "url": "https://link.springer.com/book/9783032211835"
@@ -34,7 +39,7 @@
         }
       ],
       "id": "p0000",
-      "bibtex": "@incollection{Kouassi2026Causal,\n  author = {Kouassi, Kouakou Kan Maxime and Michal Ptaszynski and Fumito Masui and Tanjim Mahmud and Tsuyoshi Gotoda and Hirofumi Arai and Chao-Hui Feng and Jun Watanabe},\n  title = {Causal Analysis of Machine Deviations on Espresso Sensory Quality},\n  booktitle = {Artificial Intelligence for Sustainability and Global Security},\n  editor = {Eunika Mercier-Laurent and Gülgün Kayakutlu and Iwona Chomiak-Orsa and Lukasz Przysucha and Dominique Verdejo},\n  publisher = {Springer},\n  isbn = {978-3-032-21183-5},\n  month = apr,\n  year = {2026},\n  note = {Artificial Intelligence for Sustainability Workshop (AI4S 2025), Revised Selected Papers},\n  url = {https://link.springer.com/book/9783032211835}\n}"
+      "bibtex": "@incollection{Kouassi2026Causal,\n  author = {Kouassi, Kouakou Kan Maxime and Michal Ptaszynski and Fumito Masui and Tanjim Mahmud and Tsuyoshi Gotoda and Hirofumi Arai and Chao-Hui Feng and Jun Watanabe},\n  title = {Causal Analysis of Machine Deviations on Espresso Sensory Quality},\n  booktitle = {Artificial Intelligence for Sustainability and Global Security},\n  editor = {Eunika Mercier-Laurent and Gülgün Kayakutlu and Iwona Chomiak-Orsa and Lukasz Przysucha and Dominique Verdejo},\n  publisher = {Springer},\n  isbn = {978-3-032-21183-5},\n  month = apr,\n  year = {2026},\n  note = {Artificial Intelligence for Sustainability Workshop (AI4S 2025), Revised Selected Papers},\n  doi = {10.1007/978-3-032-21184-2_4}\n}"
     },
     {
       "type": "book",
@@ -42,8 +47,13 @@
       "authors": "Pawel Dybala, Rafal Rzepka, Michal Ptaszynski",
       "title": "Application of Artificial Intelligence Methods in Processing of Emotions, Decisions and Opinions",
       "venue": "2024, MDPI AG, Basel, Switzerland, ISBN: 978-3-7258-1716-0",
+      "doi": "10.3390/books978-3-7258-1716-0",
       "image": "images/mdpi-edo-book.png",
       "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.3390/books978-3-7258-1716-0"
+        },
         {
           "label": "MDPI Books",
           "url": "https://www.mdpi.com/books/reprint/9649-application-of-artificial-intelligence-methods-in-processing-of-emotions-decisions-and-opinions"
@@ -188,11 +198,11 @@
         },
         {
           "label": "Japanese Amazon",
-          "url": "http://amzn.asia/d/cxZPMOE"
+          "url": "https://www.amazon.co.jp/dp/1522552499"
         },
         {
           "label": "International Amazon",
-          "url": "http://a.co/d/as1gSef"
+          "url": "https://www.amazon.com/dp/1522552499"
         },
         {
           "label": "Kinokuniya（紀伊國屋書店）",
@@ -207,7 +217,7 @@
       "authors": "荒木 健治, ジェプカ・ラファウ, プタシンスキ・ミハウ, ディバワ・パヴェウ",
       "title": "心を交わす人工知能: 言語・感情・倫理・ユーモア・常識",
       "venue": "森北出版 (2016/6/18). ISBN: 978-4627818019",
-      "image": "http://ecx.images-amazon.com/images/I/5146U7gubfL._SX351_BO1,204,203,200_.jpg",
+      "image": "https://ecx.images-amazon.com/images/I/5146U7gubfL._SX351_BO1,204,203,200_.jpg",
       "links": [
         {
           "label": "森北出版",
@@ -215,19 +225,19 @@
         },
         {
           "label": "Amazon",
-          "url": "http://www.amazon.co.jp/%E5%BF%83%E3%82%92%E4%BA%A4%E3%82%8F%E3%81%99%E4%BA%BA%E5%B7%A5%E7%9F%A5%E8%83%BD-%E8%A8%80%E8%AA%9E%E3%83%BB%E6%84%9F%E6%83%85%E3%83%BB%E5%80%AB%E7%90%86%E3%83%BB%E3%83%A6%E3%83%BC%E3%83%A2%E3%82%A2%E3%83%BB%E5%B8%B8%E8%AD%98-%E8%8D%92%E6%9C%A8-%E5%81%A5%E6%B2%BB/dp/4627818017"
+          "url": "https://www.amazon.co.jp/%E5%BF%83%E3%82%92%E4%BA%A4%E3%82%8F%E3%81%99%E4%BA%BA%E5%B7%A5%E7%9F%A5%E8%83%BD-%E8%A8%80%E8%AA%9E%E3%83%BB%E6%84%9F%E6%83%85%E3%83%BB%E5%80%AB%E7%90%86%E3%83%BB%E3%83%A6%E3%83%BC%E3%83%A2%E3%82%A2%E3%83%BB%E5%B8%B8%E8%AD%98-%E8%8D%92%E6%9C%A8-%E5%81%A5%E6%B2%BB/dp/4627818017"
         },
         {
           "label": "楽天ブックス",
-          "url": "http://books.rakuten.co.jp/rb/14240796/"
+          "url": "https://books.rakuten.co.jp/rb/14240796/"
         },
         {
           "label": "HMV",
-          "url": "http://www.hmv.co.jp/en/artist_%E8%8D%92%E6%9C%A8%E5%81%A5%E6%B2%BB_000000000668852/item__7064828"
+          "url": "https://www.hmv.co.jp/en/artist_%E8%8D%92%E6%9C%A8%E5%81%A5%E6%B2%BB_000000000668852/item__7064828"
         },
         {
           "label": "7net",
-          "url": "http://7net.omni7.jp/detail_isbn/978-4-627-81801-9"
+          "url": "https://7net.omni7.jp/detail_isbn/978-4-627-81801-9"
         }
       ],
       "id": "p0010"
@@ -243,11 +253,11 @@
       "links": [
         {
           "label": "Chapter",
-          "url": "http://link.springer.com/chapter/10.1007/978-3-319-41661-8_64"
+          "url": "https://link.springer.com/chapter/10.1007/978-3-319-41661-8_64"
         },
         {
           "label": "Book (Springer)",
-          "url": "http://www.springer.com/us/book/9783319416601"
+          "url": "https://link.springer.com/book/10.1007/978-3-319-41661-8"
         }
       ],
       "id": "p0019",
@@ -259,23 +269,28 @@
       "authors": "Fumito Masui, Michal Ptaszynski, Ryotaro Kawaishi, Yasunari Maeda, Fumitaro Goto, and Hiroshi Masui",
       "title": "A System for Recommendation of Accommodation Facilities Adaptable to User Interest",
       "venue": "Chapter in Tourism Informatics: Towards Novel Knowledge Based Approaches, Series of Intelligent Systems Reference Library, Eds. Tokuro Matsuo, Kiyota Hashimoto, Hidekazu Iwamoto, publ. Springer-Verlag, 2015.07.14. ISBN: 978-3-662-47227-9",
+      "doi": "10.1007/978-3-662-47227-9_8",
       "image": "images/tibook.jpg",
       "links": [
         {
+          "label": "DOI",
+          "url": "https://doi.org/10.1007/978-3-662-47227-9_8"
+        },
+        {
           "label": "Springer",
-          "url": "http://www.springer.com/us/book/9783662472262"
+          "url": "https://link.springer.com/book/10.1007/978-3-662-47227-9"
         },
         {
           "label": "Amazon",
-          "url": "http://www.amazon.co.jp/Tourism-Informatics-Knowledge-Approaches-Intelligent/dp/3662472260/"
+          "url": "https://www.amazon.co.jp/Tourism-Informatics-Knowledge-Approaches-Intelligent/dp/3662472260/"
         },
         {
           "label": "International Amazon",
-          "url": "http://www.amazon.com/Tourism-Informatics-Knowledge-Approaches-Intelligent/dp/3662472260"
+          "url": "https://www.amazon.com/Tourism-Informatics-Knowledge-Approaches-Intelligent/dp/3662472260"
         }
       ],
       "id": "p0011",
-      "bibtex": "@incollection{Masui2015System,\n  author = {Fumito Masui and Michal Ptaszynski and Ryotaro Kawaishi and Yasunari Maeda and Fumitaro Goto and Hiroshi Masui},\n  title = {A System for Recommendation of Accommodation Facilities Adaptable to User Interest},\n  booktitle = {Tourism Informatics: Towards Novel Knowledge Based Approaches},\n  editor = {Tokuro Matsuo and Kiyota Hashimoto and Hidekazu Iwamoto},\n  series = {Intelligent Systems Reference Library},\n  publisher = {Springer-Verlag},\n  isbn = {978-3-662-47227-9},\n  month = jul,\n  year = {2015},\n  url = {http://www.springer.com/us/book/9783662472262}\n}"
+      "bibtex": "@incollection{Masui2015System,\n  author = {Fumito Masui and Michal Ptaszynski and Ryotaro Kawaishi and Yasunari Maeda and Fumitaro Goto and Hiroshi Masui},\n  title = {A System for Recommendation of Accommodation Facilities Adaptable to User Interest},\n  booktitle = {Tourism Informatics: Towards Novel Knowledge Based Approaches},\n  editor = {Tokuro Matsuo and Kiyota Hashimoto and Hidekazu Iwamoto},\n  series = {Intelligent Systems Reference Library},\n  publisher = {Springer-Verlag},\n  isbn = {978-3-662-47227-9},\n  month = jul,\n  year = {2015},\n  doi = {10.1007/978-3-662-47227-9_8}\n}"
     },
     {
       "type": "book",
@@ -283,19 +298,20 @@
       "authors": "Michal Ptaszynski, Yoshio Momouchi, Jacek Maciejewski, Pawel Dybala, Rafal Rzepka, and Kenji Araki",
       "title": "Annotating Japanese Blogs with Syntactic and Affective Information",
       "venue": "Chapter in Mining of User Generated Content and Its Applications, Ed. Marie-Francine Moens, Juanzi Li, Tat-Seng Chua, publ. Taylor & Francis (CRC Press), January 28, 2014. ISBN: 9781466557406",
-      "image": "http://images.tandf.co.uk/common/jackets/crclarge/978146655/9781466557406.jpg",
+      "doi": "10.1201/b16413-19",
+      "image": "https://images.tandf.co.uk/common/jackets/crclarge/978146655/9781466557406.jpg",
       "links": [
         {
-          "label": "Taylor and Francis",
-          "url": "http://routledge-ny.com/books/details/9781466557406/"
+          "label": "DOI",
+          "url": "https://doi.org/10.1201/b16413-19"
         },
         {
           "label": "CRC Press",
-          "url": "http://www.crcpress.com/product/isbn/9781466557406"
+          "url": "https://www.routledge.com/Mining-User-Generated-Content/Moens-Li-Chua/p/book/9781466557406"
         }
       ],
       "id": "p0012",
-      "bibtex": "@incollection{Ptaszynski2014Annotating,\n  author = {Michal Ptaszynski and Yoshio Momouchi and Jacek Maciejewski and Pawel Dybala and Rafal Rzepka and Kenji Araki},\n  title = {Annotating {Japanese} Blogs with Syntactic and Affective Information},\n  booktitle = {Mining of User Generated Content and Its Applications},\n  editor = {Marie-Francine Moens and Juanzi Li and Tat-Seng Chua},\n  publisher = {Taylor \\& Francis (CRC Press)},\n  isbn = {9781466557406},\n  month = jan,\n  year = {2014},\n  url = {http://routledge-ny.com/books/details/9781466557406/}\n}"
+      "bibtex": "@incollection{Ptaszynski2014Annotating,\n  author = {Michal Ptaszynski and Yoshio Momouchi and Jacek Maciejewski and Pawel Dybala and Rafal Rzepka and Kenji Araki},\n  title = {Annotating {Japanese} Blogs with Syntactic and Affective Information},\n  booktitle = {Mining of User Generated Content and Its Applications},\n  editor = {Marie-Francine Moens and Juanzi Li and Tat-Seng Chua},\n  publisher = {Taylor \\& Francis (CRC Press)},\n  isbn = {9781466557406},\n  month = jan,\n  year = {2014},\n  doi = {10.1201/b16413-19}\n}"
     },
     {
       "type": "book",
@@ -314,23 +330,28 @@
       "authors": "Pawel Dybala, Michal Ptaszynski, Kohichi Sayama",
       "title": "A Step Towards Emotion Aware Joking AI: Multiagent Humor-Equipped Conversational System",
       "venue": "Chapter in Ambient Intelligence and Smart Environments Book Series, Volume 12, 2012 on \"Agents and Ambient Intelligence - Achievements and Challenges in the Intersection of Agent Technology and Ambient Intelligence\", Ed. Tibor Bosse, IOS Press (publ. June 15, 2012), ISBN: 978-1-61499-049-9",
+      "doi": "10.3233/978-1-61499-050-5-289",
       "image": "images/CoverImage.gif",
       "links": [
         {
+          "label": "DOI",
+          "url": "https://doi.org/10.3233/978-1-61499-050-5-289"
+        },
+        {
           "label": "IOS Press",
-          "url": "http://www.booksonline.iospress.nl/Content/View.aspx?piid=30556"
+          "url": "https://ebooks.iospress.nl/volumearticle/28197"
         },
         {
           "label": "Amazon",
-          "url": "http://www.amazon.com/Agents-Ambient-Intelligence-Achievements-Intersection/dp/1614990492/ref=sr_1_8?s=books&ie=UTF8&qid=1338168566&sr=1-8"
+          "url": "https://www.amazon.com/Agents-Ambient-Intelligence-Achievements-Intersection/dp/1614990492/ref=sr_1_8?s=books&ie=UTF8&qid=1338168566&sr=1-8"
         },
         {
           "label": "Book (IOS Press)",
-          "url": "http://www.booksonline.iospress.nl/Content/View.aspx?piid=30540"
+          "url": "https://ebooks.iospress.nl/ISBN/978-1-61499-049-9"
         }
       ],
       "id": "p0014",
-      "bibtex": "@incollection{Dybala2012Step,\n  author = {Pawel Dybala and Michal Ptaszynski and Kohichi Sayama},\n  title = {A Step Towards Emotion Aware Joking {AI}: Multiagent Humor-Equipped Conversational System},\n  booktitle = {Agents and Ambient Intelligence - Achievements and Challenges in the Intersection of Agent Technology and Ambient Intelligence},\n  editor = {Tibor Bosse},\n  series = {Ambient Intelligence and Smart Environments},\n  volume = {12},\n  publisher = {IOS Press},\n  isbn = {978-1-61499-049-9},\n  month = jun,\n  year = {2012},\n  url = {http://www.booksonline.iospress.nl/Content/View.aspx?piid=30556}\n}"
+      "bibtex": "@incollection{Dybala2012Step,\n  author = {Pawel Dybala and Michal Ptaszynski and Kohichi Sayama},\n  title = {A Step Towards Emotion Aware Joking {AI}: Multiagent Humor-Equipped Conversational System},\n  booktitle = {Agents and Ambient Intelligence - Achievements and Challenges in the Intersection of Agent Technology and Ambient Intelligence},\n  editor = {Tibor Bosse},\n  series = {Ambient Intelligence and Smart Environments},\n  volume = {12},\n  publisher = {IOS Press},\n  isbn = {978-1-61499-049-9},\n  month = jun,\n  year = {2012},\n  doi = {10.3233/978-1-61499-050-5-289}\n}"
     },
     {
       "type": "book",
@@ -338,23 +359,28 @@
       "authors": "Michal Ptaszynski, Jacek Maciejewski, Pawel Dybala, Rafal Rzepka, Kenji Araki and Yoshio Momouchi",
       "title": "Science of Emoticons: Research Framework and State of the Art in Analysis of Kaomoji-type Emoticons",
       "venue": "Chapter in Speech, Image and Language Processing for Human Computer Interaction: Multi-modal Advancements, IGI Global Publishing, Hershey, PA, USA (publ. April 2012), ISBN: 978-1-4666-0954-9",
+      "doi": "10.4018/978-1-4666-0954-9.ch012",
       "image": "images/9781466609549.PNG",
       "links": [
         {
+          "label": "DOI",
+          "url": "https://doi.org/10.4018/978-1-4666-0954-9.ch012"
+        },
+        {
           "label": "Chapter",
-          "url": "http://www.igi-global.com/chapter/science-emoticons-research-framework-state/65062"
+          "url": "https://www.igi-global.com/chapter/science-emoticons-research-framework-state/65062"
         },
         {
           "label": "Amazon",
-          "url": "http://www.amazon.com/Speech-Language-Processing-Computer-Interaction/dp/1466609540"
+          "url": "https://www.amazon.com/Speech-Language-Processing-Computer-Interaction/dp/1466609540"
         },
         {
           "label": "Kinokuniya（紀伊國屋書店）",
-          "url": "http://bookweb.kinokuniya.co.jp/htm/1466609540.html"
+          "url": "https://www.kinokuniya.co.jp/f/dsg-02-9781466609549"
         }
       ],
       "id": "p0015",
-      "bibtex": "@incollection{Ptaszynski2012Science,\n  author = {Michal Ptaszynski and Jacek Maciejewski and Pawel Dybala and Rafal Rzepka and Kenji Araki and Yoshio Momouchi},\n  title = {Science of Emoticons: Research Framework and State of the Art in Analysis of Kaomoji-type Emoticons},\n  booktitle = {Speech, Image and Language Processing for Human Computer Interaction: Multi-modal Advancements},\n  publisher = {IGI Global Publishing},\n  address = {Hershey, PA, USA},\n  isbn = {978-1-4666-0954-9},\n  month = apr,\n  year = {2012},\n  url = {http://www.igi-global.com/chapter/science-emoticons-research-framework-state/65062}\n}"
+      "bibtex": "@incollection{Ptaszynski2012Science,\n  author = {Michal Ptaszynski and Jacek Maciejewski and Pawel Dybala and Rafal Rzepka and Kenji Araki and Yoshio Momouchi},\n  title = {Science of Emoticons: Research Framework and State of the Art in Analysis of Kaomoji-type Emoticons},\n  booktitle = {Speech, Image and Language Processing for Human Computer Interaction: Multi-modal Advancements},\n  publisher = {IGI Global Publishing},\n  address = {Hershey, PA, USA},\n  isbn = {978-1-4666-0954-9},\n  month = apr,\n  year = {2012},\n  doi = {10.4018/978-1-4666-0954-9.ch012}\n}"
     },
     {
       "type": "book",
@@ -366,19 +392,19 @@
       "links": [
         {
           "label": "International Amazon",
-          "url": "http://www.amazon.com/Emotion-Awareness-Dialog-Agents-Human-Computer/dp/384543533X/ref=sr_1_1?ie=UTF8&qid=1316183406&sr=8-1"
+          "url": "https://www.amazon.com/Emotion-Awareness-Dialog-Agents-Human-Computer/dp/384543533X/ref=sr_1_1?ie=UTF8&qid=1316183406&sr=8-1"
         },
         {
           "label": "Japanese Amazon",
-          "url": "http://www.amazon.co.jp/Emotion-Awareness-Dialog-Agents-Ptaszynski/dp/384543533X/ref=sr_1_3?s=english-books&ie=UTF8&qid=1316182927&sr=1-3"
+          "url": "https://www.amazon.co.jp/Emotion-Awareness-Dialog-Agents-Ptaszynski/dp/384543533X/ref=sr_1_3?s=english-books&ie=UTF8&qid=1316182927&sr=1-3"
         },
         {
           "label": "Kinokuniya（紀伊國屋書店）",
-          "url": "http://www.kinokuniya.co.jp/f/dsg-02-9783845435336"
+          "url": "https://www.kinokuniya.co.jp/f/dsg-02-9783845435336"
         },
         {
           "label": "Amazon UK",
-          "url": "http://www.amazon.co.uk/Emotion-Awareness-Dialog-Agents-Human-Computer/dp/384543533X"
+          "url": "https://www.amazon.co.uk/Emotion-Awareness-Dialog-Agents-Human-Computer/dp/384543533X"
         }
       ],
       "id": "p0016"
@@ -386,22 +412,27 @@
     {
       "type": "book",
       "year": 2010,
-      "authors": "Michal Ptaszynski, Pawel Dybala, Shinsuke Higuhi, Wenhan Shi, Rafal Rzepka and Kenji Araki",
+      "authors": "Michal Ptaszynski, Pawel Dybala, Shinsuke Higuchi, Wenhan Shi, Rafal Rzepka and Kenji Araki",
       "title": "Towards Socialized Machines: Emotions and Sense of Humour in Conversational Agents",
       "venue": "Chapter in Web Intelligence and Intelligent Agents, In-Tech, Vienna, Austria, 2010, ISBN: 978-953-7619-85-5",
+      "doi": "10.5772/8384",
       "image": "images/671_big.png",
       "links": [
         {
+          "label": "DOI",
+          "url": "https://doi.org/10.5772/8384"
+        },
+        {
           "label": "Chapter",
-          "url": "http://www.intechopen.com/download/pdf/pdfs_id/9601"
+          "url": "https://www.intechopen.com/chapters/9601"
         },
         {
           "label": "Book (IntechOpen)",
-          "url": "http://www.intechopen.com/books/show/title/web-intelligence-and-intelligent-agents"
+          "url": "https://www.intechopen.com/books/6123"
         }
       ],
       "id": "p0017",
-      "bibtex": "@incollection{Ptaszynski2010Socialized,\n  author = {Michal Ptaszynski and Pawel Dybala and Shinsuke Higuhi and Wenhan Shi and Rafal Rzepka and Kenji Araki},\n  title = {Towards Socialized Machines: Emotions and Sense of Humour in Conversational Agents},\n  booktitle = {Web Intelligence and Intelligent Agents},\n  publisher = {In-Tech},\n  address = {Vienna, Austria},\n  isbn = {978-953-7619-85-5},\n  year = {2010},\n  url = {http://www.intechopen.com/download/pdf/pdfs_id/9601}\n}"
+      "bibtex": "@incollection{Ptaszynski2010Socialized,\n  author = {Michal Ptaszynski and Pawel Dybala and Shinsuke Higuchi and Wenhan Shi and Rafal Rzepka and Kenji Araki},\n  title = {Towards Socialized Machines: Emotions and Sense of Humour in Conversational Agents},\n  booktitle = {Web Intelligence and Intelligent Agents},\n  publisher = {In-Tech},\n  address = {Vienna, Austria},\n  isbn = {978-953-7619-85-5},\n  year = {2010},\n  doi = {10.5772/8384}\n}"
     },
     {
       "type": "journal",
@@ -409,8 +440,13 @@
       "authors": "Juuso Eronen, Michal Ptaszynski, Tomasz Wicherkiewicz, Robert Borges, Katarzyna Janic, Zhenzhen Liu, Tanjim Mahmud, Fumito Masui",
       "title": "Language Models are Polyglots: Language Similarity Predicts Cross-Lingual Transfer Learning Performance",
       "venue": "Machine Learning and Knowledge Extraction, Vol. 8, Issue 3, Paper ID: 65, pp. 1-51, 2026. (Impact factor 6.0)",
+      "doi": "10.3390/make8030065",
       "image": null,
       "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.3390/make8030065"
+        },
         {
           "label": "MDPI",
           "url": "https://www.mdpi.com/2504-4990/8/3/65"
@@ -440,8 +476,13 @@
       "authors": "Nor Saiful Azam Bin Nor Azmi, Michal Ptaszynski, Fumito Masui, Abu Nowhash Chowdhury",
       "title": "Why So Meme? A Comparative and Explainable Analysis of Multimodal Hateful Meme Detection",
       "venue": "Machine Learning and Knowledge Extraction, Vol. 8, Issue 2, Paper ID: 50, pp. 1-40, 2026. (Impact factor 6.0)",
+      "doi": "10.3390/make8020050",
       "image": null,
       "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.3390/make8020050"
+        },
         {
           "label": "MDPI",
           "url": "https://www.mdpi.com/2504-4990/8/2/50"
@@ -487,8 +528,13 @@
       "authors": "Daichi Azuma, René Meléndez, Michal Ptaszynski, Fumito Masui, Lara Aslan and Juuso Eronen",
       "title": "SVM, BERT, or LLM? A Comparative Study on Multilingual Instructed Deception Detection",
       "venue": "AI, Vol. 6, Issue 9, ID. 239, pp. 1-16, 2025. (Impact factor 5.0)",
+      "doi": "10.3390/ai6090239",
       "image": null,
       "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.3390/ai6090239"
+        },
         {
           "label": "MDPI",
           "url": "https://www.mdpi.com/2673-2688/6/9/239"
@@ -502,8 +548,13 @@
       "authors": "Zhenzhen Liu, Juuso Eronen, Fumito Masui, Michal Ptaszynski",
       "title": "Chinese Tourist Motivations for Hokkaido, Japan: A Hybrid Approach Using Transformer Models and Statistical Methods",
       "venue": "Tourism and Hospitality, Vol. 6, Issue 3, ID. 133, pp. 1-23, 2025",
+      "doi": "10.3390/tourhosp6030133",
       "image": null,
       "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.3390/tourhosp6030133"
+        },
         {
           "label": "MDPI",
           "url": "https://www.mdpi.com/2673-5768/6/3/133"
@@ -517,8 +568,13 @@
       "authors": "Kit-May Shum, Michal Ptaszynski, Fumito Masui",
       "title": "Big Five Personality Trait Prediction Based on User Comments",
       "venue": "Information, Vol. 16, Issue 5, ID. 418, pp. 1-19, 2025",
+      "doi": "10.3390/info16050418",
       "image": null,
       "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.3390/info16050418"
+        },
         {
           "label": "MDPI",
           "url": "https://www.mdpi.com/2078-2489/16/5/418"
@@ -532,8 +588,13 @@
       "authors": "Nor Saiful Azam Bin Nor Azmi, Michal Ptaszynski, Fumito Masui, Juuso Eronen, Karol Nowakowski",
       "title": "Token and part-of-speech fusion for pretraining of transformers with application in automatic cyberbullying detection",
       "venue": "Natural Language Processing Journal, Vol. 10, Issue March 2025, pp. 1-15, 2025. (Impact factor 2.9)",
+      "doi": "10.1016/j.nlp.2025.100132",
       "image": null,
       "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1016/j.nlp.2025.100132"
+        },
         {
           "label": "ScienceDirect",
           "url": "https://www.sciencedirect.com/science/article/pii/S2949719125000081"
@@ -547,8 +608,13 @@
       "authors": "René Meléndez, Michal Ptaszynski, Fumito Masui",
       "title": "Comparative investigation of traditional machine learning models and Transformer models for phishing email detection",
       "venue": "Electronics, Vol. 13, Issue 24, pp. 1-18, 2024. (Impact factor 2.6)",
+      "doi": "10.3390/electronics13244877",
       "image": null,
       "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.3390/electronics13244877"
+        },
         {
           "label": "MDPI",
           "url": "https://www.mdpi.com/2079-9292/13/24/4877"
@@ -578,8 +644,13 @@
       "authors": "Zheng Lin Chia, Michal Ptaszynski, Marzena Karpinska, Juuso Eronen, Fumito Masui",
       "title": "Initial exploration into sarcasm and irony through machine translation",
       "venue": "Natural Language Processing Journal, Volume 9, Issue December 2024, pp. 1-31, paper ID: 100106, publ. 18 September 2024",
+      "doi": "10.1016/j.nlp.2024.100106",
       "image": null,
       "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1016/j.nlp.2024.100106"
+        },
         {
           "label": "ScienceDirect",
           "url": "https://www.sciencedirect.com/science/article/pii/S2949719124000542"
@@ -593,8 +664,13 @@
       "authors": "Lara Aslan, Michal Ptaszynski, Jukka Jauhiainen",
       "title": "Are Strong Baselines Enough? False News Detection with Machine Learning",
       "venue": "Future Internet, Volume 16, Issue 9, paper ID: 322, publ. 5 September 2024. (Impact factor 2.8)",
+      "doi": "10.3390/fi16090322",
       "image": null,
       "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.3390/fi16090322"
+        },
         {
           "label": "MDPI",
           "url": "https://www.mdpi.com/1999-5903/16/9/322"
@@ -608,8 +684,13 @@
       "authors": "Michal Ptaszynski, Pawel Dybala, Rafal Rzepka",
       "title": "Application of Artificial Intelligence Methods in Processing of Emotions, Decisions, and Opinions",
       "venue": "Applied Sciences, Editorial to Special Issue, Volume 14, Issue 13, paper ID: 5912, publ. 6 July 2024. (Impact factor 2.5)",
+      "doi": "10.3390/app14135912",
       "image": null,
       "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.3390/app14135912"
+        },
         {
           "label": "MDPI",
           "url": "https://www.mdpi.com/2076-3417/14/13/5912"
@@ -654,8 +735,13 @@
       "authors": "Tanjim Mahmud, Michal Ptaszynski, Fumito Masui",
       "title": "Exhaustive Study into Machine Learning and Deep Learning Methods for Multilingual Cyberbullying Detection in Bangla and Chittagonian Texts",
       "venue": "Electronics, Volume 13, Issue 9, pp. 1-36, April, 2024, paper ID: 1677 (Impact factor 2.9)",
+      "doi": "10.3390/electronics13091677",
       "image": null,
       "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.3390/electronics13091677"
+        },
         {
           "label": "MDPI",
           "url": "https://www.mdpi.com/2079-9292/13/9/1677"
@@ -669,8 +755,13 @@
       "authors": "Michal Ptaszynski, Agata Pieciukiewicz, Pawel Dybala, Pawel Skrzek, Kamil Soliwoda, Marcin Fortuna, Gniewosz Leliwa, Michal Wroczynski",
       "title": "Expert-annotated dataset to study cyberbullying in Polish language",
       "venue": "Data, Volume 9, Issue 1, pp. 1-26, December 20, 2023, paper ID: 1 (Impact factor 2.6)",
+      "doi": "10.3390/data9010001",
       "image": null,
       "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.3390/data9010001"
+        },
         {
           "label": "MDPI",
           "url": "https://www.mdpi.com/2306-5729/9/1/1"
@@ -696,8 +787,13 @@
       "authors": "Tanjim Mahmud, Michal Ptaszynski, Fumito Masui",
       "title": "Automatic Vulgar Word Extraction Method with Application to Vulgar Remark Detection in Chittagonian Dialect of Bangla",
       "venue": "Applied Sciences, Volume 13, Issue 21, October 2023, paper ID: 11875 (Impact factor 2.7)",
+      "doi": "10.3390/app132111875",
       "image": null,
       "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.3390/app132111875"
+        },
         {
           "label": "MDPI",
           "url": "https://www.mdpi.com/2076-3417/13/21/11875"
@@ -732,8 +828,13 @@
       "authors": "Tanjim Mahmud, Michal Ptaszynski, Juuso Eronen, Fumito Masui",
       "title": "Cyberbullying Detection for Low-resource Languages and Dialects: Review of the State of the Art",
       "venue": "Information Processing and Management, Volume 60, Issue 5, September 2023, paper ID: 103454, (Impact factor 8.6)",
+      "doi": "10.1016/j.ipm.2023.103454",
       "image": null,
       "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1016/j.ipm.2023.103454"
+        },
         {
           "label": "ScienceDirect",
           "url": "https://www.sciencedirect.com/science/article/pii/S0306457323001917"
@@ -747,8 +848,13 @@
       "authors": "Zhenzhen Liu, Fumito Masui, Juuso Eronen, Shun Terashita, Michal Ptaszynski",
       "title": "A New Approach to Extracting Tourism Focus Points from Chinese Inbound Tourist Reviews after COVID-19",
       "venue": "Sustainability, Volume 15, Issue 11, 2023, article ID: 8748. (Impact factor 3.9)",
+      "doi": "10.3390/su15118748",
       "image": null,
       "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.3390/su15118748"
+        },
         {
           "label": "MDPI",
           "url": "https://www.mdpi.com/2071-1050/15/11/8748"
@@ -762,8 +868,13 @@
       "authors": "Karol Nowakowski, Michal Ptaszynski, Kyoko Murasaki, Jagna Nieuważny",
       "title": "Adaptation of a Multilingual Speech Representation Model for a New, Underresourced Language via Multilingual Fine-tuning and Continued Pretraining",
       "venue": "Science Talks, Volume 8, December 2023, Paper ID: 100249",
+      "doi": "10.1016/j.sctalk.2023.100249",
       "image": null,
       "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1016/j.sctalk.2023.100249"
+        },
         {
           "label": "ScienceDirect",
           "url": "https://www.sciencedirect.com/science/article/pii/S277256932300124X"
@@ -777,8 +888,13 @@
       "authors": "Juuso Eronen, Michal Ptaszynski, Fumito Masui",
       "title": "Enhancing cross-lingual learning: Optimal transfer language selection with linguistic similarity",
       "venue": "Science Talks, Volume 6, Issue May, 2023, Paper ID: 100226",
+      "doi": "10.1016/j.sctalk.2023.100226",
       "image": null,
       "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1016/j.sctalk.2023.100226"
+        },
         {
           "label": "ScienceDirect",
           "url": "https://www.sciencedirect.com/science/article/pii/S2772569323001019"
@@ -792,8 +908,13 @@
       "authors": "Juuso Eronen, Michal Ptaszynski, Fumito Masui",
       "title": "Zero-shot cross-lingual transfer language selection using linguistic similarity",
       "venue": "Information Processing and Management, Volume 60, Issue 3, May 2023, Paper ID: 103250, (Impact factor 8.6)",
+      "doi": "10.1016/j.ipm.2022.103250",
       "image": null,
       "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1016/j.ipm.2022.103250"
+        },
         {
           "label": "ScienceDirect",
           "url": "https://www.sciencedirect.com/science/article/pii/S030645732200351X"
@@ -807,8 +928,13 @@
       "authors": "Karol Nowakowski, Michal Ptaszynski, Kyoko Murasaki, Jagna Nieuważny",
       "title": "Adapting multilingual speech representation model for a new, underresourced language through multilingual fine-tuning and continued pretraining",
       "venue": "Information Processing and Management, Volume 60, Issue 2, March 2023, Paper ID: 103148, (Impact factor 8.6)",
+      "doi": "10.1016/j.ipm.2022.103148",
       "image": null,
       "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1016/j.ipm.2022.103148"
+        },
         {
           "label": "Preprint",
           "url": "https://arxiv.org/abs/2301.07295"
@@ -842,8 +968,13 @@
       "authors": "Juuso Eronen, Michal Ptaszynski, Fumito Masui, Masaki Arata, Gniewosz Leliwa, Michal Wroczynski",
       "title": "Transfer Language Selection for Zero-Shot Cross-Lingual Abusive Language Detection",
       "venue": "Information Processing and Management, Vol. 59, Issue 4, 2022, paper ID: 102981, (Impact factor 8.6)",
+      "doi": "10.1016/j.ipm.2022.102981",
       "image": null,
       "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1016/j.ipm.2022.102981"
+        },
         {
           "label": "ScienceDirect",
           "url": "https://www.sciencedirect.com/science/article/pii/S0306457322000978"
@@ -854,11 +985,16 @@
     {
       "type": "journal",
       "year": 2022,
-      "authors": "Victor Alex Silaa, Fumito Masui, Michal Ptaszynski",
+      "authors": "Victor Silaa, Fumito Masui, Michal Ptaszynski",
       "title": "A Method of Supplementing Reviews to Less-Known Tourist Spots Using Geotagged Tweets",
       "venue": "Applied Sciences, Vol. 12, Issue 5, 2022, paper ID: 2321, (Impact factor 2.7)",
+      "doi": "10.3390/app12052321",
       "image": null,
       "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.3390/app12052321"
+        },
         {
           "label": "MDPI",
           "url": "https://www.mdpi.com/2076-3417/12/5/2321"
@@ -871,9 +1007,14 @@
       "year": 2022,
       "authors": "Rafal Urbaniak, Michal Ptaszynski, Patrycja Tempska, Gniewosz Leliwa, Maciej Brochocki and Michal Wroczynski",
       "title": "Personal attacks decrease user activity in social networking platforms",
-      "venue": "Computers in Human Behavior, Volume 126, Issue: January 2022, paper ID: 106972, 2021 (Impact factor 9.9)",
+      "venue": "Computers in Human Behavior, Volume 126, paper ID: 106972, January 2022 (Impact factor 9.9)",
+      "doi": "10.1016/j.chb.2021.106972",
       "image": null,
       "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1016/j.chb.2021.106972"
+        },
         {
           "label": "ScienceDirect",
           "url": "https://www.sciencedirect.com/science/article/pii/S0747563221002958"
@@ -887,8 +1028,13 @@
       "authors": "Michal Ptaszynski, Monika Zasko-Zielinska, Michal Marcinczuk, Gniewosz Leliwa, Marcin Fortuna, Kamil Soliwoda, Ida Dziublewska, Olimpia Hubert, Paweł Skrzek, Jan Piesiewicz, Paula Karbowska, Maria Dowgiallo, Juuso Eronen, Patrycja Tempska, Maciej Brochocki, Marek Godny, Michal Wroczynski",
       "title": "Looking for razors and needles in a haystack: Multifaceted analysis of suicidal declarations on social media - a pragmalinguistic approach",
       "venue": "International Journal of Environmental Research and Public Health (IJERPH), Vol. 18, Issue 22, 2021, paper ID: 11759, (Impact factor 4.614)",
+      "doi": "10.3390/ijerph182211759",
       "image": null,
       "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.3390/ijerph182211759"
+        },
         {
           "label": "MDPI",
           "url": "https://www.mdpi.com/1660-4601/18/22/11759"
@@ -902,8 +1048,13 @@
       "authors": "Michal Ptaszynski, Fumito Masui, Yuuto Fukushima, Yuuto Oikawa, Hiroshi Hayakawa, Yasunori Miyamori, Kiyoshi Takahashi, Shunzo Kawajiri",
       "title": "Deep Learning for Information Triage on Twitter",
       "venue": "Applied Sciences, Vol. 11, Issue 14, 2021, paper ID: 6340, (Impact factor 2.7)",
+      "doi": "10.3390/app11146340",
       "image": null,
       "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.3390/app11146340"
+        },
         {
           "label": "PDF",
           "url": "https://www.mdpi.com/2076-3417/11/14/6340/pdf"
@@ -917,8 +1068,13 @@
       "authors": "Jagna Nieuwazny, Karol Nowakowski, Michal Ptaszynski, Fumito Masui",
       "title": "Can You Fool AI by Doing a 180? – A Case Study on Authorship Analysis of Texts by Arata Osada",
       "venue": "Information Processing and Management, Vol. 58, Issue 5, 2021, paper ID: 102644, (Impact factor 8.6)",
+      "doi": "10.1016/j.ipm.2021.102644",
       "image": null,
       "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1016/j.ipm.2021.102644"
+        },
         {
           "label": "ScienceDirect",
           "url": "https://www.sciencedirect.com/science/article/pii/S0306457321001345"
@@ -932,8 +1088,13 @@
       "authors": "Juuso Eronen, Michal Ptaszynski, Fumito Masui, Aleksander Smywiński-Pohl, Gniewosz Leliwa, Michal Wroczynski",
       "title": "Improving Classifier Training Efficiency for Automatic Cyberbullying Detection with Feature Density",
       "venue": "Information Processing and Management, Vol. 58, Issue 5, September 2021, paper ID: 102616, (Impact factor 8.6)",
+      "doi": "10.1016/j.ipm.2021.102616",
       "image": null,
       "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1016/j.ipm.2021.102616"
+        },
         {
           "label": "ScienceDirect",
           "url": "https://www.sciencedirect.com/science/article/pii/S0306457321001126"
@@ -966,8 +1127,13 @@
       "authors": "Chia Zheng Lin, Michal Ptaszynski, Fumito Masui, Gniewosz Leliwa, Michal Wroczynski",
       "title": "Machine Learning and Feature Engineering-Based Study into Sarcasm and Irony Classification with Application to Cyberbullying Detection",
       "venue": "Information Processing and Management, Volume 58, Issue 4, July 2021, paper ID: 102600, (Impact factor 8.6)",
+      "doi": "10.1016/j.ipm.2021.102600",
       "image": null,
       "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1016/j.ipm.2021.102600"
+        },
         {
           "label": "ScienceDirect",
           "url": "https://www.sciencedirect.com/science/article/abs/pii/S0306457321000984"
@@ -981,8 +1147,13 @@
       "authors": "Yasuhiro Yoshida, Fumito Masui, Michal Ptaszynski",
       "title": "Development of a Dialogue-Based Guidance System for Narrow Area Navigation",
       "venue": "Information Processing and Management, Volume 58, Issue 4, July 2021, paper ID: 102542, (Impact factor 8.6)",
+      "doi": "10.1016/j.ipm.2021.102542",
       "image": null,
       "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1016/j.ipm.2021.102542"
+        },
         {
           "label": "ScienceDirect",
           "url": "https://www.sciencedirect.com/science/article/abs/pii/S0306457321000492"
@@ -1012,8 +1183,13 @@
       "authors": "Da Li, Rafal Rzepka, Michal Ptaszynski, Kenji Araki",
       "title": "HEMOS: A novel deep learning-based fine-grained humor detecting method for sentiment analysis of social media",
       "venue": "Information Processing and Management (IP&M), Volume 57, Issue 6, November 2020, Paper ID: 102290, (Impact factor 8.6)",
+      "doi": "10.1016/j.ipm.2020.102290",
       "image": null,
       "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1016/j.ipm.2020.102290"
+        },
         {
           "label": "ScienceDirect",
           "url": "https://www.sciencedirect.com/science/article/pii/S0306457320307858"
@@ -1121,8 +1297,13 @@
       "authors": "Michal Ptaszynski, Pawel Lempa, Fumito Masui, Yasutomo Kimura, Rafal Rzepka, Kenji Araki, Michal Wroczynski, Gniewosz Leliwa",
       "title": "Brute Force Sentence Pattern Extortion from Harmful Messages for Cyberbullying Detection",
       "venue": "Journal of the Association for Information Systems (JAIS), Vol.20, Issue 8, pp. 1075-1127, 2019 (Impact factor 5.8)",
+      "doi": "10.17705/1jais.00562",
       "image": null,
       "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.17705/1jais.00562"
+        },
         {
           "label": "AIS eLibrary",
           "url": "https://aisel.aisnet.org/jais/vol20/iss8/4/"
@@ -1136,11 +1317,16 @@
       "authors": "Akinori Abe, Rafal Rzepka, and Michal Ptaszynski",
       "title": "Language Sense and Communication on Computer",
       "venue": "Advances in Human-Computer Interaction (AHCI), Vol. 2019, Article ID 3081602, 2019. (Impact factor 2.9)",
+      "doi": "10.1155/2019/3081602",
       "image": null,
       "links": [
         {
+          "label": "DOI",
+          "url": "https://doi.org/10.1155/2019/3081602"
+        },
+        {
           "label": "PDF",
-          "url": "http://downloads.hindawi.com/journals/ahci/2019/3081602.pdf"
+          "url": "https://onlinelibrary.wiley.com/doi/epdf/10.1155/2019/3081602"
         }
       ],
       "id": "p0065"
@@ -1167,8 +1353,13 @@
       "authors": "Ali Bakdur, Fumito Masui, Michal Ptaszynski",
       "title": "Big data analytics - towards the enrichment of content tourism for revitalization of Japanese rural area",
       "venue": "Materials Science, Engineering and Chemistry (MATEC), Vol. 169, 2018",
+      "doi": "10.1051/matecconf/201816901008",
       "image": null,
       "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1051/matecconf/201816901008"
+        },
         {
           "label": "PDF",
           "url": "https://www.matec-conferences.org/articles/matecconf/pdf/2018/28/matecconf_imeti2018_01008.pdf"
@@ -1182,11 +1373,16 @@
       "authors": "Pawel Lempa, Michal Ptaszynski, Fumito Masui",
       "title": "The use of Genetic Algorithm to optimize Quantitative Learner's Motivation Model",
       "venue": "Technical Transactions, Vol 4, 2018, pp. 189-194",
+      "doi": "10.4467/2353737xct.18.066.8378",
       "image": null,
       "links": [
         {
+          "label": "DOI",
+          "url": "https://doi.org/10.4467/2353737xct.18.066.8378"
+        },
+        {
           "label": "PDF",
-          "url": "http://www.ejournals.eu/pliki/art/11535/"
+          "url": "https://www.ejournals.eu/pliki/art/11535/"
         }
       ],
       "id": "p0068"
@@ -1201,7 +1397,7 @@
       "links": [
         {
           "label": "PDF",
-          "url": "http://www.dline.info/jcl/fulltext/v9n1/jclv9n1_2.pdf"
+          "url": "https://www.dline.info/jcl/fulltext/v9n1/jclv9n1_2.pdf"
         }
       ],
       "id": "p0069"
@@ -1216,7 +1412,7 @@
       "links": [
         {
           "label": "PDF",
-          "url": "http://www.dline.info/jcl/fulltext/v9n1/jclv9n1_3.pdf"
+          "url": "https://www.dline.info/jcl/fulltext/v9n1/jclv9n1_3.pdf"
         }
       ],
       "id": "p0070"
@@ -1229,11 +1425,16 @@
       "title_alt": "Method for Estimation of Harmfulness of ID-Exchange BBS Based on Lexical Jargonizations",
       "venue": "情報システム学会誌 Journal of Information Systems Society of Japan (JISSJ), Vol.13, No.2, pp. 41-58 (2018年3月号)",
       "note": "In Japanese",
+      "doi": "10.19014/jissj.13.2_41",
       "image": null,
       "links": [
         {
+          "label": "DOI",
+          "url": "https://doi.org/10.19014/jissj.13.2_41"
+        },
+        {
           "label": "PDF",
-          "url": "http://www.issj.net/journal/jissj/Vol13_No2/P3V13N2.pdf"
+          "url": "https://www.issj.net/journal/jissj/Vol13_No2/P3V13N2.pdf"
         }
       ],
       "id": "p0103"
@@ -1259,11 +1460,16 @@
       "authors": "Michal Ptaszynski, Fumito Masui",
       "title": "Experiments with Language Combinatorics in Text Classification: Lessons Learned and Future Implications",
       "venue": "Technical Transactions, Vol. 11, pp. 183-197, August, 2017",
+      "doi": "10.4467/2353737xct.17.200.7429",
       "image": null,
       "links": [
         {
+          "label": "DOI",
+          "url": "https://doi.org/10.4467/2353737xct.17.200.7429"
+        },
+        {
           "label": "PDF",
-          "url": "https://suw.biblos.pk.edu.pl/downloadResource&mId=2287227"
+          "url": "https://web.archive.org/web/20250410025538/https://suw.biblos.pk.edu.pl/downloadResource&mId=2287227"
         }
       ],
       "id": "p0072"
@@ -1279,7 +1485,7 @@
       "links": [
         {
           "label": "DOI",
-          "url": "http://doi.org/10.5334/jors.149"
+          "url": "https://doi.org/10.5334/jors.149"
         }
       ],
       "id": "p0073"
@@ -1290,11 +1496,16 @@
       "authors": "Michal Ptaszynski, Fumito Masui, Rafal Rzepka, Kenji Araki",
       "title": "Subjective? Emotional? Emotive?: Language Combinatorics based Automatic Detection of Emotionally Loaded Sentences",
       "venue": "Linguistics and Literature Studies, Vol. 5, No. 1, pp. 36-50, 2017",
+      "doi": "10.13189/lls.2017.050103",
       "image": null,
       "links": [
         {
+          "label": "DOI",
+          "url": "https://doi.org/10.13189/lls.2017.050103"
+        },
+        {
           "label": "PDF",
-          "url": "http://www.hrpub.org/download/20161130/LLS3-19307934.pdf"
+          "url": "https://www.hrpub.org/download/20161130/LLS3-19307934.pdf"
         }
       ],
       "id": "p0074"
@@ -1305,11 +1516,16 @@
       "authors": "Michal Ptaszynski, Fumito Masui, Taisei Nitta, Suzuha Hatakeyama, Yasutomo Kimura, Rafal Rzepka, Kenji Araki",
       "title": "Sustainable cyberbullying detection with category-maximized relevance of harmful phrases and double-filtered automatic optimization",
       "venue": "International Journal of Child-Computer Interaction (IJCCI), Vol. 8 (2016), pp. 15-30, (Impact factor 1.033)",
+      "doi": "10.1016/j.ijcci.2016.07.002",
       "image": null,
       "links": [
         {
+          "label": "DOI",
+          "url": "https://doi.org/10.1016/j.ijcci.2016.07.002"
+        },
+        {
           "label": "ScienceDirect",
-          "url": "http://www.sciencedirect.com/science/article/pii/S221286891630054X"
+          "url": "https://www.sciencedirect.com/science/article/pii/S221286891630054X"
         }
       ],
       "id": "p0075"
@@ -1324,7 +1540,7 @@
       "links": [
         {
           "label": "PDF",
-          "url": "http://sparc.nfu.edu.tw/~ijeti/download/V6-no2-165-172.pdf"
+          "url": "https://ojs.imeti.org/index.php/IJETI/article/view/124/152"
         }
       ],
       "id": "p0076"
@@ -1335,8 +1551,13 @@
       "authors": "Fumito Masui, Kosuke Hirata, Hiromu Otani, Hitoshi Yanagi, Michal Ptaszynski",
       "title": "Informatics to Support Tactics and Strategies in Curling",
       "venue": "International Journal of Automation Technology, Vol.10, No.2, 2016, pp. 244-252, (Impact factor 1.1)",
+      "doi": "10.20965/ijat.2016.p0244",
       "image": null,
       "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.20965/ijat.2016.p0244"
+        },
         {
           "label": "Fuji Press",
           "url": "https://www.fujipress.jp/ijat/au/ijate001000020244/"
@@ -1350,11 +1571,16 @@
       "authors": "Yoko Nakajima, Michal Ptaszynski, Fumito Masui, Hirotoshi Honma",
       "title": "A Method for Extraction of Future Reference Sentences Based on Semantic Role Labeling",
       "venue": "IEICE Transactions on Information and Systems, Vol.E99-D, No.2, pp.514-524, Feb. 2016. (Impact factor 0.695)",
+      "doi": "10.1587/transinf.2015edp7115",
       "image": null,
       "links": [
         {
+          "label": "DOI",
+          "url": "https://doi.org/10.1587/transinf.2015edp7115"
+        },
+        {
           "label": "IEICE",
-          "url": "http://search.ieice.org/bin/summary.php?id=e99-d_2_514"
+          "url": "https://search.ieice.org/bin/summary.php?id=e99-d_2_514"
         }
       ],
       "id": "p0078"
@@ -1411,7 +1637,7 @@
       "links": [
         {
           "label": "DOI",
-          "url": "http://doi.org/10.11185/imt.9.429"
+          "url": "https://doi.org/10.11185/imt.9.429"
         }
       ],
       "id": "p0082"
@@ -1427,23 +1653,23 @@
       "links": [
         {
           "label": "DOI",
-          "url": "http://doi.org/10.11309/jssst.31.2_151"
+          "url": "https://doi.org/10.11309/jssst.31.2_151"
         }
       ],
       "id": "p0083"
     },
     {
       "type": "journal",
-      "year": 2013,
+      "year": 2014,
       "authors": "Michal Ptaszynski, Rafal Rzepka, Kenji Araki and Yoshio Momouchi",
       "title": "Automatically Annotating A Five-Billion-Word Corpus of Japanese Blogs for Sentiment and Affect Analysis",
-      "venue": "Computer Speech and Language (CSL), Vol. 28, Issue. 1, pp. 38-55, Elsevier, 2013. (Impact factor 4.3)",
+      "venue": "Computer Speech and Language (CSL), Vol. 28, Issue 1, pp. 38-55, Elsevier, January 2014. (Impact factor 4.3)",
       "doi": "10.1016/j.csl.2013.04.010",
       "image": null,
       "links": [
         {
           "label": "DOI",
-          "url": "http://dx.doi.org/10.1016/j.csl.2013.04.010"
+          "url": "https://doi.org/10.1016/j.csl.2013.04.010"
         }
       ],
       "id": "p0084"
@@ -1454,11 +1680,16 @@
       "authors": "Michal Ptaszynski, Michal Mazur, Pawel Dybala, Rafal Rzepka, Kenji Araki and Yoshio Momouchi",
       "title": "Towards Computational Fronesis: Verifying Contextual Appropriateness of Emotions",
       "venue": "International Journal of Distance Education Technologies (IJDET), Special Issue on Emotional Intelligence for Online Learning, Vol. 11, No. 2, pp. 16-47, 2013. (Impact factor 0.4)",
+      "doi": "10.4018/jdet.2013040102",
       "image": null,
       "links": [
         {
+          "label": "DOI",
+          "url": "https://doi.org/10.4018/jdet.2013040102"
+        },
+        {
           "label": "IGI Global",
-          "url": "http://www.igi-global.com/article/content/77839"
+          "url": "https://www.igi-global.com/article/content/77839"
         }
       ],
       "id": "p0085"
@@ -1473,7 +1704,7 @@
       "links": [
         {
           "label": "Journal issue (DLINE)",
-          "url": "http://www.dline.info/jcl/v4n1.php"
+          "url": "https://web.archive.org/web/20241109094132/https://www.dline.info/jcl/v4n1.php"
         }
       ],
       "id": "p0086"
@@ -1489,7 +1720,7 @@
       "links": [
         {
           "label": "DOI",
-          "url": "http://dx.doi.org/10.1016/j.eswa.2012.07.025"
+          "url": "https://doi.org/10.1016/j.eswa.2012.07.025"
         }
       ],
       "id": "p0087"
@@ -1505,7 +1736,7 @@
       "links": [
         {
           "label": "DOI",
-          "url": "http://dx.doi.org/10.1016/j.eswa.2012.04.031"
+          "url": "https://doi.org/10.1016/j.eswa.2012.04.031"
         }
       ],
       "id": "p0088"
@@ -1521,7 +1752,7 @@
       "links": [
         {
           "label": "PDF",
-          "url": "http://downloads.hindawi.com/journals/aai/2011/107310.pdf"
+          "url": "https://downloads.hindawi.com/journals/aai/2011/107310.pdf"
         }
       ],
       "id": "p0089"
@@ -1536,7 +1767,7 @@
       "links": [
         {
           "label": "PDF",
-          "url": "http://www.cscjournals.org/manuscript/Journals/IJCL/volume2/Issue1/IJCL-17.pdf"
+          "url": "https://www.cscjournals.org/manuscript/Journals/IJCL/volume2/Issue1/IJCL-17.pdf"
         }
       ],
       "id": "p0090"
@@ -1559,7 +1790,7 @@
         },
         {
           "label": "Journal issue (DLINE)",
-          "url": "http://www.dline.info/jcl/v1n3.php"
+          "url": "https://web.archive.org/web/20250216225530/https://www.dline.info/jcl/v1n3.php"
         },
         {
           "label": "Pre-edited version",
@@ -1578,7 +1809,7 @@
       "links": [
         {
           "label": "Journal issue (DLINE)",
-          "url": "http://www.dline.info/jcl/v1n3.php"
+          "url": "https://web.archive.org/web/20250216225530/https://www.dline.info/jcl/v1n3.php"
         }
       ],
       "id": "p0092"
@@ -1593,7 +1824,7 @@
       "links": [
         {
           "label": "Journal issue (DLINE)",
-          "url": "http://www.dline.info/jcl/v1n3.php"
+          "url": "https://web.archive.org/web/20250216225530/https://www.dline.info/jcl/v1n3.php"
         }
       ],
       "id": "p0093"
@@ -1609,7 +1840,7 @@
       "links": [
         {
           "label": "DOI",
-          "url": "http://dx.doi.org/10.1142/S0218213010000431"
+          "url": "https://doi.org/10.1142/S0218213010000431"
         }
       ],
       "id": "p0094"
@@ -1645,11 +1876,16 @@
       "authors": "Michal Ptaszynski, Pawel Dybala, Rafal Rzepka and Kenji Araki",
       "title": "An Automatic Evaluation Method for Conversational Agents Based on Affect-as-Information Theory",
       "venue": "Journal of Japan Society for Fuzzy Theory and Intelligent Informatics, Special Issue on Emotions, 知能と情報(日本知能情報ファジィ学会誌)特集「感情」, Vol. 22, No. 1 (February), pp. 73-89, 2010",
+      "doi": "10.3156/jsoft.22.73",
       "image": null,
       "links": [
         {
+          "label": "DOI",
+          "url": "https://doi.org/10.3156/jsoft.22.73"
+        },
+        {
           "label": "PDF",
-          "url": "http://www.jstage.jst.go.jp/article/jsoft/22/1/73/_pdf"
+          "url": "https://www.jstage.jst.go.jp/article/jsoft/22/1/22_1_73/_pdf"
         }
       ],
       "id": "p0096"
@@ -1661,8 +1897,13 @@
       "title": "When Your Users Are Not Serious - Using Web-based Associations, Affect and Humor for Generating Appropriate Utterances for Inappropriate Input",
       "venue": "Information and Media Technologies, Vol. 5 (2010) No. 1, pp. 216-223 (March 15, 2010)",
       "note": "Reprint",
+      "doi": "10.11185/imt.5.216",
       "image": null,
       "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.11185/imt.5.216"
+        },
         {
           "label": "PDF",
           "url": "https://www.jstage.jst.go.jp/article/imt/5/1/5_1_216/_pdf"
@@ -1676,11 +1917,16 @@
       "authors": "Rafal Rzepka, Shinsuke Higuchi, Michal Ptaszynski, Pawel Dybala and Kenji Araki",
       "title": "When Your Users Are Not Serious - Using Web-based Associations, Affect and Humor for Generating Appropriate Utterances for Inappropriate Input",
       "venue": "Transactions of the Japanese Society for Artificial Intelligence, Vol. 25, No. 1, pp.114-121 (January 06, 2010) (Impact factor 0.117)",
+      "doi": "10.1527/tjsai.25.114",
       "image": null,
       "links": [
         {
+          "label": "DOI",
+          "url": "https://doi.org/10.1527/tjsai.25.114"
+        },
+        {
           "label": "PDF",
-          "url": "http://www.jstage.jst.go.jp/article/tjsai/25/1/114/_pdf"
+          "url": "https://www.jstage.jst.go.jp/article/tjsai/25/1/25_1_114/_pdf"
         }
       ],
       "id": "p0098"
@@ -1691,8 +1937,13 @@
       "authors": "Michal Ptaszynski, Pawel Dybala, Wenhan Shi, Rafal Rzepka and Kenji Araki",
       "title": "Contextual Affect Analysis: A System for Verification of Emotion Appropriateness Supported with Contextual Valence Shifters",
       "venue": "International Journal of Biometrics, Vol. 2, No. 2, 2010, pp. 134-154, Inderscience Enterprises. (Impact factor 0.814)",
+      "doi": "10.1504/ijbm.2010.031793",
       "image": null,
       "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1504/ijbm.2010.031793"
+        },
         {
           "label": "PDF",
           "url": "data/IJBM_2(2)_Paper_04.pdf"
@@ -1706,11 +1957,16 @@
       "authors": "Pawel Dybala, Michal Ptaszynski, Jacek Maciejewski, Mizuki Takahashi, Rafal Rzepka and Kenji Araki",
       "title": "Multiagent system for joke generation: Humor and emotions combined in human-agent conversation",
       "venue": "Journal of Ambient Intelligence and Smart Environments, Vol. 2, Thematic Issue on Computational Modeling of Human-Oriented Knowledge within Ambient Intelligence, pp. 31-48, 2010. (Impact factor 2.759)",
+      "doi": "10.3233/ais-2010-0053",
       "image": null,
       "links": [
         {
+          "label": "DOI",
+          "url": "https://doi.org/10.3233/ais-2010-0053"
+        },
+        {
           "label": "PDF",
-          "url": "http://iospress.metapress.com/content/c6g82l7233r62008/fulltext.pdf"
+          "url": "https://eprints.lib.hokudai.ac.jp/repo/huscap/all/45018/JAISE2-1_31-48.pdf"
         }
       ],
       "id": "p0100"
@@ -1721,11 +1977,16 @@
       "authors": "Pawel Dybala, Michal Ptaszynski, Rafal Rzepka and Kenji Araki",
       "title": "Activating Humans with Humor - A Dialogue System that Users Want to Interact With",
       "venue": "IEICE Transactions on Information and Systems, Special Issue on \"Natural Language Processing and its Applications\", Vol. E92-D, No. 12 (December), pp. 2394-2401, 2009. (Impact factor 0.695)",
+      "doi": "10.1587/transinf.e92.d.2394",
       "image": null,
       "links": [
         {
+          "label": "DOI",
+          "url": "https://doi.org/10.1587/transinf.e92.d.2394"
+        },
+        {
           "label": "PDF",
-          "url": "http://eprints.lib.hokudai.ac.jp/dspace/bitstream/2115/43082/1/TIS92D-12_2394-2401.pdf"
+          "url": "https://eprints.lib.hokudai.ac.jp/repo/huscap/all/43082/TIS92D-12_2394-2401.pdf"
         }
       ],
       "id": "p0101"
@@ -1736,8 +1997,13 @@
       "authors": "Michal Ptaszynski, Pawel Dybala, Wenhan Shi, Rafal Rzepka and Kenji Araki",
       "title": "A System for Affect Analysis of Utterances in Japanese Supported with Web Mining",
       "venue": "Journal of Japan Society for Fuzzy Theory and Intelligent Informatics, Special Issue on Kansei Retrieval, 知能と情報(日本知能情報ファジィ学会誌)特集「感性検索」, Vol. 21, No. 2 (April), pp. 30-49 (194-213), 2009",
+      "doi": "10.3156/jsoft.21.194",
       "image": null,
       "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.3156/jsoft.21.194"
+        },
         {
           "label": "PDF",
           "url": "https://www.jstage.jst.go.jp/article/jsoft/21/2/21_2_194/_pdf"
@@ -1796,8 +2062,13 @@
       "authors": "Barathi Ganesh Hb, Michal Ptaszynski",
       "title": "RBG-AI: Benefits of Multilingual Language Models for Low-Resource Languages",
       "venue": "The Tenth Conference on Machine Translation (WMT25), Suzhou, China, 2025.11.05-09",
+      "doi": "10.18653/v1/2025.wmt-1.100",
       "image": null,
       "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.18653/v1/2025.wmt-1.100"
+        },
         {
           "label": "PDF",
           "url": "https://aclanthology.org/2025.wmt-1.100.pdf"
@@ -1811,8 +2082,13 @@
       "authors": "Sampath Kumar Reddy Gondesi, Fumito Masui, Shimpei Aihara, Michal Ptaszynski",
       "title": "Rotational Dynamics and Trajectory Prediction of Curling Stones Using Machine Learning Techniques",
       "venue": "2025 IEEE International Workshop on Sport, Technology and Research (STAR), Trento, Italy, 29-31 October 2025",
+      "doi": "10.1109/star66750.2025.11264800",
       "image": null,
       "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1109/star66750.2025.11264800"
+        },
         {
           "label": "IEEE Xplore",
           "url": "https://ieeexplore.ieee.org/abstract/document/11264800"
@@ -1841,8 +2117,14 @@
       "authors": "Karol Nowakowski, Michal Ptaszynski",
       "title": "Language-Aware and Language-Agnostic Multilingual Speech Recognition with a Single Model",
       "venue": "14th International Conference on Pattern Recognition Applications and Methods (ICPRAM 2025), 23-25 February 2025, Porto, Portugal",
+      "doi": "10.5220/0013319500003905",
       "image": null,
-      "links": [],
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.5220/0013319500003905"
+        }
+      ],
       "id": "p0110"
     },
     {
@@ -1876,8 +2158,13 @@
       "authors": "Nicholas Overacker, Michal Ptaszynski, Fumito Masui",
       "title": "Phonetic to morphemic text conversion of a Very Low Resource Language using the ByT5-small Transformer Model",
       "venue": "IEEE International Conference on Research, Innovation and Vision for the Future, International Conference on Computing and Communication Technologies (RIVF 2024), pp. 183-187, December 21-23, 2024, Da Nang, Vietnam",
+      "doi": "10.1109/rivf64335.2024.11009038",
       "image": null,
       "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1109/rivf64335.2024.11009038"
+        },
         {
           "label": "IEEE Xplore",
           "url": "https://ieeexplore.ieee.org/document/11009038"
@@ -1891,8 +2178,13 @@
       "authors": "Chang Zi Shen, Michal Ptaszynski, Fumito Masui",
       "title": "Preliminary research on automatic data augmentation for irony detection",
       "venue": "IEEE International Conference on Research, Innovation and Vision for the Future, International Conference on Computing and Communication Technologies (RIVF 2024), pp. 51-56, December 21-23, 2024, Da Nang, Vietnam",
+      "doi": "10.1109/rivf64335.2024.11009087",
       "image": null,
       "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1109/rivf64335.2024.11009087"
+        },
         {
           "label": "IEEE Xplore",
           "url": "https://ieeexplore.ieee.org/document/11009087"
@@ -1906,8 +2198,13 @@
       "authors": "Maxime Kouassi, Michal Ptaszynski, Fumito Masui",
       "title": "Towards Optimizing Espresso Extraction: Which Perceived Espresso Features Correlate with Overall Subjective Satisfaction?",
       "venue": "IEEE International Conference on Research, Innovation and Vision for the Future, International Conference on Computing and Communication Technologies (RIVF 2024), pp. 232-236, December 21-23, 2024, Da Nang, Vietnam",
+      "doi": "10.1109/rivf64335.2024.11009113",
       "image": null,
       "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1109/rivf64335.2024.11009113"
+        },
         {
           "label": "IEEE Xplore",
           "url": "https://ieeexplore.ieee.org/document/11009113"
@@ -1935,7 +2232,7 @@
       "year": 2024,
       "authors": "Kinga Lasek, Michal Ptaszynski, Fumito Masui",
       "title": "Towards Japanese Dialect-aware Chatbot: Adapting NLP Models for Japanese Dialect Variation",
-      "venue": "The Pacific Rim International Conference on Artificial Intelligence (PRICAI 2024), The 9th Workshop on Linguistic and Cognitive Approaches to Dialog Agents pp. ??-??, November 19, 2024, Kyoto",
+      "venue": "The Pacific Rim International Conference on Artificial Intelligence (PRICAI 2024), The 9th Workshop on Linguistic and Cognitive Approaches to Dialog Agents, pp. 30-44, November 19, 2024, Kyoto",
       "image": null,
       "links": [],
       "id": "p0117"
@@ -1946,8 +2243,13 @@
       "authors": "Tanjim Mahmud, Michal Ptaszynski, Fumito Masui",
       "title": "Leveraging Explainable AI and Sarcasm Features for Improved Cyberbullying Detection in Multilingual Settings",
       "venue": "2024 IEEE Digital Platforms and Societal Harms (DPSH), pp. 1-8, October 14-15, 2024, Washington, DC, USA",
+      "doi": "10.1109/dpsh60098.2024.10774626",
       "image": null,
       "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1109/dpsh60098.2024.10774626"
+        },
         {
           "label": "IEEE Xplore",
           "url": "https://ieeexplore.ieee.org/document/10774626"
@@ -1971,8 +2273,13 @@
       "authors": "Abu Nowhash Chowdhury, Michal Ptaszynski",
       "title": "nowhash at SemEval-2024 Task 4: Exploiting Fusion of Transformers for Detecting Persuasion Techniques in Multilingual Memes",
       "venue": "Proceedings of the 18th International Workshop on Semantic Evaluation (SemEval-2024), Mexico City, Mexico, June 20-21, 2024",
+      "doi": "10.18653/v1/2024.semeval-1.21",
       "image": null,
       "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.18653/v1/2024.semeval-1.21"
+        },
         {
           "label": "ACL Anthology",
           "url": "https://aclanthology.org/2024.semeval-1.21/"
@@ -2001,8 +2308,13 @@
       "authors": "Yoko Nakajima, Masamune Yuki, Michal Ptaszynski, Hirotoshi Honma, Tomoyoshi Akiba, Fumito Masui",
       "title": "Proposal for the Support Method Presentation Model Utilizing Nursing Home Insights",
       "venue": "2024 9th International Conference on Business and Industrial Research (ICBIR 2024), 23 - 24 May 2024, Bangkok, Thailand",
+      "doi": "10.1109/icbir61386.2024.10875894",
       "image": null,
       "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1109/icbir61386.2024.10875894"
+        },
         {
           "label": "IEEE Xplore",
           "url": "https://ieeexplore.ieee.org/document/10875894"
@@ -2016,8 +2328,13 @@
       "authors": "Tanjim Mahmud, Michal Ptaszynski, Fumito Masui",
       "title": "Deep Learning Hybrid Models for Multilingual Cyberbullying Detection: Insights from Bangla and Chittagonian Languages",
       "venue": "26th International Conference on Computer and Information Technology (ICCIT 2023), pp. 1-6, Cox's Bazar, Bangladesh, December 13-15, 2023",
+      "doi": "10.1109/iccit60459.2023.10441181",
       "image": null,
       "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1109/iccit60459.2023.10441181"
+        },
         {
           "label": "IEEE Xplore",
           "url": "https://ieeexplore.ieee.org/document/10441181"
@@ -2030,7 +2347,7 @@
       "year": 2023,
       "authors": "Zhenzhen Liu, Fumito Masui, Michal Ptaszynski",
       "title": "Comparison of Japanese and Chinese Tourists’ Motivations to Tourism Spots in Japan based on Statistical Analysis of Tourist Reviews",
-      "venue": "7th World Research Summit for Hospitality and Tourism, 8-11 December 2023, Rosen College of Hospitality Management, Orlando Florida, USA",
+      "venue": "7th World Research Summit for Hospitality and Tourism, 8-11 December 2023, Rosen College of Hospitality Management, Orlando, Florida, USA",
       "image": null,
       "links": [],
       "id": "p0124"
@@ -2041,8 +2358,14 @@
       "authors": "Kouki Ishitoya, Fumito Masui, Hitoshi Yanagi, Michal Ptaszynski and Shimpei Aihara",
       "title": "Development of a Method for Reproducing Measured Orbital Data of Curling Stone by VR Technology",
       "venue": "11th International Conference on Sport Sciences Research and Technology Support (icSPORTS 2023), pp. 61-69, Lisbon, Portugal, Nov 16, 2023 - Nov 17, 2023",
+      "doi": "10.5220/0012178700003587",
       "image": null,
-      "links": [],
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.5220/0012178700003587"
+        }
+      ],
       "id": "p0125"
     },
     {
@@ -2051,8 +2374,14 @@
       "authors": "Yutaka Kondo, Hitoshi Yanagi, Michal Ptaszynski, Shimpei Aihara, Fumito Masui",
       "title": "Statistical Analysis of Recent Rule Revision Effects for Tactical and Strategic Elements in Curling",
       "venue": "11th International Conference on Sport Sciences Research and Technology Support (icSPORTS 2023), pp. 70-81, Lisbon, Portugal, Nov 16, 2023 - Nov 17, 2023",
+      "doi": "10.5220/0012178800003587",
       "image": null,
-      "links": [],
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.5220/0012178800003587"
+        }
+      ],
       "id": "p0126"
     },
     {
@@ -2074,22 +2403,6 @@
       "image": null,
       "links": [],
       "id": "p0128"
-    },
-    {
-      "type": "conference",
-      "year": 2023,
-      "authors": "Michal Ptaszynski",
-      "title": "The reality of dealing with bullying and harassment in Japan",
-      "venue": "Land of the Rising or Setting Sun? Challenges facing Japan in the third decade of the 21st century, May 10th, 2023, Institute of the Middle and Far East, Jagiellonian University, Poland and ONLINE",
-      "note": "Invited talk",
-      "image": null,
-      "links": [
-        {
-          "label": "Slides",
-          "url": "https://t.ly/vCgK"
-        }
-      ],
-      "id": "p0129"
     },
     {
       "type": "conference",
@@ -2142,8 +2455,14 @@
       "authors": "Tanjim Mahmud, Sudhakar Das, Michal Ptaszynski, Mohammad Shahadat Hossain, Karl Andersson, Koushick Barua",
       "title": "Reason Based Machine Learning Approach to Detect Bangla Abusive Social Media Comments",
       "venue": "The 5th International Conference on Intelligent Computing & Optimization 2022 (ICO-2022), Hybrid (Virtual + Hua Hin, Thailand), October 27-28, 2022",
+      "doi": "10.1007/978-3-031-19958-5_46",
       "image": null,
-      "links": [],
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1007/978-3-031-19958-5_46"
+        }
+      ],
       "id": "p0134"
     },
     {
@@ -2182,8 +2501,13 @@
       "authors": "Yuto Oikawa, Michal Ptaszynski and Fumito Masui",
       "title": "AI Training for Thunderstorm Training: Better Situational Awareness for Disaster Tweets Using Context and Emotions",
       "venue": "The Eighth Linguistic and Cognitive Approaches to Dialog Agents (LaCATODA 2022), held at the 10TH International Conference on Affective Computing & Intelligent Interaction (ACII 2022), 18-21 October, 2022, Nara Japan & Virtual",
+      "doi": "10.1109/aciiw57231.2022.10086020",
       "image": null,
       "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1109/aciiw57231.2022.10086020"
+        },
         {
           "label": "GitHub",
           "url": "https://github.com/Yuto-Oikawa/Information-triage-for-disaster-tweets"
@@ -2308,8 +2632,14 @@
       "authors": "Kenji Ryu, Michal Ptaszyński, Fumito Masui",
       "title": "Epistolary Education in 21st Century: A System to Support Composition of E-mails by Students to Superiors in Japanese",
       "venue": "COLING'2020 Demo Session, December 8-13, 2020, Online",
+      "doi": "10.18653/v1/2020.coling-demos.16",
       "image": null,
-      "links": [],
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.18653/v1/2020.coling-demos.16"
+        }
+      ],
       "id": "p0148"
     },
     {
@@ -2328,8 +2658,14 @@
       "authors": "Ali Bakdur, Fumito Masui, Michal Ptaszynski",
       "title": "Predicting University Students' Public Transport Preferences for Sustainability Improvement",
       "venue": "Proceedings of SAI Intelligent Systems Conference 2020, IntelliSys 2020: Intelligent Systems and Applications, Advances in Intelligent Systems and Computing, vol 1251. Springer, Cham, pp. 362–376, September 03-04, 2020, Amsterdam",
+      "doi": "10.1007/978-3-030-55187-2_29",
       "image": null,
-      "links": [],
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1007/978-3-030-55187-2_29"
+        }
+      ],
       "id": "p0150"
     },
     {
@@ -2345,22 +2681,17 @@
     {
       "type": "conference",
       "year": 2019,
-      "authors": "Michal Ptaszynski",
-      "title": "Automatic Cyberbullying Detection: A ten-year struggle in trying to make Internet a safer place",
-      "venue": "17th International Conference - Cyberspace 2019, 29-30 November, 2019, Masaryk University, Brno, Czech Republic",
-      "note": "Invited talk",
-      "image": null,
-      "links": [],
-      "id": "p0152"
-    },
-    {
-      "type": "conference",
-      "year": 2019,
       "authors": "Yoko Nakajima, Keiya Takagi, Michal Ptaszynski, Hirotoshi Honma and Fumito Masui",
       "title": "A Proposal of Prediction Method Using Word Polarity Information for Future Event Prediction Support System",
       "venue": "Proceedings of 6th International Conference on Advanced Informatics: Concepts, Theory and Applications (ICAICTA 2019), 20-22 September, Yogyakarta, Indonesia",
+      "doi": "10.1109/icaicta.2019.8904426",
       "image": null,
-      "links": [],
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1109/icaicta.2019.8904426"
+        }
+      ],
       "id": "p0153"
     },
     {
@@ -2369,8 +2700,14 @@
       "authors": "Michal Ptaszynski, Fumito Masui, Naoto Ishii",
       "title": "Automatically Estimating Meaning Ambiguity of Emoticons",
       "venue": "Proceedings of Biologically Inspired Cognitive Architectures 2019 (BICA 2019), pp. 411-416, Aug 16 – 19, 2019, Redmond, Washington",
+      "doi": "10.1007/978-3-030-25719-4_54",
       "image": null,
-      "links": [],
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1007/978-3-030-25719-4_54"
+        }
+      ],
       "id": "p0154"
     },
     {
@@ -2380,8 +2717,13 @@
       "title": "Emotional and Moral Impressions Associated with Buddhist Religious Terms in Japanese Blogs-Preliminary Analysis",
       "venue": "Proceedings of Biologically Inspired Cognitive Architectures 2019 (BICA 2019), pp. 387-392, Aug 16 – 19, 2019, Redmond, Washington",
       "note": "Best Innovative Work; Outstanding Research Award",
+      "doi": "10.1007/978-3-030-25719-4_50",
       "image": "images/BestInnovativeWork_thumb.jpg",
       "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1007/978-3-030-25719-4_50"
+        },
         {
           "label": "Certificate (Prize for Best Innovative Work)",
           "url": "images/BestInnovativeWork.jpg"
@@ -2434,8 +2776,14 @@
       "authors": "Karol Nowakowski, Michal Ptaszynski, Fumito Masui, Yoshio Momouchi",
       "title": "Applying Support Vector Machines to POS tagging of the Ainu Language",
       "venue": "Proceedings of the Workshop on Computational Methods for Endangered Languages (ComputEL 2019), Vol. 2, Article 4, pp. 17-23, Honolulu, Hawaii, February 26–27, 2019",
+      "doi": "10.33011/computel.v2i.449",
       "image": null,
-      "links": [],
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.33011/computel.v2i.449"
+        }
+      ],
       "id": "p0159"
     },
     {
@@ -2494,21 +2842,15 @@
       "authors": "Da Li, Rafal Rzepka, Michal Ptaszynski, Kenji Araki",
       "title": "Emoticon-Aware Recurrent Neural Network Model for Chinese Sentiment Analysis",
       "venue": "Proceedings of The Ninth IEEE International Conference on Awareness Science and Technology (iCAST 2018), September 19 - 20, 2018, Fukuoka, Japan",
+      "doi": "10.1109/icawst.2018.8517232",
       "image": null,
-      "links": [],
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1109/icawst.2018.8517232"
+        }
+      ],
       "id": "p0165"
-    },
-    {
-      "type": "conference",
-      "year": 2018,
-      "authors": "Michal Ptaszynski",
-      "title": "Sztuczna inteligencja i przetwarzanie języków naturalnych w walce z cyberbullyingiem: Metaanaliza dziesięciu lat badań",
-      "title_alt": "Artificial Intelligence and Natural Language Processing in Cyberbullying Mitigation: A Metaanalysis of Ten Years of Research",
-      "venue": "10th Educational Conference Media vs. education - Human as a mediacreator, September 17-18, 2018, Poznań, Poland",
-      "note": "Invited talk",
-      "image": null,
-      "links": [],
-      "id": "p0166"
     },
     {
       "type": "conference",
@@ -2592,8 +2934,13 @@
       "authors": "Hiromu Otani, Fumito Masui, Kosuke Hirata, Hitosi Yanagi, Michal Ptaszynski",
       "title": "Advances in Curling Game Information Analysis by Considering Starting Position",
       "venue": "Proceedings of 5th International Congress on Sport Sciences and Technology Support (icSPORTS 2017), pp. 89-95, October 30-31, 2017, Funchal, Madeira, Portugal",
+      "doi": "10.5220/0006498800890095",
       "image": null,
       "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.5220/0006498800890095"
+        },
         {
           "label": "Slides",
           "url": "data/icSPORTS2017%20.pdf"
@@ -2667,8 +3014,13 @@
       "authors": "Hiromu Otani, Fumito Masui, Kosuke Hirata, Hitosi Yanagi, Michal Ptaszynski",
       "title": "Analysis of Curling Team Strategy and Tactics using Curling Informatics",
       "venue": "4th International Congress on Sport Sciences and Technology Support (icSPORTS 2016), pp. 182-187, November 7-9, 2016, Porto, Portugal",
+      "doi": "10.5220/0006044601820187",
       "image": null,
       "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.5220/0006044601820187"
+        },
         {
           "label": "Slides",
           "url": "data/icSPORTS2016.pdf"
@@ -2717,7 +3069,7 @@
       "links": [
         {
           "label": "SpringerLink",
-          "url": "http://link.springer.com/chapter/10.1007/978-3-319-41661-8_64"
+          "url": "https://link.springer.com/chapter/10.1007/978-3-319-41661-8_64"
         },
         {
           "label": "Slides",
@@ -2731,7 +3083,7 @@
       "year": 2016,
       "authors": "Kohsuke Hirata, Fumito Masui, Hiromu Ohtani, Hitoshi Yanagi, Michal Ptaszynski",
       "title": "Analysing Roles of Position in Curling Based on Shot-scores",
-      "venue": "34th International Conference on Biomechanics in Sports (ISBS 2016), July 18-22, 2016, Tsukuba, Japan. (to appear)",
+      "venue": "34th International Conference on Biomechanics in Sports (ISBS 2016), July 18-22, 2016, Tsukuba, Japan",
       "image": null,
       "links": [
         {
@@ -2854,7 +3206,7 @@
       "links": [
         {
           "label": "Poster",
-          "url": "http://acmsocc.github.io/2015/posters/socc15posters-final28.pdf"
+          "url": "https://acmsocc.org/2015/posters/socc15posters-final28.pdf"
         }
       ],
       "id": "p0186"
@@ -2970,11 +3322,11 @@
       "links": [
         {
           "label": "PDF",
-          "url": "http://research.nii.ac.jp/ntcir/workshop/OnlineProceedings11/pdf/NTCIR/QALab/06-NTCIR11-QALAB-KimuraY.pdf"
+          "url": "https://research.nii.ac.jp/ntcir/workshop/OnlineProceedings11/pdf/NTCIR/QALab/06-NTCIR11-QALAB-KimuraY.pdf"
         },
         {
           "label": "Poster",
-          "url": "http://research.nii.ac.jp/ntcir/workshop/OnlineProceedings11/pdf/NTCIR/QALab/06-NTCIR11-QALAB-KimuraY-poster.pdf"
+          "url": "https://research.nii.ac.jp/ntcir/workshop/OnlineProceedings11/pdf/NTCIR/QALab/06-NTCIR11-QALAB-KimuraY-poster.pdf"
         }
       ],
       "id": "p0193"
@@ -3008,7 +3360,7 @@
       "links": [
         {
           "label": "SDIWC (publisher)",
-          "url": "http://www.sdiwc.net"
+          "url": "https://web.archive.org/web/20160102120729/http://www.sdiwc.net/"
         },
         {
           "label": "PDF",
@@ -3046,11 +3398,16 @@
       "authors": "Michal Ptaszynski, Fumito Masui, Rafal Rzepka, Kenji Araki",
       "title": "Detecting emotive sentences with pattern-based language modelling",
       "venue": "In Proceedings of the 18th International Conference on Knowledge-Based and Intelligent Information & Engineering Systems (KES2014), pp. 484-493, Gdynia, Poland, 15-17 September, 2014",
+      "doi": "10.1016/j.procs.2014.08.129",
       "image": null,
       "links": [
         {
+          "label": "DOI",
+          "url": "https://doi.org/10.1016/j.procs.2014.08.129"
+        },
+        {
           "label": "PDF",
-          "url": "http://www.sciencedirect.com/science/article/pii/S1877050914010941/pdf?md5=178cc726252970d0e8bf159c20071a67&pid=1-s2.0-S1877050914010941-main.pdf"
+          "url": "https://www.sciencedirect.com/science/article/pii/S1877050914010941/pdf?md5=178cc726252970d0e8bf159c20071a67&pid=1-s2.0-S1877050914010941-main.pdf"
         },
         {
           "label": "Slides",
@@ -3065,8 +3422,13 @@
       "authors": "Michal Ptaszynski, Fumito Masui, Rafal Rzepka, Kenji Araki",
       "title": "Emotive or Non-emotive: That is The Question",
       "venue": "In Proceedings of the 5th Workshop on Computational Approaches to Subjectivity, Sentiment & Social Media Analysis (WASSA 2014), pp. 59-65, held in conjunction with The 52nd Annual Meeting of The Association for Computational Linguistics (ACL 2014) Conference, Baltimore, USA, June 22-27, 2014",
+      "doi": "10.3115/v1/w14-2610",
       "image": null,
       "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.3115/v1/w14-2610"
+        },
         {
           "label": "PDF",
           "url": "data/WASSA_2014_Ptaszynski.pdf"
@@ -3150,7 +3512,7 @@
       "links": [
         {
           "label": "PDF",
-          "url": "http://aclweb.org/anthology/I/I13/I13-1066.pdf"
+          "url": "https://aclanthology.org/I13-1066.pdf"
         }
       ],
       "id": "p0202"
@@ -3218,22 +3580,6 @@
     },
     {
       "type": "conference",
-      "year": 2013,
-      "authors": "Michal Ptaszynski, Taisei Nitta, Fumito Masui, Yasutomo Kimura, Rafal Rzepka, Kenji Araki",
-      "title": "Automatically detecting cyberbullying on the Internet using methods from the fields of Artificial Intelligence and Natural Language Processing",
-      "venue": "The First Symposium on Cyberbullying, E-crimes and Unethical Behavior on the Internet (CBEC), 14th June, 2013, Torun, Poland",
-      "note": "Invited talk",
-      "image": null,
-      "links": [
-        {
-          "label": "Slides",
-          "url": "data/2013.06.14_cyberbullying.pdf"
-        }
-      ],
-      "id": "p0206"
-    },
-    {
-      "type": "conference",
       "year": 2012,
       "authors": "Michal Ptaszynski, Rafal Rzepka, Kenji Araki and Yoshio Momouchi",
       "title": "Automatically Annotating A Five-Billion-Word Corpus of Japanese Blogs for Affect and Sentiment Analysis",
@@ -3242,7 +3588,7 @@
       "links": [
         {
           "label": "PDF",
-          "url": "http://aclweb.org/anthology-new/W/W12/W12-3714.pdf"
+          "url": "https://aclanthology.org/W12-3714.pdf"
         },
         {
           "label": "Slides",
@@ -3299,7 +3645,7 @@
       "links": [
         {
           "label": "PDF",
-          "url": "https://kaigi.org/jsai/webprogram/2012/pdf/722.pdf"
+          "url": "https://www.ai-gakkai.or.jp/jsai2012/webprogram/2012/pdf/722.pdf"
         }
       ],
       "id": "p0210"
@@ -3335,11 +3681,16 @@
       "authors": "Michal Ptaszynski, Jacek Maciejewski, Pawel Dybala, Rafal Rzepka and Kenji Araki",
       "title": "CAO: A Fully Automatic Emoticon Analysis System",
       "venue": "In Proceedings of The Twenty-Fourth AAAI Conference on Artificial Intelligence (AAAI-10), pp. 1026-1032, July 11 - 15, 2010, Atlanta, Georgia, USA",
+      "doi": "10.1609/aaai.v24i1.7715",
       "image": null,
       "links": [
         {
+          "label": "DOI",
+          "url": "https://doi.org/10.1609/aaai.v24i1.7715"
+        },
+        {
           "label": "AAAI",
-          "url": "http://www.aaai.org/ocs/index.php/AAAI/AAAI10/paper/view/1828/2140"
+          "url": "https://ojs.aaai.org/index.php/AAAI/article/view/7715"
         },
         {
           "label": "Slides",
@@ -3358,7 +3709,7 @@
       "links": [
         {
           "label": "PDF",
-          "url": "http://www.google.com/url?sa=t&source=web&cd=1&ved=0CBUQFjAA&url=http%3A%2F%2Fwww.aamas-conference.org%2FProceedings%2Faamas2010%2Fpdf%2F02%2520Extended%2520Abstracts%2FRed%2FR-33.pdf&ei=0tb7TJzGCoOGrAevstSlCA&usg=AFQjCNHtIEVnQXM0JkH0ulWtq3jootU2Mw"
+          "url": "https://www.aamas-conference.org/Proceedings/aamas2010/pdf/02%20Extended%20Abstracts/Red/R-33.pdf"
         }
       ],
       "id": "p0214"
@@ -3460,7 +3811,7 @@
       "links": [
         {
           "label": "PDF",
-          "url": "http://aaai.org/ocs/index.php/FSS/FSS09/paper/download/968/1298"
+          "url": "https://cdn.aaai.org/ocs/968/968-4260-1-PB.pdf"
         },
         {
           "label": "Slides",
@@ -3577,7 +3928,7 @@
       "links": [
         {
           "label": "PDF",
-          "url": "http://www.ifaamas.org/Proceedings/aamas09/pdf/02_Extended_Abstract/B_SP_0365.pdf"
+          "url": "https://www.ifaamas.org/Proceedings/aamas09/pdf/02_Extended_Abstract/B_SP_0365.pdf"
         }
       ],
       "id": "p0229"
@@ -3588,11 +3939,12 @@
       "authors": "Pawel Dybala, Michal Ptaszynski, Rafal Rzepka, Kenji Araki",
       "title": "Humorized Computational Intelligence: Towards User-Adapted Systems with a Sense of Humor",
       "venue": "In M. Giacobini et al. (Eds.): EvoWorkshops 2009, LNCS 5484, pp. 452-461, Springer-Verlag Berlin Heidelberg, 2009",
+      "doi": "10.1007/978-3-642-01129-0_51",
       "image": null,
       "links": [
         {
-          "label": "PDF",
-          "url": "http://www.springerlink.com/content/r742u3576834j161/fulltext.pdf"
+          "label": "DOI",
+          "url": "https://doi.org/10.1007/978-3-642-01129-0_51"
         }
       ],
       "id": "p0230"
@@ -3603,11 +3955,12 @@
       "authors": "Rafal Rzepka, Pawel Dybala, Wenhan Shi, Shinsuke Higuchi, Michal Ptaszynski and Kenji Araki",
       "title": "Serious Processing for Frivolous Purpose - A Chatbot Using Web-mining Supported Affect Analysis and Pun Generation",
       "venue": "Proceedings of IUI'09 - International Conference on Intelligent User Interfaces, pp. 487-488, Sanibel Island, FL, USA. (ACM Press)",
+      "doi": "10.1145/1502650.1502728",
       "image": null,
       "links": [
         {
-          "label": "PDF",
-          "url": "http://portal.acm.org/ft_gateway.cfm?id=1502728&type=pdf&coll=GUIDE&dl=GUIDE&CFID=71277111&CFTOKEN=37067097"
+          "label": "DOI",
+          "url": "https://doi.org/10.1145/1502650.1502728"
         }
       ],
       "id": "p0240"
@@ -3662,8 +4015,13 @@
       "authors": "Michal Ptaszynski, Pawel Dybala, Shinsuke Higuchi, Rafal Rzepka and Kenji Araki",
       "title": "Affect-as-Information Approach to a Sentiment Analysis Based Evaluation of Conversational Agents",
       "venue": "Proceedings of the 2008 International Conference on Intelligent Agents, Web Technologies & Internet Commerce (IAWTIC'08), pp. 896-901, Vienna, Austria, December 2008",
+      "doi": "10.1109/cimca.2008.122",
       "image": null,
       "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1109/cimca.2008.122"
+        },
         {
           "label": "Slides",
           "url": "data/2008_12_IAWTIC_presentation.pdf"
@@ -3676,9 +4034,14 @@
       "year": 2008,
       "authors": "Michal Ptaszynski, Pawel Dybala, Shinsuke Higuchi, Rafal Rzepka and Kenji Araki",
       "title": "Affect as Information about Users' Attitudes to Conversational Agents",
-      "venue": "Second International Workshop on Human Aspects in Ambient Intelligence (HAI'08) in Proceedings of the 2008 IEEE/WIC/ACM International Conference on Web Intelligence and Intelligent Agent Technology (WI-IAT'08), pp. 459-500, Sydney, Australia, December 2008",
+      "venue": "Second International Workshop on Human Aspects in Ambient Intelligence (HAI'08) in Proceedings of the 2008 IEEE/WIC/ACM International Conference on Web Intelligence and Intelligent Agent Technology (WI-IAT'08), pp. 495-500, Sydney, Australia, December 2008",
+      "doi": "10.1109/wiiat.2008.192",
       "image": null,
       "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1109/wiiat.2008.192"
+        },
         {
           "label": "Slides",
           "url": "data/2008_12_HAI_presentation.pdf"
@@ -3712,11 +4075,12 @@
       "authors": "Pawel Dybala, Michal Ptaszynski, Shinsuke Higuchi, Rafal Rzepka and Kenji Araki",
       "title": "Humor Prevails! - Implementing a Joke Generator into a Conversational System",
       "venue": "In: Springer-Verlag Lecture Notes in Artificial Intelligence (LNAI), Vol. 5360, pp. 214-225, Berlin-Heidelberg, 2008",
+      "doi": "10.1007/978-3-540-89378-3_21",
       "image": null,
       "links": [
         {
-          "label": "PDF",
-          "url": "http://www.springerlink.com/content/j21w8072l431678g/fulltext.pdf"
+          "label": "DOI",
+          "url": "https://doi.org/10.1007/978-3-540-89378-3_21"
         }
       ],
       "id": "p0237"
@@ -3727,8 +4091,14 @@
       "authors": "Rafal RZEPKA, Shinsuke HIGUCHI, Michal PTASZYNSKI, Kenji ARAKI",
       "title": "Straight Thinking Straight from the Net - On the Web-based Intelligent Talking Toy Development",
       "venue": "The Proceedings of the IEEE International Conference on Systems, Man and Cybernetics (SMC'08), pp. 2172-2176, Singapore, October 2008",
+      "doi": "10.1109/icsmc.2008.4811614",
       "image": null,
-      "links": [],
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1109/icsmc.2008.4811614"
+        }
+      ],
       "id": "p0238"
     },
     {
@@ -3866,21 +4236,33 @@
     {
       "type": "local",
       "year": 2025,
-      "authors": "田所 優一, 桝井 文人, 相原 伸平, 柳 等, プタシンスキ ミハウ",
+      "authors": "藤本 大地, 桝井 文人, 相原 伸平, 柳 等, プタシンスキ ミハウ",
       "title": "カーリングストーンの個体差が挙動に及ぼす影響の定量的分析",
       "venue": "Sports Informatics and Technology 2025（SIT2025）, A3-1, 2025年7月31日（木）〜8月1日（金）, 東京ビッグサイト",
+      "doi": "10.82713/sit.2025.0_A-3-1",
       "image": null,
-      "links": [],
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.82713/sit.2025.0_A-3-1"
+        }
+      ],
       "id": "p0252"
     },
     {
       "type": "local",
       "year": 2025,
-      "authors": "藤本 大地, 桝井 文人, 相原 伸平, 柳 等, プタシンスキ ミハウ",
+      "authors": "田所 優一, 桝井 文人, 相原 伸平, 柳 等, プタシンスキ ミハウ",
       "title": "デジタルスコアブックにおけるミスショットの要因分析支援機能の設計",
       "venue": "Sports Informatics and Technology 2025（SIT2025）, 2025年7月31日（木）〜8月1日（金）, 東京ビッグサイト",
+      "doi": "10.82713/sit.2025.0_A-3-3",
       "image": null,
-      "links": [],
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.82713/sit.2025.0_A-3-3"
+        }
+      ],
       "id": "p0253"
     },
     {
@@ -4249,8 +4631,14 @@
       "authors": "河邉裕也, 柳等, プタシンスキ ミハウ, 相原伸平, 桝井文人",
       "title": "実データを用いた戦術推論AIの構築に向けて",
       "venue": "日本機械学会シンポジウム スポーツ工学・ヒューマンダイナミックス 2023, 2023.11.10-12, 名古屋",
+      "doi": "10.1299/jsmeshd.2023.a-1-1",
       "image": null,
-      "links": [],
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1299/jsmeshd.2023.a-1-1"
+        }
+      ],
       "id": "p0275"
     },
     {
@@ -4528,7 +4916,7 @@
       "year": 2019,
       "authors": "Victor ALEX, Fumito MASUI, Michal PTASZYNSKI, Hiroshi MASUI, Yasunari MAEDA, Shunicchi KAMEMARU",
       "title": "Extracting tourist’s point of interests by considering explicitly geotagged contents 〜 wildlife tourism case 〜",
-      "venue": "観光情報学会第20回全国大会, 2019年11月09日（土）〜 10日（日）, 沖縄県那覇市",
+      "venue": "観光情報学会第20回研究発表会, 2019年11月09日（土）〜 10日（日）, 沖縄県那覇市",
       "image": null,
       "links": [],
       "id": "p0369"
@@ -4540,7 +4928,7 @@
       "title": "地域観光支援に向けた対話案内システムの構築と評価",
       "venue": "観光情報学会第16回全国大会, 2019年6月29日（土）〜 6月30日（日）, 米子",
       "note": "大会奨励賞",
-      "image": "http://www.kitami-it.ac.jp/wp-content/uploads/2019/09/yoshida4-232x300.jpg",
+      "image": "https://www.kitami-it.ac.jp/wp-content/uploads/2019/09/yoshida4-232x300.jpg",
       "links": [],
       "id": "p0370"
     },
@@ -4570,8 +4958,14 @@
       "authors": "酒井 伴彰, プタシンスキ ミハウ, 桝井 文人",
       "title": "顔文字パーツに基づいた顔文字の自動生成の可能性に関する調査",
       "venue": "人工知能学会第33回全国大会(JSAI 2019), 新潟県新潟市, 04-07.06.2019",
+      "doi": "10.11517/pjsai.JSAI2019.0_2E4OS903",
       "image": null,
-      "links": [],
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.11517/pjsai.JSAI2019.0_2E4OS903"
+        }
+      ],
       "id": "p0298"
     },
     {
@@ -4580,8 +4974,14 @@
       "authors": "荒田 真輝, 桝井 文人, プタシンスキ ミハウ",
       "title": "統計的尺度に基づく有害表現抽出手法の自動評価",
       "venue": "人工知能学会第33回全国大会(JSAI 2019), 新潟県新潟市, 04-07.06.2019",
+      "doi": "10.11517/pjsai.JSAI2019.0_3Rin238",
       "image": null,
-      "links": [],
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.11517/pjsai.JSAI2019.0_3Rin238"
+        }
+      ],
       "id": "p0299"
     },
     {
@@ -4590,8 +4990,14 @@
       "authors": "栗 達, ジェプカ ラファウ, プタシンスキ ミハウ, 荒木 健治",
       "title": "Convolutional Neural Network for Chinese Sentiment Analysis Considering Chinese Slang Lexicon and Emoticons",
       "venue": "人工知能学会第33回全国大会(JSAI 2019), 新潟県新潟市, 04-07.06.2019",
+      "doi": "10.11517/pjsai.JSAI2019.0_2E4OS904",
       "image": null,
-      "links": [],
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.11517/pjsai.JSAI2019.0_2E4OS904"
+        }
+      ],
       "id": "p0300"
     },
     {
@@ -4700,23 +5106,6 @@
     {
       "type": "local",
       "year": 2017,
-      "authors": "Michal Ptaszynski",
-      "title": "What we talk about when we talk about emotions in robots",
-      "title_alt": "O czym mówimy gdy mówimy o emocjach robotów",
-      "venue": "Emotions of Robots in Narrative of Culture and Technology / Emocje Robotów w Narracjach Kultury i Technologii, 19-20, October, 2017, Krakow, Poland",
-      "note": "Invited talk",
-      "image": null,
-      "links": [
-        {
-          "label": "Slides",
-          "url": "data/2017_Emotions_in_Robots-ptaszynski-final.pdf"
-        }
-      ],
-      "id": "p0310"
-    },
-    {
-      "type": "local",
-      "year": 2017,
       "authors": "Michal Ptaszynski, Yuka Ito, Karol Nowakowski, Hirotoshi Honma, Yoko Nakajima, Fumito Masui",
       "title": "Combining Multiple Dictionaries to Improve Tokenization of Ainu Language",
       "venue": "In Proceedings of The 31st Annual Conference of the Japanese Society for Artificial Intelligence (JSAI 2017), pp. 1-4, paper ID: 1L1-5",
@@ -4724,7 +5113,7 @@
       "links": [
         {
           "label": "PDF",
-          "url": "https://kaigi.org/jsai/webprogram/2017/pdf/474.pdf"
+          "url": "https://www.ai-gakkai.or.jp/jsai2017/webprogram/2017/pdf/474.pdf"
         },
         {
           "label": "Slides",
@@ -4743,7 +5132,7 @@
       "links": [
         {
           "label": "PDF",
-          "url": "https://kaigi.org/jsai/webprogram/2017/pdf/510.pdf"
+          "url": "https://www.ai-gakkai.or.jp/jsai2017/webprogram/2017/pdf/510.pdf"
         }
       ],
       "id": "p0312"
@@ -4753,12 +5142,12 @@
       "year": 2016,
       "authors": "Radoslaw Komuda, Michal Ptaszynski, Rafal Rzepka, Kenji Araki",
       "title": "Crime Detection in Text for a Better Moral Reasoning System",
-      "venue": "In Proceedings of The 33rd Annual Meeting of the Japanese Cognitive Science Society 日本認知科学会大会発表論文集, pp. 1-12, Sapporo, Japan, September 16-18, 2016",
+      "venue": "In Proceedings of The 33rd Annual Meeting of the Japanese Cognitive Science Society 日本認知科学会大会発表論文集, paper ID: P1-12, pp. 510-515, Sapporo, Japan, September 16-18, 2016",
       "image": null,
       "links": [
         {
           "label": "PDF",
-          "url": "http://www.jcss.gr.jp/meetings/jcss2016/proceedings/pdf/JCSS2016_P1-12.pdf"
+          "url": "https://www.jcss.gr.jp/meetings/jcss2016/proceedings/pdf/JCSS2016_P1-12.pdf"
         }
       ],
       "id": "p0313"
@@ -5120,7 +5509,7 @@
       "links": [
         {
           "label": "PDF",
-          "url": "https://kaigi.org/jsai/webprogram/2013/pdf/462.pdf"
+          "url": "https://www.ai-gakkai.or.jp/jsai2013/webprogram/2013/pdf/462.pdf"
         }
       ],
       "id": "p0336"
@@ -5585,10 +5974,26 @@
         },
         {
           "label": "Announcement (北見商工会議所 / Kitami Chamber of Commerce & Industry)",
-          "url": "http://kitamicci.or.jp/news/202412041/"
+          "url": "https://kitamicci.or.jp/news/202412041/"
         }
       ],
       "id": "p0403"
+    },
+    {
+      "type": "talk",
+      "year": 2023,
+      "authors": "Michal Ptaszynski",
+      "title": "The reality of dealing with bullying and harassment in Japan",
+      "venue": "Land of the Rising or Setting Sun? Challenges facing Japan in the third decade of the 21st century, May 10th, 2023, Institute of the Middle and Far East, Jagiellonian University, Poland and ONLINE",
+      "note": "Invited talk",
+      "image": null,
+      "links": [
+        {
+          "label": "Slides",
+          "url": "https://t.ly/vCgK"
+        }
+      ],
+      "id": "p0129"
     },
     {
       "type": "talk",
@@ -5601,11 +6006,11 @@
       "links": [
         {
           "label": "Self-Access Learning Center",
-          "url": "https://www.artsci.kyushu-u.ac.jp/~salc/about-en.html"
+          "url": "https://www.artsci.kyushu-u.ac.jp/~salc/en/about-en"
         },
         {
           "label": "Brown Bag Lecture Series",
-          "url": "https://www.artsci.kyushu-u.ac.jp/~salc/brownbag-en.html"
+          "url": "https://www.artsci.kyushu-u.ac.jp/~salc/en/study-en/brownbag-en"
         },
         {
           "label": "Poster",
@@ -5613,6 +6018,17 @@
         }
       ],
       "id": "p0383"
+    },
+    {
+      "type": "talk",
+      "year": 2019,
+      "authors": "Michal Ptaszynski",
+      "title": "Automatic Cyberbullying Detection: A ten-year struggle in trying to make Internet a safer place",
+      "venue": "17th International Conference - Cyberspace 2019, 29-30 November, 2019, Masaryk University, Brno, Czech Republic",
+      "note": "Invited talk",
+      "image": null,
+      "links": [],
+      "id": "p0152"
     },
     {
       "type": "talk",
@@ -5648,6 +6064,18 @@
     },
     {
       "type": "talk",
+      "year": 2018,
+      "authors": "Michal Ptaszynski",
+      "title": "Sztuczna inteligencja i przetwarzanie języków naturalnych w walce z cyberbullyingiem: Metaanaliza dziesięciu lat badań",
+      "title_alt": "Artificial Intelligence and Natural Language Processing in Cyberbullying Mitigation: A Metaanalysis of Ten Years of Research",
+      "venue": "10th Educational Conference Media vs. education - Human as a mediacreator, September 17-18, 2018, Poznań, Poland",
+      "note": "Invited talk",
+      "image": null,
+      "links": [],
+      "id": "p0166"
+    },
+    {
+      "type": "talk",
       "year": 2017,
       "authors": "Michal Ptaszynski",
       "title": "Capturing Emotions in Context as a way towards Computational Phronesis",
@@ -5658,7 +6086,7 @@
       "links": [
         {
           "label": "IPI PAN Natural Language Processing Seminar",
-          "url": "http://zil.ipipan.waw.pl/seminar"
+          "url": "https://zil.ipipan.waw.pl/seminar"
         },
         {
           "label": "Slides",
@@ -5673,6 +6101,39 @@
     },
     {
       "type": "talk",
+      "year": 2017,
+      "authors": "Michal Ptaszynski",
+      "title": "What we talk about when we talk about emotions in robots",
+      "title_alt": "O czym mówimy gdy mówimy o emocjach robotów",
+      "venue": "Emotions of Robots in Narrative of Culture and Technology / Emocje Robotów w Narracjach Kultury i Technologii, 19-20, October, 2017, Krakow, Poland",
+      "note": "Invited talk",
+      "image": null,
+      "links": [
+        {
+          "label": "Slides",
+          "url": "data/2017_Emotions_in_Robots-ptaszynski-final.pdf"
+        }
+      ],
+      "id": "p0310"
+    },
+    {
+      "type": "talk",
+      "year": 2013,
+      "authors": "Michal Ptaszynski, Taisei Nitta, Fumito Masui, Yasutomo Kimura, Rafal Rzepka, Kenji Araki",
+      "title": "Automatically detecting cyberbullying on the Internet using methods from the fields of Artificial Intelligence and Natural Language Processing",
+      "venue": "The First Symposium on Cyberbullying, E-crimes and Unethical Behavior on the Internet (CBEC), 14th June, 2013, Torun, Poland",
+      "note": "Invited talk",
+      "image": null,
+      "links": [
+        {
+          "label": "Slides",
+          "url": "data/2013.06.14_cyberbullying.pdf"
+        }
+      ],
+      "id": "p0206"
+    },
+    {
+      "type": "talk",
       "year": 2013,
       "authors": "Michal Ptaszynski, Taisei Nitta, Fumito Masui, Yasutomo Kimura, Rafal Rzepka, Kenji Araki",
       "title": "Automatic detection of cyberbullying with the use of Natural Language Processing methods",
@@ -5681,7 +6142,7 @@
       "links": [
         {
           "label": "Lecture announcement",
-          "url": "http://info.wmi.amu.edu.pl/informators/view/227"
+          "url": "https://web.archive.org/web/20191018120717/https://info.wmi.amu.edu.pl/informators/view/227"
         }
       ],
       "id": "p0397"
@@ -5883,7 +6344,7 @@
       "links": [
         {
           "label": "PDF",
-          "url": "https://www.kushiro-ct.ac.jp/library/kiyo/kiyo57/kiyo57.pdf"
+          "url": "https://web.archive.org/web/20241110224221/https://www.kushiro-ct.ac.jp/library/kiyo/kiyo57/kiyo57.pdf"
         }
       ],
       "id": "p0404"
@@ -5949,7 +6410,7 @@
       "links": [
         {
           "label": "PDF",
-          "url": "https://www.kushiro-ct.ac.jp/library/kiyo/kiyo54/06.nakajima.pdf"
+          "url": "https://web.archive.org/web/20221225150628/https://www.kushiro-ct.ac.jp/library/kiyo/kiyo54/06.nakajima.pdf"
         }
       ],
       "id": "p0384"
@@ -5965,7 +6426,7 @@
       "links": [
         {
           "label": "PDF",
-          "url": "https://www.kushiro-ct.ac.jp/library/kiyo/kiyo54/14.nakajima.pdf"
+          "url": "https://web.archive.org/web/20221225140904/https://www.kushiro-ct.ac.jp/library/kiyo/kiyo54/14.nakajima.pdf"
         }
       ],
       "id": "p0385"
@@ -5991,7 +6452,7 @@
       "links": [
         {
           "label": "PDF",
-          "url": "https://www.kushiro-ct.ac.jp/library/kiyo/kiyo53/07.nakajima.pdf"
+          "url": "https://web.archive.org/web/20221225140731/https://www.kushiro-ct.ac.jp/library/kiyo/kiyo53/07.nakajima.pdf"
         }
       ],
       "id": "p0387"
@@ -6018,11 +6479,16 @@
       "title": "顔文字の現象および研究の概観 ─記号の遊びが科学されるようになった道─",
       "title_alt": "A Review of the Phenomenon and Studies on Emoticons ─ How Play on Symbols Became Science ─",
       "venue": "人工知能学会誌, Vol. 32 No. 3 (2017/05), pp. 333-341",
+      "doi": "10.11517/jjsai.32.3_333",
       "image": null,
       "links": [
         {
-          "label": "JSAI repository",
-          "url": "https://jsai.ixsq.nii.ac.jp/ej/?action=pages_view_main&active_action=repository_view_main_item_detail&item_id=8766&item_no=1&page_id=13&block_id=23"
+          "label": "DOI",
+          "url": "https://doi.org/10.11517/jjsai.32.3_333"
+        },
+        {
+          "label": "JSAI repository (permanent link)",
+          "url": "http://id.nii.ac.jp/1004/00008697/"
         }
       ],
       "id": "p0391"
@@ -6034,15 +6500,12 @@
       "title": "工学的・心理学的側面から見た顔文字の分析に関する研究動向",
       "title_alt": "Research Trends of Kaomoji Analytics from Engineering and Psychological Points of View",
       "venue": "人工知能学会誌, Vol. 32 No. 3 (2017/05), pp. 342-349",
+      "doi": "10.11517/jjsai.32.3_342",
       "image": "images/32-3_cover.jpg",
       "links": [
         {
-          "label": "JSAI repository",
-          "url": "https://jsai.ixsq.nii.ac.jp/ej/?action=pages_view_main&active_action=repository_view_main_item_detail&item_id=8767&item_no=1&page_id=13&block_id=23"
-        },
-        {
-          "label": "JSAI repository (permanent link)",
-          "url": "http://id.nii.ac.jp/1004/00008697/"
+          "label": "DOI",
+          "url": "https://doi.org/10.11517/jjsai.32.3_342"
         }
       ],
       "id": "p0392"
@@ -6054,11 +6517,12 @@
       "title": "複数の世界をつなぐ顔 ─現代における絵記号の意味と可能性─",
       "title_alt": "Worlds Linking Faces ─ Meaning and Possibilities of Contemporary Pictograms ─",
       "venue": "人工知能学会誌, Vol. 32 No. 3 (2017/05), pp. 350-355",
+      "doi": "10.11517/jjsai.32.3_350",
       "image": null,
       "links": [
         {
-          "label": "JSAI repository",
-          "url": "https://jsai.ixsq.nii.ac.jp/ej/?action=pages_view_main&active_action=repository_view_main_item_detail&item_id=8768&item_no=1&page_id=13&block_id=23"
+          "label": "DOI",
+          "url": "https://doi.org/10.11517/jjsai.32.3_350"
         }
       ],
       "id": "p0393"
@@ -6070,11 +6534,12 @@
       "title": "顔文字推薦技術の研究動向",
       "title_alt": "A Survey on Emoticon Recommendation Technology",
       "venue": "人工知能学会誌, Vol. 32 No. 3 (2017/05), pp. 356-363",
+      "doi": "10.11517/jjsai.32.3_356",
       "image": null,
       "links": [
         {
-          "label": "JSAI repository",
-          "url": "https://jsai.ixsq.nii.ac.jp/ej/?action=pages_view_main&active_action=repository_view_main_item_detail&item_id=8769&item_no=1&page_id=13&block_id=23"
+          "label": "DOI",
+          "url": "https://doi.org/10.11517/jjsai.32.3_356"
         }
       ],
       "id": "p0394"
@@ -6085,8 +6550,13 @@
       "authors": "Yoko Nakajima, Michal Ptaszynski, Hirotoshi Honma, Fumito Masui",
       "title": "Automatic Extraction of Future References from News Using Morphosemantic Patterns with Application to Future Trend Prediction",
       "venue": "AI Matters, Vol. 2, Issue 4, Summer 2016, pp. 13-15",
+      "doi": "10.1145/3008665.3008671",
       "image": null,
       "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1145/3008665.3008671"
+        },
         {
           "label": "PDF",
           "url": "https://sigai.acm.org/static/aimatters/2-4/AIMatters-2-4-06-Nakajima.pdf"
@@ -6104,7 +6574,7 @@
       "links": [
         {
           "label": "PDF",
-          "url": "http://www.kushiro-ct.ac.jp/library/kiyo/kiyo49/8nakajima.pdf"
+          "url": "https://web.archive.org/web/20240416085805/https://www.kushiro-ct.ac.jp/library/kiyo/kiyo49/8nakajima.pdf"
         }
       ],
       "id": "p0396"
@@ -6146,12 +6616,12 @@
       "year": 2011,
       "authors": "Michal Ptaszynski",
       "title": "Presentation of Doctoral Dissertation （博士論文紹介）: \"Affect Analysis of Textual Input Utterance in Japanese and its Application in Human-Computer Interaction\"",
-      "venue": "Journal of the Japanese Society for Artificial Intelligence, Vol. 26 No. 1 (Jan. 2011), Special Issue: \"Doctorial Theses on Artificial Intelligence\" / Natural Language Processing. 人工知能学会誌, Vol. 26 No. 1 (2011年1月), 特集：「人工知能分野における博士論文」／自然言語処理",
+      "venue": "Journal of the Japanese Society for Artificial Intelligence, Vol. 26 No. 1 (Jan. 2011), Special Issue: \"Doctoral Theses on Artificial Intelligence\" / Natural Language Processing. 人工知能学会誌, Vol. 26 No. 1 (2011年1月), 特集：「人工知能分野における博士論文」／自然言語処理",
       "image": "images/jsaihyousi.JPG",
       "links": [
         {
           "label": "CiNii",
-          "url": "http://ci.nii.ac.jp/naid/110008143684/en"
+          "url": "https://cir.nii.ac.jp/crid/1390285697603965568?lang=en"
         }
       ],
       "id": "p0401"

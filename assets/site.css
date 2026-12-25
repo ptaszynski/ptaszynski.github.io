@@ -563,6 +563,11 @@ a:focus-visible {
 .muted { color: var(--muted); }
 .center { text-align: center; }
 .small { font-size: .85rem; }
+
+/* The line about the monthly link check, below the list of publications. */
+.link-check { margin: 2.5rem 0 0; }
+.link-check a { margin-left: .35rem; }
+
 hr {
 	border: 0;
 	border-top: 1px solid var(--line);

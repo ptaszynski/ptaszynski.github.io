@@ -16,6 +16,10 @@
 __pycache__/
 *.pyc
 
+# Report files of a local link check (python3 scripts/check_links.py run).
+# The monthly check on GitHub stores its report on the branch `reports`.
+/reports/
+
 # =============================================================
 # Heavy or unused content folders
 # =============================================================
