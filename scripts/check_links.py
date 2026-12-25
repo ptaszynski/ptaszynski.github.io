@@ -698,6 +698,23 @@ def find_dois(root, types, out_folder, pause, limit=None, ids=None, out=sys.stde
     return counts
 
 
+def read_addresses(path):
+    """The addresses of a text file: one address per line. Empty lines and
+    lines that start with # are left out. The place of use is the line."""
+    chosen = {}
+    with open(path, encoding="utf-8") as fh:
+        for number, line in enumerate(fh, 1):
+            address = line.strip()
+            if not address or address.startswith("#"):
+                continue
+            if not re.match(r"https?://[^\s/]+", address):
+                raise SystemExit("%s, line %d: not an http or https address: %s" % (path, number, address))
+            chosen.setdefault(address, []).append("%s:%d" % (os.path.basename(path), number))
+    if not chosen:
+        raise SystemExit("%s contains no address" % path)
+    return chosen
+
+
 # --------------------------------------------------------------------------
 # Commands
 # --------------------------------------------------------------------------
@@ -711,6 +728,8 @@ def main(argv=None):
     p_run.add_argument("--out", default="reports", help="folder for the report files (default: reports)")
     p_run.add_argument("--limit", type=int, default=0, help="check only this number of addresses (a test)")
     p_run.add_argument("--only", default="", help="check only the addresses that contain this text (a test)")
+    p_run.add_argument("--addresses", default="", help="check the addresses of this text file, one per line, "
+                       "in place of the addresses of the site (a test before a repair)")
     p_run.add_argument("--pause", type=float, default=PAUSE, help="seconds between two requests to one host")
     p_run.add_argument("--timeout", type=float, default=TIMEOUT, help="seconds to wait for an answer")
     p_run.add_argument("--no-archive", action="store_true", help="do not ask the Internet Archive for copies")
@@ -738,6 +757,8 @@ def main(argv=None):
         return 0
 
     chosen = dict(external)
+    if args.addresses:
+        chosen = read_addresses(args.addresses)
     if args.only:
         chosen = {a: p for a, p in chosen.items() if args.only in a}
     if args.limit:
@@ -745,8 +766,11 @@ def main(argv=None):
         ordered = sorted(chosen)
         step = max(1, len(ordered) // args.limit)
         chosen = {a: chosen[a] for a in ordered[::step][:args.limit]}
-    complete = len(chosen) == len(external)
-    print("Checking %d of %d external addresses" % (len(chosen), len(external)), file=sys.stderr, flush=True)
+    complete = not args.addresses and len(chosen) == len(external)
+    if args.addresses:
+        print("Checking %d addresses of %s" % (len(chosen), args.addresses), file=sys.stderr, flush=True)
+    else:
+        print("Checking %d of %d external addresses" % (len(chosen), len(external)), file=sys.stderr, flush=True)
     rows = run_check(chosen, args.pause, args.timeout, not args.no_archive)
     now = datetime.datetime.now(datetime.timezone.utc)
     summary = write_report(args.out, chosen, unpublished if complete else {}, rows, complete, now)
