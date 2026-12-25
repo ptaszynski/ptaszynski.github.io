@@ -1,0 +1,286 @@
+# Protected strings: wording that Michal Ptaszynski wrote into the pages himself.
+#
+# scripts/check_site.py fails when one of these strings is missing from its file,
+# so that a later change of a page cannot remove his wording unnoticed.
+#
+# Sources: the lines that he added to the pages after the migration of May 2026
+# (git diff 5f2ae14 7330dc2), and his edits of profile.htm of December 2026.
+#
+# Format: a line [path] starts the section of a file (path from the root of the
+# repository). Every other line is one protected string. A string must occur in
+# the source of its file after every run of white space is collapsed to one space.
+# Lines that start with # are comments. Empty lines are ignored.
+#
+# To change a protected wording on purpose, change the page and this list in the
+# same commit, and state the reason in the commit message.
+
+[index.html]
+# Role under the name (hero)
+Professor · Faculty of Engineering, Kitami Institute of Technology · Kitami, Japan
+# Card "Research"
+Projects, systems and tools — ML-Ask, CAO, qWALS, YACIS, POST-AL, and ongoing work.
+# News, April 2026
+New Book Chapter
+appeared in Springer’s
+# News, December 2023
+Book chapter on AI-assisted research into the Ainu language published in
+Forefathers’ Eve — How Mickiewicz travelled to the Ainu
+# Mastodon link
+<a rel="me" href="https://mastodon.online/@ptaszynski@sigmoid.social" title="Mastodon">
+# Group "Support me on"
+<a href="https://www.buymeacoffee.com/ptaszynski" target="_blank" rel="noopener" title="Buy Me a Coffee">
+<a rel="me" href="https://suppi.pl/ptaszynski" title="Suppi">
+<a rel="me" href="https://www.patreon.com/ptaszynski" title="Patreon">
+<a rel="me" href="https://gumroad.com/michalptaszynski" title="Gumroad">
+<a rel="me" href="https://patronite.pl/ptaszynski" title="Patronite">
+kofiwidget2.init('Support me on Ko-fi', '#72a4f2', 'X7L61ZU4Q9');kofiwidget2.draw();
+
+[profile.htm]
+# Name block
+Michal E.
+Professor · Faculty of Engineering, Kitami Institute of Technology
+# Research interests: heading and 23 items
+Research Interests (alphabetically)
+<li>Abusive Text Detection</li>
+<li>Affect Analysis</li>
+<li>Affective Computing (AC)</li>
+<li>Ainu language</li>
+<li>Artificial Intelligence (AI)</li>
+<li>Automatic Cyberbullying Detection</li>
+<li>Computational Linguistics (CL)</li>
+<li>Corpus Linguistics</li>
+<li>Dialects</li>
+<li>Emotion Analysis</li>
+<li>Emotional Intelligence</li>
+<li>Endangered Languages</li>
+<li>Human-Computer Interaction (HCI)</li>
+<li>Indigenous Languages</li>
+<li>Large Language Models</li>
+<li>Linguistics</li>
+<li>Low-resource Languages</li>
+<li>Natural Language Processing (NLP)</li>
+<li>Offensive Text Detection</li>
+<li>Philosophy of Emotions</li>
+<li>Pragmatics</li>
+<li>Sentiment Analysis</li>
+<li>Underresourced Languages</li>
+# Education
+Ph.D. at <a href="https://www.global.hokudai.ac.jp">Hokkaido University</a>
+<a href="https://www.ist.hokudai.ac.jp/eng/">Graduate School of Information Science and Technology</a>
+Sapporo, Japan (MEXT scholarship, graduated with a Ph.D. degree in Information Science in September 24, 2010).
+Postgraduate research student at <a href="https://english.otaru-uc.ac.jp">Otaru University of Commerce</a>
+Department of Information and Management Science, Otaru, Japan (MEXT scholarship).
+M.A. at <a href="https://amu.edu.pl/en">Adam Mickiewicz University (AMU)</a> in Poznan
+<a href="https://wn.amu.edu.pl/en">Faculty of Modern Languages and Literatures</a>
+<a href="https://orient.amu.edu.pl">Institute of Oriental Studies</a>
+<a href="https://orient.web.amu.edu.pl/zaklad-japonistyki/">Japanese Studies Program</a>
+Poznan, Poland (graduated with a Master of Arts degree in Japanology, with a specialization in linguistics, in October, 2006).
+<a href="https://pwr.edu.pl/en/">Wroclaw University of Science and Technology (WUST)</a>
+<a href="https://wme.pwr.edu.pl/en/">Faculty of Mechanical and Power Engineering</a>
+<a href="https://lo12.wroc.pl">General Secondary School No. 12 in Wroclaw</a>, Faculty of Mathematics and Informatics.
+# Academic positions (with the edits of December 2026: Faculty of Engineering, High-Tech Research Center, Sapporo)
+<strong>Professor</strong><br><span class='profile-timeline__details'>Kitami Institute of Technology, Faculty of Engineering, Kitami, Japan.</span>
+<strong>Associate Professor</strong><br><span class='profile-timeline__details'>Kitami Institute of Technology, Faculty of Engineering, Kitami, Japan.</span>
+<strong>Assistant Professor</strong><br><span class='profile-timeline__details'>Kitami Institute of Technology, Faculty of Engineering, Kitami, Japan.</span>
+<strong>Postdoctoral Researcher</strong><br><span class='profile-timeline__details'>Kitami Institute of Technology, Faculty of Engineering, Kitami, Japan.</span>
+Hokkai-Gakuen University, Faculty of Engineering, High-Tech Research Center, Sapporo, Japan.
+<strong>Professional Researcher</strong><br><span class='profile-timeline__details'>Hokkaido University, Graduate School of Information Science and Technology, Sapporo, Japan.</span>
+<strong>Research Assistant</strong><br><span class='profile-timeline__details'>Hokkaido University, Graduate School of Information Science and Technology, Sapporo, Japan.
+Under The Global Centers of Excellence (GCOE) Program founded by Japanese Ministry of Education, Culture, Sports, Science and Technology (MEXT).
+<strong>Teaching Assistant</strong><br><span class='profile-timeline__details'>Hokkaido University, Graduate School of Information Science and Technology, Sapporo, Japan
+(courses: 1. Microprocessors; 2. Natural Language Processing Systems).
+# Teaching (edits of December 2026)
+Introductory lecture in all things related to robots and their programming. With a twist. ;-)
+Practical competitive course in programming of a LEGO robot for line tracing</span>
+Course presenting the Affective Computing research field. Introduction of emotion theories, applications of emotion theories in Computer Science, and most important studies
+Advanced Data Science I (MSc year 1)
+Course introducing all necessary elements of Data Science, such as data analysis, data modelling and data engineering. Course originally named Advanced Data Science III, renamed in 2025
+Course introducing some of the subfields of Data Science, such as Affective Computing and Natural Language Processing, including the newest research in the areas
+<dt>2017 – 2026</dt> <dd><strong>Communication Literacy II (Undergrad year 1)</strong>
+# KAKEN project numbers with links (edits of December 2026)
+<a href="https://kaken.nii.ac.jp/en/grant/KAKENHI-PROJECT-20K11093/">20K11093</a>
+<a href="https://kaken.nii.ac.jp/en/grant/KAKENHI-PROJECT-17K00324/">17K00324</a>
+<a href="https://kaken.nii.ac.jp/en/grant/KAKENHI-PROJECT-15K16044/">15K16044</a>
+<a href="https://kaken.nii.ac.jp/en/grant/KAKENHI-PROJECT-25880003/">25880003</a>
+<a href="https://kaken.nii.ac.jp/en/grant/KAKENHI-PROJECT-24600001/">24600001</a>
+<a href="https://kaken.nii.ac.jp/en/grant/KAKENHI-PROJECT-10F00358/">10F00358</a>
+<a href="https://kaken.nii.ac.jp/en/grant/KAKENHI-PROJECT-20500833/">20500833</a>
+# Grants and scholarships (edit of December 2026: corrected name of the university, Sapporo added)
+Scholarship of Government of Japan, Course for Japanese Language and Culture, Hokkaido University, Sapporo, Japan
+
+[research.htm]
+# Support banner
+<a href="https://www.buymeacoffee.com/ptaszynski" target="_blank" rel="noopener" title="Buy Me a Coffee">
+<a rel="me" href="https://suppi.pl/ptaszynski" title="Suppi">
+<a rel="me" href="https://www.patreon.com/ptaszynski" title="Patreon">
+<a rel="me" href="https://gumroad.com/michalptaszynski" title="Gumroad">
+<a rel="me" href="https://patronite.pl/ptaszynski" title="Patronite">
+kofiwidget2.init('Support me on Ko-fi', '#72a4f2', 'X7L61ZU4Q9');kofiwidget2.draw();
+
+[ja/index.html]
+# News, April 2026
+<em lang="en">AI for Sustainability and Global Security</em>』に掲載。
+# News, December 2023
+アイヌ語のAI研究に関する共著章が『
+# Mastodon link
+<a rel="me" href="https://mastodon.online/@ptaszynski@sigmoid.social" title="Mastodon">
+# Group "応援する"
+<a href="https://www.buymeacoffee.com/ptaszynski" target="_blank" rel="noopener" title="Buy Me a Coffee">
+<a rel="me" href="https://suppi.pl/ptaszynski" title="Suppi">
+<a rel="me" href="https://www.patreon.com/ptaszynski" title="Patreon">
+<a rel="me" href="https://gumroad.com/michalptaszynski" title="Gumroad">
+<a rel="me" href="https://patronite.pl/ptaszynski" title="Patronite">
+kofiwidget2.init('Support me on Ko-fi', '#72a4f2', 'X7L61ZU4Q9');kofiwidget2.draw();
+
+[ja/profile.htm]
+# Name block
+ミハウ・E.（Michał E.）
+北見工業大学 工学部 教授
+# Research interests: heading and 23 items
+研究関心（アルファベット順）
+<li>暴言的テキスト検出</li>
+<li>情動分析</li>
+<li>感情情報処理（Affective Computing）</li>
+<li>アイヌ語</li>
+<li>人工知能（AI）</li>
+<li>ネットいじめの自動検出</li>
+<li>計算言語学（CL）</li>
+<li>コーパス言語学</li>
+<li>方言</li>
+<li>感情分析</li>
+<li>情緒的知能</li>
+<li>危機言語</li>
+<li>ヒューマン・コンピュータ・インタラクション（HCI）</li>
+<li>先住民言語</li>
+<li>大規模言語モデル</li>
+<li>言語学</li>
+<li>低リソース言語</li>
+<li>自然言語処理（NLP）</li>
+<li>攻撃的テキスト検出</li>
+<li>感情の哲学</li>
+<li>語用論</li>
+<li>センチメント分析</li>
+<li>リソース不足言語</li>
+# Education
+博士課程 — <a href="https://www.global.hokudai.ac.jp" rel="noopener">北海道大学</a>
+<a href="https://www.ist.hokudai.ac.jp/eng/" rel="noopener">大学院情報科学研究科</a>（札幌）
+文部科学省（MEXT）奨学金。2010年9月24日に情報科学の博士号を取得。
+研究生 — <a href="https://english.otaru-uc.ac.jp" rel="noopener">小樽商科大学</a>
+商学部 情報・経営科学系（小樽）。文部科学省（MEXT）奨学金。
+修士課程 — <a href="https://amu.edu.pl/en" rel="noopener">アダム・ミツキェヴィチ大学（AMU）</a>（ポズナン）
+<a href="https://wn.amu.edu.pl/en" rel="noopener">現代言語文学部</a>
+<a href="https://orient.amu.edu.pl" rel="noopener">東洋学研究所</a>
+<a href="https://orient.web.amu.edu.pl/zaklad-japonistyki/" rel="noopener">日本学専攻</a>
+2006年10月、日本学（言語学専攻）の修士号を取得。
+<a href="https://pwr.edu.pl/en/" rel="noopener">ヴロツワフ工科大学（WUST）</a>
+<a href="https://wme.pwr.edu.pl/en/" rel="noopener">機械・動力工学部</a>
+<a href="https://lo12.wroc.pl" rel="noopener">ヴロツワフ第12中等学校</a> 数学・情報科。
+# Academic positions
+<strong>准教授</strong><br><span class='profile-timeline__details'>北見工業大学 工学部（北見市）。</span>
+<strong>助教</strong><br><span class='profile-timeline__details'>北見工業大学 工学部（北見市）。</span>
+<strong>博士研究員</strong><br><span class='profile-timeline__details'>北見工業大学 工学部（北見市）。</span>
+北海学園大学 工学部
+文部科学省（MEXT）「グローバルCOE（GCOE）プログラム」による。
+<strong>ティーチング・アシスタント</strong>
+（担当科目：1. マイクロプロセッサ、2. 自然言語処理システム）。
+# KAKEN project numbers with links (the same links as in profile.htm)
+<a href="https://kaken.nii.ac.jp/en/grant/KAKENHI-PROJECT-20K11093/">20K11093</a>
+<a href="https://kaken.nii.ac.jp/en/grant/KAKENHI-PROJECT-17K00324/">17K00324</a>
+<a href="https://kaken.nii.ac.jp/en/grant/KAKENHI-PROJECT-15K16044/">15K16044</a>
+<a href="https://kaken.nii.ac.jp/en/grant/KAKENHI-PROJECT-25880003/">25880003</a>
+<a href="https://kaken.nii.ac.jp/en/grant/KAKENHI-PROJECT-24600001/">24600001</a>
+<a href="https://kaken.nii.ac.jp/en/grant/KAKENHI-PROJECT-10F00358/">10F00358</a>
+<a href="https://kaken.nii.ac.jp/en/grant/KAKENHI-PROJECT-20500833/">20500833</a>
+
+[ja/research.htm]
+# Support banner
+<a href="https://www.buymeacoffee.com/ptaszynski" target="_blank" rel="noopener" title="Buy Me a Coffee">
+<a rel="me" href="https://suppi.pl/ptaszynski" title="Suppi">
+<a rel="me" href="https://www.patreon.com/ptaszynski" title="Patreon">
+<a rel="me" href="https://gumroad.com/michalptaszynski" title="Gumroad">
+<a rel="me" href="https://patronite.pl/ptaszynski" title="Patronite">
+kofiwidget2.init('Support me on Ko-fi', '#72a4f2', 'X7L61ZU4Q9');kofiwidget2.draw();
+
+[pl/index.html]
+# News, April 2026
+ukazał się w monografii Springera
+# News, December 2023
+Rozdział współautorski o badaniach nad językiem ajnuskim z wykorzystaniem AI ukazał się w tomie
+# Mastodon link
+<a rel="me" href="https://mastodon.online/@ptaszynski@sigmoid.social" title="Mastodon">
+# Group "Wesprzyj mnie"
+<a href="https://www.buymeacoffee.com/ptaszynski" target="_blank" rel="noopener" title="Buy Me a Coffee">
+<a rel="me" href="https://suppi.pl/ptaszynski" title="Suppi">
+<a rel="me" href="https://www.patreon.com/ptaszynski" title="Patreon">
+<a rel="me" href="https://gumroad.com/michalptaszynski" title="Gumroad">
+<a rel="me" href="https://patronite.pl/ptaszynski" title="Patronite">
+kofiwidget2.init('Support me on Ko-fi', '#72a4f2', 'X7L61ZU4Q9');kofiwidget2.draw();
+
+[pl/profile.htm]
+# Name block
+Michał E.
+Profesor · Wydział Inżynierii, Kitami Institute of Technology
+# Research interests: heading and 23 items
+Zainteresowania badawcze (alfabetycznie)
+<li>Wykrywanie tekstów obelżywych</li>
+<li>Analiza afektu</li>
+<li>Obliczenia afektywne (Affective Computing)</li>
+<li>Język ajnuski</li>
+<li>Sztuczna inteligencja (AI)</li>
+<li>Automatyczne wykrywanie cyberprzemocy</li>
+<li>Lingwistyka komputerowa (CL)</li>
+<li>Lingwistyka korpusowa</li>
+<li>Dialekty</li>
+<li>Analiza emocji</li>
+<li>Inteligencja emocjonalna</li>
+<li>Języki zagrożone</li>
+<li>Interakcja człowiek–komputer (HCI)</li>
+<li>Języki rdzenne</li>
+<li>Duże modele językowe</li>
+<li>Językoznawstwo</li>
+<li>Języki o niskich zasobach</li>
+<li>Przetwarzanie języka naturalnego (NLP)</li>
+<li>Wykrywanie tekstów obraźliwych</li>
+<li>Filozofia emocji</li>
+<li>Pragmatyka</li>
+<li>Analiza sentymentu</li>
+<li>Języki słabo zasobne</li>
+# Education
+Doktorat — <a href="https://www.global.hokudai.ac.jp" rel="noopener">Uniwersytet Hokkaido</a>
+<a href="https://www.ist.hokudai.ac.jp/eng/" rel="noopener">Wydział Informatyki i Technologii Informacyjnej</a>
+Sapporo, Japonia (stypendium MEXT; stopień doktora nauk informatycznych uzyskany 24 września 2010).
+Studium podyplomowe w trybie research student — <a href="https://english.otaru-uc.ac.jp" rel="noopener">Uniwersytet Handlowy w Otaru</a>
+Wydział Nauk o Informacji i Zarządzaniu, Otaru, Japonia (stypendium MEXT).
+Studia magisterskie — <a href="https://amu.edu.pl/en" rel="noopener">Uniwersytet im. Adama Mickiewicza (UAM)</a> w Poznaniu
+<a href="https://wn.amu.edu.pl/en" rel="noopener">Wydział Neofilologii</a>
+<a href="https://orient.amu.edu.pl" rel="noopener">Instytut Orientalistyki</a>
+<a href="https://orient.web.amu.edu.pl/zaklad-japonistyki/" rel="noopener">Japonistyka</a>
+Poznań (tytuł magistra japonistyki ze specjalnością językoznawczą, październik 2006).
+<a href="https://pwr.edu.pl/en/" rel="noopener">Politechnika Wrocławska</a>
+<a href="https://wme.pwr.edu.pl/en/" rel="noopener">Wydział Mechaniczno-Energetyczny</a>
+<a href="https://lo12.wroc.pl" rel="noopener">Liceum Ogólnokształcące nr 12 we Wrocławiu</a>, klasa matematyczno-informatyczna.
+# Academic positions
+<strong>Profesor nadzwyczajny (Associate Professor)</strong><br><span class='profile-timeline__details'>Kitami Institute of Technology, Wydział Inżynierii, Kitami, Japonia.</span>
+<strong>Adiunkt (Assistant Professor)</strong><br><span class='profile-timeline__details'>Kitami Institute of Technology, Wydział Inżynierii, Kitami, Japonia.</span>
+<strong>Pracownik naukowy po doktoracie (Postdoctoral Researcher)</strong><br><span class='profile-timeline__details'>Kitami Institute of Technology, Wydział Inżynierii, Kitami, Japonia.</span>
+<strong>Asystent naukowy (Research Assistant)</strong><br><span class='profile-timeline__details'>Uniwersytet Hokkaido, Wydział Informatyki i Technologii Informacyjnej,
+W ramach Programu Global Centers of Excellence (GCOE) finansowanego przez japońskie Ministerstwo Edukacji, Kultury, Sportu, Nauki i Techniki (MEXT).
+<strong>Asystent dydaktyczny (Teaching Assistant)</strong><br><span class='profile-timeline__details'>Uniwersytet Hokkaido, Wydział Informatyki i Technologii Informacyjnej,
+(przedmioty: 1. Mikroprocesory; 2. Systemy przetwarzania języka naturalnego).
+# KAKEN project numbers with links (the same links as in profile.htm)
+<a href="https://kaken.nii.ac.jp/en/grant/KAKENHI-PROJECT-20K11093/">20K11093</a>
+<a href="https://kaken.nii.ac.jp/en/grant/KAKENHI-PROJECT-17K00324/">17K00324</a>
+<a href="https://kaken.nii.ac.jp/en/grant/KAKENHI-PROJECT-15K16044/">15K16044</a>
+<a href="https://kaken.nii.ac.jp/en/grant/KAKENHI-PROJECT-25880003/">25880003</a>
+<a href="https://kaken.nii.ac.jp/en/grant/KAKENHI-PROJECT-24600001/">24600001</a>
+<a href="https://kaken.nii.ac.jp/en/grant/KAKENHI-PROJECT-10F00358/">10F00358</a>
+<a href="https://kaken.nii.ac.jp/en/grant/KAKENHI-PROJECT-20500833/">20500833</a>
+
+[pl/research.htm]
+# Support banner
+<a href="https://www.buymeacoffee.com/ptaszynski" target="_blank" rel="noopener" title="Buy Me a Coffee">
+<a rel="me" href="https://suppi.pl/ptaszynski" title="Suppi">
+<a rel="me" href="https://www.patreon.com/ptaszynski" title="Patreon">
+<a rel="me" href="https://gumroad.com/michalptaszynski" title="Gumroad">
+<a rel="me" href="https://patronite.pl/ptaszynski" title="Patronite">
+kofiwidget2.init('Support me on Ko-fi', '#72a4f2', 'X7L61ZU4Q9');kofiwidget2.draw();
