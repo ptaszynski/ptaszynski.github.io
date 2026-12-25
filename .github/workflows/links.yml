@@ -38,7 +38,7 @@ jobs:
     timeout-minutes: 90
     env:
       REPORT_BRANCH: ${{ inputs.branch || 'reports' }}
-      LIMIT: ${{ inputs.limit || '24' }}
+      LIMIT: ${{ inputs.limit || '0' }}
     steps:
       - uses: actions/checkout@v7
 
@@ -91,6 +91,10 @@ jobs:
         if: always()
         run: |
           if [ -f "$RUNNER_TEMP/report/links.md" ]; then cat "$RUNNER_TEMP/report/links.md" >> "$GITHUB_STEP_SUMMARY"; fi
+
+      # Temporary, removed before the merge: the branch of the first test is no longer needed.
+      - name: Delete the test branch
+        run: git push --quiet origin --delete reports-test || true
 
       # GitHub switches a scheduled workflow off after 60 days without activity
       # in the repository. Every run therefore switches its own workflow on again.
