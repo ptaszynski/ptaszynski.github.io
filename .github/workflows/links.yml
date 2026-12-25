@@ -6,10 +6,6 @@ on:
   schedule:
     # 03:17 UTC on the 2nd day of every month
     - cron: '17 3 2 * *'
-  # Temporary, for the first test runs. Removed before the merge.
-  push:
-    branches:
-      - '*/project-thread-r4ixda'
   workflow_dispatch:
     inputs:
       limit:
@@ -91,10 +87,6 @@ jobs:
         if: always()
         run: |
           if [ -f "$RUNNER_TEMP/report/links.md" ]; then cat "$RUNNER_TEMP/report/links.md" >> "$GITHUB_STEP_SUMMARY"; fi
-
-      # Temporary, removed before the merge: the branch of the first test is no longer needed.
-      - name: Delete the test branch
-        run: git push --quiet origin --delete reports-test || true
 
       # GitHub switches a scheduled workflow off after 60 days without activity
       # in the repository. Every run therefore switches its own workflow on again.
