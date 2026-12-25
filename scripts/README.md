@@ -60,7 +60,7 @@ The script prints every test with its result. The last line starts with `RESULT:
 | `--lower-limits` | Stores the present value of every counter that is below its limit. |
 | `--add-limit NAME` | Stores the present value as the first limit of the counter `NAME`, which has no limit yet. `--add-limit all` does this for every such counter. |
 | `--root DIR` | Checks the copy of the site in the folder `DIR`. |
-| `--test-run` | For a session that tests a workflow on its own branch: skips the test of the push triggers, and allows `links.yml` the temporary trigger `push`. |
+| `--test-run` | For the test of a workflow on a work branch: skips the test of the push triggers, and allows `links.yml` the temporary trigger `push`. |
 
 The script reads the list of files from git (tracked files and new files outside the patterns of `.gitignore`). Outside a git clone, the script reads the folder itself and skips the test of the unpublished folders.
 
@@ -78,7 +78,7 @@ A hard test must always pass.
 - Every string of `protected_strings.txt` is present in its file. In an HTML file, a string inside a comment does not count.
 - The repository tracks no file in the folders `data/` and `photos/`. These folders are not published, and a working copy can contain local files there.
 - `.github/workflows/links.yml` has exactly the triggers `schedule` and `workflow_dispatch` and exactly the permissions `contents: write` and `actions: write` at the top level. A job or a step sets no permissions of its own, and the word `secrets` appears only in comments.
-- A push starts a workflow only for the branches `improvement` and `main`. A session may test a workflow through a temporary push trigger for its own branch. The session removes that trigger before the merge, and this test fails while the trigger exists. The option `--test-run` skips this one test.
+- A push starts a workflow only for the branches `improvement` and `main`. A workflow may be tested through a temporary push trigger for one work branch. That trigger is removed before the merge, and this test fails while the trigger exists. The option `--test-run` skips this one test.
 - No file contains a string in the form of a GitHub token (`ghp_` and the related prefixes with 36 characters, or `github_pat_` with 22 or more characters). The test reads the files that git tracks and the files of `.github/workflows`. In a folder that is not a git clone, it reads only the workflow files.
 - `publications.htm` contains the block of the link check (`id="link-check"`, with the places for the date, the link to the report and the link to the history), and `assets/site.js` contains the four strings of the block once per language and calls `bindLinkCheck()`. A block inside an HTML comment does not count.
 - `check_limits.json` is readable.

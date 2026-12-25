@@ -7,7 +7,7 @@
     python3 scripts/check_site.py --json FILE       also write the results to FILE
     python3 scripts/check_site.py --lower-limits    store the lower values after a repair
     python3 scripts/check_site.py --add-limit NAME  store the first limit of a new counter
-    python3 scripts/check_site.py --test-run        while a session tests a workflow on its own branch
+    python3 scripts/check_site.py --test-run        while a workflow is tested on a work branch
 
 The script has two kinds of test.
 
@@ -1263,8 +1263,8 @@ def check_reserved(site, res):
 
 WORKFLOW_DIR = ".github/workflows"
 LINKS_WORKFLOW = WORKFLOW_DIR + "/links.yml"
-# The branches whose pushes may start a workflow. A session tests a workflow through a
-# temporary push trigger for its own branch and removes that trigger before the merge.
+# The branches whose pushes may start a workflow. A workflow is tested through a
+# temporary push trigger for one work branch, which is removed before the merge.
 PUSH_BRANCHES = {"improvement", "main"}
 # The forms of a GitHub token: a classic token (ghp_ and the related prefixes with
 # 36 characters) and a fine-grained token (github_pat_ with 22 or more characters).
@@ -1584,7 +1584,7 @@ def main(argv=None):
                     help="store the present value as the first limit of a counter without a limit "
                          "('all' for every such counter)")
     ap.add_argument("--test-run", action="store_true",
-                    help="for the test of a workflow on a session branch: skip the test of the push triggers")
+                    help="for the test of a workflow on a work branch: skip the test of the push triggers")
     args = ap.parse_args(argv)
     root = os.path.abspath(args.root)
     for stream in (sys.stdout, sys.stderr):
