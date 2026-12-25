@@ -38,8 +38,9 @@ All notable changes to the personal homepage.
   permanent link of the JSAI repository moves from p0392 to p0391, because it
   opens the article of p0391.
 - Evidence for the new addresses: the reports of the link checks show the
-  page or the file itself at 86 of the 108 new addresses. The other 22 did
-  not show their page to GitHub's network. 16 sites refuse automatic requests
+  page or the file itself at 71 of the 108 new addresses, and the redirect of
+  doi.org to the publisher at 15 DOI addresses. The other 22 did not show
+  their page to GitHub's network. 16 sites refuse automatic requests
   or do not answer (403, 429, 202, a robot check page, a time-out). Springer
   answers 503 for 3 addresses, the runner does not accept the certificate
   chain of 2 hosts, and 1 shop shows a maintenance notice. Each of these 22
@@ -68,7 +69,8 @@ All notable changes to the personal homepage.
   comma.
 - BibTeX keys: a first author who is printed in Japanese script has the
   romanised family name in the key, from a table of 27 names in
-  `assets/bibtex.js`. 50 keys change through the table. 2 more keys change
+  `assets/bibtex.js`. 50 keys change in this way. One of them, p0316, has the
+  reading that its own paper prints, from a second table. 2 more keys change
   through the corrected year of p0084: p0084 is now
   `Ptaszynski2014Automatically`, and `Ptaszynski2013Automatically` is now the
   key of p0206 (before: `Ptaszynski2013Automatically-2`). 17 entries without
