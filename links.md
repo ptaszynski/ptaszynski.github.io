@@ -4,10 +4,10 @@
 
 | Class | Addresses | Meaning |
 |---|---|---|
-| ok | 336 | the address answers, or doi.org redirects to the publisher |
+| ok | 335 | the address answers, or doi.org redirects to the publisher |
 | dead | 6 | 404, 410, or a host name that does not exist |
-| refused | 63 | the site refuses automatic requests or did not answer in time. Probably alive |
-| error | 29 | server error, broken certificate or dropped connection |
+| refused | 69 | the site refuses automatic requests (also with a waiting page or a circle of redirects), or did not answer in time. Probably alive |
+| error | 24 | server error, broken certificate or dropped connection |
 | blocked | 0 | the network of the check refused the request. States nothing about the address |
 
 3 addresses are plain `http://`. For 0 of them the `https://` form answers.
@@ -27,7 +27,7 @@ The file `links.csv` has one row per address, with every place of use.
 | https://www.dline.info/jcl/v1n3.php | 404 | p0091 link 'Journal issue (DLINE)'; p0092 link 'Journal issue (DLINE)'; p0093 link 'Journal issue (DLINE)' | https://web.archive.org/web/20250216225530/https://www.dline.info/jcl/v1n3.php |
 | https://www.dline.info/jcl/v4n1.php | 404 | p0086 link 'Journal issue (DLINE)' | https://web.archive.org/web/20241109094132/https://www.dline.info/jcl/v4n1.php |
 
-## Addresses with an error (29)
+## Addresses with an error (24)
 
 | Address | Status | Places | Copy in the Internet Archive |
 |---|---|---|---|
@@ -49,19 +49,14 @@ The file `links.csv` has one row per address, with every place of use.
 | https://media.springernature.com/w184/springer-static/cover/book/978-3-031-05328-3.jpg | 503 | p0006 image | https://web.archive.org/web/20221225140617/https://media.springernature.com/w184/springer-static/cover/book/978-3-031-05328-3.jpg |
 | https://media.springernature.com/w306/springer-static/cover-hires/book/978-3-030-66527-2 | 503 | p0005 image | https://web.archive.org/web/20221225140832/https://media.springernature.com/w306/springer-static/cover-hires/book/978-3-030-66527-2 |
 | https://media.springernature.com/w306/springer-static/cover-hires/book/978-3-319-41661-8 | 503 | p0019 image | https://web.archive.org/web/20221225140901/https://media.springernature.com/w306/springer-static/cover-hires/book/978-3-319-41661-8 |
-| https://media.springernature.com/w306/springer-static/cover/book/978-3-030-14526-2.jpg | 503 | p0018 image | https://web.archive.org/web/20221225140628/https://media.springernature.com/w306/springer-static/cover/book/978-3-030-14526-2.jpg |
 | https://media.springernature.com/w306/springer-static/cover/book/978-3-030-25719-4.jpg | 503 | p0007 image; p0008 image | https://web.archive.org/web/20221225141004/https://media.springernature.com/w306/springer-static/cover/book/978-3-030-25719-4.jpg |
-| https://mlask-official.streamlit.app/ | 303 | demos.htm:141; ja/demos.htm:129; ja/research.htm:215; pl/demos.htm:129; pl/research.htm:156; research.htm:244; search-index 'ML-Ask online' |  |
-| https://qwals-app.streamlit.app | 303 | demos.htm:148; ja/demos.htm:136; pl/demos.htm:136; p0020 link 'ONLINE DEMO'; search-index 'qWALS — cross-lingual transfer' |  |
-| https://web.archive.org/web/20221225150628/https://www.kushiro-ct.ac.jp/library/kiyo/kiyo54/06.nakajima.pdf | connection | p0384 link 'PDF' |  |
-| https://web.archive.org/web/20250410025538/https://suw.biblos.pk.edu.pl/downloadResource&mId=2287227 | connection | p0072 link 'PDF' |  |
+| https://web.archive.org/web/20241110224221/https://www.kushiro-ct.ac.jp/library/kiyo/kiyo57/kiyo57.pdf | connection | p0404 link 'PDF' |  |
 | https://www.ejournals.eu/pliki/art/11535/ | certificate | p0068 link 'PDF' | https://web.archive.org/web/20200110235226/http://www.ejournals.eu:80/pliki/art/11535/ |
 | https://www.hrpub.org/download/20161130/LLS3-19307934.pdf | certificate | p0074 link 'PDF' | https://web.archive.org/web/20260814153817/https://www.hrpub.org/download/20161130/LLS3-19307934.pdf |
-| https://www.morikita.co.jp/books/book/3026 | 503 | p0010 link '森北出版' |  |
-| https://www.scopus.com/authid/detail.uri?authorId=25960287400 | 307 | index.html:156; ja/index.html:151; pl/index.html:151 |  |
+| https://www.morikita.co.jp/books/book/3026 | 503 | p0010 link '森北出版' | https://web.archive.org/web/20191014124420/https://www.morikita.co.jp/books/book/3026 |
 | https://www.springer.com/gp/book/9783030145255 | 503 | p0018 link 'Book (Springer)' |  |
 
-## Addresses that refused the request (63)
+## Addresses that refused the request (69)
 
 | Address | Status | Places |
 |---|---|---|
@@ -81,8 +76,12 @@ The file `links.csv` has one row per address, with every place of use.
 | https://ieeexplore.ieee.org/document/11009113 | 202 | p0115 link 'IEEE Xplore' |
 | https://ieeexplore.ieee.org/document/5520657 | 202 | p0095 link 'IEEE Xplore' |
 | https://kitami-it.academia.edu/MichalPtaszynski/ | 403 | index.html:158; pl/index.html:153 |
+| https://ojs.aaai.org/index.php/AAAI/article/view/7715 | 200 | p0213 link 'AAAI' |
 | https://onlinelibrary.wiley.com/doi/epdf/10.1155/2019/3081602 | 403 | p0065 link 'PDF' |
 | https://orcid.org/0000-0002-1910-9183 | 403 | index.html:151; ja/index.html:146; pl/index.html:146 |
+| https://scholar.google.com/citations?hl=en&user=LX94fE4AAAAJ | 403 | index.html:152 |
+| https://scholar.google.com/citations?hl=ja&user=LX94fE4AAAAJ | 403 | ja/index.html:147 |
+| https://scholar.google.com/citations?hl=pl&user=LX94fE4AAAAJ | 403 | pl/index.html:147 |
 | https://search.ieice.org/bin/summary.php?id=e99-d_2_514 | 403 | p0078 link 'IEICE' |
 | https://t.ly/9Fibo | 403 | p0270 link 'Slides' |
 | https://t.ly/Ar8D | 403 | p0382 link 'Slides' |
@@ -97,6 +96,7 @@ The file `links.csv` has one row per address, with every place of use.
 | https://t.ly/vNb1U | 403 | p0268 link 'Slides' |
 | https://t.ly/yNlg | 403 | p0139 link 'Slides' |
 | https://t.ly/yhQmz | 403 | p0271 link 'Slides' |
+| https://www.aamas-conference.org/Proceedings/aamas2010/pdf/02%20Extended%20Abstracts/Red/R-33.pdf | 200 | p0214 link 'PDF' |
 | https://www.acm.org | 403 | ja/profile.htm:312; pl/profile.htm:312; profile.htm:395 |
 | https://www.buymeacoffee.com/ptaszynski | 403 | index.html:189; ja/index.html:183; ja/research.htm:147; pl/index.html:183; pl/research.htm:86; research.htm:160 |
 | https://www.cscjournals.org/manuscript/Journals/IJCL/volume2/Issue1/IJCL-17.pdf | 403 | p0090 link 'PDF' |
@@ -126,17 +126,17 @@ The file `links.csv` has one row per address, with every place of use.
 | https://www.sciencedirect.com/science/article/pii/S277256932300124X | 403 | p0041 link 'ScienceDirect' |
 | https://www.sciencedirect.com/science/article/pii/S2949719124000542 | 403 | p0030 link 'ScienceDirect' |
 | https://www.sciencedirect.com/science/article/pii/S2949719125000081 | 403 | p0027 link 'ScienceDirect' |
+| https://www.scopus.com/authid/detail.uri?authorId=25960287400 | 302 | index.html:156; ja/index.html:151; pl/index.html:151 |
 | https://www.semanticscholar.org/author/1731034 | 202 | index.html:153; ja/index.html:148; pl/index.html:148 |
 | https://www.tandfonline.com/doi/full/10.1080/13683500.2025.2531456 | 403 | p0023 link 'Taylor & Francis' |
 
-## Addresses that answer with another page (7)
+## Addresses that answer with another page (6)
 
 | Address | Final address | Remark | Places |
 |---|---|---|---|
 | https://gumroad.com/michalptaszynski | https://michalptaszynski.gumroad.com/ | redirects to the home page of the host | index.html:192; ja/index.html:186; ja/research.htm:150; pl/index.html:186; pl/research.htm:89; research.htm:163 |
 | https://web.archive.org/web/20221225140731/https://www.kushiro-ct.ac.jp/library/kiyo/kiyo53/07.nakajima.pdf |  | the address ends with .pdf, and the answer is text/html | p0387 link 'PDF' |
 | https://web.archive.org/web/20221225140904/https://www.kushiro-ct.ac.jp/library/kiyo/kiyo54/14.nakajima.pdf |  | the address ends with .pdf, and the answer is text/html | p0385 link 'PDF' |
+| https://web.archive.org/web/20221225150628/https://www.kushiro-ct.ac.jp/library/kiyo/kiyo54/06.nakajima.pdf |  | the address ends with .pdf, and the answer is text/html | p0384 link 'PDF' |
 | https://web.archive.org/web/20240416085805/https://www.kushiro-ct.ac.jp/library/kiyo/kiyo49/8nakajima.pdf |  | the address ends with .pdf, and the answer is text/html | p0396 link 'PDF' |
-| https://web.archive.org/web/20241110224221/https://www.kushiro-ct.ac.jp/library/kiyo/kiyo57/kiyo57.pdf |  | the address ends with .pdf, and the answer is text/html | p0404 link 'PDF' |
-| https://www.aamas-conference.org/Proceedings/aamas2010/pdf/02%20Extended%20Abstracts/Red/R-33.pdf | https://aamas-conference.org/js-challenge/js-challenge.html?redirect=%2FProceedings%2Faamas2010%2Fpdf%2F02%2520Extended%2520Abstracts%2FRed%2FR-33.pdf | the address ends with .pdf, and the answer is text/html | p0214 link 'PDF' |
 | https://www.dropbox.com/scl/fi/vnrzgeplqs68ky06n3044/Espresso-Extraction-Optimization-with-Data-Science.pdf?rlkey=jkkj6lwfm0459eunci1yrlo60&dl=0 |  | the address ends with .pdf, and the answer is text/html | p0376 link 'Poster' |
