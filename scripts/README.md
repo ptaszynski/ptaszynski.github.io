@@ -91,7 +91,7 @@ Counters that compare the language versions and the news:
 |---|---|
 | `lang_local_link_diff` | a local link that the English page has and the Japanese or Polish page lacks, or the reverse |
 | `lang_id_diff` | an id that the English page has and the Japanese or Polish page lacks, or the reverse |
-| `lang_external_link_diff` | an external address that one language version has and another lacks. Each language links its own Wikipedia articles, so only their number is compared. The parameter `hl` of an address is left out. |
+| `lang_external_link_diff` | an external address that one language version has and another lacks. Each language links its own Wikipedia articles, so only their number is compared. The parameter `hl` of an address is left out. KAKEN shows every project in English (`/en/`) and in Japanese (`/ja/`), so both forms count as the same address. |
 | `news_feed_diff` | a news item whose date or text differs between `index.html` and `feed.xml`. The texts are compared without their markup. |
 | `news_lang_diff` | a Japanese or Polish home page whose news dates differ from the English home page |
 
