@@ -13,7 +13,7 @@
     "link_twice_in_entry": 0,
     "missing_anchor": 5,
     "missing_local_file": 11,
-    "missing_year": 16,
+    "missing_year": 0,
     "nested_links": 9,
     "news_feed_diff": 2,
     "news_lang_diff": 0,
@@ -24,8 +24,8 @@
     "shared_url": 0,
     "url_empty": 0,
     "url_whitespace": 0,
-    "venue_double_pipe": 70,
-    "venue_link_words": 54,
-    "venue_space_before_comma": 371
+    "venue_double_pipe": 0,
+    "venue_link_words": 0,
+    "venue_space_before_comma": 0
   }
 }

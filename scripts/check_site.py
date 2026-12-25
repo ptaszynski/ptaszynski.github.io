@@ -53,8 +53,60 @@ LANGS = ("ja", "pl")
 TRANSLATED_PAGES = ("index.html", "profile.htm", "research.htm", "demos.htm", "contact.htm")
 
 # The types that publications.htm draws. A new type is added here in the change that adds it to the page.
-PUB_TYPES = ("book", "journal", "conference", "local", "patent", "dissertation", "other")
+PUB_TYPES = ("book", "journal", "conference", "local", "talk", "patent", "dissertation", "other")
 PUB_FIELDS = ("id", "type", "year", "authors", "title", "venue", "image", "links")
+# Fields that an entry may leave out. A field that is present contains text.
+PUB_OPTIONAL = ("authors_alt", "title_alt", "note", "doi", "bibtex")
+# White space at the ends of a field, between the parts of a note and inside a DOI.
+# Python's strip() and JavaScript's trim() do not remove the same characters, so
+# this script and admin/index.html both use this written class.
+WS_CLASS = " \\t\\n\\r\\x0b\\x0c\\x1c-\\x1f\\x85\\xa0\\u1680\\u2000-\\u200b\\u2028\\u2029\\u202f\\u205f\\u3000\\ufeff"
+WS_ENDS_RE = re.compile("^[%s]+|[%s]+$" % (WS_CLASS, WS_CLASS))
+DOI_RE = re.compile(r"10\.[0-9]{4,9}/[^%s]+" % WS_CLASS)
+# An opening quotation mark and the marks that can close it.
+QUOTE_PAIRS = {'"': '"”', "'": "'’", "“": "”\"", "”": "”", "„": "”“\"", "‘": "’'", "’": "’",
+               "«": "»", "»": "«", "「": "」", "『": "』", "《": "》", "〈": "〉", "＂": "＂"}
+
+
+def strip_ws(text):
+    """The text without white space at its ends."""
+    return WS_ENDS_RE.sub("", text)
+
+
+def quoted_whole(text):
+    """True when the whole text stands in one pair of quotation marks: the first and
+    the last character are a pair, and neither of these two marks stands between them.
+    A title that begins and ends with two different quoted words is not such a text,
+    and a quoted word in another kind of mark inside the pair changes nothing.
+    White space at the ends and one final full stop are left out, a straight and a
+    curly mark are a pair, and an apostrophe between two letters is no mark."""
+    if not isinstance(text, str):
+        return False
+    text = strip_ws(text)
+    if text.endswith((".", "。", "．")):
+        text = strip_ws(text[:-1])
+    if len(text) < 2:
+        return False
+    closing = QUOTE_PAIRS.get(text[0])
+    if closing is None or text[-1] not in closing:
+        return False
+    inner = text[1:-1]
+    for i, c in enumerate(inner):
+        if c != text[0] and c != text[-1]:
+            continue
+        if c in "'’" and 0 < i < len(inner) - 1 and inner[i - 1].isalpha() and inner[i + 1].isalpha():
+            continue
+        return False
+    return True
+
+
+def doi_problem(doi):
+    """The fault of a DOI as text, or None."""
+    if not DOI_RE.fullmatch(doi):
+        return "is not a DOI of the form 10.1234/abc (without the address part)"
+    if doi[-1] in ".,;:" or (doi[-1] == ")" and doi.count("(") < doi.count(")")):
+        return "ends with a punctuation mark that is no part of the DOI"
+    return None
 # Images that mark an award or an invitation. They are not covers.
 BADGE_IMAGES = {"images/best.png", "images/invited.png", "images/invitedpaper.png",
                 "images/googlepatentslogo.png"}
@@ -553,6 +605,9 @@ def check_publications(site, res):
         for field in PUB_FIELDS:
             if field not in e:
                 problems.append("%s: the field '%s' is missing" % (where, field))
+        for field in e:
+            if field not in PUB_FIELDS and field not in PUB_OPTIONAL:
+                problems.append("%s: unknown field %r (the fields are listed in '_schema')" % (where, field))
         if not isinstance(eid, str) or not re.fullmatch(r"p[0-9]{4}", eid):
             problems.append("%s: the id does not have the form p0000" % where)
         elif eid in seen:
@@ -567,8 +622,26 @@ def check_publications(site, res):
         for field in ("authors", "title", "venue"):
             if field in e and not isinstance(e[field], str):
                 problems.append("%s: the field '%s' is not text" % (where, field))
+            elif field in e and e[field] != strip_ws(e[field]):
+                problems.append("%s: the field '%s' begins or ends with white space" % (where, field))
         if e.get("image") is not None and not isinstance(e.get("image"), str):
             problems.append("%s: the field 'image' is not text" % where)
+        for field in PUB_OPTIONAL:
+            if field in e and (not isinstance(e[field], str) or not strip_ws(e[field]) or e[field] != strip_ws(e[field])):
+                problems.append("%s: the field '%s' is empty, is not text, or begins or ends with white space"
+                                % (where, field))
+        if isinstance(e.get("doi"), str) and doi_problem(e["doi"]):
+            problems.append("%s: the field 'doi' %s" % (where, doi_problem(e["doi"])))
+        if isinstance(e.get("note"), str) and any(not strip_ws(part) for part in e["note"].split(";")):
+            problems.append("%s: the field 'note' has an empty part before or after a semicolon" % where)
+        if isinstance(e.get("bibtex"), str) and not re.match(r"@[A-Za-z]+\s*\{", e["bibtex"]):
+            problems.append("%s: the field 'bibtex' does not begin with a record such as @article{" % where)
+        for field in ("title", "title_alt"):
+            if quoted_whole(e.get(field)):
+                problems.append("%s: the field '%s' stands in quotation marks" % (where, field))
+        for field in ("venue", "note", "title", "title_alt", "authors", "authors_alt"):
+            if isinstance(e.get(field), str) and "||" in e[field] and field != "venue":
+                problems.append("%s: the field '%s' contains '||'" % (where, field))
         links = e.get("links")
         if not isinstance(links, list):
             problems.append("%s: the field 'links' is not a list" % where)
@@ -580,6 +653,15 @@ def check_publications(site, res):
         if len(problems) == before:
             entries.append(e)      # the counters read only entries that are well formed
     res.hard_test("every entry of assets/publications.json is well formed", problems)
+
+    # publications.htm draws a section for every type that an entry may have.
+    drawn = []
+    if "publications.htm" in site.files:
+        m = re.search(r"const\s+TYPE_ORDER\s*=\s*\[([^\]]*)\]", site.text("publications.htm"))
+        drawn = re.findall(r"[\"']([a-z]+)[\"']", m.group(1)) if m else []
+    res.hard_test("publications.htm draws the types of scripts/check_site.py (TYPE_ORDER)",
+                  [] if sorted(drawn) == sorted(PUB_TYPES) else
+                  ["TYPE_ORDER of publications.htm is %s, PUB_TYPES is %s" % (drawn, list(PUB_TYPES))])
     return entries
 
 
@@ -750,6 +832,8 @@ def check_site(site, res, entries):
 
     def dynamic_id(page, ident):
         """True when a script of the page creates this id at run time."""
+        if page == "publications.htm" and ident in pub_ids:
+            return True      # the page writes one article per entry, with the id of the entry
         if not any(rx.match(ident) for rx in page_id_patterns.get(page, [])):
             return False
         if page == "publications.htm":
