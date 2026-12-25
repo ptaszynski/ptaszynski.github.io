@@ -2,6 +2,27 @@
 
 All notable changes to the personal homepage.
 
+## 2026-12-25: Profile edits in three languages and a check of the site
+
+- `profile.htm`: links to the KAKEN pages of seven grants, with the corrected
+  project number 10F00358. "Faculty of Engineering" in the professorship,
+  "High-Tech Research Center" at Hokkai-Gakuen University, and "Sapporo" in the
+  three positions at Hokkaido University. Changed course texts, and the end
+  year 2026 of Communication Literacy II. The corrected "Hokkaido University,
+  Sapporo" in the scholarship of 2004 – 2005.
+- `ja/profile.htm` and `pl/profile.htm`: the same changes in Japanese and in Polish.
+- New `scripts/check_site.py`: checks the data files, the pages, the links, the
+  language versions, the news and the protected wording. `scripts/check_limits.json`
+  stores the highest allowed value of each counter, so the number of counted
+  defects cannot rise. `.github/workflows/check.yml` runs the check on every
+  pull request and on every push to `main` and `improvement`.
+- New `scripts/protected_strings.txt` (219 strings) and `scripts/shared_links_allow.txt`.
+- `scripts/parse_pubs.py` and `scripts/parse_profile.py` stop unless they are
+  called with `--out FILE`, and they cannot overwrite a file of the site.
+- `README.md` and `scripts/README.md` describe the present site and the check.
+
+---
+
 ## 2026-05-20 — Phase 8.5: Icon fixes (Bluesky swap, Reddit/GitHub theming)
 
 - **Bluesky theme variants swapped** — they were inverted on screen.

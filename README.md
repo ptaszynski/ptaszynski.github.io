@@ -37,20 +37,27 @@ python3 -m http.server 8000
 ├── profile.htm              # CV
 ├── research.htm             # projects
 ├── publications.htm         # JSON-driven; renders assets/publications.json
-├── links.htm
+├── demos.htm                # live demos, datasets and code
 ├── photos.htm               # event index; per-event galleries are not in repo
 ├── contact.htm
+├── ja/, pl/                 # Japanese and Polish versions of the home, profile,
+│                            #   research, demos and contact pages
 ├── page-template.html       # skeleton to copy when adding a new page
 ├── 404.html
+├── feed.xml                 # RSS feed of the news on the home page
+├── admin/                   # form that adds an entry to assets/publications.json
 ├── assets/
 │   ├── site.css             # all visual styling (CSS variables on top)
-│   ├── site.js              # shared header / nav / footer / dark-mode
-│   └── publications.json    # 406 entries; edit to add papers
+│   ├── site.js              # shared header / nav / footer / dark-mode / search
+│   ├── publications.json    # 406 entries; edit to add papers
+│   └── search-index.json    # index of the site search
 ├── images/                  # photos, logos, paper covers
 ├── flags/                   # language-switcher flag icons
-├── repository/              # "Read more →" sub-pages for research projects
-├── spec-repository/         # SPEC binary
-└── scripts/                 # one-shot parsers used during the rebuild
+├── repository/              # download files and demo pages of the tools
+├── scripts/                 # checks of the site (see scripts/README.md) and
+│                            #   the two parsers of the 2026 migration
+└── .github/workflows/       # runs the checks on pull requests and on pushes
+                             #   to improvement and main
 ```
 
 ## Excluded from the published site (see `.gitignore`)
@@ -96,7 +103,16 @@ the choice in `localStorage`.
 
 ## Languages
 
-The header has an EN / 日本語 / PL switcher. Currently EN is the only
-active language; JA and PL are placeholders. The plan is sibling `/ja/`
-and `/pl/` folders for fully translated home + contact pages, with
-`<link rel="alternate" hreflang>` tags so Google indexes them correctly.
+The header has an EN / 日本語 / PL switcher. English is the source
+language. The home, profile, research, demos and contact pages also exist in
+Japanese (`ja/`) and in Polish (`pl/`), with `<link rel="alternate" hreflang>`
+tags between the versions. The publications page and the photos page exist
+once, for all languages. A change to an English page is made to its Japanese
+and Polish versions too.
+
+## Checks
+
+`python3 scripts/check_site.py` tests the data, the links between the pages,
+the three language versions and the text that must stay on the site. GitHub
+runs it on every pull request and on every push to `improvement` and `main`
+(`.github/workflows/check.yml`). `scripts/README.md` describes the tests.
