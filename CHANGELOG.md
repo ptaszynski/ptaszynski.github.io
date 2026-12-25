@@ -5,7 +5,7 @@ All notable changes to the personal homepage.
 ## 2026-12-25: Links: monthly check, repaired addresses and DOIs
 
 - New `scripts/check_links.py`: requests every external address of the site
-  once and writes the report files `links.csv`, `links.md` and
+  and writes the report files `links.csv`, `links.md` and
   `link-check.json`. A row has the class `ok`, `dead`, `refused`, `error`,
   `blocked` or `unpublished`. For a dead address, the report names a copy in
   the Internet Archive when one exists. The command `dois` searches Crossref
@@ -13,23 +13,39 @@ All notable changes to the personal homepage.
 - New `.github/workflows/links.yml`: runs the check on the 2nd day of every
   month on GitHub's network and commits the report to the branch `reports`,
   which contains only the reports. The check can also be started by hand in
-  the tab "Actions". The first full check covered 345 addresses.
+  the tab "Actions". The first full check covered 345 addresses: 191 ok, 22
+  dead, 99 refused, 33 with an error. The last check after the repairs
+  covered 434 addresses: 336 ok, 2 dead, 69 refused, 27 with an error. The
+  DOI links are the main reason for the higher number of addresses. The 2
+  dead addresses have no successor and no usable copy in the Internet
+  Archive, so they stay.
 - `publications.htm`: a line below the list shows the date of the last
   complete check, with a link to the report and a link to the history of the
-  runs, in the three languages. The page has no button that starts a check,
-  and it sends no request to `api.github.com`.
-- Addresses: 156 uses of 106 addresses are changed, 94 in
-  `assets/publications.json` and 62 in the pages. 93 uses change to
+  runs. `assets/site.js` contains the text of the line in the three
+  languages, and `publications.htm` exists in English only. The page has no
+  button that starts a check, and it sends no request to `api.github.com`.
+- Addresses: 153 uses of 108 addresses are changed, 91 in
+  `assets/publications.json` and 62 in 12 pages. 88 uses change to
   `https://` or to the current form of the same address (doi.org, ACL
-  Anthology). 25 uses follow a document to its new address. 8 dead links to a
-  file become the DOI link of the paper. 14 uses change to a copy in the
-  Internet Archive, because the page is gone or the domain has a new owner.
-  7 uses change to another source of the same document (Google Patents,
-  HUSCAP). 6 uses pointed to another page than the one that the label names
-  (IOS Press, Gumroad). 2 short Amazon addresses are written in full, and
-  1 Google redirect is replaced by the address inside it. Each new address was
-  requested on GitHub's network before the change. 8 addresses are the
-  exception, because their servers refuse automatic requests.
+  Anthology). 25 uses follow a document to its new address. 7 uses of a dead
+  address become the DOI address of the paper: 2 links to a file, 4 pages of
+  the former JSAI repository and 1 book page of the publisher. 18 uses change
+  to a copy in the Internet Archive, because the page is gone or the domain
+  has a new owner. 7 uses change to another source of the same document
+  (Google Patents, HUSCAP). 5 uses pointed to another page than the one that
+  the label names (IOS Press, Gumroad). 2 short Amazon addresses are written
+  in full, and 1 Google redirect is replaced by the address inside it. The
+  permanent link of the JSAI repository moves from p0392 to p0391, because it
+  opens the article of p0391.
+- Evidence for the new addresses: the reports of the link checks show the
+  page or the file itself at 86 of the 108 new addresses. The other 22 did
+  not show their page to GitHub's network. 16 sites refuse automatic requests
+  or do not answer (403, 429, 202, a robot check page, a time-out). Springer
+  answers 503 for 3 addresses, the runner does not accept the certificate
+  chain of 2 hosts, and 1 shop shows a maintenance notice. Each of these 22
+  is the old address with `https://`, the target to which the old address
+  redirects, the address inside the old Google redirect, or the page of the
+  publisher under a DOI whose Crossref record agrees with the entry.
 - 3 plain `http://` addresses remain: a host without `https://`, a dead
   short address of slides, and a photo album on a server that does not answer.
   The limits in `scripts/check_limits.json` fall from 78 to 2 (`pub_http`)
@@ -37,26 +53,35 @@ All notable changes to the personal homepage.
 - DOIs: 97 entries receive the field `doi` and a first link with the label
   `DOI`. For 86 of the entries, Crossref has a record with an equal title and
   the same year. The other 11 DOIs come from the official J-STAGE records of
-  the papers. 125 of the 406 entries have a DOI now (28 before). In 6
-  hand-written BibTeX records, the DOI replaces the address.
+  the papers. For p0097, the page of the record shows the main title without
+  the subtitle, and the DOI opens the same J-STAGE article as the PDF link of
+  the entry. 125 of the 406 entries have a DOI now (28 before). In 6
+  hand-written BibTeX records, the line `doi` replaces the line `url`.
 - "Talks & Lectures": 5 invited lectures without a paper move here from the
   lists of conference papers. The type has 12 entries now, in the order of the
   lecture dates.
 - Single facts are corrected from checked sources in 13 entries: the pages
-  (4 entries), the year or the date of the issue (2 entries), the first
-  authors of 2 entries, which the data file had swapped, the form of a name
+  (3 entries), the note "(to appear)" of a paper that is in the proceedings
+  archive, the year or the date of the issue (2 entries), the first authors
+  of 2 entries, which the data file had swapped, the form of a name
   (2 entries), the name of a meeting, the spelling of a word in a venue and a
   comma.
 - BibTeX keys: a first author who is printed in Japanese script has the
   romanised family name in the key, from a table of 27 names in
-  `assets/bibtex.js`. 52 keys change. 18 entries without a confirmed reading
-  keep their id as the key.
-- `scripts/check_site.py`: new hard tests for the workflows (triggers,
-  permissions, no secret), for strings in the form of a GitHub token and for
-  the block of the link check. The two language forms of a Google Patents
+  `assets/bibtex.js`. 50 keys change through the table. 2 more keys change
+  through the corrected year of p0084: p0084 is now
+  `Ptaszynski2014Automatically`, and `Ptaszynski2013Automatically` is now the
+  key of p0206 (before: `Ptaszynski2013Automatically-2`). 17 entries without
+  a confirmed reading keep their id as the key, and so does p0371, which has
+  no author line.
+- `scripts/check_site.py`: new hard tests for the workflows (the triggers,
+  the permissions at the top level alone, the word `secrets` in comments
+  alone), for strings in the form of a GitHub token and for the block of the
+  link check. The two language forms of a Google Patents
   page count as one address in the comparison of the language versions.
 - `scripts/README.md` describes `check_links.py`, the report files, the
-  classes of an address and the three ways to start a check.
+  classes of an address and the three ways to start a check. `.gitignore`
+  names the folder `reports/` of a local check.
 
 ---
 
