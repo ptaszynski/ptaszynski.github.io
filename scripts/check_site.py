@@ -7,6 +7,7 @@
     python3 scripts/check_site.py --json FILE       also write the results to FILE
     python3 scripts/check_site.py --lower-limits    store the lower values after a repair
     python3 scripts/check_site.py --add-limit NAME  store the first limit of a new counter
+    python3 scripts/check_site.py --test-run        while a session tests a workflow on its own branch
 
 The script has two kinds of test.
 
@@ -14,8 +15,12 @@ Hard tests must always pass: the data files and feed.xml parse, every entry of
 assets/publications.json is well formed, every HTML file parses and closes its
 tags, every translated page exists in the three languages, the home page and
 the feed have the same number of news items, every string of
-scripts/protected_strings.txt is still present in its file, and the repository
-tracks no file in the unpublished folders data/ and photos/.
+scripts/protected_strings.txt is still present in its file, the repository
+tracks no file in the unpublished folders data/ and photos/, the workflow of
+the link check has its two triggers and reads no secret, a push starts a
+workflow only for the branches improvement and main, no file contains a string
+in the form of a GitHub token, and publications.htm contains the block of the
+link check.
 
 Counters count the known classes of defect. scripts/check_limits.json stores
 the highest allowed value of each counter, and the script fails when a counter
@@ -1249,6 +1254,211 @@ def check_reserved(site, res):
 
 
 # --------------------------------------------------------------------------
+# Workflows, tokens and the link check
+# --------------------------------------------------------------------------
+
+WORKFLOW_DIR = ".github/workflows"
+LINKS_WORKFLOW = WORKFLOW_DIR + "/links.yml"
+# The branches whose pushes may start a workflow. A session tests a workflow through a
+# temporary push trigger for its own branch and removes that trigger before the merge.
+PUSH_BRANCHES = {"improvement", "main"}
+# The forms of a GitHub token: a classic token (ghp_ and the related prefixes with
+# 36 characters) and a fine-grained token (github_pat_ with 22 or more characters).
+TOKEN_RE = re.compile(rb"(?<![A-Za-z0-9_])(?:gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{22,})")
+LINK_CHECK_BLOCK = ('id="link-check"', 'data-link-check="date"', 'data-link-check="report"',
+                    'data-link-check="history"',
+                    "https://github.com/ptaszynski/ptaszynski.github.io/blob/reports/links.md",
+                    "https://github.com/ptaszynski/ptaszynski.github.io/actions/workflows/links.yml")
+
+
+def yaml_lines(text):
+    """(indent, text) of every line of a workflow file, without comments and empty lines."""
+    lines = []
+    for raw in text.splitlines():
+        out, quote = [], ""
+        for i, ch in enumerate(raw):
+            if quote:
+                quote = "" if ch == quote else quote
+            elif ch in "'\"":
+                quote = ch
+            elif ch == "#" and (i == 0 or raw[i - 1] in " \t"):
+                break
+            out.append(ch)
+        line = "".join(out).rstrip()
+        if line.strip():
+            lines.append((len(line) - len(line.lstrip(" ")), line.strip()))
+    return lines
+
+
+def yaml_scalar(text):
+    return text.strip().strip("'\"")
+
+
+def yaml_list(text):
+    """The items of a value in one line: 'main' or '[improvement, main]'."""
+    text = text.strip()
+    if text.startswith("[") and text.endswith("]"):
+        text = text[1:-1]
+    return [yaml_scalar(part) for part in text.split(",") if part.strip()]
+
+
+def yaml_block(lines, start):
+    """The lines that belong to the key in line `start`, and the indent of its first child."""
+    indent = lines[start][0]
+    block = []
+    for line in lines[start + 1:]:
+        if line[0] < indent or (line[0] == indent and not line[1].startswith("- ")):
+            break
+        block.append(line)
+    return block, (block[0][0] if block else None)
+
+
+def workflow_triggers(text):
+    """The triggers of a workflow file: {name: lines of its settings}. None when 'on' is not found.
+
+    The function reads the forms that a workflow of this repository uses: one trigger
+    in the line of 'on', a list in one line, a block list and a block of keys."""
+    lines = yaml_lines(text)
+    for i, (indent, line) in enumerate(lines):
+        key, sep, value = line.partition(":")
+        if indent == 0 and sep and yaml_scalar(key) == "on":
+            if value.strip():
+                return {name: [] for name in yaml_list(value)}
+            block, child = yaml_block(lines, i)
+            triggers, name = {}, None
+            for sub_indent, sub in block:
+                if sub_indent == child and sub.startswith("- "):
+                    triggers[yaml_scalar(sub[2:])] = []
+                elif sub_indent == child:
+                    name = yaml_scalar(sub.partition(":")[0])
+                    triggers[name] = []
+                    rest = sub.partition(":")[2].strip()
+                    if rest:
+                        triggers[name].append((sub_indent + 1, rest))
+                elif name is not None:
+                    triggers[name].append((sub_indent, sub))
+            return triggers
+    return None
+
+
+def push_branches(settings):
+    """What a push trigger says about branches: (branches or None, other filters)."""
+    branches, others = None, []
+    for i, (indent, line) in enumerate(settings):
+        key, sep, value = line.partition(":")
+        key = yaml_scalar(key)
+        if not sep or line.startswith("- "):
+            continue
+        if key == "branches":
+            if value.strip():
+                branches = yaml_list(value)
+            else:
+                block, _ = yaml_block(settings, i)
+                branches = [yaml_scalar(sub[2:]) for _, sub in block if sub.startswith("- ")]
+        elif key in ("branches-ignore", "tags", "tags-ignore", "paths", "paths-ignore"):
+            others.append(key)
+    return branches, others
+
+
+def workflow_permissions(text):
+    """The permissions at the top level of a workflow file, as {scope: access}."""
+    lines = yaml_lines(text)
+    for i, (indent, line) in enumerate(lines):
+        key, sep, value = line.partition(":")
+        if indent == 0 and sep and yaml_scalar(key) == "permissions":
+            if value.strip():
+                return {"(all)": yaml_scalar(value)}
+            block, child = yaml_block(lines, i)
+            return {yaml_scalar(sub.partition(":")[0]): yaml_scalar(sub.partition(":")[2])
+                    for sub_indent, sub in block if sub_indent == child}
+    return None
+
+
+def check_workflows(site, res, test_run):
+    folder = os.path.join(site.root, WORKFLOW_DIR)
+    names = sorted(n for n in (os.listdir(folder) if os.path.isdir(folder) else [])
+                   if n.endswith((".yml", ".yaml")))
+    triggers = {}
+    unread = []
+    for name in names:
+        rel = WORKFLOW_DIR + "/" + name
+        with open(os.path.join(folder, name), "rb") as fh:
+            text = fh.read().decode("utf-8", "replace")
+        found = workflow_triggers(text)
+        if found is None:
+            unread.append("%s: the triggers under 'on' could not be read" % rel)
+        triggers[rel] = (found or {}, text)
+
+    # The monthly link check.
+    problems = []
+    if LINKS_WORKFLOW not in triggers:
+        problems.append("%s is missing" % LINKS_WORKFLOW)
+    else:
+        found, text = triggers[LINKS_WORKFLOW]
+        allowed = {"schedule", "workflow_dispatch"} | ({"push"} if test_run else set())
+        if not ({"schedule", "workflow_dispatch"} <= set(found) <= allowed):
+            problems.append("the triggers are %s, expected schedule and workflow_dispatch"
+                            % (", ".join(sorted(found)) or "(not found)"))
+        if re.search(r"\bsecrets\s*[.\[]", text):
+            problems.append("the file reads a secret (secrets.NAME)")
+        permissions = workflow_permissions(text)
+        if permissions != {"contents": "write", "actions": "write"}:
+            problems.append("the permissions are %s, expected contents: write and actions: write only"
+                            % (json.dumps(permissions, sort_keys=True)))
+    res.hard_test("%s has the triggers schedule and workflow_dispatch only, the permissions "
+                  "contents: write and actions: write only, and reads no secret" % LINKS_WORKFLOW, problems)
+
+    # A push trigger starts a workflow only for the work branch and the live branch.
+    if test_run:
+        res.notes.append("--test-run: the test of the push triggers was skipped, and %s may have "
+                         "the temporary trigger push." % LINKS_WORKFLOW)
+    else:
+        problems = list(unread)
+        for rel in sorted(triggers):
+            found = triggers[rel][0]
+            if "push" not in found:
+                continue
+            branches, others = push_branches(found["push"])
+            if "branches-ignore" in others:
+                problems.append("%s: the push trigger uses branches-ignore" % rel)
+            elif branches is None and not ({"tags", "tags-ignore"} & set(others)):
+                problems.append("%s: the push trigger names no branch, so every branch starts it" % rel)
+            for branch in branches or []:
+                if branch not in PUSH_BRANCHES:
+                    problems.append("%s: the push trigger names the branch %s" % (rel, branch))
+        res.hard_test("no workflow has a push trigger for a branch other than improvement and main", problems)
+
+
+def check_tokens(site, res):
+    hits = []
+    for rel in sorted(site.files):
+        for match in TOKEN_RE.finditer(site.read(rel)):
+            hits.append("%s: a string in the form of a GitHub token (%s...)"
+                        % (rel, match.group(0)[:8].decode("ascii")))
+    res.hard_test("no file contains a string in the form of a GitHub token", hits)
+
+
+def check_link_check_block(site, res):
+    rel = "publications.htm"
+    if rel not in site.files:
+        res.hard_test("publications.htm contains the block of the link check", ["%s is missing" % rel])
+        return
+    text = site.text(rel)
+    script = site.text("assets/site.js") if "assets/site.js" in site.files else ""
+    problems = ["%s lacks %s" % (rel, part) for part in LINK_CHECK_BLOCK if part not in text]
+    for name in ("linksChecked", "linksMonthly", "linksReport", "linksHistory"):
+        count = len(re.findall(r"^\s*%s\s*:" % name, script, re.M))
+        if count != 1 + len(LANGS):
+            problems.append("assets/site.js has the string %s %d times, expected once per language" % (name, count))
+    if "raw.githubusercontent.com/ptaszynski/ptaszynski.github.io/reports/link-check.json" not in script:
+        problems.append("assets/site.js does not read the summary link-check.json of the branch reports")
+    if "api.github.com" in text or "api.github.com" in script:
+        problems.append("publications.htm or assets/site.js names api.github.com (the block sends no call to it)")
+    res.hard_test("publications.htm contains the block of the link check, with its strings in the three languages",
+                  problems)
+
+
+# --------------------------------------------------------------------------
 # Limits and output
 # --------------------------------------------------------------------------
 
@@ -1283,7 +1493,7 @@ def write_limits(root, limits):
         fh.write("\n")
 
 
-def run(root):
+def run(root, test_run=False):
     site = Site(root)
     res = Results()
     entries = check_publications(site, res)
@@ -1291,6 +1501,9 @@ def run(root):
     check_site(site, res, entries)
     total = check_protected(site, res)
     check_reserved(site, res)
+    check_workflows(site, res, test_run)
+    check_tokens(site, res)
+    check_link_check_block(site, res)
     summary = {"pages": len(site.pages()), "entries": len(entries),
                "links": sum(len(links_of(e)) for e in entries), "protected_strings": total,
                "files": len(site.files), "files_from_git": site.from_git}
@@ -1333,6 +1546,8 @@ def main(argv=None):
     ap.add_argument("--add-limit", action="append", default=[], metavar="COUNTER",
                     help="store the present value as the first limit of a counter without a limit "
                          "('all' for every such counter)")
+    ap.add_argument("--test-run", action="store_true",
+                    help="for the test of a workflow on a session branch: skip the test of the push triggers")
     args = ap.parse_args(argv)
     root = os.path.abspath(args.root)
     for stream in (sys.stdout, sys.stderr):
@@ -1343,7 +1558,7 @@ def main(argv=None):
         return 2
 
     try:
-        res, summary = run(root)
+        res, summary = run(root, args.test_run)
     except Stop as exc:
         print("check_site.py stopped: %s" % exc)
         print("\nRESULT: FAIL (the check could not read the site)")

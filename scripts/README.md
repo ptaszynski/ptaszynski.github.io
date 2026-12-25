@@ -1,6 +1,6 @@
 # Scripts
 
-This folder contains the two checks of the site and the two scripts of the migration of May 2026.
+This folder contains the two checks of the site, the check of the external addresses and the two scripts of the migration of May 2026.
 
 | File | Purpose |
 |---|---|
@@ -9,6 +9,7 @@ This folder contains the two checks of the site and the two scripts of the migra
 | `protected_strings.txt` | Wording that must stay in the pages. |
 | `shared_links_allow.txt` | Addresses of links and covers that more than one publication may use. |
 | `bibtex_check.js` | Builds the BibTeX record of every publication with `assets/bibtex.js` and tests the records. |
+| `check_links.py` | Requests every external address of the site and writes a report. It also searches Crossref for missing DOIs. |
 | `parse_pubs.py`, `parse_profile.py` | The migration scripts, kept as a record. |
 
 Day to day:
@@ -59,6 +60,7 @@ The script prints every test with its result. The last line starts with `RESULT:
 | `--lower-limits` | Stores the present value of every counter that is below its limit. |
 | `--add-limit NAME` | Stores the present value as the first limit of the counter `NAME`, which has no limit yet. `--add-limit all` does this for every such counter. |
 | `--root DIR` | Checks the copy of the site in the folder `DIR`. |
+| `--test-run` | For a session that tests a workflow on its own branch: skips the test of the push triggers, and allows `links.yml` the temporary trigger `push`. |
 
 The script reads the list of files from git (tracked files and new files outside the patterns of `.gitignore`). Outside a git clone, the script reads the folder itself and skips the test of the unpublished folders.
 
@@ -75,6 +77,10 @@ A hard test must always pass.
 - `index.html` has one news list, with as many items as `feed.xml`.
 - Every string of `protected_strings.txt` is present in its file. In an HTML file, a string inside a comment does not count.
 - The repository tracks no file in the folders `data/` and `photos/`. These folders are not published, and a working copy can contain local files there.
+- `.github/workflows/links.yml` has exactly the triggers `schedule` and `workflow_dispatch`, exactly the permissions `contents: write` and `actions: write`, and reads no secret (`secrets.NAME`).
+- A push starts a workflow only for the branches `improvement` and `main`. A session may test a workflow through a temporary push trigger for its own branch. The session removes that trigger before the merge, and this test fails while the trigger exists. The option `--test-run` skips this one test.
+- No file contains a string in the form of a GitHub token (`ghp_` and the related prefixes with 36 characters, or `github_pat_` with 22 or more characters).
+- `publications.htm` contains the block of the link check (`id="link-check"`, with the places for the date, the link to the report and the link to the history), and `assets/site.js` contains the four strings of the block once per language.
 - `check_limits.json` is readable.
 
 A file that is not UTF-8 text, or an address that does not parse, stops the script with a message that states the file.
@@ -156,6 +162,57 @@ To change a protected wording on purpose, change the page and the list in the sa
 ### shared_links_allow.txt
 
 The file lists the addresses that more than one publication may use, for example the page of one journal issue for each of its papers, or the cover of one book for each of its chapters. It holds the addresses of links and of covers, one address per line, written exactly as in `assets/publications.json`. Lines that start with `#` are comments. A comment above each address names the entries that share it and the reason.
+
+## check_links.py and the monthly link check
+
+`check_links.py` needs Python 3.9 or later and no extra package. It reads the site with the functions of `check_site.py`.
+
+```bash
+python3 scripts/check_links.py list
+python3 scripts/check_links.py run --out reports
+python3 scripts/check_links.py dois --out reports
+```
+
+| Command | Effect |
+|---|---|
+| `list` | Prints every external address with the places that use it, and the number of addresses in `data/` and `photos/`. It sends no request. |
+| `run` | Requests every external address once (HEAD first, then GET), with a pause of 2 seconds between two requests to one host, and follows the redirects. `--limit N` checks a sample of N addresses, and `--only TEXT` checks the addresses that contain TEXT. |
+| `dois` | Searches Crossref for the DOI of every journal and conference entry without one (`--types` names other types). The request contains the title of the entry alone and no name. |
+
+`run` writes three files into the folder of `--out`:
+
+| File | Content |
+|---|---|
+| `links.csv` | One row per address: the class, the status, the final address after the redirects, the title of the page, the result of the `https://` form of a plain `http://` address, a copy in the Internet Archive for a dead address, and the places that use the address. The addresses in `data/` and `photos/` have rows of the class `unpublished`. |
+| `links.md` | The short report: the counts, and the dead addresses with their places. |
+| `link-check.json` | The date of the check, the counts, and `complete` (false for a sample). `publications.htm` reads this file. |
+
+The classes of an address:
+
+| Class | Meaning |
+|---|---|
+| `ok` | The address answers with a page. A DOI counts as `ok` when doi.org answers with a redirect to the publisher. |
+| `dead` | The answer is 404 or 410, or the host name does not exist. |
+| `refused` | The server refuses the request (401, 403, 429 and similar answers), or it does not answer in time. Many publishers refuse automatic requests, so such an address is probably alive. Open it in a browser before changing it. |
+| `error` | A server error (5xx), a broken certificate or a dropped connection. |
+| `blocked` | The network of the machine that ran the check refused the request. Such a row states nothing about the address. |
+| `unpublished` | A link into `data/` or `photos/`. These folders are not published, so the link fails on the live site. |
+
+### Ways to start a check
+
+1. The schedule. `.github/workflows/links.yml` runs on the 2nd day of every month at 03:17 UTC, on GitHub's network. It commits the three report files to the branch `reports`, which contains only the reports and shares no commit with the site. The commit has the name of the owner of the repository. A scheduled run uses the workflow file of `main`.
+2. By hand on GitHub. Open the tab "Actions", choose "Check links" and press "Run workflow". Leave both fields as they are for a full check. The field `limit` checks a sample (a test), and a sample writes to the branch `reports-test` and never to `reports`.
+3. On your own computer: `python3 scripts/check_links.py run --out /tmp/links`. The result describes the network of this computer. Some publishers answer a home network and refuse GitHub's network, or the other way round.
+
+`publications.htm` shows the line "Links last checked" with the date of the last complete check, a link to `links.md` on the branch `reports`, and a link to the history of the runs. The page reads `link-check.json` from `raw.githubusercontent.com` and sends no request to `api.github.com`. The page has no button that starts a check.
+
+GitHub switches a scheduled workflow off after 60 days without activity in the repository. Every run therefore ends by switching its own workflow on again.
+
+### After a check
+
+- Repair a `dead` address in `assets/publications.json` or in the page that `links.csv` names. Replace it with the current address of the same document, or with the copy in the Internet Archive that the column `archive` names. Do not remove a link without a replacement.
+- Change a plain `http://` address to `https://` when the column `https_class` says `ok`.
+- A DOI from `dois` is added only when the row says `equal` (equal normalised titles and the same year), the type of the Crossref record fits the entry, and the first author agrees. Add the DOI in the field `doi` and as a link with the label `DOI` and the address `https://doi.org/` followed by the DOI.
 
 ## bibtex_check.js and assets/bibtex.js
 

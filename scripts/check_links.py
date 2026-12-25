@@ -598,19 +598,33 @@ def crossref_years(item):
     return years
 
 
-def crossref_search(title, rows=5, timeout=TIMEOUT):
+def crossref_search(title, rows=5, timeout=TIMEOUT, tries=4):
+    """The works that Crossref finds for a title. The request contains the title alone.
+
+    Crossref answers 429 when the requests come too fast. The function then waits
+    (the time that the answer names, or 20, 40 and 60 seconds) and asks again."""
     query = urllib.parse.urlencode({
         "query.bibliographic": title, "rows": rows,
         "select": "DOI,title,author,issued,published-print,published-online,published,container-title,type"})
     req = urllib.request.Request("https://api.crossref.org/works?" + query,
                                  headers={"User-Agent": "site-check/1.0", "Accept": "application/json"})
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return json.loads(resp.read().decode("utf-8")).get("message", {}).get("items", [])
+    for attempt in range(1, tries + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return json.loads(resp.read().decode("utf-8")).get("message", {}).get("items", [])
+        except urllib.error.HTTPError as exc:
+            if exc.code not in (429, 500, 502, 503, 504) or attempt == tries:
+                raise
+            wait = (exc.headers.get("Retry-After") or "").strip()
+            time.sleep(min(120, int(wait)) if wait.isdigit() else 20 * attempt)
+    return []
 
 
-def find_dois(root, types, out_folder, pause, limit=None, out=sys.stderr):
+def find_dois(root, types, out_folder, pause, limit=None, ids=None, out=sys.stderr):
     site = cs.Site(root)
     entries = [e for e in publications(site) if e.get("type") in types and not e.get("doi")]
+    if ids:
+        entries = [e for e in entries if e.get("id") in ids]
     if limit:
         entries = entries[:limit]
     os.makedirs(out_folder, exist_ok=True)
@@ -634,13 +648,7 @@ def find_dois(root, types, out_folder, pause, limit=None, out=sys.stderr):
                     items = crossref_search(title)
                 except Exception as exc:
                     failed = "%s: %s" % (type(exc).__name__, exc)
-                    time.sleep(pause * 3)
-                    try:
-                        items = crossref_search(title)
-                        failed = ""
-                    except Exception as exc2:
-                        failed = "%s: %s" % (type(exc2).__name__, exc2)
-                        items = []
+                    items = []
                 time.sleep(pause)
                 for item in items:
                     found = [normalise_title(t) for t in item.get("title") or []]
@@ -706,12 +714,14 @@ def main(argv=None):
     p_doi = sub.add_parser("dois", help="search Crossref by title for entries without a DOI")
     p_doi.add_argument("--out", default="reports", help="folder for doi_candidates.csv (default: reports)")
     p_doi.add_argument("--types", default="journal,conference", help="types of entry to search for")
-    p_doi.add_argument("--pause", type=float, default=1.0, help="seconds between two requests")
+    p_doi.add_argument("--pause", type=float, default=2.0, help="seconds between two requests")
     p_doi.add_argument("--limit", type=int, default=0, help="search only for this number of entries (a test)")
+    p_doi.add_argument("--ids", default="", help="search only for these entries (ids separated by commas)")
     args = parser.parse_args(argv)
 
     if args.command == "dois":
-        counts = find_dois(args.root, set(args.types.split(",")), args.out, args.pause, args.limit or None)
+        ids = {i.strip() for i in args.ids.split(",") if i.strip()}
+        counts = find_dois(args.root, set(args.types.split(",")), args.out, args.pause, args.limit or None, ids)
         for verdict in sorted(counts):
             print("%-40s %d" % (verdict, counts[verdict]))
         return 0
