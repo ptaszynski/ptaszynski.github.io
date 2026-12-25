@@ -871,7 +871,7 @@
       "year": 2022,
       "authors": "Rafal Urbaniak, Michal Ptaszynski, Patrycja Tempska, Gniewosz Leliwa, Maciej Brochocki and Michal Wroczynski",
       "title": "Personal attacks decrease user activity in social networking platforms",
-      "venue": "Computers in Human Behavior, Volume 126, Issue: January 2022, paper ID: 106972, 2021 (Impact factor 9.9)",
+      "venue": "Computers in Human Behavior, Volume 126, paper ID: 106972, January 2022 (Impact factor 9.9)",
       "image": null,
       "links": [
         {
@@ -1434,10 +1434,10 @@
     },
     {
       "type": "journal",
-      "year": 2013,
+      "year": 2014,
       "authors": "Michal Ptaszynski, Rafal Rzepka, Kenji Araki and Yoshio Momouchi",
       "title": "Automatically Annotating A Five-Billion-Word Corpus of Japanese Blogs for Sentiment and Affect Analysis",
-      "venue": "Computer Speech and Language (CSL), Vol. 28, Issue. 1, pp. 38-55, Elsevier, 2013. (Impact factor 4.3)",
+      "venue": "Computer Speech and Language (CSL), Vol. 28, Issue 1, pp. 38-55, Elsevier, January 2014. (Impact factor 4.3)",
       "doi": "10.1016/j.csl.2013.04.010",
       "image": null,
       "links": [
@@ -3621,7 +3621,7 @@
       "year": 2008,
       "authors": "Michal Ptaszynski, Pawel Dybala, Shinsuke Higuchi, Rafal Rzepka and Kenji Araki",
       "title": "Affect as Information about Users' Attitudes to Conversational Agents",
-      "venue": "Second International Workshop on Human Aspects in Ambient Intelligence (HAI'08) in Proceedings of the 2008 IEEE/WIC/ACM International Conference on Web Intelligence and Intelligent Agent Technology (WI-IAT'08), pp. 459-500, Sydney, Australia, December 2008",
+      "venue": "Second International Workshop on Human Aspects in Ambient Intelligence (HAI'08) in Proceedings of the 2008 IEEE/WIC/ACM International Conference on Web Intelligence and Intelligent Agent Technology (WI-IAT'08), pp. 495-500, Sydney, Australia, December 2008",
       "image": null,
       "links": [
         {
@@ -3811,7 +3811,7 @@
     {
       "type": "local",
       "year": 2025,
-      "authors": "田所 優一, 桝井 文人, 相原 伸平, 柳 等, プタシンスキ ミハウ",
+      "authors": "藤本 大地, 桝井 文人, 相原 伸平, 柳 等, プタシンスキ ミハウ",
       "title": "カーリングストーンの個体差が挙動に及ぼす影響の定量的分析",
       "venue": "Sports Informatics and Technology 2025（SIT2025）, A3-1, 2025年7月31日（木）〜8月1日（金）, 東京ビッグサイト",
       "image": null,
@@ -3821,7 +3821,7 @@
     {
       "type": "local",
       "year": 2025,
-      "authors": "藤本 大地, 桝井 文人, 相原 伸平, 柳 等, プタシンスキ ミハウ",
+      "authors": "田所 優一, 桝井 文人, 相原 伸平, 柳 等, プタシンスキ ミハウ",
       "title": "デジタルスコアブックにおけるミスショットの要因分析支援機能の設計",
       "venue": "Sports Informatics and Technology 2025（SIT2025）, 2025年7月31日（木）〜8月1日（金）, 東京ビッグサイト",
       "image": null,
@@ -4473,7 +4473,7 @@
       "year": 2019,
       "authors": "Victor ALEX, Fumito MASUI, Michal PTASZYNSKI, Hiroshi MASUI, Yasunari MAEDA, Shunicchi KAMEMARU",
       "title": "Extracting tourist’s point of interests by considering explicitly geotagged contents 〜 wildlife tourism case 〜",
-      "venue": "観光情報学会第20回全国大会, 2019年11月09日（土）〜 10日（日）, 沖縄県那覇市",
+      "venue": "観光情報学会第20回研究発表会, 2019年11月09日（土）〜 10日（日）, 沖縄県那覇市",
       "image": null,
       "links": [],
       "id": "p0369"
@@ -4681,7 +4681,7 @@
       "year": 2016,
       "authors": "Radoslaw Komuda, Michal Ptaszynski, Rafal Rzepka, Kenji Araki",
       "title": "Crime Detection in Text for a Better Moral Reasoning System",
-      "venue": "In Proceedings of The 33rd Annual Meeting of the Japanese Cognitive Science Society 日本認知科学会大会発表論文集, pp. 1-12, Sapporo, Japan, September 16-18, 2016",
+      "venue": "In Proceedings of The 33rd Annual Meeting of the Japanese Cognitive Science Society 日本認知科学会大会発表論文集, paper ID: P1-12, pp. 510-515, Sapporo, Japan, September 16-18, 2016",
       "image": null,
       "links": [
         {
