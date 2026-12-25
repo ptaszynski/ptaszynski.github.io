@@ -5,8 +5,8 @@ All notable changes to the personal homepage.
 ## 2026-12-25: Publications: every entry has only its own links and cover
 
 - `assets/publications.json`: every entry lists only its own links, in the order
-  of the old homepage. During the migration, links of the neighbouring entry had
-  been copied into 205 entries. The data file had 712 links and has 427 now.
+  of the old homepage. During the migration, links of other entries had been
+  copied into 204 entries. The data file had 712 links and has 427 now.
   266 entries have links (before: 288).
 - Every link has a label that states what the reader receives: `PDF` for the file
   of the paper, the name of the service for a landing page (for example
