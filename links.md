@@ -4,10 +4,10 @@
 
 | Class | Addresses | Meaning |
 |---|---|---|
-| ok | 335 | the address answers, or doi.org redirects to the publisher |
-| dead | 6 | 404, 410, or a host name that does not exist |
+| ok | 336 | the address answers, or doi.org redirects to the publisher |
+| dead | 2 | 404, 410, or a host name that does not exist |
 | refused | 69 | the site refuses automatic requests (also with a waiting page or a circle of redirects), or did not answer in time. Probably alive |
-| error | 24 | server error, broken certificate or dropped connection |
+| error | 27 | server error, broken certificate or dropped connection |
 | blocked | 0 | the network of the check refused the request. States nothing about the address |
 
 3 addresses are plain `http://`. For 0 of them the `https://` form answers.
@@ -16,28 +16,26 @@ Links into folders that are not on the site: `data/` 161, `photos/` 25. These li
 
 The file `links.csv` has one row per address, with every place of use.
 
-## Dead addresses (6)
+## Dead addresses (2)
 
 | Address | Status | Places | Copy in the Internet Archive |
 |---|---|---|---|
 | http://sdrv.ms/NsBSQI | 404 | p0209 link 'Slides' |  |
 | https://huggingface.co/arcsoul | 404 | p0264 link 'Model @ HuggingFace 🤗' |  |
-| https://www.artsci.kyushu-u.ac.jp/~salc/about-en.html | 404 | p0383 link 'Self-Access Learning Center' | https://web.archive.org/web/20221220110034/https://www.artsci.kyushu-u.ac.jp/~salc/about-en.html |
-| https://www.artsci.kyushu-u.ac.jp/~salc/brownbag-en.html | 404 | p0383 link 'Brown Bag Lecture Series' | https://web.archive.org/web/20200201140414/http://www.artsci.kyushu-u.ac.jp:80/~salc/brownbag-en.html |
-| https://www.dline.info/jcl/v1n3.php | 404 | p0091 link 'Journal issue (DLINE)'; p0092 link 'Journal issue (DLINE)'; p0093 link 'Journal issue (DLINE)' | https://web.archive.org/web/20250216225530/https://www.dline.info/jcl/v1n3.php |
-| https://www.dline.info/jcl/v4n1.php | 404 | p0086 link 'Journal issue (DLINE)' | https://web.archive.org/web/20241109094132/https://www.dline.info/jcl/v4n1.php |
 
-## Addresses with an error (24)
+## Addresses with an error (27)
 
 | Address | Status | Places | Copy in the Internet Archive |
 |---|---|---|---|
+| https://ipsj.ixsq.nii.ac.jp/ej/?action=pages_view_main&active_action=repository_view_main_item_detail&item_id=80586&item_no=1&page_id=13&block_id=8 | 502 | p0398 link 'IPSJ Digital Library' | https://web.archive.org/web/20210215171005/https://ipsj.ixsq.nii.ac.jp/ej/?action=pages_view_main&active_action=repository_view_main_item_detail&item_id=80586&item_no=1&page_id=13&block_id=8 |
+| https://ipsj.ixsq.nii.ac.jp/ej/?action=pages_view_main&active_action=repository_view_main_item_detail&item_id=80595&item_no=1&page_id=13&block_id=8 | 502 | p0399 link 'IPSJ Digital Library' | https://web.archive.org/web/20240526194129/https://ipsj.ixsq.nii.ac.jp/ej/?action=pages_view_main&active_action=repository_view_main_item_detail&item_id=80595&item_no=1&page_id=13&block_id=8 |
 | https://jglobal.jst.go.jp/detail?JGLOBAL_ID=201503054476731270 | 503 | p0373 link '特開 2015-103210' |  |
 | https://jglobal.jst.go.jp/detail?JGLOBAL_ID=201803018410022160 | 503 | p0373 link '特許 第6301119号' |  |
 | https://jglobal.jst.go.jp/detail?JGLOBAL_ID=202103002313491840 | 503 | p0372 link '特開 2021-192212' |  |
 | https://jglobal.jst.go.jp/detail?JGLOBAL_ID=202403009963457189 | 503 | p0372 link '特許 第7557770号' |  |
 | https://link.springer.com/article/10.1007/s13042-024-02247-8 | 503 | p0033 link 'SpringerLink' |  |
 | https://link.springer.com/book/10.1007/978-3-319-41661-8 | 503 | p0019 link 'Book (Springer)' | https://web.archive.org/web/20190919023403/https://link.springer.com/book/10.1007/978-3-319-41661-8 |
-| https://link.springer.com/book/10.1007/978-3-662-47227-9 | 503 | p0011 link 'Springer' | https://web.archive.org/web/20200830143643/https://link.springer.com/book/10.1007%2F978-3-662-47227-9 |
+| https://link.springer.com/book/10.1007/978-3-662-47227-9 | 503 | p0011 link 'Springer' |  |
 | https://link.springer.com/book/9783032211835 | 503 | p0000 link 'Springer' | https://web.archive.org/web/20260227070048/https://link.springer.com/book/9783032211835 |
 | https://link.springer.com/chapter/10.1007/978-3-030-14526-2_9 | 503 | p0018 link 'Chapter' |  |
 | https://link.springer.com/chapter/10.1007/978-3-030-25719-4_50 | 503 | p0008 link 'Chapter' |  |
@@ -50,7 +48,8 @@ The file `links.csv` has one row per address, with every place of use.
 | https://media.springernature.com/w306/springer-static/cover-hires/book/978-3-030-66527-2 | 503 | p0005 image | https://web.archive.org/web/20221225140832/https://media.springernature.com/w306/springer-static/cover-hires/book/978-3-030-66527-2 |
 | https://media.springernature.com/w306/springer-static/cover-hires/book/978-3-319-41661-8 | 503 | p0019 image | https://web.archive.org/web/20221225140901/https://media.springernature.com/w306/springer-static/cover-hires/book/978-3-319-41661-8 |
 | https://media.springernature.com/w306/springer-static/cover/book/978-3-030-25719-4.jpg | 503 | p0007 image; p0008 image | https://web.archive.org/web/20221225141004/https://media.springernature.com/w306/springer-static/cover/book/978-3-030-25719-4.jpg |
-| https://web.archive.org/web/20241110224221/https://www.kushiro-ct.ac.jp/library/kiyo/kiyo57/kiyo57.pdf | connection | p0404 link 'PDF' |  |
+| https://web.archive.org/web/20221225140731/https://www.kushiro-ct.ac.jp/library/kiyo/kiyo53/07.nakajima.pdf | connection | p0387 link 'PDF' |  |
+| https://web.archive.org/web/20250410025538/https://suw.biblos.pk.edu.pl/downloadResource&mId=2287227 | 503 | p0072 link 'PDF' |  |
 | https://www.ejournals.eu/pliki/art/11535/ | certificate | p0068 link 'PDF' | https://web.archive.org/web/20200110235226/http://www.ejournals.eu:80/pliki/art/11535/ |
 | https://www.hrpub.org/download/20161130/LLS3-19307934.pdf | certificate | p0074 link 'PDF' | https://web.archive.org/web/20260814153817/https://www.hrpub.org/download/20161130/LLS3-19307934.pdf |
 | https://www.morikita.co.jp/books/book/3026 | 503 | p0010 link '森北出版' | https://web.archive.org/web/20191014124420/https://www.morikita.co.jp/books/book/3026 |
@@ -135,8 +134,8 @@ The file `links.csv` has one row per address, with every place of use.
 | Address | Final address | Remark | Places |
 |---|---|---|---|
 | https://gumroad.com/michalptaszynski | https://michalptaszynski.gumroad.com/ | redirects to the home page of the host | index.html:192; ja/index.html:186; ja/research.htm:150; pl/index.html:186; pl/research.htm:89; research.htm:163 |
-| https://web.archive.org/web/20221225140731/https://www.kushiro-ct.ac.jp/library/kiyo/kiyo53/07.nakajima.pdf |  | the address ends with .pdf, and the answer is text/html | p0387 link 'PDF' |
 | https://web.archive.org/web/20221225140904/https://www.kushiro-ct.ac.jp/library/kiyo/kiyo54/14.nakajima.pdf |  | the address ends with .pdf, and the answer is text/html | p0385 link 'PDF' |
 | https://web.archive.org/web/20221225150628/https://www.kushiro-ct.ac.jp/library/kiyo/kiyo54/06.nakajima.pdf |  | the address ends with .pdf, and the answer is text/html | p0384 link 'PDF' |
 | https://web.archive.org/web/20240416085805/https://www.kushiro-ct.ac.jp/library/kiyo/kiyo49/8nakajima.pdf |  | the address ends with .pdf, and the answer is text/html | p0396 link 'PDF' |
+| https://web.archive.org/web/20241110224221/https://www.kushiro-ct.ac.jp/library/kiyo/kiyo57/kiyo57.pdf |  | the address ends with .pdf, and the answer is text/html | p0404 link 'PDF' |
 | https://www.dropbox.com/scl/fi/vnrzgeplqs68ky06n3044/Espresso-Extraction-Optimization-with-Data-Science.pdf?rlkey=jkkj6lwfm0459eunci1yrlo60&dl=0 |  | the address ends with .pdf, and the answer is text/html | p0376 link 'Poster' |
