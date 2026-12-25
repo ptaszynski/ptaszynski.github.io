@@ -7,11 +7,58 @@ then writes a new profile.htm using the site template.
 import re
 import sys
 from pathlib import Path
-from bs4 import BeautifulSoup, NavigableString, Tag
+
+
+def _guarded_out(argv):
+    """Return the path given with --out, or stop with an explanation.
+
+    This script is kept as a record of the migration of May 2026, and it
+    must not write to the site again. It rebuilds profile.htm from the old
+    Word export, so its result lacks every edit made to the profile page
+    since.
+    """
+    out = None
+    for i, arg in enumerate(argv):
+        if arg == "--out" and i + 1 < len(argv):
+            out = argv[i + 1]
+        elif arg.startswith("--out="):
+            out = arg.split("=", 1)[1]
+    name = Path(__file__).name
+    if not out:
+        sys.exit(
+            f"{name} is kept as a record of the migration of May 2026. "
+            "A run against the site is blocked.\n"
+            "The script rebuilds profile.htm from the old Word export, so "
+            "its result lacks every edit made to the profile page since.\n"
+            f"To study its output, run it with --out <new file outside the "
+            "folder of the site>."
+        )
+    path = Path(out).expanduser().resolve()
+    site_root = Path(__file__).resolve().parent.parent
+    if path == site_root or site_root in path.parents:
+        sys.exit(f"{name}: {path} lies inside the folder of the site. "
+                 "Choose a file outside it.")
+    if path.exists():
+        sys.exit(f"{name}: {path} exists already. An existing file is "
+                 "never overwritten. Choose a new file name.")
+    # The script also writes the text of the sections to a second file
+    # beside the output file. The same rule applies to that file.
+    dump = path.with_name(path.name + ".dump.txt")
+    if dump.is_symlink() or dump.exists():
+        sys.exit(f"{name}: {dump} exists already. An existing file is "
+                 "never overwritten. Choose a new file name for --out.")
+    return path
+
 
 SRC = Path("/Users/michalptaszynski/nlp/strona_backup/profile_utf.htm")
-OUT = Path("/Users/michalptaszynski/nlp/strona_backup/profile.htm")
-TMP_TXT = Path("/tmp/profile_dump.txt")
+# The output file comes from --out. The check stands before the import of
+# bs4, so that the explanation appears also where bs4 is not installed.
+OUT = _guarded_out(sys.argv[1:]) if __name__ == "__main__" else None
+
+from bs4 import BeautifulSoup, NavigableString, Tag  # noqa: E402
+# The text of the sections, for a look by eye. The guard above has checked
+# that this file does not exist yet.
+TMP_TXT = OUT.with_name(OUT.name + ".dump.txt") if OUT is not None else None
 
 # Section anchor -> (display title, parsing style)
 SECTIONS = [
@@ -224,6 +271,9 @@ def render_paragraphs(items):
 
 
 def build():
+    if OUT is None:
+        sys.exit("parse_profile.py writes only to the file given with --out "
+                 "and to a text dump beside it.")
     raw = SRC.read_bytes()
     # Strip BOM if any
     if raw.startswith(b"\xef\xbb\xbf"):

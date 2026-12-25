@@ -1,0 +1,1325 @@
+#!/usr/bin/env python3
+"""Checks of the site (standard library only, Python 3.9 or later).
+
+    python3 scripts/check_site.py                   run every check
+    python3 scripts/check_site.py --list            also print the cases behind every counter
+    python3 scripts/check_site.py --list NAME       print the cases of one counter
+    python3 scripts/check_site.py --json FILE       also write the results to FILE
+    python3 scripts/check_site.py --lower-limits    store the lower values after a repair
+    python3 scripts/check_site.py --add-limit NAME  store the first limit of a new counter
+
+The script has two kinds of test.
+
+Hard tests must always pass: the data files and feed.xml parse, every entry of
+assets/publications.json is well formed, every HTML file parses and closes its
+tags, every translated page exists in the three languages, the home page and
+the feed have the same number of news items, every string of
+scripts/protected_strings.txt is still present in its file, and the repository
+tracks no file in the unpublished folders data/ and photos/.
+
+Counters count the known classes of defect. scripts/check_limits.json stores
+the highest allowed value of each counter, and the script fails when a counter
+rises above its limit. A counter without a stored limit has the limit 0. After
+a repair, --lower-limits stores the lower values. The option writes only a
+lower value, and it writes no value at all while a hard test fails or the
+limits file cannot be read.
+
+The exit code is 0 for a pass, 1 for a failure and 2 for a wrong option.
+
+scripts/README.md describes every test and counter.
+"""
+
+import argparse
+import html
+import json
+import os
+import posixpath
+import re
+import subprocess
+import sys
+import traceback
+import xml.etree.ElementTree as ET
+from email.utils import parsedate_to_datetime
+from html.parser import HTMLParser
+from urllib.parse import unquote, urlsplit, urlunsplit
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+SITE_HOSTS = {"ptaszynski.github.io"}
+LANGS = ("ja", "pl")
+# Pages that exist in the three languages (English in the root, ja/, pl/).
+# The pages that must exist in every language. A further page counts as translated
+# as soon as one language folder contains a page of the same name.
+TRANSLATED_PAGES = ("index.html", "profile.htm", "research.htm", "demos.htm", "contact.htm")
+
+# The types that publications.htm draws. A new type is added here in the change that adds it to the page.
+PUB_TYPES = ("book", "journal", "conference", "local", "patent", "dissertation", "other")
+PUB_FIELDS = ("id", "type", "year", "authors", "title", "venue", "image", "links")
+# Images that mark an award or an invitation. They are not covers.
+BADGE_IMAGES = {"images/best.png", "images/invited.png", "images/invitedpaper.png"}
+
+# Folders of the old site that are not published (see .gitignore). Links into
+# them are counted on their own, and the repository never tracks a file there,
+# because a working copy can contain local files in these folders.
+UNPUBLISHED_DIRS = ("data", "photos")
+# Folders that never belong to the site when the files are listed without git.
+WALK_SKIP = {"data", "photos", "templety", "ccount", "_site", "node_modules", "__pycache__"}
+
+VOID_TAGS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link",
+             "meta", "param", "source", "track", "wbr"}
+# Elements whose end tag may be left out in HTML.
+OPTIONAL_END = {"li", "dt", "dd", "p", "tr", "td", "th", "option", "optgroup", "thead",
+                "tbody", "tfoot", "colgroup", "caption", "rt", "rp", "html", "head", "body"}
+# A start tag of the key closes an open element of the value.
+IMPLIED_END = {
+    "li": {"li"}, "dt": {"dt", "dd"}, "dd": {"dt", "dd"}, "tr": {"tr", "td", "th"},
+    "td": {"td", "th"}, "th": {"td", "th"}, "option": {"option"},
+    "optgroup": {"option", "optgroup"}, "thead": {"tr", "td", "th", "tbody", "caption", "colgroup"},
+    "tbody": {"tr", "td", "th", "thead", "tbody", "caption", "colgroup"},
+    "tfoot": {"tr", "td", "th", "thead", "tbody"},
+}
+# Block elements whose start tag closes an open <p>.
+CLOSES_P = {"address", "article", "aside", "blockquote", "details", "div", "dl", "fieldset",
+            "figcaption", "figure", "footer", "form", "h1", "h2", "h3", "h4", "h5", "h6",
+            "header", "hr", "main", "menu", "nav", "ol", "p", "pre", "section", "table", "ul"}
+
+FILE_EXT = (r"html?|png|jpe?g|gif|webp|avif|svg|ico|css|js|json|xml|pdf|zip|txt|csv|bib|"
+            r"gz|tgz|7z|exe|pptx?|docx?|xlsx?|mp3|mp4|webm|woff2?|ttf")
+LOCAL_FILE_RE = re.compile(r"^[^\s:?#<>{}$`'\"]+\.(?:%s)(?:[?#][^\s]*)?$" % FILE_EXT, re.I)
+ID_REF_ATTRS = ("aria-labelledby", "aria-describedby", "aria-controls", "for")
+URL_ATTRS = {"href", "src", "poster", "data", "action", "background", "cite", "manifest"}
+META_URL_KEYS = {"og:image", "og:url", "twitter:image", "og:image:secure_url"}
+
+HOST_LABEL_RE = re.compile(r"^(?:[a-z0-9-]+\.)+[a-z]{2,}$", re.I)
+FILE_LABEL_RE = re.compile(r"\.(?:pdf|pptx?|docx?|png|jpe?g|gif|webp|svg|zip|html?|txt)$", re.I)
+# One-word labels that are ordinary link words or names of services. Such a label is
+# never counted as a file name, also when an image file of the site has the same name.
+ORDINARY_LABELS = frozenset("""
+    pdf slides poster video paper chapter preprint abstract demo book code data dataset
+    dissertation thesis here brochure infographics website web link page project program
+    proceedings journal bibtex supplement appendix errata press news blog recording
+    announcement doi arxiv github pypi youtube zenodo huggingface amazon hmv 7net
+    sciencedirect elsevier springer mdpi ieee acm acl aaai wiley huscap cinii
+""".split())
+EMPTY_URL_RE = re.compile(r"^\s*(?:https?:/*)?\s*$", re.I)
+IMAGE_EXT_RE = re.compile(r"\.(?:png|jpe?g|gif|webp|avif|svg|ico)$", re.I)
+
+# Link words and file sizes that the migration left in the venue text.
+VENUE_SIZE_RE = re.compile(r"\b\d+(?:[.,]\d+)?\s?[kKMG]B\b")
+VENUE_SHOP_RE = re.compile(r"\b(?:Buy at|Available at|Availbale at|Order at|Purchase at)\b")
+VENUE_HTML_RE = re.compile(r"<a\s|<img\s|</a>|href\s*=", re.I)
+# A link word at the end of a part of the venue (the parts are separated by "||").
+VENUE_TAIL_RE = re.compile(
+    r"(?:^|[\s,.;(:])(?:paper|slides|cover slide|poster|video|preprint|abstract|infographics|"
+    r"chapter|dissertation|thesis|here|PDF|brochure|(?:recording|announcement)(?: ?\([^()]*\))?|"
+    r"Day \d+)(?:\s+(?:or|and))?[\s)]*$")
+
+
+class Stop(Exception):
+    """An input that the script cannot read. The message states the file."""
+
+
+def collapse(text):
+    """Collapse every run of white space to one space."""
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def plain(text):
+    """Text for comparisons: white space collapsed, quotes and dashes made plain."""
+    text = collapse(text)
+    for a, b in (("\u201c", '"'), ("\u201d", '"'), ("\u2018", "'"), ("\u2019", "'"),
+                 ("\u2014", "-"), ("\u2013", "-"), ("\u00a0", " ")):
+        text = text.replace(a, b)
+    return collapse(text)
+
+
+# --------------------------------------------------------------------------
+# The files of the site
+# --------------------------------------------------------------------------
+
+class Site:
+    """The files that belong to the site, with exact letter case."""
+
+    def __init__(self, root):
+        self.root = root
+        self.from_git = False
+        self.tracked = None
+        files = self._git_files(["ls-files", "-z", "--cached", "--others", "--exclude-standard"])
+        if files is not None:
+            self.from_git = True
+            self.tracked = set(self._git_files(["ls-files", "-z", "--cached"]) or [])
+            # A file that was deleted in the working tree is still in the index.
+            files = [f for f in files if os.path.isfile(os.path.join(root, f))]
+        else:
+            files = self._walk()
+        self.files = set(files)
+        self.dirs = set()
+        for f in self.files:
+            d = posixpath.dirname(f)
+            while d:
+                self.dirs.add(d)
+                d = posixpath.dirname(d)
+        self._cache = {}
+
+    def _git_files(self, args):
+        env = dict(os.environ, GIT_OPTIONAL_LOCKS="0")
+        try:
+            out = subprocess.run(["git", "-C", self.root] + args, env=env, check=True,
+                                 stdout=subprocess.PIPE, stderr=subprocess.DEVNULL).stdout
+        except (OSError, subprocess.CalledProcessError):
+            return None
+        return [f for f in out.decode("utf-8", "surrogateescape").split("\0") if f]
+
+    def _walk(self):
+        found = []
+        for base, dirs, names in os.walk(self.root):
+            rel = os.path.relpath(base, self.root).replace(os.sep, "/")
+            rel = "" if rel == "." else rel
+            dirs[:] = [d for d in dirs if not d.startswith(".")
+                       and not (rel == "" and d in WALK_SKIP) and d != "__pycache__"]
+            for n in names:
+                if not n.startswith("."):
+                    found.append(posixpath.join(rel, n) if rel else n)
+        return found
+
+    def read(self, rel):
+        if rel not in self._cache:
+            with open(os.path.join(self.root, rel), "rb") as fh:
+                self._cache[rel] = fh.read()
+        return self._cache[rel]
+
+    def text(self, rel):
+        try:
+            return self.read(rel).decode("utf-8")
+        except UnicodeDecodeError as exc:
+            raise Stop("%s is not UTF-8 text (%s)" % (rel, exc))
+
+    def pages(self):
+        return sorted(f for f in self.files if re.search(r"\.html?$", f, re.I))
+
+
+# --------------------------------------------------------------------------
+# HTML
+# --------------------------------------------------------------------------
+
+class PageParser(HTMLParser):
+    """Collects references, ids, news items and structure problems of one page."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.refs = []          # dicts: attr, value, line, tag, rel, hreflang
+        self.ids = {}           # id -> number of uses
+        self.names = set()      # <a name>
+        self.problems = []      # (line, text)
+        self.nested = []        # (line, href)
+        self.id_refs = []       # (line, attribute, id) for aria-labelledby and similar attributes
+        self.stack = []         # (tag, line)
+        self.has_doctype = False
+        self.lang = None
+        self.title = ""
+        self.h1 = 0
+        self.base_href = None
+        self.scripts = []       # text of inline scripts
+        self.styles = []        # text of <style> elements and style attributes
+        self.news = []          # dicts: datetime, date_text, text
+        self.news_lists = 0
+        self._a_open = []
+        self._capture = None    # "title", "script" or "style"
+        self._buf = []
+        self._news_depth = None
+        self._item = None
+        self._in_time = False
+
+    # -- helpers
+    def _line(self):
+        return self.getpos()[0]
+
+    def _pop_to(self, index):
+        """Close every element above stack[index]. Report the ones that need an end tag."""
+        while len(self.stack) > index + 1:
+            tag, line = self.stack.pop()
+            if tag not in OPTIONAL_END:
+                self.problems.append((line, "<%s> is not closed" % tag))
+            self._left(tag)
+
+    def _left(self, tag):
+        if tag == "a" and self._a_open:
+            self._a_open.pop()
+
+    # -- parser events
+    def handle_decl(self, decl):
+        if decl.lower().startswith("doctype html"):
+            self.has_doctype = True
+
+    def handle_startendtag(self, tag, attrs):
+        self._start(tag, attrs, self_closing=True)
+
+    def handle_starttag(self, tag, attrs):
+        self._start(tag, attrs, self_closing=False)
+
+    def _start(self, tag, attrs, self_closing):
+        line = self._line()
+        a = {k: (v if v is not None else "") for k, v in attrs}
+        if tag == "html" and a.get("lang"):
+            self.lang = a["lang"]
+        if tag == "base" and a.get("href"):
+            self.base_href = a["href"]
+        if tag == "h1":
+            self.h1 += 1
+        if "id" in a and a["id"]:
+            self.ids[a["id"]] = self.ids.get(a["id"], 0) + 1
+        if tag == "a" and a.get("name"):
+            self.names.add(a["name"])
+        for key in ID_REF_ATTRS:
+            if a.get(key) and (key != "for" or tag in ("label", "output")):
+                for ident in a[key].split():
+                    self.id_refs.append((line, key, ident))
+
+        # references to files and pages
+        for key, value in a.items():
+            if key in URL_ATTRS:
+                self._ref(key, value, line, tag, a)
+            elif key in ("srcset", "imagesrcset"):
+                for address in srcset_addresses(value):
+                    self._ref(key, address, line, tag, a)
+            elif key == "style":
+                self.styles.append((line, value))
+            elif key.startswith("data-") and LOCAL_FILE_RE.match(value.strip()):
+                self._ref(key, value, line, tag, a)
+        if tag == "meta" and (a.get("property") or a.get("name") or "").lower() in META_URL_KEYS:
+            self._ref("content", a.get("content", ""), line, tag, a)
+
+        # news list of the home pages
+        if tag == "ul" and "news-list" in a.get("class", "").split():
+            self._news_depth = len(self.stack)
+            self.news_lists += 1
+        elif tag == "li" and self._news_depth is not None and self._item is None \
+                and len(self.stack) == self._news_depth + 1:
+            self._item = {"datetime": None, "date_text": "", "parts": [], "line": line}
+        elif tag == "time" and self._item is not None:
+            if self._item["datetime"] is None:
+                self._item["datetime"] = a.get("datetime", "")
+            self._in_time = True
+
+        if tag == "a":
+            if self._a_open:
+                self.nested.append((line, a.get("href", "")))
+        if tag in VOID_TAGS or self_closing:
+            return
+
+        # implied end tags
+        if tag in CLOSES_P:
+            for i in range(len(self.stack) - 1, -1, -1):
+                if self.stack[i][0] == "p":
+                    self._pop_to(i - 1)
+                    break
+                if self.stack[i][0] not in ("span", "a", "b", "i", "em", "strong", "small",
+                                            "code", "sup", "sub", "u", "time", "abbr", "cite"):
+                    break
+        if tag in IMPLIED_END and self.stack and self.stack[-1][0] in IMPLIED_END[tag]:
+            closed = self.stack.pop()
+            self._closed_item(closed[0])
+        self.stack.append((tag, line))
+        if tag == "a":
+            self._a_open.append(line)
+        if tag in ("title", "script", "style"):
+            self._capture = tag
+            self._buf = []
+
+    def handle_endtag(self, tag):
+        line = self._line()
+        if tag in ("title", "script", "style") and self._capture == tag:
+            text = "".join(self._buf)
+            if tag == "title":
+                self.title = collapse(text)
+            elif tag == "script":
+                self.scripts.append(text)
+            else:
+                self.styles.append((line, text))
+            self._capture = None
+        if tag == "time":
+            self._in_time = False
+        if tag in VOID_TAGS:
+            return
+        for i in range(len(self.stack) - 1, -1, -1):
+            if self.stack[i][0] == tag:
+                self._pop_to(i)
+                self.stack.pop()
+                self._left(tag)
+                self._closed_item(tag)
+                if tag == "ul" and self._news_depth is not None and len(self.stack) == self._news_depth:
+                    self._news_depth = None
+                return
+        if tag == "p":
+            return  # a stray </p> is an empty paragraph in HTML
+        self.problems.append((line, "</%s> has no start tag" % tag))
+
+    def _closed_item(self, tag):
+        if tag == "li" and self._item is not None and self._news_depth is not None \
+                and len(self.stack) == self._news_depth + 1:
+            item = self._item
+            self.news.append({"datetime": item["datetime"] or "",
+                              "date_text": collapse(item["date_text"]),
+                              "text": plain("".join(item["parts"])),
+                              "line": item["line"]})
+            self._item = None
+
+    def handle_data(self, data):
+        if self._capture:
+            self._buf.append(data)
+            return
+        if self._item is not None:
+            if self._in_time:
+                self._item["date_text"] += data
+            else:
+                self._item["parts"].append(data)
+
+    def _ref(self, attr, value, line, tag, attrs):
+        self.refs.append({"attr": attr, "value": value, "line": line, "tag": tag,
+                          "rel": attrs.get("rel", "").lower(), "hreflang": attrs.get("hreflang", "")})
+
+    def finish(self):
+        self.close()
+        while self.stack:
+            tag, line = self.stack.pop()
+            if tag not in OPTIONAL_END:
+                self.problems.append((line, "<%s> is not closed" % tag))
+        if self._item is not None:
+            self._closed_item_force()
+
+    def _closed_item_force(self):
+        item = self._item
+        self.news.append({"datetime": item["datetime"] or "", "date_text": collapse(item["date_text"]),
+                          "text": plain("".join(item["parts"])), "line": item["line"]})
+        self._item = None
+
+
+def srcset_addresses(value):
+    """The addresses of a srcset value. A comma inside an address does not end it."""
+    found, i, n = [], 0, len(value)
+    while i < n:
+        while i < n and (value[i].isspace() or value[i] == ","):
+            i += 1
+        j = i
+        while j < n and not value[j].isspace():
+            j += 1
+        address = value[i:j]
+        if not address:
+            break
+        if address.endswith(","):
+            address = address.rstrip(",")
+            i = j
+        else:
+            k = value.find(",", j)      # the descriptor ends at the next comma
+            i = n if k < 0 else k + 1
+        if address:
+            found.append(address)
+    return found
+
+
+def parse_page(text):
+    parser = PageParser()
+    parser.feed(text)
+    parser.finish()
+    return parser
+
+
+CSS_URL_RE = re.compile(r"url\(\s*(['\"]?)([^'\")]+)\1\s*\)", re.I)
+JS_STRING_RE = re.compile(r"""(["'`])((?:\\.|(?!\1)[^\\\n])*)\1""")
+# Ids that a script writes into the page: id="x", id='x', id=\"x\", .id = "x", setAttribute("id", "x")
+JS_ID_RES = (
+    re.compile(r"""(?<![\w.$-])id=\\?(["'])([^"'\\<>\s]*)"""),
+    re.compile(r"""\.id\s*=\s*(["'`])([^"'`\n]*)"""),
+    re.compile(r"""setAttribute\(\s*["']id["']\s*,\s*(["'`])([^"'`\n]*)"""),
+)
+
+
+def js_id_patterns(source):
+    """Regular expressions for the ids that a script creates at run time."""
+    patterns = set()
+    for rx in JS_ID_RES:
+        for m in rx.finditer(source):
+            value = m.group(2)
+            end = m.end()
+            rest = source[end:end + 3]
+            open_end = not rest.startswith(m.group(1)) and not rest.startswith("\\" + m.group(1))
+            parts = re.split(r"\$\{[^}]*\}", value)
+            body = ".+".join(re.escape(p) for p in parts)
+            if not value and not open_end:
+                continue
+            if open_end:
+                body += ".*"      # the id continues with a value that the script joins on
+            if body in ("", ".*", ".+"):
+                continue
+            patterns.add("^" + body + "$")
+    return [re.compile(p) for p in sorted(patterns)]
+
+
+# --------------------------------------------------------------------------
+# References
+# --------------------------------------------------------------------------
+
+def split_address(value, where):
+    try:
+        parts = urlsplit(value)
+        parts.hostname          # a broken bracket in the host shows here on some versions
+        return parts
+    except ValueError as exc:
+        raise Stop("%s: the address %r does not parse (%s)" % (where, value, exc))
+
+
+def classify(value, from_file, site, base_dir=None):
+    """Classify one reference. Returns a dict with kind and, for local ones, path and fragment."""
+    raw = value
+    value = value.strip()
+    if not value:
+        return {"kind": "empty"}
+    if value.startswith("#"):
+        return {"kind": "local", "path": from_file, "fragment": value[1:], "same_page": True}
+    if value.startswith("//"):
+        return {"kind": "external", "url": "https:" + value}
+    scheme = re.match(r"^([a-zA-Z][a-zA-Z0-9+.-]*):", value)
+    if scheme:
+        name = scheme.group(1).lower()
+        if name not in ("http", "https"):
+            return {"kind": "other", "scheme": name}
+        parts = split_address(value, from_file)
+        if (parts.hostname or "").lower() not in SITE_HOSTS:
+            return {"kind": "external", "url": raw.strip()}
+        value = (parts.path or "/") + ("#" + parts.fragment if parts.fragment else "")
+    if value.startswith("?"):
+        # Only a query: the reference stays on the page itself.
+        return {"kind": "local", "path": from_file, "fragment": value.partition("#")[2], "same_page": True}
+    path, _, fragment = value.partition("#")
+    path = path.split("?", 1)[0]
+    path = unquote(path)
+    if path.startswith("/"):
+        full = path.lstrip("/")
+    else:
+        start = base_dir if base_dir is not None else posixpath.dirname(from_file)
+        full = posixpath.join(start, path) if start else path
+    is_dir_form = full.endswith("/") or full == "" or path in (".", "..") or path.endswith(("/.", "/.."))
+    norm = posixpath.normpath(full) if full else "."
+    if norm == ".":
+        norm = ""
+    if norm.startswith("../") or norm == "..":
+        return {"kind": "local", "path": norm, "fragment": fragment, "outside": True}
+    return {"kind": "local", "path": norm, "fragment": fragment, "dir_form": is_dir_form}
+
+
+# --------------------------------------------------------------------------
+# The checks
+# --------------------------------------------------------------------------
+
+class Results:
+    def __init__(self):
+        self.hard = []        # (name, ok, [details])
+        self.counters = {}    # name -> {"text": str, "items": [str]}
+        self.notes = []
+
+    def hard_test(self, name, problems):
+        self.hard.append((name, not problems, list(problems)))
+
+    def counter(self, name, text, items):
+        self.counters[name] = {"text": text, "items": sorted(items)}
+
+
+def check_publications(site, res):
+    problems = []
+    entries = []
+    try:
+        data = json.loads(site.text("assets/publications.json"))
+    except (OSError, ValueError) as exc:
+        res.hard_test("assets/publications.json parses", ["%s" % exc])
+        return []
+    if not isinstance(data, dict) or not isinstance(data.get("publications"), list):
+        res.hard_test("assets/publications.json parses", ["the key 'publications' is not a list"])
+        return []
+    res.hard_test("assets/publications.json parses", [])
+    if not isinstance(data.get("_schema"), dict):
+        problems.append("the key '_schema' is missing")
+    if not data["publications"]:
+        problems.append("the list 'publications' is empty")
+    seen = {}
+    for n, e in enumerate(data["publications"]):
+        where = "entry %d" % n
+        before = len(problems)
+        if not isinstance(e, dict):
+            problems.append("%s is not an object" % where)
+            continue
+        eid = e.get("id")
+        where = "%s (%s)" % (where, eid)
+        for field in PUB_FIELDS:
+            if field not in e:
+                problems.append("%s: the field '%s' is missing" % (where, field))
+        if not isinstance(eid, str) or not re.fullmatch(r"p[0-9]{4}", eid):
+            problems.append("%s: the id does not have the form p0000" % where)
+        elif eid in seen:
+            problems.append("%s: the id is also used by entry %d" % (where, seen[eid]))
+        else:
+            seen[eid] = n
+        if not isinstance(e.get("type"), str) or e.get("type") not in PUB_TYPES:
+            problems.append("%s: unknown type %r" % (where, e.get("type")))
+        year = e.get("year")
+        if year is not None and (isinstance(year, bool) or not isinstance(year, int)):
+            problems.append("%s: the year is not a whole number" % where)
+        for field in ("authors", "title", "venue"):
+            if field in e and not isinstance(e[field], str):
+                problems.append("%s: the field '%s' is not text" % (where, field))
+        if e.get("image") is not None and not isinstance(e.get("image"), str):
+            problems.append("%s: the field 'image' is not text" % where)
+        links = e.get("links")
+        if not isinstance(links, list):
+            problems.append("%s: the field 'links' is not a list" % where)
+            links = []
+        for link in links:
+            if not isinstance(link, dict) or not isinstance(link.get("label"), str) \
+                    or not isinstance(link.get("url"), str):
+                problems.append("%s: a link lacks a text 'label' or a text 'url'" % where)
+        if len(problems) == before:
+            entries.append(e)      # the counters read only entries that are well formed
+    res.hard_test("every entry of assets/publications.json is well formed", problems)
+    return entries
+
+
+def read_allow_list(site, rel):
+    if rel not in site.files:
+        return set()
+    return {line.strip() for line in site.text(rel).splitlines()
+            if line.strip() and not line.lstrip().startswith("#")}
+
+
+def links_of(entry):
+    return [l for l in (entry.get("links") or []) if isinstance(l, dict)
+            and isinstance(l.get("url"), str) and isinstance(l.get("label"), str)]
+
+
+def stem_of(address):
+    last = address.split("?", 1)[0].split("#", 1)[0].rstrip("/").rsplit("/", 1)[-1]
+    return posixpath.splitext(unquote(last))[0]
+
+
+def site_path(address):
+    """A file of the site as the path from its root, however the address is spelled."""
+    path = re.sub(r"^(?:https?:)?//(?:%s)/" % "|".join(re.escape(h) for h in SITE_HOSTS), "",
+                  address.strip(), flags=re.I)
+    path = path.split("?", 1)[0].split("#", 1)[0]
+    while path.startswith("./"):
+        path = path[2:]
+    return path.lstrip("/")
+
+
+def count_publications(site, res, entries):
+    allow = read_allow_list(site, "scripts/shared_links_allow.txt")
+    users = {}
+    for e in entries:
+        for link in links_of(e):
+            users.setdefault(link["url"].strip(), set()).add(e.get("id"))
+    shared = ["%s (%s)" % (u, ", ".join(sorted(str(i) for i in ids)))
+              for u, ids in users.items() if len(ids) > 1 and u not in allow and u]
+    res.counter("shared_url", "address used by more than one entry (outside scripts/shared_links_allow.txt)", shared)
+
+    def venue(e):
+        return e.get("venue") if isinstance(e.get("venue"), str) else ""
+
+    res.counter("venue_double_pipe", "'||' in a venue",
+                ["%s: %s" % (e.get("id"), venue(e)) for e in entries if "||" in venue(e)])
+    res.counter("venue_space_before_comma", "space before a comma in a venue",
+                ["%s: %s" % (e.get("id"), venue(e)) for e in entries if re.search(r"\s,", venue(e))])
+
+    link_words = []
+    for e in entries:
+        v = venue(e)
+        why = []
+        m = VENUE_SIZE_RE.search(v)
+        if m:
+            why.append("file size '%s'" % m.group(0))
+        m = VENUE_SHOP_RE.search(v)
+        if m:
+            why.append("shop sentence '%s'" % m.group(0))
+        if VENUE_HTML_RE.search(v):
+            why.append("HTML")
+        labels = [link["label"].strip() for link in links_of(e)]
+        for part in v.split("||"):
+            tail = re.sub(r"[\s.,;]+$", "", part)
+            m = VENUE_TAIL_RE.search(tail)
+            if m:
+                why.append("link word at the end '%s'" % m.group(0).strip(" ,.;(:"))
+            for label in labels:
+                if len(label) >= 3 and re.search(r"\s,\s" + re.escape(label) + r"$", tail):
+                    why.append("link label at the end '%s'" % label)
+        if why:
+            link_words.append("%s: %s | %s" % (e.get("id"), "; ".join(sorted(set(why))), v[-90:]))
+    res.counter("venue_link_words", "link words, shop sentences or file sizes in a venue", link_words)
+
+    res.counter("missing_year", "entry without a year",
+                ["%s: %s" % (e.get("id"), (e.get("title") or "")[:70]) for e in entries
+                 if not isinstance(e.get("year"), int) or isinstance(e.get("year"), bool)])
+
+    image_stems = {posixpath.splitext(posixpath.basename(f))[0] for f in site.files if IMAGE_EXT_RE.search(f)}
+    image_stems |= {stem_of(e["image"]) for e in entries if isinstance(e.get("image"), str) and e["image"]}
+    bad_labels, http, white, empty = [], [], [], []
+    for e in entries:
+        for link in links_of(e):
+            label, url = link["label"].strip(), link["url"]
+            reason = None
+            if HOST_LABEL_RE.match(label):
+                reason = "host name"
+            elif FILE_LABEL_RE.search(label):
+                reason = "file name"
+            elif label and not re.search(r"\s", label) and label.lower() not in ORDINARY_LABELS \
+                    and (label == stem_of(url) or label in image_stems):
+                reason = "file name without its ending"
+            if reason:
+                bad_labels.append("%s: label '%s' (%s) -> %s" % (e.get("id"), label, reason, url))
+            if url.strip().lower().startswith("http://"):
+                http.append("%s: %s" % (e.get("id"), url.strip()))
+            if EMPTY_URL_RE.match(url):
+                empty.append("%s: label '%s', address '%s'" % (e.get("id"), label, url))
+            elif re.search(r"\s", url):
+                white.append("%s: %r" % (e.get("id"), url))
+        image = e.get("image")
+        if isinstance(image, str) and image.strip().lower().startswith("http://"):
+            http.append("%s: image %s" % (e.get("id"), image.strip()))
+    res.counter("label_file_or_host", "link label that is a file name or a host name", bad_labels)
+    res.counter("pub_http", "link or image with a plain http:// address in assets/publications.json", http)
+    res.counter("url_whitespace", "address with white space in assets/publications.json", white)
+    res.counter("url_empty", "address that is empty or only 'https://' in assets/publications.json", empty)
+    res.counter("badge_cover", "badge used as cover",
+                ["%s: %s" % (e.get("id"), e["image"]) for e in entries if isinstance(e.get("image"), str)
+                 and (site_path(e["image"]) in BADGE_IMAGES or "/badge/" in e["image"])])
+
+
+def check_site(site, res, entries):
+    pages = {}
+    parse_problems = []
+    for rel in site.pages():
+        try:
+            text = site.text(rel)
+        except Stop as exc:
+            parse_problems.append("%s" % exc)
+            continue
+        try:
+            pages[rel] = parse_page(text)
+        except Exception as exc:
+            parse_problems.append("%s: %s" % (rel, exc))
+            continue
+        for line, problem in pages[rel].problems:
+            parse_problems.append("%s:%d: %s" % (rel, line, problem))
+    res.hard_test("every HTML file is UTF-8 and parses (every tag is closed and has a start tag)", parse_problems)
+
+    # --- scripts: local files named only in JavaScript, and ids made at run time
+    shared_js = sorted(f for f in site.files if f.endswith(".js"))
+    js_sources = {f: site.text(f) for f in shared_js}
+    js_patterns = {f: js_id_patterns(src) for f, src in js_sources.items()}
+    base_dirs, page_id_patterns = {}, {}
+    for rel, p in pages.items():
+        base_dir = None
+        if p.base_href:
+            b = classify(p.base_href, rel, site)
+            if b["kind"] == "local":
+                base_dir = b["path"] if p.base_href.endswith("/") or b["path"] in site.dirs or b["path"] == "" \
+                    else posixpath.dirname(b["path"])
+        base_dirs[rel] = base_dir
+        # The ids come from the scripts inside the page and from the script files that the page loads.
+        found = js_id_patterns("\n".join(p.scripts))
+        for ref in p.refs:
+            if ref["tag"] == "script" and ref["attr"] == "src":
+                c = classify(ref["value"], rel, site, base_dir)
+                if c["kind"] == "local":
+                    found += js_patterns.get(c["path"], [])
+        page_id_patterns[rel] = found
+
+    pub_types = {e.get("type") for e in entries}
+    pub_ids = {e.get("id") for e in entries}
+
+    def dynamic_id(page, ident):
+        """True when a script of the page creates this id at run time."""
+        if not any(rx.match(ident) for rx in page_id_patterns.get(page, [])):
+            return False
+        if page == "publications.htm":
+            # The page writes one heading t-<type> per type that has an entry,
+            # and one BibTeX card bib-<id> per entry.
+            if ident.startswith("t-"):
+                return ident[2:] in pub_types
+            if ident.startswith("bib-"):
+                return ident[4:] in pub_ids
+        return True
+
+    def has_anchor(page, fragment):
+        p = pages.get(page)
+        if p is None:
+            return None
+        fragment = unquote(fragment.split(":~:", 1)[0])     # ":~:text=" is a text fragment, not an id
+        if not fragment or fragment in p.ids or fragment in p.names or fragment == "top":
+            return True
+        return dynamic_id(page, fragment)
+
+    missing, data_links, photos_links, anchors, folders = [], [], [], [], []
+    page_http = []
+    local_refs = {}      # page -> list of (attr, path, fragment, ref)
+    external_refs = {}   # page -> set of addresses
+
+    def handle(ref_value, from_file, where, base_dir=None, record=None):
+        """Check one reference. Returns its classification."""
+        c = classify(ref_value, from_file, site, base_dir)
+        if c["kind"] == "external":
+            if record is not None:
+                if c["url"].lower().startswith("http://"):
+                    page_http.append("%s: %s" % (from_file, c["url"]))
+                external_refs.setdefault(record, set()).add(c["url"])
+            return c
+        if c["kind"] != "local":
+            return c
+        path, fragment = c["path"], c.get("fragment", "")
+        first = path.split("/", 1)[0]
+        if c.get("outside"):
+            missing.append("%s: %s (leaves the site)" % (where, ref_value))
+            return c
+        if first in UNPUBLISHED_DIRS and "/" in path:
+            (data_links if first == "data" else photos_links).append("%s: %s" % (where, ref_value))
+            return c
+        target = path
+        if path == "" or path in site.dirs or c.get("dir_form"):
+            index = posixpath.join(path, "index.html") if path else "index.html"
+            if index in site.files:
+                target = index
+            elif path in site.dirs or path == "":
+                folders.append("%s: %s (folder without index.html)" % (where, ref_value))
+                return c
+            else:
+                missing.append("%s: %s" % (where, ref_value))
+                return c
+        elif path not in site.files:
+            missing.append("%s: %s" % (where, ref_value))
+            return c
+        c["target"] = target
+        if fragment and target in pages:
+            if not has_anchor(target, fragment):
+                anchors.append("%s: %s (no id '%s' in %s)" % (where, ref_value, fragment, target))
+        return c
+
+    for rel, p in sorted(pages.items()):
+        base_dir = base_dirs[rel]
+        for ref in p.refs:
+            where = "%s:%d" % (rel, ref["line"])
+            value = ref["value"]
+            if value.strip().startswith("#"):
+                c = handle(value, rel, where, None, rel)
+            else:
+                c = handle(value, rel, where, base_dir, rel)
+            if c["kind"] == "local":
+                local_refs.setdefault(rel, []).append((ref, c))
+        for line, css in p.styles:
+            for m in CSS_URL_RE.finditer(css):
+                if not m.group(2).startswith("data:"):
+                    handle(m.group(2), rel, "%s:%d (style)" % (rel, line), base_dir)
+        for script in p.scripts:
+            check_js_literals(script, rel, site, missing, data_links, photos_links, "%s (script)" % rel)
+
+    for rel in sorted(f for f in site.files if f.endswith(".css")):
+        text = site.text(rel)
+        for n, line in enumerate(text.splitlines(), 1):
+            for m in CSS_URL_RE.finditer(line):
+                if not m.group(2).startswith("data:"):
+                    handle(m.group(2), rel, "%s:%d" % (rel, n))
+    for rel, src in js_sources.items():
+        check_js_literals(src, rel, site, missing, data_links, photos_links, rel)
+
+    # --- pages and files named in the data files
+    for e in entries:
+        where = "assets/publications.json %s" % e.get("id")
+        image = e.get("image")
+        if isinstance(image, str) and image.strip():
+            handle(image, "publications.htm", where + " image")
+        for link in links_of(e):
+            if link["url"].strip():
+                handle(link["url"], "publications.htm", where + " link '%s'" % link["label"][:30])
+    if "assets/search-index.json" in site.files:
+        try:
+            index = json.loads(site.text("assets/search-index.json"))
+            found = list(find_addresses(index))
+            res.hard_test("assets/search-index.json parses and contains at least one address",
+                          [] if found else ["the file contains no address"])
+        except ValueError as exc:
+            found = []
+            res.hard_test("assets/search-index.json parses and contains at least one address", ["%s" % exc])
+        for title, address in found:
+            handle(address, "index.html", "assets/search-index.json '%s'" % title[:50])
+
+    if "feed.xml" in site.files:
+        try:
+            feed = ET.fromstring(site.read("feed.xml"))
+        except (ET.ParseError, LookupError, ValueError):
+            feed = None          # check_news reports the error
+        if feed is not None:
+            groups = [("channel", [n for ch in feed.iter("channel") for n in ch if n.tag != "item"])]
+            for item in feed.iter("item"):
+                groups.append(("item '%s'" % collapse(item.findtext("title") or "")[:50], list(item)))
+            for label, nodes in groups:
+                for node in nodes:
+                    name = node.tag.rsplit("}", 1)[-1]
+                    address = node.get("href") if name == "link" and node.get("href") else None
+                    if address is None and name in ("link", "guid", "url", "comments") and (node.text or "").strip() \
+                            and node.get("isPermaLink", "true").lower() != "false":
+                        address = node.text.strip()
+                    if address and re.match(r"^(?:https?:)?//|^[./#]|^[\w-]+\.html?", address):
+                        handle(address, "index.html", "feed.xml %s <%s>" % (label, name))
+
+    res.counter("missing_local_file", "local file that is named but does not exist (exact letter case)", missing)
+    res.counter("data_links", "link into the unpublished folder data/", data_links)
+    res.counter("photos_links", "link into the unpublished folder photos/", photos_links)
+    res.counter("missing_anchor", "link to an anchor that does not exist", anchors)
+    res.counter("folder_without_index", "link to a folder without index.html", folders)
+    res.counter("page_http", "plain http:// address in a page", page_http)
+    res.counter("nested_links", "link inside another link",
+                ["%s:%d: <a href='%s'> inside an open <a>" % (rel, line, href)
+                 for rel, p in pages.items() for line, href in p.nested])
+
+    structure = []
+    for rel, p in pages.items():
+        for ident, n in p.ids.items():
+            if n > 1:
+                structure.append("%s: the id '%s' is used %d times" % (rel, ident, n))
+        if not p.has_doctype:
+            structure.append("%s: no <!DOCTYPE html>" % rel)
+        if not p.lang:
+            structure.append("%s: <html> has no lang" % rel)
+        if not p.title:
+            structure.append("%s: no <title>" % rel)
+        if p.h1 == 0:
+            structure.append("%s: no <h1>" % rel)
+        for line, attr, ident in p.id_refs:
+            if ident not in p.ids and not dynamic_id(rel, ident):
+                structure.append("%s:%d: %s refers to the id '%s', which the page lacks" % (rel, line, attr, ident))
+    res.counter("html_structure",
+                "repeated id, reference to a missing id, or missing doctype, lang, title or h1", structure)
+
+    check_languages(site, res, pages, local_refs, external_refs)
+    check_news(site, res, pages)
+
+
+def check_js_literals(source, rel, site, missing, data_links, photos_links, where):
+    """Local files named in a string of a script."""
+    basenames = {}
+    for f in site.files:
+        basenames.setdefault(posixpath.basename(f), []).append(f)
+    seen = set()
+    for m in JS_STRING_RE.finditer(source):
+        value = m.group(2)
+        if value in seen or not LOCAL_FILE_RE.match(value) or "\\" in value:
+            continue
+        seen.add(value)
+        if re.match(r"^(?:[a-z][a-z0-9+.-]*:|//)", value, re.I):
+            continue
+        path = unquote(value.split("?", 1)[0].split("#", 1)[0])
+        if "/" not in path:
+            # A bare name: a script joins it to a folder. Its exact name must exist somewhere.
+            if path not in basenames and not re.match(r"^[\w.-]+\.(?:js|json|css)$", path):
+                missing.append("%s: '%s' (no file of this name)" % (where, value))
+            continue
+        candidates = [posixpath.normpath(path.lstrip("/")),
+                      posixpath.normpath(posixpath.join(posixpath.dirname(rel), path))]
+        first = candidates[0].split("/", 1)[0]
+        if first == "data":
+            data_links.append("%s: '%s'" % (where, value))
+        elif first == "photos":
+            photos_links.append("%s: '%s'" % (where, value))
+        elif not any(c in site.files or c in site.dirs for c in candidates):
+            missing.append("%s: '%s'" % (where, value))
+
+
+def find_addresses(node):
+    """Every value of a key named url or href in a JSON structure, with the title beside it."""
+    if isinstance(node, dict):
+        title = node.get("title") if isinstance(node.get("title"), str) else ""
+        for key, value in node.items():
+            if key in ("url", "href") and isinstance(value, str):
+                yield title, value
+            else:
+                for found in find_addresses(value):
+                    yield found
+    elif isinstance(node, list):
+        for value in node:
+            for found in find_addresses(value):
+                yield found
+
+
+def translated_names(pages):
+    """The names of the pages that have, or must have, a version in every language."""
+    names = set(TRANSLATED_PAGES)
+    for rel in pages:
+        for lang in LANGS:
+            rest = rel[len(lang) + 1:]
+            if rel.startswith(lang + "/") and "/" not in rest:
+                names.add(rest)
+    return sorted(names)
+
+
+def language_neutral(path, names):
+    """ja/profile.htm and pl/profile.htm count as profile.htm."""
+    for lang in LANGS:
+        if path.startswith(lang + "/") and path[len(lang) + 1:] in names:
+            return path[len(lang) + 1:]
+    return path
+
+
+def neutral_addresses(addresses):
+    """External addresses of a page without the parts that differ by language on purpose.
+
+    Each language version links its own Wikipedia articles, so only their number
+    is compared. The parameter hl of an address only sets the language of the
+    target page, so it is left out.
+    """
+    found, wikipedia = set(), set()
+    for address in addresses:
+        parts = split_address(address, "a translated page")
+        host = (parts.hostname or "").lower()
+        if host == "wikipedia.org" or host.endswith(".wikipedia.org"):
+            wikipedia.add(address)
+            continue
+        query = "&".join(q for q in parts.query.split("&") if q and not q.startswith("hl="))
+        found.add(urlunsplit((parts.scheme, parts.netloc, parts.path, query, parts.fragment)))
+    if wikipedia:
+        found.add("%d address(es) at wikipedia.org" % len(wikipedia))
+    return found
+
+
+def check_languages(site, res, pages, local_refs, external_refs):
+    link_diff, id_diff, ext_diff, missing_pages = [], [], [], []
+    names = translated_names(pages)
+
+    def local_set(page):
+        found = set()
+        for ref, c in local_refs.get(page, []):
+            if ref["tag"] == "link" and ref["attr"] == "href" \
+                    and (ref["hreflang"] or "alternate" in ref["rel"].split()):
+                continue        # the links between the language versions differ on purpose
+            # The file that the link reaches, so that a folder counts as its index.html.
+            target = language_neutral(c.get("target", c["path"]), names) if not c.get("same_page") \
+                else language_neutral(page, names)
+            found.add(target + ("#" + c["fragment"] if c.get("fragment") else ""))
+        return found
+
+    for name in names:
+        if name not in pages:
+            missing_pages.append("%s is missing in English" % name)
+            continue
+        for lang in LANGS:
+            other = "%s/%s" % (lang, name)
+            if other not in pages:
+                missing_pages.append("%s is missing" % other)
+                continue
+            a, b = local_set(name), local_set(other)
+            link_diff += ["%s has %s, %s lacks it" % (name, x, other) for x in a - b]
+            link_diff += ["%s has %s, %s lacks it" % (other, x, name) for x in b - a]
+            a, b = set(pages[name].ids), set(pages[other].ids)
+            id_diff += ["%s has the id '%s', %s lacks it" % (name, x, other) for x in a - b]
+            id_diff += ["%s has the id '%s', %s lacks it" % (other, x, name) for x in b - a]
+            a = neutral_addresses(external_refs.get(name, set()))
+            b = neutral_addresses(external_refs.get(other, set()))
+            ext_diff += ["%s has %s, %s lacks it" % (name, x, other) for x in a - b]
+            ext_diff += ["%s has %s, %s lacks it" % (other, x, name) for x in b - a]
+    res.hard_test("every translated page exists in English, Japanese and Polish", missing_pages)
+    res.counter("lang_local_link_diff", "local link that one language version has and another lacks", link_diff)
+    res.counter("lang_id_diff", "id that one language version has and another lacks", id_diff)
+    res.counter("lang_external_link_diff",
+                "external address that one language version has and another lacks "
+                "(Wikipedia articles by number, the parameter hl left out)", ext_diff)
+
+
+def month_key(value):
+    m = re.match(r"^(\d{4})(?:-(\d{2}))?", value.strip())
+    return (m.group(1), m.group(2) or "") if m else (value.strip(), "")
+
+
+def check_news(site, res, pages):
+    feed_problems, feed_items = [], []
+    tree = None
+    if "feed.xml" in site.files:
+        try:
+            tree = ET.fromstring(site.read("feed.xml"))
+        except (ET.ParseError, LookupError, ValueError) as exc:
+            feed_problems.append("%s" % exc)
+    else:
+        feed_problems.append("feed.xml is missing")
+    if tree is not None:
+        if tree.tag != "rss" or tree.find("channel") is None:
+            feed_problems.append("the root of feed.xml is not <rss> with a <channel>")
+        for item in tree.iter("item"):
+            date = (item.findtext("pubDate") or "").strip()
+            try:
+                when = parsedate_to_datetime(date)
+                key = ("%04d" % when.year, "%02d" % when.month)
+            except (TypeError, ValueError):
+                key = (date, "")
+                feed_problems.append("item '%s': pubDate '%s' is not a date" % (item.findtext("title"), date))
+            # The description is HTML: take the tags out, then read the character references.
+            description = html.unescape(re.sub(r"<[^>]+>", "", item.findtext("description") or ""))
+            feed_items.append({"key": key, "title": collapse(item.findtext("title") or ""),
+                               "text": plain(description)})
+        if not feed_items:
+            feed_problems.append("feed.xml contains no <item>")
+    res.hard_test("feed.xml parses and is an RSS feed with at least one item", feed_problems)
+
+    home = pages.get("index.html")
+    home_items = home.news if home else []
+    count_problems = []
+    if home is None:
+        count_problems.append("index.html is missing or does not parse")
+    else:
+        if home.news_lists != 1:
+            count_problems.append("index.html has %d lists with the class news-list (expected 1)"
+                                  % home.news_lists)
+        if len(home_items) != len(feed_items) or not home_items:
+            count_problems.append("index.html has %d news items, feed.xml has %d"
+                                  % (len(home_items), len(feed_items)))
+    res.hard_test("the home page has one news list, with as many items as feed.xml", count_problems)
+
+    mismatch = []
+    for n in range(min(len(home_items), len(feed_items))):
+        h, f = home_items[n], feed_items[n]
+        hk = month_key(h["datetime"])
+        if hk[0] != f["key"][0] or (hk[1] and hk[1] != f["key"][1]):
+            mismatch.append("item %d: date %s on the home page, %s-%s in the feed"
+                            % (n + 1, h["datetime"], f["key"][0], f["key"][1]))
+        elif h["text"] != f["text"]:
+            mismatch.append("item %d (%s): the text differs | home: %s | feed: %s"
+                            % (n + 1, h["datetime"], h["text"][:110], f["text"][:110]))
+    res.counter("news_feed_diff", "news item whose date or text differs between the home page and feed.xml",
+                mismatch)
+
+    lang_mismatch = []
+    for lang in LANGS:
+        other = pages.get("%s/index.html" % lang)
+        if home is None or other is None:
+            continue
+        a = [x["datetime"] for x in home_items]
+        b = [x["datetime"] for x in other.news]
+        if a != b:
+            lang_mismatch.append("index.html has the news dates %s, %s/index.html has %s" % (a, lang, b))
+    res.counter("news_lang_diff", "home page whose news dates differ from the English home page", lang_mismatch)
+
+
+def check_protected(site, res):
+    rel = "scripts/protected_strings.txt"
+    problems = []
+    if rel not in site.files:
+        res.hard_test("every protected string is present", ["%s is missing" % rel])
+        return 0
+    current, total, texts = None, 0, {}
+    for n, line in enumerate(site.text(rel).splitlines(), 1):
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        section = re.match(r"^\[([^\]]+)\]$", stripped)
+        if section:
+            current = section.group(1).strip()
+            if current not in site.files:
+                problems.append("line %d: the file %s does not exist" % (n, current))
+                current = None
+            elif current not in texts:
+                text = site.text(current)
+                if re.search(r"\.html?$", current, re.I):
+                    text = re.sub(r"<!--.*?-->", " ", text, flags=re.S)    # a comment is not shown
+                texts[current] = collapse(text)
+            continue
+        if current is None:
+            problems.append("line %d: a string stands before the first [file] line, or its file is missing" % n)
+            continue
+        total += 1
+        if collapse(stripped) not in texts[current]:
+            problems.append("%s: missing '%s' (list line %d)" % (current, stripped, n))
+    if total == 0:
+        problems.append("the list contains no string")
+    res.hard_test("every protected string is present (%d strings)" % total, problems)
+    return total
+
+
+def check_reserved(site, res):
+    if not site.from_git:
+        res.notes.append("The files were listed without git, so the test of the unpublished folders was skipped.")
+        return
+    hits = ["%s is tracked" % f for f in sorted(site.tracked or [])
+            if f.split("/", 1)[0] in UNPUBLISHED_DIRS and "/" in f]
+    res.hard_test("the repository tracks no file in the unpublished folders data/ and photos/", hits)
+
+
+# --------------------------------------------------------------------------
+# Limits and output
+# --------------------------------------------------------------------------
+
+LIMITS_FILE = "scripts/check_limits.json"
+
+
+def read_limits(root):
+    path = os.path.join(root, LIMITS_FILE)
+    if not os.path.isfile(path):
+        return {}, ["%s is missing" % LIMITS_FILE]
+    try:
+        with open(path, encoding="utf-8") as fh:
+            data = json.load(fh)
+    except ValueError as exc:
+        return {}, ["%s does not parse: %s" % (LIMITS_FILE, exc)]
+    limits = data.get("limits") if isinstance(data, dict) else None
+    if not isinstance(limits, dict) or not all(isinstance(v, int) and not isinstance(v, bool) and v >= 0
+                                               for v in limits.values()):
+        return {}, ["%s: 'limits' must map every counter to a whole number" % LIMITS_FILE]
+    return limits, []
+
+
+def write_limits(root, limits):
+    data = {
+        "_comment": "Highest allowed value of each counter of scripts/check_site.py. "
+                    "Lower a limit after a repair with: python3 scripts/check_site.py --lower-limits. "
+                    "Never raise a limit to let a new defect in.",
+        "limits": {name: limits[name] for name in sorted(limits)},
+    }
+    with open(os.path.join(root, LIMITS_FILE), "w", encoding="utf-8") as fh:
+        json.dump(data, fh, indent=2, ensure_ascii=False)
+        fh.write("\n")
+
+
+def run(root):
+    site = Site(root)
+    res = Results()
+    entries = check_publications(site, res)
+    count_publications(site, res, entries)
+    check_site(site, res, entries)
+    total = check_protected(site, res)
+    check_reserved(site, res)
+    summary = {"pages": len(site.pages()), "entries": len(entries),
+               "links": sum(len(links_of(e)) for e in entries), "protected_strings": total,
+               "files": len(site.files), "files_from_git": site.from_git}
+    return res, summary
+
+
+def store_limits(root, args, res, limits):
+    """Write the limits file for --lower-limits and --add-limit. Returns the limits that apply."""
+    new = {name: value for name, value in limits.items() if name in res.counters}
+    changed = ["%s: removed, because the script has no counter of this name" % name
+               for name in sorted(set(limits) - set(res.counters))]
+    wanted = set(res.counters) if "all" in args.add_limit else set(args.add_limit)
+    for name in sorted(res.counters):
+        value = len(res.counters[name]["items"])
+        if name not in new:
+            if name in wanted:
+                new[name] = value
+                changed.append("%s: first limit %d" % (name, value))
+        elif name in wanted and "all" not in args.add_limit:
+            print("\n%s has the limit %d already. --add-limit leaves it unchanged." % (name, new[name]))
+        elif args.lower_limits and value < new[name]:
+            changed.append("%s: %d -> %d" % (name, new[name], value))
+            new[name] = value
+    if changed:
+        write_limits(root, new)
+        print("\n%s written. %s" % (LIMITS_FILE, "; ".join(changed)))
+    else:
+        print("\n%s is unchanged." % LIMITS_FILE)
+    return new
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="Checks of the site. See scripts/README.md.")
+    ap.add_argument("--root", default=ROOT, help="folder of the site (default: the folder above scripts/)")
+    ap.add_argument("--list", nargs="?", const="*", metavar="COUNTER",
+                    help="print the cases behind every counter, or behind the named one")
+    ap.add_argument("--json", metavar="FILE", help="write the results to FILE as JSON")
+    ap.add_argument("--lower-limits", action="store_true",
+                    help="store the present value of every counter that is below its limit")
+    ap.add_argument("--add-limit", action="append", default=[], metavar="COUNTER",
+                    help="store the present value as the first limit of a counter without a limit "
+                         "('all' for every such counter)")
+    args = ap.parse_args(argv)
+    root = os.path.abspath(args.root)
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(errors="backslashreplace")     # a terminal that is not UTF-8
+    if args.json and not os.path.isdir(os.path.dirname(os.path.abspath(args.json))):
+        print("The folder of %s does not exist." % args.json)
+        return 2
+
+    try:
+        res, summary = run(root)
+    except Stop as exc:
+        print("check_site.py stopped: %s" % exc)
+        print("\nRESULT: FAIL (the check could not read the site)")
+        return 1
+    except Exception:
+        traceback.print_exc()
+        print("\nRESULT: FAIL (an error inside check_site.py, see the lines above)")
+        return 1
+
+    writing = args.lower_limits or bool(args.add_limit)
+    unknown = sorted(n for n in set(args.add_limit + ([args.list] if args.list else []))
+                     if n not in res.counters and n not in ("all", "*"))
+    if unknown or (args.list == "all") or ("*" in args.add_limit):
+        print("Unknown counter: %s. Known: %s" % (", ".join(unknown) or args.list or "*",
+                                                   ", ".join(sorted(res.counters))))
+        return 2
+    limits, limit_problems = read_limits(root)
+    creating = bool(args.add_limit) and not os.path.isfile(os.path.join(root, LIMITS_FILE))
+    res.hard_test("%s is readable" % LIMITS_FILE, [] if creating else limit_problems)
+
+    print("check_site.py: %(pages)d pages, %(entries)d entries, %(links)d links, "
+          "%(protected_strings)d protected strings, %(files)d files" % summary)
+    failed = 0
+    print("\nHard tests")
+    for name, ok, details in res.hard:
+        print("  %-4s %s" % ("ok" if ok else "FAIL", name))
+        if not ok:
+            failed += 1
+            for d in details[:60]:
+                print("         - %s" % d)
+            if len(details) > 60:
+                print("         - ... and %d more" % (len(details) - 60))
+
+    if writing and failed:
+        print("\nNo limit was written, because a hard test failed. The counters may be incomplete.")
+    elif writing:
+        limits = store_limits(root, args, res, limits)
+
+    print("\nCounters (value / limit)")
+    below, without = [], []
+    for name in sorted(res.counters):
+        c = res.counters[name]
+        value, limit = len(c["items"]), limits.get(name, 0)
+        status = "FAIL" if value > limit else "ok"
+        if value < limit:
+            below.append(name)
+        if name not in limits and not limit_problems:
+            without.append(name)
+        print("  %-4s %-26s %5d / %-5d %s" % (status, name, value, limit, c["text"]))
+        if (status == "FAIL" and not writing) or args.list == "*" or args.list == name:
+            for item in c["items"]:
+                print("         - %s" % item)
+    for name in sorted(set(limits) - set(res.counters)):
+        print("  note %-26s the limits file contains a counter that is unknown to the script" % name)
+    for note in res.notes:
+        print("\nNote: %s" % note)
+    if below and not writing:
+        print("\n%d counter(s) are below their limit. Run with --lower-limits to store the lower values: %s"
+              % (len(below), ", ".join(below)))
+    if without:
+        print("\n%d counter(s) have no stored limit, so their limit is 0: %s. "
+              "Store a first limit with --add-limit NAME." % (len(without), ", ".join(without)))
+    above = sum(1 for name, c in res.counters.items() if len(c["items"]) > limits.get(name, 0))
+
+    if args.json:
+        with open(args.json, "w", encoding="utf-8") as fh:
+            json.dump({"summary": summary,
+                       "hard": [{"name": n, "ok": ok, "details": d} for n, ok, d in res.hard],
+                       "counters": {n: {"value": len(c["items"]), "limit": limits.get(n, 0),
+                                        "text": c["text"], "items": c["items"]}
+                                    for n, c in res.counters.items()}},
+                      fh, indent=1, ensure_ascii=False)
+            fh.write("\n")
+
+    ok = failed == 0 and above == 0
+    print("\nRESULT: %s (%d hard test(s) failed, %d counter(s) above the limit)"
+          % ("pass" if ok else "FAIL", failed, above))
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

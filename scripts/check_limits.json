@@ -1,0 +1,28 @@
+{
+  "_comment": "Highest allowed value of each counter of scripts/check_site.py. Lower a limit after a repair with: python3 scripts/check_site.py --lower-limits. Never raise a limit to let a new defect in.",
+  "limits": {
+    "badge_cover": 38,
+    "data_links": 284,
+    "folder_without_index": 3,
+    "html_structure": 3,
+    "label_file_or_host": 58,
+    "lang_external_link_diff": 4,
+    "lang_id_diff": 0,
+    "lang_local_link_diff": 4,
+    "missing_anchor": 5,
+    "missing_local_file": 14,
+    "missing_year": 16,
+    "nested_links": 9,
+    "news_feed_diff": 2,
+    "news_lang_diff": 0,
+    "page_http": 51,
+    "photos_links": 25,
+    "pub_http": 122,
+    "shared_url": 300,
+    "url_empty": 4,
+    "url_whitespace": 6,
+    "venue_double_pipe": 70,
+    "venue_link_words": 54,
+    "venue_space_before_comma": 371
+  }
+}

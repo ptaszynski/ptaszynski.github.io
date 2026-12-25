@@ -8,10 +8,53 @@ import json
 import re
 import sys
 from pathlib import Path
-from bs4 import BeautifulSoup, NavigableString, Tag
+
+
+def _guarded_out(argv):
+    """Return the path given with --out, or stop with an explanation.
+
+    This script is kept as a record of the migration of May 2026, and it
+    must not write to the site again. It rebuilds assets/publications.json
+    from the old publications.htm, so its result has new ids and lacks every
+    correction made since. A known fault of the script copies the links and
+    the cover of the neighbouring entry.
+    """
+    out = None
+    for i, arg in enumerate(argv):
+        if arg == "--out" and i + 1 < len(argv):
+            out = argv[i + 1]
+        elif arg.startswith("--out="):
+            out = arg.split("=", 1)[1]
+    name = Path(__file__).name
+    if not out:
+        sys.exit(
+            f"{name} is kept as a record of the migration of May 2026. "
+            "A run against the site is blocked.\n"
+            "The script rebuilds assets/publications.json from the old "
+            "publications.htm. The result has new ids and lacks every "
+            "correction made since.\n"
+            "A known fault of the script copies links and covers from "
+            "neighbouring entries.\n"
+            f"To study its output, run it with --out <new file outside the "
+            "folder of the site>."
+        )
+    path = Path(out).expanduser().resolve()
+    site_root = Path(__file__).resolve().parent.parent
+    if path == site_root or site_root in path.parents:
+        sys.exit(f"{name}: {path} lies inside the folder of the site. "
+                 "Choose a file outside it.")
+    if path.exists():
+        sys.exit(f"{name}: {path} exists already. An existing file is "
+                 "never overwritten. Choose a new file name.")
+    return path
+
 
 SRC = Path("/Users/michalptaszynski/nlp/strona_backup/publications.htm")
-OUT = Path("/Users/michalptaszynski/nlp/strona_backup/assets/publications.json")
+# The output file comes from --out. The check stands before the import of
+# bs4, so that the explanation appears also where bs4 is not installed.
+OUT = _guarded_out(sys.argv[1:]) if __name__ == "__main__" else None
+
+from bs4 import BeautifulSoup, NavigableString, Tag  # noqa: E402
 
 SECTION_MAP = {
     "[Books, Book Chapters]":       "book",
@@ -164,6 +207,8 @@ def parse_li(li: Tag, ul: Tag, pub_type: str) -> dict:
 
 
 def main():
+    if OUT is None:
+        sys.exit("parse_pubs.py writes only to the file given with --out.")
     html = SRC.read_text(encoding="utf-8-sig", errors="replace")
     soup = BeautifulSoup(html, "html.parser")
 

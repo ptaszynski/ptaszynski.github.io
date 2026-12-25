@@ -1,0 +1,4 @@
+# Addresses that two or more entries of assets/publications.json really share
+# (for example the recording of one meeting, or one journal issue).
+# One address per line, exactly as it stands in the data file.
+# scripts/check_site.py counts every other address that more than one entry uses.
