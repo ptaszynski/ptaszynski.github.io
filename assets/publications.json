@@ -188,11 +188,11 @@
         },
         {
           "label": "Japanese Amazon",
-          "url": "http://amzn.asia/d/cxZPMOE"
+          "url": "https://www.amazon.co.jp/dp/1522552499"
         },
         {
           "label": "International Amazon",
-          "url": "http://a.co/d/as1gSef"
+          "url": "https://www.amazon.com/dp/1522552499"
         },
         {
           "label": "Kinokuniya（紀伊國屋書店）",
@@ -207,7 +207,7 @@
       "authors": "荒木 健治, ジェプカ・ラファウ, プタシンスキ・ミハウ, ディバワ・パヴェウ",
       "title": "心を交わす人工知能: 言語・感情・倫理・ユーモア・常識",
       "venue": "森北出版 (2016/6/18). ISBN: 978-4627818019",
-      "image": "http://ecx.images-amazon.com/images/I/5146U7gubfL._SX351_BO1,204,203,200_.jpg",
+      "image": "https://ecx.images-amazon.com/images/I/5146U7gubfL._SX351_BO1,204,203,200_.jpg",
       "links": [
         {
           "label": "森北出版",
@@ -215,11 +215,11 @@
         },
         {
           "label": "Amazon",
-          "url": "http://www.amazon.co.jp/%E5%BF%83%E3%82%92%E4%BA%A4%E3%82%8F%E3%81%99%E4%BA%BA%E5%B7%A5%E7%9F%A5%E8%83%BD-%E8%A8%80%E8%AA%9E%E3%83%BB%E6%84%9F%E6%83%85%E3%83%BB%E5%80%AB%E7%90%86%E3%83%BB%E3%83%A6%E3%83%BC%E3%83%A2%E3%82%A2%E3%83%BB%E5%B8%B8%E8%AD%98-%E8%8D%92%E6%9C%A8-%E5%81%A5%E6%B2%BB/dp/4627818017"
+          "url": "https://www.amazon.co.jp/%E5%BF%83%E3%82%92%E4%BA%A4%E3%82%8F%E3%81%99%E4%BA%BA%E5%B7%A5%E7%9F%A5%E8%83%BD-%E8%A8%80%E8%AA%9E%E3%83%BB%E6%84%9F%E6%83%85%E3%83%BB%E5%80%AB%E7%90%86%E3%83%BB%E3%83%A6%E3%83%BC%E3%83%A2%E3%82%A2%E3%83%BB%E5%B8%B8%E8%AD%98-%E8%8D%92%E6%9C%A8-%E5%81%A5%E6%B2%BB/dp/4627818017"
         },
         {
           "label": "楽天ブックス",
-          "url": "http://books.rakuten.co.jp/rb/14240796/"
+          "url": "https://books.rakuten.co.jp/rb/14240796/"
         },
         {
           "label": "HMV",
@@ -227,7 +227,7 @@
         },
         {
           "label": "7net",
-          "url": "http://7net.omni7.jp/detail_isbn/978-4-627-81801-9"
+          "url": "https://7net.omni7.jp/detail_isbn/978-4-627-81801-9"
         }
       ],
       "id": "p0010"
@@ -267,11 +267,11 @@
         },
         {
           "label": "Amazon",
-          "url": "http://www.amazon.co.jp/Tourism-Informatics-Knowledge-Approaches-Intelligent/dp/3662472260/"
+          "url": "https://www.amazon.co.jp/Tourism-Informatics-Knowledge-Approaches-Intelligent/dp/3662472260/"
         },
         {
           "label": "International Amazon",
-          "url": "http://www.amazon.com/Tourism-Informatics-Knowledge-Approaches-Intelligent/dp/3662472260"
+          "url": "https://www.amazon.com/Tourism-Informatics-Knowledge-Approaches-Intelligent/dp/3662472260"
         }
       ],
       "id": "p0011",
@@ -283,7 +283,7 @@
       "authors": "Michal Ptaszynski, Yoshio Momouchi, Jacek Maciejewski, Pawel Dybala, Rafal Rzepka, and Kenji Araki",
       "title": "Annotating Japanese Blogs with Syntactic and Affective Information",
       "venue": "Chapter in Mining of User Generated Content and Its Applications, Ed. Marie-Francine Moens, Juanzi Li, Tat-Seng Chua, publ. Taylor & Francis (CRC Press), January 28, 2014. ISBN: 9781466557406",
-      "image": "http://images.tandf.co.uk/common/jackets/crclarge/978146655/9781466557406.jpg",
+      "image": "https://images.tandf.co.uk/common/jackets/crclarge/978146655/9781466557406.jpg",
       "links": [
         {
           "label": "Taylor and Francis",
@@ -322,7 +322,7 @@
         },
         {
           "label": "Amazon",
-          "url": "http://www.amazon.com/Agents-Ambient-Intelligence-Achievements-Intersection/dp/1614990492/ref=sr_1_8?s=books&ie=UTF8&qid=1338168566&sr=1-8"
+          "url": "https://www.amazon.com/Agents-Ambient-Intelligence-Achievements-Intersection/dp/1614990492/ref=sr_1_8?s=books&ie=UTF8&qid=1338168566&sr=1-8"
         },
         {
           "label": "Book (IOS Press)",
@@ -346,7 +346,7 @@
         },
         {
           "label": "Amazon",
-          "url": "http://www.amazon.com/Speech-Language-Processing-Computer-Interaction/dp/1466609540"
+          "url": "https://www.amazon.com/Speech-Language-Processing-Computer-Interaction/dp/1466609540"
         },
         {
           "label": "Kinokuniya（紀伊國屋書店）",
@@ -366,19 +366,19 @@
       "links": [
         {
           "label": "International Amazon",
-          "url": "http://www.amazon.com/Emotion-Awareness-Dialog-Agents-Human-Computer/dp/384543533X/ref=sr_1_1?ie=UTF8&qid=1316183406&sr=8-1"
+          "url": "https://www.amazon.com/Emotion-Awareness-Dialog-Agents-Human-Computer/dp/384543533X/ref=sr_1_1?ie=UTF8&qid=1316183406&sr=8-1"
         },
         {
           "label": "Japanese Amazon",
-          "url": "http://www.amazon.co.jp/Emotion-Awareness-Dialog-Agents-Ptaszynski/dp/384543533X/ref=sr_1_3?s=english-books&ie=UTF8&qid=1316182927&sr=1-3"
+          "url": "https://www.amazon.co.jp/Emotion-Awareness-Dialog-Agents-Ptaszynski/dp/384543533X/ref=sr_1_3?s=english-books&ie=UTF8&qid=1316182927&sr=1-3"
         },
         {
           "label": "Kinokuniya（紀伊國屋書店）",
-          "url": "http://www.kinokuniya.co.jp/f/dsg-02-9783845435336"
+          "url": "https://www.kinokuniya.co.jp/f/dsg-02-9783845435336"
         },
         {
           "label": "Amazon UK",
-          "url": "http://www.amazon.co.uk/Emotion-Awareness-Dialog-Agents-Human-Computer/dp/384543533X"
+          "url": "https://www.amazon.co.uk/Emotion-Awareness-Dialog-Agents-Human-Computer/dp/384543533X"
         }
       ],
       "id": "p0016"
@@ -854,7 +854,7 @@
     {
       "type": "journal",
       "year": 2022,
-      "authors": "Victor Alex Silaa, Fumito Masui, Michal Ptaszynski",
+      "authors": "Victor Silaa, Fumito Masui, Michal Ptaszynski",
       "title": "A Method of Supplementing Reviews to Less-Known Tourist Spots Using Geotagged Tweets",
       "venue": "Applied Sciences, Vol. 12, Issue 5, 2022, paper ID: 2321, (Impact factor 2.7)",
       "image": null,
@@ -1201,7 +1201,7 @@
       "links": [
         {
           "label": "PDF",
-          "url": "http://www.dline.info/jcl/fulltext/v9n1/jclv9n1_2.pdf"
+          "url": "https://www.dline.info/jcl/fulltext/v9n1/jclv9n1_2.pdf"
         }
       ],
       "id": "p0069"
@@ -1216,7 +1216,7 @@
       "links": [
         {
           "label": "PDF",
-          "url": "http://www.dline.info/jcl/fulltext/v9n1/jclv9n1_3.pdf"
+          "url": "https://www.dline.info/jcl/fulltext/v9n1/jclv9n1_3.pdf"
         }
       ],
       "id": "p0070"
@@ -1233,7 +1233,7 @@
       "links": [
         {
           "label": "PDF",
-          "url": "http://www.issj.net/journal/jissj/Vol13_No2/P3V13N2.pdf"
+          "url": "https://www.issj.net/journal/jissj/Vol13_No2/P3V13N2.pdf"
         }
       ],
       "id": "p0103"
@@ -1279,7 +1279,7 @@
       "links": [
         {
           "label": "DOI",
-          "url": "http://doi.org/10.5334/jors.149"
+          "url": "https://doi.org/10.5334/jors.149"
         }
       ],
       "id": "p0073"
@@ -1309,7 +1309,7 @@
       "links": [
         {
           "label": "ScienceDirect",
-          "url": "http://www.sciencedirect.com/science/article/pii/S221286891630054X"
+          "url": "https://www.sciencedirect.com/science/article/pii/S221286891630054X"
         }
       ],
       "id": "p0075"
@@ -1411,7 +1411,7 @@
       "links": [
         {
           "label": "DOI",
-          "url": "http://doi.org/10.11185/imt.9.429"
+          "url": "https://doi.org/10.11185/imt.9.429"
         }
       ],
       "id": "p0082"
@@ -1427,7 +1427,7 @@
       "links": [
         {
           "label": "DOI",
-          "url": "http://doi.org/10.11309/jssst.31.2_151"
+          "url": "https://doi.org/10.11309/jssst.31.2_151"
         }
       ],
       "id": "p0083"
@@ -1443,7 +1443,7 @@
       "links": [
         {
           "label": "DOI",
-          "url": "http://dx.doi.org/10.1016/j.csl.2013.04.010"
+          "url": "https://doi.org/10.1016/j.csl.2013.04.010"
         }
       ],
       "id": "p0084"
@@ -1473,7 +1473,7 @@
       "links": [
         {
           "label": "Journal issue (DLINE)",
-          "url": "http://www.dline.info/jcl/v4n1.php"
+          "url": "https://www.dline.info/jcl/v4n1.php"
         }
       ],
       "id": "p0086"
@@ -1489,7 +1489,7 @@
       "links": [
         {
           "label": "DOI",
-          "url": "http://dx.doi.org/10.1016/j.eswa.2012.07.025"
+          "url": "https://doi.org/10.1016/j.eswa.2012.07.025"
         }
       ],
       "id": "p0087"
@@ -1505,7 +1505,7 @@
       "links": [
         {
           "label": "DOI",
-          "url": "http://dx.doi.org/10.1016/j.eswa.2012.04.031"
+          "url": "https://doi.org/10.1016/j.eswa.2012.04.031"
         }
       ],
       "id": "p0088"
@@ -1559,7 +1559,7 @@
         },
         {
           "label": "Journal issue (DLINE)",
-          "url": "http://www.dline.info/jcl/v1n3.php"
+          "url": "https://www.dline.info/jcl/v1n3.php"
         },
         {
           "label": "Pre-edited version",
@@ -1578,7 +1578,7 @@
       "links": [
         {
           "label": "Journal issue (DLINE)",
-          "url": "http://www.dline.info/jcl/v1n3.php"
+          "url": "https://www.dline.info/jcl/v1n3.php"
         }
       ],
       "id": "p0092"
@@ -1593,7 +1593,7 @@
       "links": [
         {
           "label": "Journal issue (DLINE)",
-          "url": "http://www.dline.info/jcl/v1n3.php"
+          "url": "https://www.dline.info/jcl/v1n3.php"
         }
       ],
       "id": "p0093"
@@ -1609,7 +1609,7 @@
       "links": [
         {
           "label": "DOI",
-          "url": "http://dx.doi.org/10.1142/S0218213010000431"
+          "url": "https://doi.org/10.1142/S0218213010000431"
         }
       ],
       "id": "p0094"
@@ -1935,7 +1935,7 @@
       "year": 2024,
       "authors": "Kinga Lasek, Michal Ptaszynski, Fumito Masui",
       "title": "Towards Japanese Dialect-aware Chatbot: Adapting NLP Models for Japanese Dialect Variation",
-      "venue": "The Pacific Rim International Conference on Artificial Intelligence (PRICAI 2024), The 9th Workshop on Linguistic and Cognitive Approaches to Dialog Agents pp. ??-??, November 19, 2024, Kyoto",
+      "venue": "The Pacific Rim International Conference on Artificial Intelligence (PRICAI 2024), The 9th Workshop on Linguistic and Cognitive Approaches to Dialog Agents pp. 30-44, November 19, 2024, Kyoto",
       "image": null,
       "links": [],
       "id": "p0117"
@@ -2692,7 +2692,7 @@
       "year": 2016,
       "authors": "Kohsuke Hirata, Fumito Masui, Hiromu Ohtani, Hitoshi Yanagi, Michal Ptaszynski",
       "title": "Analysing Roles of Position in Curling Based on Shot-scores",
-      "venue": "34th International Conference on Biomechanics in Sports (ISBS 2016), July 18-22, 2016, Tsukuba, Japan. (to appear)",
+      "venue": "34th International Conference on Biomechanics in Sports (ISBS 2016), pp. 652-655, July 18-22, 2016, Tsukuba, Japan",
       "image": null,
       "links": [
         {
@@ -2931,11 +2931,11 @@
       "links": [
         {
           "label": "PDF",
-          "url": "http://research.nii.ac.jp/ntcir/workshop/OnlineProceedings11/pdf/NTCIR/QALab/06-NTCIR11-QALAB-KimuraY.pdf"
+          "url": "https://research.nii.ac.jp/ntcir/workshop/OnlineProceedings11/pdf/NTCIR/QALab/06-NTCIR11-QALAB-KimuraY.pdf"
         },
         {
           "label": "Poster",
-          "url": "http://research.nii.ac.jp/ntcir/workshop/OnlineProceedings11/pdf/NTCIR/QALab/06-NTCIR11-QALAB-KimuraY-poster.pdf"
+          "url": "https://research.nii.ac.jp/ntcir/workshop/OnlineProceedings11/pdf/NTCIR/QALab/06-NTCIR11-QALAB-KimuraY-poster.pdf"
         }
       ],
       "id": "p0193"
@@ -3111,7 +3111,7 @@
       "links": [
         {
           "label": "PDF",
-          "url": "http://aclweb.org/anthology/I/I13/I13-1066.pdf"
+          "url": "https://aclanthology.org/I13-1066.pdf"
         }
       ],
       "id": "p0202"
@@ -3187,7 +3187,7 @@
       "links": [
         {
           "label": "PDF",
-          "url": "http://aclweb.org/anthology-new/W/W12/W12-3714.pdf"
+          "url": "https://aclanthology.org/W12-3714.pdf"
         },
         {
           "label": "Slides",
@@ -4485,7 +4485,7 @@
       "title": "地域観光支援に向けた対話案内システムの構築と評価",
       "venue": "観光情報学会第16回全国大会, 2019年6月29日（土）〜 6月30日（日）, 米子",
       "note": "大会奨励賞",
-      "image": "http://www.kitami-it.ac.jp/wp-content/uploads/2019/09/yoshida4-232x300.jpg",
+      "image": "https://www.kitami-it.ac.jp/wp-content/uploads/2019/09/yoshida4-232x300.jpg",
       "links": [],
       "id": "p0370"
     },
@@ -4686,7 +4686,7 @@
       "links": [
         {
           "label": "PDF",
-          "url": "http://www.jcss.gr.jp/meetings/jcss2016/proceedings/pdf/JCSS2016_P1-12.pdf"
+          "url": "https://www.jcss.gr.jp/meetings/jcss2016/proceedings/pdf/JCSS2016_P1-12.pdf"
         }
       ],
       "id": "p0313"
@@ -5513,7 +5513,7 @@
         },
         {
           "label": "Announcement (北見商工会議所 / Kitami Chamber of Commerce & Industry)",
-          "url": "http://kitamicci.or.jp/news/202412041/"
+          "url": "https://kitamicci.or.jp/news/202412041/"
         }
       ],
       "id": "p0403"
@@ -5625,7 +5625,7 @@
       "links": [
         {
           "label": "IPI PAN Natural Language Processing Seminar",
-          "url": "http://zil.ipipan.waw.pl/seminar"
+          "url": "https://zil.ipipan.waw.pl/seminar"
         },
         {
           "label": "Slides",

@@ -9,7 +9,7 @@
 # One paper listed as a book chapter (p0019) and as a conference paper (p0179).
 http://link.springer.com/chapter/10.1007/978-3-319-41661-8_64
 # Three papers of one journal issue (p0091, p0092, p0093): the page of the issue.
-http://www.dline.info/jcl/v1n3.php
+https://www.dline.info/jcl/v1n3.php
 
 # Covers
 
