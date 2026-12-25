@@ -23,7 +23,9 @@ All notable changes to the personal homepage.
   cover again, which a badge or a logo had replaced.
 - `publications.htm`: when a cover fails to load, the box shows the sign of the
   publication type. Before, the handler stopped with an error and left an empty
-  grey box.
+  grey box. The `url` field of a BibTeX record is an address of the publication.
+  Five entries have only links to a certificate or a poster image, so their
+  records have no `url` field.
 - `ja/profile.htm`: the seven KAKEN links open the Japanese pages of the grants.
   Four courses have their present names (アドバンストデータサイエンス特論 I and II,
   データサイエンス特論 I and II), with a note on the former name of one course.
