@@ -185,7 +185,7 @@ The folder `reports/` in the folder of the site is named in `.gitignore`, so a l
 
 | File | Content |
 |---|---|
-| `links.csv` | One row per address: the class, the status, the final address after the redirects, the title of the page, the result of the `https://` form of a plain `http://` address, a copy in the Internet Archive for a dead address, and the places that use the address. The addresses in `data/` and `photos/` have rows of the class `unpublished`. |
+| `links.csv` | One row per address: the class, the status, the final address after the redirects, the title of the page, the result of the `https://` form of a plain `http://` address, a copy in the Internet Archive for a dead address, and the places that use the address. In a complete report, the addresses in `data/` and `photos/` have rows of the class `unpublished`. |
 | `links.md` | The short report: the counts, and the dead addresses with their places. |
 | `link-check.json` | The date of the check, the counts, and `complete` (false for a sample and for a list of addresses from a file). `publications.htm` reads this file. |
 
