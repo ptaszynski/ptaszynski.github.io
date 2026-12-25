@@ -261,6 +261,9 @@ if (show) {
 
 console.log("BibTeX records: " + pubs.length + " entries, " + seen.size + " different keys, " + explicit + " records written by hand");
 console.log("Record types: " + Object.keys(types).sort().map((t) => t + " " + types[t]).join(", "));
+const idKeys = pubs.filter((p) => built.keys[p.id] === p.id).map((p) => p.id);
+console.log("Entries with their id as key (first author in Japanese script without a reading in KEY_FAMILY, or no author): " + idKeys.length +
+	(idKeys.length ? " (" + idKeys.join(", ") + ")" : ""));
 if (problems.length) {
 	console.log("");
 	problems.forEach((line) => console.log("  - " + line));

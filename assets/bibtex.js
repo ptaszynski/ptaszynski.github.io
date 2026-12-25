@@ -113,13 +113,40 @@
 
 	// ---- Keys --------------------------------------------------
 
+	// Family names in Latin letters for first authors whose name an entry
+	// prints in Japanese script. The left side is the name as printed, without
+	// spaces. Every reading was confirmed by a source that prints the same
+	// person in both scripts: the paper, the record of the publisher, or the
+	// same paper in English in this list. A name that is absent here has no
+	// confirmed reading yet, and its entry keeps the id as key. Add a line
+	// when a new first author appears in Japanese script.
+	const KEY_FAMILY = {
+		"安彦智史": "Abiko", "阿部貴駿": "Abe", "荒木健治": "Araki", "荒田真輝": "Arata",
+		"藤本大地": "Fujimoto", "畠山鈴生": "Hatakeyama", "石井直人": "Ishii", "石戸谷公貴": "Ishitoya",
+		"河邉裕也": "Kawabe", "近藤大": "Kondo", "黒田英慈": "Kuroda", "栗達": "Li",
+		"劉真真": "Liu", "前田康成": "Maeda", "桝井文人": "Masui", "中島陽子": "Nakajima",
+		"中嶋悠太": "Nakajima", "及川佑人": "Oikawa", "酒井伴彰": "Sakai", "柴田祥伍": "Shibata",
+		"重延宙": "Shigenobu", "田所優一": "Tadokoro", "高野海里": "Takano", "寺下俊": "Terashita",
+		"谷川原綾子": "Yagahara", "吉田泰裕": "Yoshida", "結城政宗": "Yuki",
+	};
+	// One person can have two readings. The paper of p0316 prints 劉真真 as
+	// "Shinshin Ryu", and the later papers print "Zhenzhen Liu". An entry that
+	// is listed here has the reading of its own paper.
+	const KEY_FAMILY_OF_ENTRY = { p0316: "Ryu" };
+
 	// The family name of the first author in Latin letters, or "" when the
-	// entry prints that name in Japanese script. The name of the owner of the
-	// site is known in both scripts.
+	// entry prints that name in Japanese script and KEY_FAMILY has no reading
+	// of it. The name of the owner of the site is known in both scripts.
 	function keySurname(p) {
 		const first = splitAuthors(p.authors).names[0] || "";
 		if (!first) return "";
-		if (CJK.test(first)) return /プタシンスキ/.test(first) ? "Ptaszynski" : "";
+		if (CJK.test(first)) {
+			if (/プタシンスキ/.test(first)) return "Ptaszynski";
+			const own = Object.prototype.hasOwnProperty;
+			if (own.call(KEY_FAMILY_OF_ENTRY, String(p.id))) return KEY_FAMILY_OF_ENTRY[p.id];
+			const plain = first.replace(/[\s\u3000・]/g, "");
+			return own.call(KEY_FAMILY, plain) ? KEY_FAMILY[plain] : "";
+		}
 		const words = first.split(/\s+/);
 		const caps = words.filter(isCapsWord);
 		let family = words[words.length - 1];
