@@ -6,10 +6,6 @@ on:
   schedule:
     # 03:17 UTC on the 2nd day of every month
     - cron: '17 3 2 * *'
-  # Temporary, for the full check after the repairs. Removed before the merge.
-  push:
-    branches:
-      - '*/project-thread-r4ixda'
   workflow_dispatch:
     inputs:
       limit:
@@ -89,10 +85,6 @@ jobs:
           git -c user.name="$owner" -c user.email="$owner@users.noreply.github.com" \
             commit --quiet -m "Link check of $(date -u +%Y-%m-%d)"
           git push --quiet origin "HEAD:refs/heads/$REPORT_BRANCH"
-
-      # Temporary: the branch of the test reports is no longer needed.
-      - name: Delete the branch of the test reports
-        run: git push --quiet origin --delete reports-test || true
 
       - name: Show the short report
         if: always()
