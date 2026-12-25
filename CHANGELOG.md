@@ -2,6 +2,57 @@
 
 All notable changes to the personal homepage.
 
+## 2026-12-25: Publications: fields, notes and BibTeX
+
+- `assets/publications.json`: the text fields of the 406 entries are cleaned
+  against the old homepage (590 changes in 401 entries). In the field `venue`,
+  the separator `||` (70 entries), the space before a comma (371 entries), the
+  link words that the migration had left in the text (54 entries) and the final
+  full stop are removed. Every entry has a year now (16 entries had none), and
+  the year of 6 entries is corrected.
+- New fields. `title_alt` contains the parallel title in the second language
+  (41 entries), and `authors_alt` the author line in the second script
+  (2 entries). `note` contains the marks of the old homepage, such as
+  "Best Paper Award", "Invited talk", "In Japanese" and "Reprint" (37 entries).
+  `doi` contains the DOI (28 entries). `bibtex` contains a record written by
+  hand (13 book entries).
+- Titles and author lines: 19 titles and 7 author lines differ from the old
+  homepage, each for a listed reason (a typing error, a label that was part of
+  the field, a remark that moved to `note`). Titles are stored without
+  quotation marks around them. The word "and" before the last author is back
+  in the 8 entries where the old homepage prints it.
+- New type `talk` ("Talks & Lectures") with 7 entries, which were listed under
+  "Other" before. "Other" has 23 entries, and the list has 406 entries as before.
+- `publications.htm`: titles appear as they are written, and the page shows the
+  parallel title, the second author line and the notes. The search covers every
+  field and ignores accents and hyphens. A year filter is added. The address
+  forms `?q=`, `?type=`, `?year=` and `?id=` open the list with that search,
+  type, year or single entry, and `#p0102` scrolls to an entry. Every value of
+  the data file is escaped before it is written into the page.
+- New `assets/bibtex.js`: the page, the admin page and the check build the
+  BibTeX records with the same code. A record has the entry type of the
+  publication type, separate fields for the journal or book title, volume,
+  number, pages, publisher, address and month, the DOI, and a key that is
+  unique in the list (family name, year, title word). Before, 79 entries shared
+  25 keys, and 74 keys began with `Anon`.
+- New `scripts/bibtex_check.js`: checks that all 406 records have a key of the
+  right form, that no key appears twice, that every record has the fields of
+  its type, and that the author names, the address and the numbers have their
+  forms. `.github/workflows/check.yml` runs this check after
+  `scripts/check_site.py`.
+- `scripts/check_site.py`: the test of the entries knows the new fields and
+  fails for an unknown field, for a title in quotation marks, for a DOI with a
+  final punctuation mark, for a note with an empty part and for `||` outside
+  the venue. `scripts/check_limits.json` has the limit 0 for `||` in the venue,
+  a space before a comma, link words in the venue and a missing year.
+- `admin/index.html`: the form has the type "Talk / lecture" and the new fields.
+  A new entry is placed by type and year, the fields are saved in the order of
+  the file, and the preview shows the BibTeX record.
+- `scripts/README.md` describes the fields of the data file, the address forms
+  and the two new files.
+
+---
+
 ## 2026-12-25: Publications: every entry has only its own links and cover
 
 - `assets/publications.json`: every entry lists only its own links, in the order

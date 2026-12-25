@@ -1,6 +1,6 @@
 # Scripts
 
-This folder contains the check of the site and the two scripts of the migration of May 2026.
+This folder contains the two checks of the site and the two scripts of the migration of May 2026.
 
 | File | Purpose |
 |---|---|
@@ -8,13 +8,38 @@ This folder contains the check of the site and the two scripts of the migration 
 | `check_limits.json` | The highest allowed value of each counter of `check_site.py`. |
 | `protected_strings.txt` | Wording that must stay in the pages. |
 | `shared_links_allow.txt` | Addresses of links and covers that more than one publication may use. |
+| `bibtex_check.js` | Builds the BibTeX record of every publication with `assets/bibtex.js` and tests the records. |
 | `parse_pubs.py`, `parse_profile.py` | The migration scripts, kept as a record. |
 
 Day to day:
 
-- To add a publication, edit `assets/publications.json`.
+- To add a publication, edit `assets/publications.json` or use the admin page (`admin/index.html`). The section "The publication list" below describes the fields.
 - To edit the CV, edit `profile.htm`, `ja/profile.htm` and `pl/profile.htm`.
-- After an edit, run `python3 scripts/check_site.py`.
+- After an edit, run `python3 scripts/check_site.py`. After an edit of a publication, also run `node scripts/bibtex_check.js`.
+
+## The publication list
+
+`assets/publications.json` is the only source of the list on `publications.htm`. Every entry has these fields:
+
+| Field | Content |
+|---|---|
+| `id` | Required. The permanent id of the entry, for example `p0102`. A new entry receives the next free number. An id is never changed and never used again. |
+| `type` | Required. One of `book`, `journal`, `conference`, `local`, `talk`, `patent`, `dissertation` and `other`. The type `talk` is the section "Talks & Lectures". |
+| `year` | Required. A whole number. The page sorts each type by year and offers the years as a filter. |
+| `authors` | Required. The names as printed in the publication, in the printed order and script, separated by commas. The field may be empty for a standard. |
+| `authors_alt` | Optional. The author line in the second script, for a publication that prints two. The page shows this line under the authors. |
+| `title` | Required. The title in its printed capitals, without quotation marks around it. |
+| `title_alt` | Optional. The parallel title in the other language. The page shows this title under the main title, and BibTeX receives it as `titleaddon`. |
+| `venue` | Required. Bibliographic text only: journal or event, volume, issue, pages, date, place, publisher, ISBN. Links, link words, shop sentences and `\|\|` are kept out of this field. The text ends without a full stop. |
+| `note` | Optional. Award, invited talk or paper, reprint, language of the paper. Two or more notes are separated by a semicolon and a space. The page shows each note as a small label, and BibTeX receives the notes as `note`. |
+| `doi` | Optional. The DOI without the address part, for example `10.1109/T-AFFC.2010.3`. BibTeX reads the DOI from this field only. |
+| `image` | The cover of the book or of the journal issue, or a photograph, or `null`. A badge is never a cover. |
+| `links` | A list of `{label, url}` with the links of the entry itself. |
+| `bibtex` | Optional. A complete BibTeX record that replaces the generated one. |
+
+The file is ordered by type, in the order of the list above, and by year inside a type, with the newest year first. The place of an entry in the file decides its place on the page among the entries of the same type and year. Put a new entry above the first entry of its type that is not newer. The admin page puts a new entry in this place and leaves every other entry where it is.
+
+`publications.htm` reads four values from its address: a search (`?q=ainu`), a type (`?type=journal`), a year (`?year=2024`) and one entry (`?id=p0102`, which shows exactly this entry). The anchors `#t-journal` (a section) and `#p0102` (an entry) work as well. When the address names a type, a year or an id that the list does not have, the page says so in a remark and shows the list without this value.
 
 ## check_site.py
 
@@ -41,7 +66,8 @@ The script reads the list of files from git (tracked files and new files outside
 
 A hard test must always pass.
 
-- `assets/publications.json` parses. Every entry has the fields `id`, `type`, `year`, `authors`, `title`, `venue`, `image` and `links`. The list is not empty. Every id has the form `p0000` and is used once. Every type is one of `book`, `journal`, `conference`, `local`, `patent`, `dissertation` and `other`, which are the types that `publications.htm` draws. Every link has a `label` and a `url`. The counters read only the entries that pass this test.
+- `assets/publications.json` parses. Every entry has the fields `id`, `type`, `year`, `authors`, `title`, `venue`, `image` and `links`. The list is not empty. Every id has the form `p0000` and is used once. Every type is one of `book`, `journal`, `conference`, `local`, `talk`, `patent`, `dissertation` and `other`. Every link has a `label` and a `url`. Each of the optional fields `authors_alt`, `title_alt`, `note`, `doi` and `bibtex` is either absent or filled with text. A `doi` has the form `10.1234/abc` and ends without a punctuation mark, and a `bibtex` value begins with a record such as `@article{`. The fields `authors`, `title` and `venue` begin and end without white space. White space includes the characters U+0085, U+200B and U+FEFF, which a copied text can contain. The admin page removes the same characters. A title and a parallel title stand without quotation marks around them. A title with two quoted words (`"Smile" and "Laugh"`) passes, and a quoted title that contains a quoted word in another kind of mark fails. A note has no empty part before or after a semicolon. An entry has no field outside the fields of the table above. The counters read only the entries that pass this test.
+- `publications.htm` draws a section for every type of the list above (`TYPE_ORDER` in the page).
 - `assets/search-index.json` parses and contains at least one address.
 - `feed.xml` parses and is an RSS feed with at least one item.
 - Every HTML file is UTF-8, every tag that needs an end tag is closed, and every end tag has a start tag.
@@ -98,7 +124,7 @@ Counters that compare the language versions and the news:
 | `news_feed_diff` | a news item whose date or text differs between `index.html` and `feed.xml`. The texts are compared without their markup. |
 | `news_lang_diff` | a Japanese or Polish home page whose news dates differ from the English home page |
 
-The script knows the ids that `publications.htm` creates when it loads: one heading `t-<type>` for each type that has an entry, and one card `bib-<id>` for each entry. Two cases with the same text count as two cases.
+The script knows the ids that `publications.htm` creates when it loads: one heading `t-<type>` for each type that has an entry, and for each entry one article with the id of the entry and one card `bib-<id>`. Two cases with the same text count as two cases.
 
 ### The limits
 
@@ -130,6 +156,51 @@ To change a protected wording on purpose, change the page and the list in the sa
 ### shared_links_allow.txt
 
 The file lists the addresses that more than one publication may use, for example the page of one journal issue for each of its papers, or the cover of one book for each of its chapters. It holds the addresses of links and of covers, one address per line, written exactly as in `assets/publications.json`. Lines that start with `#` are comments. A comment above each address names the entries that share it and the reason.
+
+## bibtex_check.js and assets/bibtex.js
+
+`assets/bibtex.js` builds the BibTeX record of every entry. `publications.htm` shows the record on the BibTeX card of the entry, and the admin page shows the record in its preview. `bibtex_check.js` builds all records with the same file and tests them. The script needs Node and no package and changes no file unless it is called with `--dump`.
+
+```bash
+node scripts/bibtex_check.js
+```
+
+| Option | Effect |
+|---|---|
+| `--show ID` | Prints the record of the entry `ID`. |
+| `--dump FILE` | Also writes all records to `FILE`. |
+| `--root DIR` | Checks the copy of the site in the folder `DIR`. |
+
+The last line starts with `RESULT: pass` or `RESULT: FAIL`. GitHub runs this check after `check_site.py`.
+
+### How a record is built
+
+- An entry of the type `journal` becomes `@article`, and an entry of the type `conference` or `local` becomes `@inproceedings`. A `book` becomes `@incollection` when its venue begins with "Chapter in" or "In:", and `@book` otherwise. A `dissertation` becomes `@phdthesis` or `@mastersthesis`. A `talk` or a `patent` becomes `@misc` with the venue in `howpublished`. An entry of the type `other` becomes `@article` when its venue has a volume, and `@misc` otherwise.
+- The key consists of the family name of the first author, the year and the first content word of the title, for example `Ptaszynski2010Affect`. Articles, prepositions, question words, modal verbs and a few general words (`using`, `study`, `analysis`) are no content words. A word of two capital letters counts (`AI`). A word of two or three capital letters also counts when its small form is one of these words (`IT`, `WHO`), unless it is an article, a link word or a negation printed in capitals (`NOT`, `THE`), or half of the words of the title or more are printed in capitals. A name with a hyphen after a short or capital first part is joined (`ML-Ask` becomes `MLAsk`). Entries with the same key receive `-2`, `-3` in the order of their ids, so the key of an older entry stays the same when a new entry is added. When the title has no word in Latin letters, the word comes from the parallel title. When the parallel title has no such word either, the id of the entry stands in the place of the word. When the entry prints its first author in Japanese script, the key is the id of the entry.
+- The authors stay as printed and are joined with `and`. A name in Japanese script stays whole, in braces. A family name in capitals (`PTASZYNSKI Michal`) becomes `Ptaszynski, Michal`. The list `FAMILY_FIRST` in `assets/bibtex.js` contains the names that some entries print with the family name first in ordinary letters (`Masui Fumito`). Add a name to this list when a new entry prints it in this order.
+- Braces keep the capitals of a title when a BibTeX style lowers them. The braces stand around a word with a capital after its first letter (`PolEval`), around a name of the list `PROPER` in `assets/bibtex.js` (`Japanese`, `Ainu`, `Twitter`), around a capital word after `?`, `!`, a full stop or a dash, around a capital word that follows a quotation mark at the start of the title or after a colon, around a capital word before a version number that ends with `.0` (`Society 5.0`), around both words of a name of the lists `PROPER_AFTER` and `PROPER_BEFORE` (`Big Five`, `the Net`), and around the Latin words of a Japanese title. In a title of which at least half of the longer words begin with a small letter, every later word with a capital is taken as a name. The longer words are the words of four or more letters after the first word, and a text with fewer than three of them is not judged. A title and its subtitle can differ in case, so each part between colons and dashes is judged by itself (`Automatic Cyberbullying Detection: What we know after 10 years of research?` has a first part in title case). Two names joined by a slash receive braces each (`{IEEE}/{UL}`). Add a name to `PROPER` when a new title contains a proper name that the list lacks.
+- The venue is split at its commas. The parts before the first part with a known form (volume, issue, pages, date, paper ID, ISBN) are the name of the journal or of the event. A place at the end of the venue becomes `address`. At the end of the name of an event, a part joins the address when the part after it is a country, a region or the letters of a state ("Kohala Coast, Hawai'i", "Chofu, Tokyo", "Montréal, QC, Canada"), or when the part itself is a town of the list `CITIES`. A part with a word for a hall, a host or a part of an event ("Hall", "University", "Posters", "Main Track", 会館) is no place. An event that was held only online has no `address`, and a hybrid event has the place that the venue names ("Poznan, Poland and ONLINE", "Hybrid, Tokyo, Japan"). A text beside the word "online" counts as a place only when each of its parts is a place or a university. Before the first date of the venue, the last part must also be a known place, so the name of a track such as "Virtual and Augmented Reality" stays whole. After the first date, a hall beside the word "online" ("Sapporo Convention Center & Online") is left out, and the town before it is the address. Pages in two forms ("pp. 30-49 (194-213)") give the pages of the volume, which stand in the brackets, when the two ranges have the same length. A book series and a publisher that the venue of a conference paper names become `series` and `publisher`.
+- A journal paper with an article number ("paper ID: 4877, pp. 1-18") receives the article number as `pages` and the number of its pages as `numpages`.
+- `title_alt` becomes `titleaddon`, and the notes become `note`. A record without a DOI receives an address as `url`: the page of the publisher where the entry links one, otherwise the first link of the entry. Links to slides, posters, certificates, models, datasets, the home page of a publisher and shops are never used. A video is used for a talk and for a podcast, and an announcement is used for a talk only. A link whose label is a part of the venue of a talk leads to the page of the host and is not used. An address inside the site is written as an absolute address.
+- "(Impact factor …)" and "(to appear)" are left out of the record.
+
+### Records written by hand
+
+The generator cannot split the venue of every book into fields. Such an entry has a complete record in its field `bibtex`. At present these are 13 book entries. When you change the title, the year, the DOI or the authors of such an entry, change its `bibtex` value in the same edit. The check fails when the title, the year, the DOI or the number of names differs between the entry and its record.
+
+### Tests
+
+The check tests every record, generated or written by hand:
+
+- The record parses, and its key is filled and unique. A key is the id of the entry or has the form family name, year and word (`Ptaszynski2010Affect`, `Ptaszynski2010CAO-2`), and its year is the year of the entry.
+- The required fields of the record type are present, no field is empty, and the braces are balanced.
+- The month is a BibTeX month (`jan` to `dec`) without braces.
+- `url` is an absolute address, and `url` and `doi` contain no backslash and no white space.
+- The characters `% # & $ _ ^ ~` are escaped in every other field.
+- No field contains leaked text: `\|\|`, an impact factor, an HTML tag, a file size, a shop sentence or "(to appear)".
+- `year`, `volume`, `number`, `pages`, `numpages` and `isbn` have their forms, and a journal or book title begins without "In:" or "Chapter in". An `address` contains no digit and no word that is no part of a place, such as "online", "Part II", "Main Track", "Hall", "University" or 会館. The check uses the word list of `assets/bibtex.js`, so the generator and the check cannot differ.
+- The author and editor fields are split into names at `and`. A field ends without a stray separator and contains no `;` and no "et al". A name has letters of any script, is not the word "and", and has at most one comma and no word in capitals. The name of an organisation in double braces (`{{IEEE Standards Association}}`) and the suffixes `II`, `III` and `IV` are allowed. Every record, also a record written by hand, has as many names as the author line of its entry, so two persons that a record divides by a comma (`Michal Ptaszynski, Fumito Masui`) fail. In a generated record, one person has one family name in all records (`Chang, Zi Shen` in one record and `Zi Shen Chang` in another pass, `Shen, Chang Zi` fails). This comparison leaves out diacritics.
+- The `doi` and the notes of the entry are in the record.
 
 ## The migration scripts
 
