@@ -2,6 +2,40 @@
 
 All notable changes to the personal homepage.
 
+## 2026-12-25: Publications: every entry has only its own links and cover
+
+- `assets/publications.json`: every entry lists only its own links, in the order
+  of the old homepage. During the migration, links of the neighbouring entry had
+  been copied into 205 entries. The data file had 712 links and has 427 now.
+  266 entries have links (before: 288).
+- Every link has a label that states what the reader receives: `PDF` for the file
+  of the paper, the name of the service for a landing page (for example
+  `IEEE Xplore`, `SpringerLink`, `J-STAGE`), and `Slides`, `Poster`, `Video` or
+  `Certificate` for the other kinds. Host names and file names no longer appear
+  as labels.
+- The addresses that the old homepage attached to a cover (certificates, pages of
+  books, journal issues) are links of their entry now. Four addresses with a
+  wrong form are repaired: a space in a file name (2), a line break inside an
+  address, and a missing folder.
+- Covers: 35 entries show an image (before: 67). The badges "best", "invited" and
+  "invited paper" and the covers of neighbouring entries no longer appear as
+  covers. 12 entries show their own certificate, poster, photograph or issue
+  cover again, which a badge or a logo had replaced.
+- `publications.htm`: when a cover fails to load, the box shows the sign of the
+  publication type. Before, the handler stopped with an error and left an empty
+  grey box.
+- `ja/profile.htm`: the seven KAKEN links open the Japanese pages of the grants.
+  Four courses have their present names (アドバンストデータサイエンス特論 I and II,
+  データサイエンス特論 I and II), with a note on the former name of one course.
+- `scripts/check_site.py`: three new counters (a cover used by more than one
+  entry, an address listed twice in one entry, a label used twice in one entry).
+  `scripts/shared_links_allow.txt` lists the two addresses and the two covers
+  that entries really share. `scripts/check_limits.json` has lower limits: 0 for
+  shared addresses, badges as covers, labels that are a file or host name, and
+  empty addresses or addresses with white space.
+
+---
+
 ## 2026-12-25: Profile edits in three languages and a check of the site
 
 - `profile.htm`: links to the KAKEN pages of seven grants, with the corrected
