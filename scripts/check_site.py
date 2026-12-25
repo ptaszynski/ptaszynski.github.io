@@ -1323,7 +1323,9 @@ def workflow_triggers(text):
         key, sep, value = line.partition(":")
         if indent == 0 and sep and yaml_scalar(key) == "on":
             if value.strip():
-                return {name: [] for name in yaml_list(value)}
+                names = yaml_list(value)
+                # A set of triggers in braces is a form that this reader does not know.
+                return {name: [] for name in names} if all(re.fullmatch(r"[a-z_]+", n) for n in names) else None
             block, child = yaml_block(lines, i)
             triggers, name = {}, None
             for sub_indent, sub in block:
@@ -1337,7 +1339,7 @@ def workflow_triggers(text):
                         triggers[name].append((sub_indent + 1, rest))
                 elif name is not None:
                     triggers[name].append((sub_indent, sub))
-            return triggers
+            return triggers if all(re.fullmatch(r"[a-z_]+", n) for n in triggers) else None
     return None
 
 

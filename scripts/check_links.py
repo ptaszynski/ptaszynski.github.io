@@ -22,7 +22,8 @@ The classes of an address:
     refused   401, 403, 429 and similar answers, or no answer in time. Many
               publishers refuse automatic requests, so such an address is
               probably alive
-    error     a server error (5xx), a broken certificate, a dropped connection
+    error     a server error (5xx), a broken certificate, a dropped connection, or a
+              name server that did not answer
     blocked   the network of the machine that ran the check refused the request.
               Such a row states nothing about the address
 
@@ -248,6 +249,8 @@ def failure_kind(exc):
     text = ("%s %s" % (exc, reason)).lower()
     if "tunnel connection failed" in text or "proxy" in text:
         return "blocked"
+    if getattr(reason, "errno", None) == socket.EAI_AGAIN or "temporary failure in name resolution" in text:
+        return "name lookup failed"   # the name server did not answer: this says nothing about the host
     if isinstance(reason, socket.gaierror) or "name or service not known" in text \
             or "nodename nor servname" in text or "no address associated" in text \
             or "name resolution" in text or "getaddrinfo failed" in text:
