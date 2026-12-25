@@ -34,6 +34,10 @@
 			searchHint: "press <kbd>/</kbd> anywhere to search",
 			searchNothing: "No matches.",
 			searchInPubs: "Search publications for",
+			linksChecked: "Links last checked: {date}.",
+			linksMonthly: "Links are checked once a month.",
+			linksReport: "Report",
+			linksHistory: "History of the checks",
 		},
 		ja: {
 			brand: "ミハウ・プタシンスキ",
@@ -52,6 +56,10 @@
 			searchHint: "<kbd>/</kbd> キーで検索",
 			searchNothing: "該当なし。",
 			searchInPubs: "業績ページで検索",
+			linksChecked: "リンクの最終確認日：{date}",
+			linksMonthly: "リンクは月に一度確認されます。",
+			linksReport: "レポート",
+			linksHistory: "確認の履歴",
 		},
 		pl: {
 			brand: "Michał Ptaszyński",
@@ -70,6 +78,10 @@
 			searchHint: "naciśnij <kbd>/</kbd>",
 			searchNothing: "Brak wyników.",
 			searchInPubs: "Szukaj w publikacjach",
+			linksChecked: "Ostatnie sprawdzenie linków: {date}.",
+			linksMonthly: "Linki są sprawdzane raz w miesiącu.",
+			linksReport: "Raport",
+			linksHistory: "Historia sprawdzeń",
 		},
 	};
 
@@ -517,6 +529,47 @@
 		onScroll();
 	}
 
+	// ---- Link check ---------------------------------------------
+	// A workflow checks the external addresses once a month and writes a
+	// summary to the branch "reports". The block <p id="link-check"> shows the
+	// date of the last complete check. Every value of the summary is written
+	// into the page as text.
+	const LINK_CHECK_SUMMARY = "https://raw.githubusercontent.com/ptaszynski/ptaszynski.github.io/reports/link-check.json";
+	const DATE_LOCALE = { en: "en-GB", ja: "ja-JP", pl: "pl-PL" };
+
+	// "2026-12-25" becomes a date in the language of the page. Any other value gives "".
+	function linkCheckDate(value) {
+		const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(typeof value === "string" ? value : "");
+		if (!m) return "";
+		const date = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+		if (isNaN(date) || date.getUTCMonth() !== +m[2] - 1 || date.getUTCDate() !== +m[3]) return "";
+		try {
+			return date.toLocaleDateString(DATE_LOCALE[currentLang()],
+				{ year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+		} catch (_) { return m[0]; }
+	}
+
+	async function bindLinkCheck() {
+		const block = document.getElementById("link-check");
+		if (!block) return;
+		const s = t();
+		const write = (name, text) => {
+			const node = block.querySelector(`[data-link-check="${name}"]`);
+			if (node) node.textContent = text;
+		};
+		write("date", s.linksMonthly);
+		write("report", s.linksReport);
+		write("history", s.linksHistory);
+		try {
+			const r = await fetch(LINK_CHECK_SUMMARY);
+			if (!r.ok) return;
+			const summary = await r.json();
+			if (!summary || summary.complete !== true) return;
+			const date = linkCheckDate(summary.checked);
+			if (date) write("date", s.linksChecked.replace("{date}", date));
+		} catch (_) { /* Without the summary, the block keeps its general sentence and its two links. */ }
+	}
+
 	function init() {
 		injectSlot("header", renderHeader());
 		injectSlot("footer", renderFooter());
@@ -524,6 +577,7 @@
 		bindSearch();
 		bindProfileToc();
 		bindPortraitRotator();
+		bindLinkCheck();
 	}
 
 	initTheme(); // run early to avoid a flash of the wrong palette
