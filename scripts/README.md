@@ -10,7 +10,7 @@ This folder contains the two checks of the site, the check of the external addre
 | `shared_links_allow.txt` | Addresses of links and covers that more than one publication may use. |
 | `bibtex_check.js` | Builds the BibTeX record of every publication with `assets/bibtex.js` and tests the records. |
 | `check_links.py` | Requests every external address of the site and writes a report. It also searches Crossref for missing DOIs. |
-| `open_pdfs.py` | Searches the free PDF of every paper, proves each candidate, and replaces a local link by the official free PDF. |
+| `open_pdfs.py` | Searches for the free PDF of every paper, tests each candidate against five conditions, and replaces a local link by the official free PDF. |
 | `pdf_sources.json` | The class of every host of the links, the venues with the form of their PDF addresses and their terms, the candidate addresses of single entries, and the hand checks. |
 | `parse_pubs.py`, `parse_profile.py` | The migration scripts, kept as a record. |
 
@@ -152,7 +152,7 @@ python3 scripts/check_site.py --lower-limits
 
 A counter without a stored limit has the limit 0. A change that adds a new counter to the script stores its first limit once, with `--add-limit NAME`. This option leaves a counter unchanged that has a limit already.
 
-When the check fails after an edit, `python3 scripts/check_site.py --list NAME` shows the cases of the counter `NAME`. Repair the new case. Do not raise the limit by hand.
+When the check fails after an edit, `python3 scripts/check_site.py --list NAME` shows the cases of the counter `NAME`. Repair the new case. Do not raise the limit by hand. The one exception is the limit `data_links_papers` after `open_pdfs.py revert` (see "After a scan").
 
 ### protected_strings.txt
 
@@ -195,7 +195,7 @@ The folder `reports/` in the folder of the site is named in `.gitignore`, so a l
 | `links.md` | The short report: the counts, the dead addresses with their places, and the official PDFs of links with a local copy that stopped answering with a PDF. |
 | `link-check.json` | The date of the check, the counts, `official_pdfs` (the number of links with the key `local`, and how many of them answered with a PDF), and `complete` (false for a sample and for a list of addresses from a file). `publications.htm` reads this file. |
 
-A link with the key `local` is an official PDF that took the place of a local copy. After the check of the addresses, `run` requests each of these addresses once more with GET and without cookies, and tests that the answer begins with `%PDF-`. An address that fails this test is listed in the part "Official PDFs of links with a local copy" of `links.md`, so the monthly report shows an official PDF that stopped being free. `python3 scripts/open_pdfs.py revert ID` then restores the local link.
+A link with the key `local` is an official PDF that took the place of a local copy. After the check of the addresses, `run` requests each of these addresses once more with GET and without cookies, with a pause of 2 seconds between two of these requests, and tests that the answer begins with `%PDF-`. An address that fails this test is listed in the part "Official PDFs of links with a local copy" of `links.md`, so the monthly report shows an official PDF that stopped being free. `python3 scripts/open_pdfs.py revert ID` then restores the local link. The restored link points into `data/` again, so raise the limit `data_links_papers` in `scripts/check_limits.json` by one in the same commit.
 
 A full run in which no address answers, or in which the network blocks more than half of the addresses, is not a check. `run` then writes the report with `complete` false and ends with an error, and the workflow stores nothing. In `links.csv`, a cell with text of another server that begins with `=`, `+`, `-` or `@` begins with an apostrophe, so a spreadsheet program reads it as text. The column `redirect_chain` shows the addresses without the part after `?`.
 
@@ -228,7 +228,7 @@ GitHub switches a scheduled workflow off after 60 days without activity in the r
 
 ## open_pdfs.py and the search for free PDFs
 
-`open_pdfs.py` needs Python 3.9 or later and no extra package. For the proof of a PDF it calls the programs `pdfinfo` and `pdftotext` of the package `poppler-utils`. Without these two programs, every PDF receives the verdict "not checked".
+`open_pdfs.py` needs Python 3.9 or later and no extra package. For the proof of a PDF, the script calls the programs `pdfinfo` and `pdftotext` of the package `poppler-utils`. Without these two programs, every PDF receives the verdict "not checked".
 
 Two terms:
 
@@ -237,6 +237,7 @@ Two terms:
 
 ```bash
 python3 scripts/open_pdfs.py scan --out reports
+python3 scripts/open_pdfs.py probe --out reports --addresses FILE
 python3 scripts/open_pdfs.py list --report reports/open_pdfs.json
 python3 scripts/open_pdfs.py apply --report reports/open_pdfs.json --dry-run
 python3 scripts/open_pdfs.py apply --report reports/open_pdfs.json
@@ -246,61 +247,61 @@ python3 scripts/open_pdfs.py revert p0317
 | Command | Effect |
 |---|---|
 | `scan` | Requests the candidate addresses of every entry of the types `book`, `journal`, `conference`, `local`, `dissertation` and `other`. It writes `open_pdfs.json` (every request with its answer) and `open_pdfs.md` (the short report) into the folder of `--out`. `--ids p0317,p0331` checks only these entries. With `--ids`, the option `--update OLD.json` writes a report in which the new records replace the records of these entries in the earlier report. Use this option for a second pass after a hand check. |
-| `probe` | Requests the addresses of a text file (`--addresses FILE`) and writes `open_pdfs_probe.json` and `open_pdfs_probe.md`. An id before an address (`p0317 https://...`) tells the script which entry supplies the title and the page range for the proof. For a page, the report lists its PDF addresses, the start of its text, the source around the title, and the source around the words "pdf" and "download". Use it for a hand check. |
-| `list` | Prints the verdict of every paper of a report. `--verdict "not checked"` prints the papers with one verdict, and `--csv FILE` also writes the rows to a file with the columns `id`, `year`, `type`, `title`, `venue`, `local`, `verdict`, `address`, `source`, `official_state`, `copy_elsewhere`, `by`, `open` and `evidence`. The script computes the verdicts from the report and from the present `pdf_sources.json`, so a host that you class after a scan changes the verdict without a new scan. |
-| `apply` | Writes the official addresses into `assets/publications.json` (see "After a scan"). `--dry-run` prints the changes and leaves the file as it is. `--csv FILE` also writes the changes to a file. |
-| `revert ID` | Restores the local link of one entry from the key `local`. |
+| `probe` | Requests the addresses of a text file (`--addresses FILE`) and writes `open_pdfs_probe.json` and `open_pdfs_probe.md` into the folder of `--out`. With an id before an address (`p0317 https://...`), the script reads the title and the page range for the proof from that entry. For a page, `probe` also requests the first three PDF addresses of the page (`--follow N` changes this number). The report lists the PDF addresses of the page, the start of the text of the page, the source around the title, and the source around the words "pdf" and "download". The script replaces every e-mail address in these texts by the word "(address)". Use `probe` for a hand check. |
+| `list` | Prints the verdict of every paper of a report. `--verdict "not checked"` prints the papers with one verdict. `--csv FILE` also writes the rows to a file with the columns `id`, `year`, `type`, `title`, `venue`, `local`, `verdict`, `address`, `source`, `official_state`, `copy_elsewhere`, `by`, `open` and `evidence`. The script computes the verdicts from the report and from the present `pdf_sources.json`, so a host that you class after a scan changes the verdict without a new scan. |
+| `apply` | Writes the official addresses into `assets/publications.json` (see "After a scan"). With `--dry-run`, the command prints the changes without writing the file. `--csv FILE` also writes the changes to a file, except in a dry run. |
+| `revert ID` | Restores the local link of one entry from the key `local`, and prints the step for the limit `data_links_papers` (see "After a scan"). |
 
 ### Candidates and proof
 
 For each entry, `scan` collects candidate addresses in this order:
 
 1. The addresses that `pdf_sources.json` lists for the entry under `candidates`.
-2. The address that the rule of the venue (`pdf_rule`) builds from the year and the paper number. The paper number is the name of the local file without its ending, for example `B2-4`, or the paper ID of the venue text. For an entry that has no candidate after these two steps, the scan reads the index pages of the venue (`index`) and takes the PDF link that stands beside the title of the entry, or in the table row under the title.
-3. The entry's own links to official pages, and its DOI. On each page, the scan reads the meta tag `citation_pdf_url` and the PDF links. Links with the labels of slides, posters, recordings, code and data are left out.
+2. The address that the rule of the venue (`pdf_rule`) builds from the year and the paper number. The paper number is the name of the local file without its ending, for example `B2-4`, or the paper ID of the venue text. For an entry without a candidate after these two steps, the scan reads the index pages of the venue (`index`). On an index page, the scan uses the PDF link that stands beside the title of the entry, or in the table row under the title.
+3. The entry's own links, except the links on a host of the class `never`, and its DOI. On each page, the scan reads the meta tag `citation_pdf_url` and the PDF links. Links with the labels of slides, posters, recordings, code and data are left out. Some sites answer a PDF address with a page in place of the file: the redirect ends on a page that sells the paper or asks for a login, and this page does not show the title. The scan does not follow the links of such a page, because they lead to help files of the platform.
 4. For an entry with a DOI, the PDF addresses in the open record of Crossref.
 
 The scan requests every candidate with GET and without cookies. It accepts a candidate as a free PDF only when five conditions are met:
 
 1. The request ends with status 200 after at most five redirects.
 2. The body starts with `%PDF-`.
-3. The address is free of session tokens, and the request passed no login address. A site that hands the request to a file store with a signed address keeps its class, because every visitor receives such an address.
-4. The PDF has at least as many pages as the page range of the entry covers, and at most four more. The four pages allow for a cover sheet of the publisher.
-5. The first two pages contain the title of the entry, or its `title_alt`.
+3. The address is free of session tokens, and the request passed no login address. The class of a site stays the same when the site hands the request to a file store with a signed address, because every visitor receives such an address.
+4. When the venue text of the entry states a page range, the PDF has at least as many pages as the range covers, and at most four more. The four pages allow for a cover sheet of the publisher. Without a page range, the scan does not test the number of pages.
+5. The first two pages contain the title of the entry or its `title_alt`. The layout of a PDF often splits a title, so the scan also accepts a title of four or more words whose words all stand on these two pages. The evidence then says "title found (words)". Check such a PDF by hand before its address becomes a link, because the words of a title can also stand on the first pages of another paper.
 
-A paywall often answers with status 200 and an HTML page, so the status alone is weak evidence. The scan stops for an entry as soon as a candidate on an official host has passed the proof. For one entry, the scan sends at most 14 requests.
+A paywall often answers with status 200 and an HTML page, so the status alone is weak evidence. The scan stops for an entry as soon as a candidate on an official host has passed the proof. For one entry, the scan requests at most 14 candidate addresses, each with at most five redirects, and one more request can go to Crossref. A redirect to an address that is not http or https ends the request.
 
 Each paper receives one verdict with its evidence:
 
 | Verdict | Meaning |
 |---|---|
 | official free PDF | A candidate on a host of the class `official` met the five conditions. |
-| free copy elsewhere | Only a copy on a host of the class `free copy elsewhere` met them. The report also states what the scan learned about the official source. |
-| no free PDF | The scan read the official page of the paper, and the page sells the paper, or the page shows no PDF and no download, or the PDF address of the page leads to a login or to a page that sells the paper. The scan does not return this verdict after a refused request. |
-| not checked | Every other case: a refused request (401, 403, 429, a time-out, a waiting page for robots), an entry that has no address, a PDF whose text cannot be read (a scanned paper), a PDF without the title on its first two pages, a page that offers a download without a PDF address, and a PDF on a host that is not classed. |
+| free copy elsewhere | Only a copy on a host of the class `free copy elsewhere` met the five conditions. The report also states what the scan learned about the official source. |
+| no free PDF | The scan read the official page of the paper. One of three cases applies to that page: the page sells the paper, the page shows no PDF and no download, or the PDF address of the page leads to a login or to a page that sells the paper. The scan does not return this verdict after a refused request. |
+| not checked | Every other case: a refused request (401, 403, 429, a time-out, a waiting page for robots), an entry that has no address, a PDF whose text cannot be read (a scanned paper, or a PDF with fewer than 200 letters and digits on its first two pages), a PDF without the title on its first two pages, a page that offers a download without a PDF address, and a PDF on a host that is not classed. |
 
 ### The terms of the services
 
 The scan sends the neutral client name `Mozilla/5.0 (compatible; site-pdf-check/1.0)`, no e-mail address and no key. The scan waits five seconds between two requests to one host and reads each index page of a venue once per run.
 
-- Crossref: the page "Access and authentication" of its REST API (last updated on 2025-10-16, read on 2026-12-26) states that anyone can use the API without a registration. Requests without an e-mail address belong to the public pool, which has the lowest rate limit. The scan sends one request per entry with a DOI, and only when the publisher's own pages supplied no PDF.
-- OpenAlex: the announcement "API keys required starting Feb 13" of 2026 (mailing list `openalex-users`) states that its API requires a key. The scan sends no key, so it leaves OpenAlex out.
+- Crossref: the page "Access and authentication" of its REST API (last updated on 2025-10-16, read on 2026-12-26) states that anyone can use the API without a registration. Requests without an e-mail address belong to the public pool, which has the lowest rate limit. The scan sends at most one request per entry with a DOI, and only when no earlier candidate passed the proof on an official host.
+- OpenAlex: the announcement "API keys required starting Feb 13" of 2026 (mailing list `openalex-users`) states that its API requires a key. The scan sends no key and therefore omits OpenAlex.
 
 ### pdf_sources.json
 
 | Key | Content |
 |---|---|
-| `hosts` | One item per host: `host`, `class`, `label` (the value of `pdf_source` for a PDF of this host), `site_of` (who runs the host) and `source`. A host name that begins with a dot stands for every host that ends with it. `"resolver": true` marks a host that only redirects, such as `doi.org`. A host that is absent has the class `to review`. |
-| `classes` | The four classes: `official`, `free copy elsewhere`, `never` (ResearchGate, Academia.edu, shops, video, code, short addresses, and every address with a login or a session token) and `to review`. |
-| `venues` | One item per venue of the papers that had a local copy: `match` (a regular expression for the venue text), `pdf_rule` and `index` where the venue has them, the access to the PDFs, and the terms for a copy on the author's homepage with their source and the date of reading. |
-| `candidates` | Addresses that were found by hand for single entries. The scan requests them first and accepts them only after its proof. |
-| `hand_checks` | For an entry that the scan could not check: the verdict of a check by hand, with `address`, `method` and `date`. `list` and the report show this verdict and mark it as a hand check. `apply` does not use a verdict of a hand check. A hand check with the verdict `not checked` records a search that found no official source, or an address that a person still has to open. `list` shows this address in the column `open`. |
+| `hosts` | One item per host: `host`, `class`, `label` (the value of `pdf_source` for a PDF of this host), `site_of` (who runs the host), `source` and `date`. Each class was set by hand from the owner of the host. `source` states what the host answered to the scan and the probes of `date`, or that the scan sent no request to the host. A host name that begins with a dot stands for every host whose name ends with this text. `"resolver": true` marks a host that only redirects, such as `doi.org`. A host that is absent has the class `to review`. |
+| `classes` | The four classes: `official`, `free copy elsewhere`, `never` (ResearchGate, Academia.edu, shops, video, code, patent databases, short addresses, and every address with a login or a session token) and `to review`. |
+| `venues` | One item per venue of the papers that had a local copy: `papers` (the ids), `match` (a regular expression for the venue text), `pdf_rule` and `index` where the venue has them, `access` (the access to the PDFs) with `access_note` where the access needs a sentence, `pdf_form` (the form of the PDF address) for the venues that have one, and `terms` (the terms for a copy on the author's homepage) with `terms_note`, `terms_source` and the date of reading. `terms` is `unknown` where the searches found no source. |
+| `candidates` | Addresses that were found by hand for single entries. The scan requests these addresses first and accepts an address only after the proof. |
+| `hand_checks` | For an entry that the scan could not check: the verdict of a check by hand, with `method` and `date`, and with `address` where the check has one. `list` and the short report show this verdict and mark it as a hand check. `apply` does not use a verdict of a hand check. A hand check with the verdict `not checked` records a search that found no official source, or an address that a person still has to open. `list` shows this address in the column `open`. After a refused request of the scan, the verdict `no free PDF` of a hand check counts only when the key `page` names the official page that a person read. |
 
-After a scan, class every host that the report lists as "not classed", and add the candidate addresses that a hand check found. Then run `scan` again for these entries alone, with `--ids` and `--update`.
+After a scan, class every host that the report lists as "not classed", and add the candidate addresses that a hand check found. Then run `scan` again only for the entries of these hosts and addresses, with `--ids` and `--update`. Such a pass also writes the short report again, with the hand checks of that moment.
 
 ### The workflow
 
-`.github/workflows/open-pdfs.yml` ("Search free PDFs") runs the scan on GitHub's network and commits `open_pdfs.json` and `open_pdfs.md` to the branch `reports`. It starts only by hand: open the tab "Actions", choose "Search free PDFs" and press "Run workflow". The workflow has no schedule for two reasons: a scan requests every paper again, and the monthly link check already watches the applied links.
+`.github/workflows/open-pdfs.yml` ("Search free PDFs") runs the scan on GitHub's network and commits `open_pdfs.json` and `open_pdfs.md` to the branch `reports`. The workflow starts only by hand: open the tab "Actions", choose "Search free PDFs" and press "Run workflow". The workflow has no schedule for two reasons: a scan requests every paper again, and the monthly link check already watches the applied links.
 
 | Field | Use |
 |---|---|
@@ -316,8 +317,9 @@ Some publishers answer a home network and refuse GitHub's network. Their papers 
 1. Read `open_pdfs.md`. Check by hand every paper with the verdict "not checked" that has a local copy: open the address that the report states, and compare the title and the number of pages with the local file.
 2. Run `apply --dry-run` and read every change. Then run `apply`.
 3. Run `python3 scripts/check_site.py --lower-limits`, which stores the lower number of paper links into `data/`.
+4. When the monthly link check reports an official PDF that stopped being free, run `revert ID`. The restored link points into `data/` again, so the counter `data_links_papers` rises. Raise its limit in `scripts/check_limits.json` by one in the same commit. This is the one case in which a limit rises by hand.
 
-`apply` changes a link only when the entry has one paper link into `data/` and the report shows an official free PDF that the scan proved. The link keeps its place in the entry. An entry with two paper links into `data/`, with another link that already has the official address, or with another link that already has the label `PDF` is left as it is. For such an entry, `apply` prints a note. A second `apply` with the same report leaves the file as it is.
+`apply` changes a link only when the entry has one paper link into `data/` and the report shows an official free PDF that passed the five conditions of the scan. The link stays in its place in the entry. An entry with two paper links into `data/`, with another link that already has the official address, or with another link that already has the label `PDF` is left as it is. For such an entry, `apply` prints a note. After a second `apply` with the same report, the file is unchanged.
 
 ### The keys of a changed link
 
@@ -330,7 +332,7 @@ Some publishers answer a home network and refuse GitHub's network. Their papers 
 | `pdf_source` | The label of the official host, for example `ACL Anthology`. |
 | `checked` | The date of the proof, in the form `2026-12-26`. |
 
-The keys `local`, `local_label`, `pdf_source` and `checked` do not appear on `publications.htm` or on the BibTeX cards. The admin page keeps the four keys when it saves the file. Its form for a new entry leaves them out.
+The keys `local`, `local_label`, `pdf_source` and `checked` do not appear on `publications.htm` or on the BibTeX cards. The admin page preserves the four keys when it saves the file. The form of the admin page for a new entry omits the four keys.
 
 ## bibtex_check.js and assets/bibtex.js
 
