@@ -4,13 +4,13 @@ All notable changes to the personal homepage.
 
 ## 2026-12-26: Released papers and slides, and the answers after the search for free PDFs
 
-- New folders `papers/` (39 files) and `slides/` (59 files of slides and
+- New folders `papers/` (40 files) and `slides/` (91 files of slides and
   posters): the files behind the links of the publication list that opened
-  an address in the unpublished folder `data/`. Each file has a new name of
-  the form `YYYY.MM.DD_<venue>_<firstauthor>.pdf`. 98 links of the
-  publication list now open a file of these folders. 32 links still open an
-  address in `data/`: their files wait for a decision. The folder `data/`
-  itself stays outside the repository.
+  an address in the unpublished folder `data/`, and the slides of p0209.
+  Each file has a new name of the form
+  `YYYY.MM.DD_<venue>_<firstauthor>.pdf`. 131 links of the publication list
+  now open a file of these folders, and no link of the list opens an address
+  in `data/`. The folder `data/` itself stays outside the repository.
 - 52 entries received a link `PDF` to the free official PDF that the scan of
   `scripts/open_pdfs.py` proved. p0099, p0181 and p0344 received a second
   link `PDF (HUSCAP)`, p0130, p0135, p0136, p0141 and p0147 a link `arXiv`,

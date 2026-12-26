@@ -2972,7 +2972,7 @@
       "links": [
         {
           "label": "Slides",
-          "url": "data/EDO_SLIDE_Ishii.pdf"
+          "url": "slides/2017.11.17_EDO2017_Ishii.pdf"
         },
         {
           "label": "PDF",
@@ -3010,7 +3010,7 @@
       "links": [
         {
           "label": "Slides",
-          "url": "data/NLP_for_the_Ainu_language.pdf"
+          "url": "slides/2017.11.17_LT-LRL2017_Nowakowski.pdf"
         },
         {
           "label": "PDF",
@@ -3029,7 +3029,7 @@
       "links": [
         {
           "label": "Slides",
-          "url": "data/F7043.pdf"
+          "url": "slides/2017.10.27_IMETI2017_Bakdur.pdf"
         },
         {
           "label": "Abstract",
@@ -3053,7 +3053,7 @@
         },
         {
           "label": "Slides",
-          "url": "data/icSPORTS2017%20.pdf"
+          "url": "slides/2017.10.30_icSPORTS2017_Otani.pdf"
         }
       ],
       "id": "p0171"
@@ -3128,7 +3128,7 @@
         },
         {
           "label": "Slides",
-          "url": "data/icSPORTS2016.pdf"
+          "url": "slides/2016.11.07_icSPORTS2016_Otani.pdf"
         }
       ],
       "id": "p0176"
@@ -3143,7 +3143,7 @@
       "links": [
         {
           "label": "Slides",
-          "url": "data/IWMST2016_presentation.pdf"
+          "url": "slides/2016.11.01_IWMST2016_Ryu.pdf"
         }
       ],
       "id": "p0177"
@@ -3158,7 +3158,7 @@
       "links": [
         {
           "label": "Slides",
-          "url": "data/SCIS-ISIS-2016_Cyberbullying_final.pdf"
+          "url": "slides/2016.08.25_SCIS-ISIS2016_Ptaszynski.pdf"
         }
       ],
       "id": "p0178"
@@ -3178,7 +3178,7 @@
         },
         {
           "label": "Slides",
-          "url": "data/prezentacja_dybala_ahfe16-2.pdf"
+          "url": "slides/2016.07.27_AHFE2016_Dybala.pdf"
         }
       ],
       "id": "p0179"
@@ -3200,7 +3200,7 @@
         },
         {
           "label": "Poster",
-          "url": "data/hirata_05_poster.pdf"
+          "url": "slides/2016.07.18_ISBS2016_Hirata_poster.pdf"
         },
         {
           "label": "Slides",
@@ -3303,7 +3303,7 @@
         },
         {
           "label": "Slides",
-          "url": "data/LTC-2015_Cyberbullying_final.pdf"
+          "url": "slides/2015.11.27_EDO2015_Ptaszynski.pdf"
         }
       ],
       "id": "p0185"
@@ -3356,7 +3356,7 @@
         },
         {
           "label": "Slides",
-          "url": "data/IJCAI-IP-2015_Cyberbullying-final.pdf"
+          "url": "slides/2015.07.25_IJCAI2015-IP_Ptaszynski.pdf"
         }
       ],
       "id": "p0188"
@@ -3416,7 +3416,7 @@
       "links": [
         {
           "label": "Slides",
-          "url": "data/2015.06.30_CAME_Ptaszynski.pdf"
+          "url": "slides/2015.06.30_CAME2015_Ptaszynski.pdf"
         }
       ],
       "id": "p0191"
@@ -3492,7 +3492,7 @@
         },
         {
           "label": "Slides",
-          "url": "data/2014.09.22_ICIEIS_Ptaszynski_presentation.pdf"
+          "url": "slides/2014.09.22_ICIEIS2014_Ptaszynski.pdf"
         }
       ],
       "id": "p0195"
@@ -3578,7 +3578,7 @@
       "links": [
         {
           "label": "Slides",
-          "url": "data/2014.03.25_AAAI_SS_Computational_phronesis.pdf"
+          "url": "slides/2014.03.25_AAAI-SS2014_Ptaszynski.pdf"
         }
       ],
       "id": "p0199"
@@ -3626,7 +3626,7 @@
         },
         {
           "label": "Slides",
-          "url": "data/AAAI_Spring_Sympo_Fukushima_slides_final.pdf"
+          "url": "slides/2014.03.24_AAAI-SS2014_Fukushima.pdf"
         },
         {
           "label": "Cover slide",
@@ -3744,7 +3744,7 @@
         },
         {
           "label": "Slides",
-          "url": "data/2012.07.03_LaCATODA_yacis_presentation.pdf"
+          "url": "slides/2012.07.03_LaCATODA2012_Ptaszynski.pdf"
         }
       ],
       "id": "p0208"
@@ -3763,7 +3763,7 @@
         },
         {
           "label": "Slides",
-          "url": "http://sdrv.ms/NsBSQI"
+          "url": "slides/2012.07.03_AISB_Dybala.pdf"
         }
       ],
       "id": "p0209"
@@ -3827,7 +3827,7 @@
         },
         {
           "label": "Slides",
-          "url": "data/AAAI2010_CAO.pdf"
+          "url": "slides/2010.07.11_AAAI2010_Ptaszynski.pdf"
         }
       ],
       "id": "p0213"
@@ -3865,7 +3865,7 @@
         },
         {
           "label": "Slides",
-          "url": "data/AISB_Cyberbullying.pdf"
+          "url": "slides/2010.03.29_AISB2010_Ptaszynski_Cyberbullying.pdf"
         }
       ],
       "id": "p0215"
@@ -3952,7 +3952,7 @@
         },
         {
           "label": "Slides",
-          "url": "data/FSS_BICA.pdf"
+          "url": "slides/2009.11.05_BICA2009_Ptaszynski.pdf"
         }
       ],
       "id": "p0221"
@@ -3992,7 +3992,7 @@
       "links": [
         {
           "label": "Slides",
-          "url": "data/ci-2009_Ptaszynski-final.pdf"
+          "url": "slides/2009.08.17_CI2009_Ptaszynski.pdf"
         }
       ],
       "id": "p0224"
@@ -4043,7 +4043,7 @@
         },
         {
           "label": "Slides",
-          "url": "data/ijcai2009-Ptaszynski.pdf"
+          "url": "slides/2009_IJCAI2009_Ptaszynski.pdf"
         }
       ],
       "id": "p0227"
@@ -4204,7 +4204,7 @@
       "links": [
         {
           "label": "Slides",
-          "url": "data/2008_11_KEAS_presentation.pdf"
+          "url": "slides/2008.11_KEAS2008_Ptaszynski.pdf"
         },
         {
           "label": "Certificate",
@@ -5431,7 +5431,7 @@
         },
         {
           "label": "Poster",
-          "url": "data/ryu_JSAI_201606_poster_final.pdf"
+          "url": "slides/2016.06.06_JSAI2016_Ryu_poster.pdf"
         }
       ],
       "id": "p0316"
@@ -5807,7 +5807,7 @@
         },
         {
           "label": "Slides",
-          "url": "data/2013.03.07_GCOE_Sympo_slides.pdf"
+          "url": "slides/2013.03.07_GCOE2013_Ptaszynski.pdf"
         }
       ],
       "id": "p0338"
@@ -6004,7 +6004,7 @@
         },
         {
           "label": "Slides",
-          "url": "data/FSS2010_presentation.pdf"
+          "url": "slides/2010.09.13_FSS2010_Ptaszynski.pdf"
         }
       ],
       "id": "p0348"
@@ -6205,7 +6205,7 @@
         },
         {
           "label": "Poster",
-          "url": "data/2007_10_SHIBU_poster.pdf"
+          "url": "slides/2007_SHIBU2007_Ptaszynski_poster.pdf"
         }
       ],
       "id": "p0359"
@@ -6410,7 +6410,7 @@
       "links": [
         {
           "label": "Poster",
-          "url": "data/poster_ainu02.pdf"
+          "url": "slides/2019.05.24_PolishEmbassy_Ptaszynski_poster.pdf"
         }
       ],
       "id": "p0405"
@@ -6459,7 +6459,7 @@
         },
         {
           "label": "Slides",
-          "url": "data/2017_IPI-PAN-Phronesis-ptaszynski.pdf"
+          "url": "slides/2017.11.20_IPI-PAN_Ptaszynski.pdf"
         },
         {
           "label": "Video",
@@ -6480,7 +6480,7 @@
       "links": [
         {
           "label": "Slides",
-          "url": "data/2017_Emotions_in_Robots-ptaszynski-final.pdf"
+          "url": "slides/2017.10.19_EmotionsOfRobots_Ptaszynski.pdf"
         }
       ],
       "id": "p0310"
@@ -6496,7 +6496,7 @@
       "links": [
         {
           "label": "Slides",
-          "url": "data/2013.06.14_cyberbullying.pdf"
+          "url": "slides/2013.06.14_CBEC_Ptaszynski.pdf"
         }
       ],
       "id": "p0206"
@@ -6528,7 +6528,7 @@
       "links": [
         {
           "label": "PDF",
-          "url": "data/2011.04.27_Emocje_i_maszyny.pdf"
+          "url": "papers/2011.04.27_NCU-lecture_Ptaszynski.pdf"
         }
       ],
       "id": "p0400"
@@ -6545,7 +6545,7 @@
       "links": [
         {
           "label": "Slides",
-          "url": "data/2011.02.24_HRC-Symposium.pdf"
+          "url": "slides/2011.02.24_HGU-HRC2011_Ptaszynski.pdf"
         }
       ],
       "id": "p0347"
