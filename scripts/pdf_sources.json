@@ -2117,7 +2117,7 @@
   "p0272": {
    "verdict": "not checked",
    "date": "2026-12-26",
-   "method": "A web search for the title returned record 234998 of the IPSJ Digital Library. The scan opened its PDF on 2026-12-26 (status 200, without a login). The PDF is report No. 15 of the series of 2024-06-21, which agrees with the venue of the entry, and it prints another title (ストーントラッキングシステムの精緻化手法の実装と応用可能性に関する考察). The owner of the site has to say whether this record is the report of the entry",
+   "method": "A web search for the title returned record 234998 of the IPSJ Digital Library. The scan opened its PDF on 2026-12-26 (status 200, without a login). The PDF is report No. 15 of the series of 2024-06-21, which agrees with the venue of the entry, and it prints another title (ストーントラッキングシステムの精緻化手法の実装と応用可能性に関する考察). The owner of the site answered on 2026-12-26 that the record and the entry are two different papers, so the entry receives no link to the record",
    "address": "https://ipsj.ixsq.nii.ac.jp/records/234998"
   },
   "p0320": {
