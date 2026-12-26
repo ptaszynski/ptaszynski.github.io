@@ -1,0 +1,150 @@
+# Reads the new Journal Impact Factors from the publishers' pages and writes
+# them to assets/impact_factors.json. The workflow runs only when it is started
+# by hand, once a year after the Journal Citation Reports of June have reached
+# the publishers' pages. See scripts/README.md, part "Yearly impact factor update".
+name: Update impact factors
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_anyway:
+        description: 'Run anyway: ignore the lock of 10 months after the last update'
+        type: boolean
+        required: false
+        default: false
+      test:
+        description: 'Test: read pages until one confirms its stored value, and change no value'
+        type: boolean
+        required: false
+        default: false
+  push:
+    branches:
+      - claude/project-thread-q5fvhv
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+
+# The workflows that commit data to the live branch run one after the other.
+concurrency:
+  group: data-commit
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: update impact factors
+    # Only in the repository of the site itself, never in a fork.
+    if: github.repository == 'ptaszynski/ptaszynski.github.io'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      RUN_ANYWAY: ${{ inputs.run_anyway || false }}
+      TEST: ${{ inputs.test || false }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Test the rule and the readers
+        run: python3 scripts/impact_factors.py selftest
+
+      - name: Read the pages
+        id: read
+        run: |
+          set -u
+          mkdir -p "$RUNNER_TEMP/report"
+          if [ "$GITHUB_EVENT_NAME" = "push" ]; then
+            # Test of the workflow on a work branch: the pages are requested
+            # and reported, and no file of the site changes.
+            if [ -f scripts/impact_factor_probe.txt ]; then
+              python3 scripts/impact_factors.py probe --out "$RUNNER_TEMP/report" --addresses scripts/impact_factor_probe.txt
+            else
+              python3 scripts/impact_factors.py probe --out "$RUNNER_TEMP/report"
+            fi
+            python3 scripts/impact_factors.py update --dry-run --all --report "$RUNNER_TEMP/report"
+            echo "mode=report" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          options="--report $RUNNER_TEMP/report"
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then options="$options --dry-run"; fi
+          if [ "$RUN_ANYWAY" = "true" ]; then options="$options --run-anyway"; fi
+          if [ "$TEST" = "true" ]; then options="$options --test"; fi
+          status=0
+          python3 scripts/impact_factors.py update $options || status=$?
+          if [ "$status" = "3" ]; then
+            echo "mode=locked" >> "$GITHUB_OUTPUT"
+            echo "The update is locked for 10 months after the last run. Start the run again with the box 'Run anyway'." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          echo "mode=update" >> "$GITHUB_OUTPUT"
+          exit "$status"
+
+      - name: Check the site with the new table
+        if: steps.read.outputs.mode == 'update'
+        run: python3 scripts/check_site.py
+
+      - name: Commit the table to the live branch
+        id: commit
+        if: steps.read.outputs.mode == 'update' && github.ref == 'refs/heads/main'
+        run: |
+          set -eu
+          git add assets/impact_factors.json
+          if git diff --cached --quiet; then
+            echo "The table is unchanged."
+            echo "changed=no" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # The commit has the identity of the owner of the repository, built at run time.
+          owner="$GITHUB_REPOSITORY_OWNER"
+          git -c user.name="$owner" -c user.email="$owner@users.noreply.github.com" \
+            commit --quiet -m "data: impact factors of $(date -u +%Y-%m-%d)"
+          git -c user.name="$owner" -c user.email="$owner@users.noreply.github.com" \
+            pull --quiet --rebase origin "$GITHUB_REF_NAME"
+          git push --quiet origin "HEAD:$GITHUB_REF"
+          echo "changed=yes" >> "$GITHUB_OUTPUT"
+
+      - name: Ask GitHub for a build of the pages
+        # A push by a workflow starts no build of the pages.
+        if: steps.commit.outputs.changed == 'yes' && github.ref == 'refs/heads/main'
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent || echo "The request for a build was refused. The next push to the branch builds the pages."
+
+      - name: Open an issue with the result
+        if: steps.read.outputs.mode == 'update' && github.ref == 'refs/heads/main'
+        run: |
+          set -eu
+          report="$RUNNER_TEMP/report/impact_factors_update.md"
+          title="Impact factors: update of $(date -u +%Y-%m-%d)"
+          if [ "$TEST" = "true" ]; then title="Test: impact factors, $(date -u +%Y-%m-%d)"; fi
+          gh api -X POST "repos/$GITHUB_REPOSITORY/issues" -f title="$title" -F body=@"$report" \
+            -f "assignees[]=$GITHUB_REPOSITORY_OWNER" --silent
+
+      - name: Store the report of a test on a work branch
+        if: steps.read.outputs.mode == 'report'
+        run: |
+          set -eu
+          # A test never writes to the live branch or to `reports`. The branch
+          # is an orphan branch with the report files alone.
+          branch=reports-impact-test
+          out="$RUNNER_TEMP/report-branch"
+          if git ls-remote --exit-code --heads origin "$branch" > /dev/null; then
+            git fetch --quiet --depth 1 origin "+refs/heads/$branch:refs/remotes/origin/$branch"
+            git worktree add --quiet -B "$branch" "$out" "origin/$branch"
+          else
+            git worktree add --quiet --detach "$out"
+            git -C "$out" switch --quiet --orphan "$branch"
+          fi
+          cp "$RUNNER_TEMP"/report/impact_factors_*.json "$RUNNER_TEMP"/report/impact_factors_*.md "$out/"
+          cd "$out"
+          git add impact_factors_*.json impact_factors_*.md
+          if git diff --cached --quiet; then echo "The report is unchanged."; exit 0; fi
+          owner="$GITHUB_REPOSITORY_OWNER"
+          git -c user.name="$owner" -c user.email="$owner@users.noreply.github.com" \
+            commit --quiet -m "Test of the impact factor pages of $(date -u +%Y-%m-%d)"
+          git push --quiet origin "HEAD:refs/heads/$branch"
+
+      - name: Show the report
+        if: always()
+        run: |
+          for f in "$RUNNER_TEMP"/report/impact_factors_*.md; do
+            if [ -f "$f" ]; then cat "$f" >> "$GITHUB_STEP_SUMMARY"; fi
+          done

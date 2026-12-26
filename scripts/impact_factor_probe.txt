@@ -1,0 +1,112 @@
+# Temporary list for the probe of the session. Journal, a tab, address.
+AI	https://www.mdpi.com/journal/ai
+AI	https://www.mdpi.com/journal/ai/stats
+AI	https://www.mdpi.com/journal/ai/indexing
+Applied Sciences	https://www.mdpi.com/journal/applsci
+Applied Sciences	https://www.mdpi.com/journal/applsci/stats
+Applied Sciences	https://www.mdpi.com/journal/applsci/indexing
+Data	https://www.mdpi.com/journal/data
+Data	https://www.mdpi.com/journal/data/stats
+Data	https://www.mdpi.com/journal/data/indexing
+Electronics	https://www.mdpi.com/journal/electronics
+Electronics	https://www.mdpi.com/journal/electronics/stats
+Electronics	https://www.mdpi.com/journal/electronics/indexing
+Future Internet	https://www.mdpi.com/journal/futureinternet
+Future Internet	https://www.mdpi.com/journal/futureinternet/stats
+Future Internet	https://www.mdpi.com/journal/futureinternet/indexing
+Information	https://www.mdpi.com/journal/information
+Information	https://www.mdpi.com/journal/information/stats
+Information	https://www.mdpi.com/journal/information/indexing
+Machine Learning and Knowledge Extraction	https://www.mdpi.com/journal/make
+Machine Learning and Knowledge Extraction	https://www.mdpi.com/journal/make/stats
+Machine Learning and Knowledge Extraction	https://www.mdpi.com/journal/make/indexing
+Sustainability	https://www.mdpi.com/journal/sustainability
+Sustainability	https://www.mdpi.com/journal/sustainability/stats
+Sustainability	https://www.mdpi.com/journal/sustainability/indexing
+International Journal of Environmental Research and Public Health	https://www.mdpi.com/journal/ijerph
+International Journal of Environmental Research and Public Health	https://www.mdpi.com/journal/ijerph/stats
+International Journal of Environmental Research and Public Health	https://www.mdpi.com/journal/ijerph/indexing
+Tourism and Hospitality	https://www.mdpi.com/journal/tourismhosp
+Tourism and Hospitality	https://www.mdpi.com/journal/tourismhosp/stats
+Tourism and Hospitality	https://www.mdpi.com/journal/tourismhosp/indexing
+MDPI	https://www.mdpi.com/about/journals/wos
+MDPI	https://www.mdpi.com/about/journals
+Cognitive Systems Research	https://www.sciencedirect.com/journal/cognitive-systems-research
+Cognitive Systems Research	https://www.sciencedirect.com/journal/cognitive-systems-research/about/insights
+Cognitive Systems Research	https://shop.elsevier.com/journals/cognitive-systems-research/1389-0417
+Cognitive Systems Research	https://journalinsights.elsevier.com/journals/1389-0417
+Cognitive Systems Research	https://www.elsevier.com/journals/cognitive-systems-research/1389-0417
+Computer Speech and Language	https://www.sciencedirect.com/journal/computer-speech-and-language
+Computer Speech and Language	https://www.sciencedirect.com/journal/computer-speech-and-language/about/insights
+Computer Speech and Language	https://shop.elsevier.com/journals/computer-speech-and-language/0885-2308
+Computer Speech and Language	https://journalinsights.elsevier.com/journals/0885-2308
+Computer Speech and Language	https://www.elsevier.com/journals/computer-speech-and-language/0885-2308
+Computers in Human Behavior	https://www.sciencedirect.com/journal/computers-in-human-behavior
+Computers in Human Behavior	https://www.sciencedirect.com/journal/computers-in-human-behavior/about/insights
+Computers in Human Behavior	https://shop.elsevier.com/journals/computers-in-human-behavior/0747-5632
+Computers in Human Behavior	https://journalinsights.elsevier.com/journals/0747-5632
+Computers in Human Behavior	https://www.elsevier.com/journals/computers-in-human-behavior/0747-5632
+Expert Systems With Applications	https://www.sciencedirect.com/journal/expert-systems-with-applications
+Expert Systems With Applications	https://www.sciencedirect.com/journal/expert-systems-with-applications/about/insights
+Expert Systems With Applications	https://shop.elsevier.com/journals/expert-systems-with-applications/0957-4174
+Expert Systems With Applications	https://journalinsights.elsevier.com/journals/0957-4174
+Expert Systems With Applications	https://www.elsevier.com/journals/expert-systems-with-applications/0957-4174
+Information Processing & Management	https://www.sciencedirect.com/journal/information-processing-and-management
+Information Processing & Management	https://www.sciencedirect.com/journal/information-processing-and-management/about/insights
+Information Processing & Management	https://shop.elsevier.com/journals/information-processing-and-management/0306-4573
+Information Processing & Management	https://journalinsights.elsevier.com/journals/0306-4573
+Information Processing & Management	https://www.elsevier.com/journals/information-processing-and-management/0306-4573
+International Journal of Child-Computer Interaction	https://www.sciencedirect.com/journal/international-journal-of-child-computer-interaction
+International Journal of Child-Computer Interaction	https://www.sciencedirect.com/journal/international-journal-of-child-computer-interaction/about/insights
+International Journal of Child-Computer Interaction	https://shop.elsevier.com/journals/international-journal-of-child-computer-interaction/2212-8689
+International Journal of Child-Computer Interaction	https://journalinsights.elsevier.com/journals/2212-8689
+International Journal of Child-Computer Interaction	https://www.elsevier.com/journals/international-journal-of-child-computer-interaction/2212-8689
+Natural Language Processing Journal	https://www.sciencedirect.com/journal/natural-language-processing-journal
+Natural Language Processing Journal	https://www.sciencedirect.com/journal/natural-language-processing-journal/about/insights
+Natural Language Processing Journal	https://shop.elsevier.com/journals/natural-language-processing-journal/2949-7191
+Natural Language Processing Journal	https://journalinsights.elsevier.com/journals/2949-7191
+Natural Language Processing Journal	https://www.elsevier.com/journals/natural-language-processing-journal/2949-7191
+Science Talks	https://www.sciencedirect.com/journal/science-talks
+Science Talks	https://www.sciencedirect.com/journal/science-talks/about/insights
+Science Talks	https://shop.elsevier.com/journals/science-talks/2772-5693
+Science Talks	https://journalinsights.elsevier.com/journals/2772-5693
+Science Talks	https://www.elsevier.com/journals/science-talks/2772-5693
+International Journal of Machine Learning and Cybernetics	https://link.springer.com/journal/13042
+International Journal of Machine Learning and Cybernetics	https://www.springer.com/journal/13042
+Current Issues in Tourism	https://www.tandfonline.com/journals/rcit20/about-this-journal
+Current Issues in Tourism	https://www.tandfonline.com/action/journalInformation?show=journalMetrics&journalCode=rcit20
+Current Issues in Tourism	https://www.tandfonline.com/journals/rcit20
+IEEE Access	https://ieeeaccess.ieee.org/about/bibliometrics/
+IEEE Access	https://ieeeaccess.ieee.org/
+IEEE Transactions on Affective Computing	https://www.computer.org/csdl/journal/ta
+IEEE Transactions on Affective Computing	https://ieeexplore.ieee.org/xpl/aboutJournal.jsp?punumber=5165369
+IEEE Transactions on Affective Computing	https://www.computer.org/publications/journal-impact-factors
+IEEE Transactions on Affective Computing	https://innovate.ieee.org/ieee-journals-continue-to-excel-in-citation-rankings-2025/
+IEEE Transactions on Affective Computing	https://ieeexplore.ieee.org/rest/publication/home/metadata?pubid=5165369
+IEICE Transactions on Information and Systems	https://globals.ieice.org/en_transactions/information
+IEICE Transactions on Information and Systems	https://www.jstage.jst.go.jp/browse/transinf/_pubinfo/-char/en
+International Journal of Automation Technology	https://www.fujipress.jp/ijat/
+International Journal of Automation Technology	https://www.jstage.jst.go.jp/browse/ijat/_pubinfo/-char/en
+Journal of Advanced Computational Intelligence and Intelligent Informatics	https://www.jstage.jst.go.jp/browse/jaciii/_pubinfo/-char/en
+Journal of Advanced Computational Intelligence and Intelligent Informatics	https://www.fujipress.jp/jaciii/jc/
+International Journal of Biometrics	https://www.inderscience.com/jhome.php?jcode=ijbm
+International Journal of Distance Education Technologies	https://www.igi-global.com/journal/international-journal-distance-education-technologies/1078
+International Journal of Engineering and Technology Innovation	https://ojs.imeti.org/index.php/IJETI
+International Journal of Engineering and Technology Innovation	https://ojs.imeti.org/index.php/IJETI/about
+International Journal on Artificial Intelligence Tools	https://www.worldscientific.com/worldscinet/ijait
+International Journal on Artificial Intelligence Tools	https://www.worldscientific.com/page/ijait/aims-scope
+Journal of Ambient Intelligence and Smart Environments	https://journals.sagepub.com/home/aisa
+Journal of Ambient Intelligence and Smart Environments	https://journals.sagepub.com/metrics/aisa
+Journal of Ambient Intelligence and Smart Environments	https://us.sagepub.com/en-us/nam/journal-of-ambient-intelligence-and-smart-environments/journal203825
+Journal of the Association for Information Systems	https://aisel.aisnet.org/jais/about.html
+Journal of the Association for Information Systems	https://aisel.aisnet.org/jais/
+Advances in Human-Computer Interaction	https://onlinelibrary.wiley.com/journal/3637
+Advances in Human-Computer Interaction	https://www.hindawi.com/journals/ahci/
+Advances in Artificial Intelligence	https://www.hindawi.com/journals/aai/
+Advances in Artificial Intelligence	https://onlinelibrary.wiley.com/journal/3524
+Journal of Open Research Software	https://openresearchsoftware.metajnl.com/about
+Transactions of the Japanese Society for Artificial Intelligence	https://www.jstage.jst.go.jp/browse/tjsai/_pubinfo/-char/en
+Computer Software	https://www.jstage.jst.go.jp/browse/jssst/_pubinfo/-char/en
+Journal of Japan Society for Fuzzy Theory and Intelligent Informatics	https://www.jstage.jst.go.jp/browse/jsoft/_pubinfo/-char/en
+International Journal of Computational Linguistics	https://www.cscjournals.org/journals/IJCL/description.php
+International Journal of Computational Linguistics Research	https://www.dline.info/jcl/
