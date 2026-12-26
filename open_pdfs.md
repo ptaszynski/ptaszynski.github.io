@@ -4,14 +4,16 @@
 
 | Verdict | Papers |
 |---|---|
-| official free PDF | 107 |
-| free copy elsewhere | 15 |
-| no free PDF | 0 |
-| not checked | 264 |
+| official free PDF | 108 |
+| free copy elsewhere | 16 |
+| no free PDF | 6 |
+| not checked | 256 |
 
-Papers with a paper link into `data/`: 69. Of these: official free PDF 29, free copy elsewhere 2, no free PDF 0, not checked 38.
+Papers with a paper link into `data/`: 69. Of these: official free PDF 29, free copy elsewhere 3, no free PDF 5, not checked 32.
 
-## Official free PDF (107)
+43 verdict(s) come from a hand check that `scripts/pdf_sources.json` records with its method and its date.
+
+## Official free PDF (108)
 
 | Id | Address | Evidence |
 |---|---|---|
@@ -97,6 +99,7 @@ Papers with a paper link into `data/`: 69. Of these: official free PDF 29, free 
 | p0317 | https://www.anlp.jp/proceedings/annual_meeting/2016/pdf_dir/P16-2.pdf | https://www.anlp.jp/proceedings/annual_meeting/2016/pdf_dir/P16-2.pdf: status 200, %PDF-, 4 page(s) for 4 of the entry, title found (title) |
 | p0318 | https://www.anlp.jp/proceedings/annual_meeting/2016/pdf_dir/P2-3.pdf | https://www.anlp.jp/proceedings/annual_meeting/2016/pdf_dir/P2-3.pdf: status 200, %PDF-, 2 page(s) for 2 of the entry, title found (title) |
 | p0319 | https://www.anlp.jp/proceedings/annual_meeting/2016/pdf_dir/P2-6.pdf | https://www.anlp.jp/proceedings/annual_meeting/2016/pdf_dir/P2-6.pdf: status 200, %PDF-, 2 page(s) for 2 of the entry, title found (title) |
+| p0320 | https://www.jstage.jst.go.jp/article/jsmeshd/2015/0/2015__D-5-1_/_pdf/-char/ja | hand check of 2026-12-26: The scan read the page of the article on J-STAGE on 2026-12-26. The page shows the title of the paper and offers this PDF free of charge (status 200, 6 pages). The PDF is a scanned paper, so the scan could not find the title in its text. The scan: https://www.jstage.jst.go.jp/article/jsmeshd/2015/0/2015__D-5-1_/_pdf/-char/ja: the first two pages do not contain the title. https://www.jstage.jst.go.jp/article/jsmeshd/2015/0/2015__D-5-1_/_pdf: the first two pages do not contain the title |
 | p0324 | https://hokkaido.ipsj.or.jp/info2014/papers/42/Ha_Heon-myong.pdf | https://hokkaido.ipsj.or.jp/info2014/papers/42/Ha_Heon-myong.pdf: status 200, %PDF-, 4 page(s), title found (title) |
 | p0331 | https://www.anlp.jp/proceedings/annual_meeting/2014/pdf_dir/P7-17.pdf | https://www.anlp.jp/proceedings/annual_meeting/2014/pdf_dir/P7-17.pdf: status 200, %PDF-, 4 page(s) for 4 of the entry, title found (title) |
 | p0332 | https://www.anlp.jp/proceedings/annual_meeting/2014/pdf_dir/P1-1.pdf | https://www.anlp.jp/proceedings/annual_meeting/2014/pdf_dir/P1-1.pdf: status 200, %PDF-, 4 page(s) for 4 of the entry, title found (title) |
@@ -123,7 +126,7 @@ Papers with a paper link into `data/`: 69. Of these: official free PDF 29, free 
 | p0395 | https://sigai.acm.org/static/aimatters/2-4/AIMatters-2-4-06-Nakajima.pdf | https://sigai.acm.org/static/aimatters/2-4/AIMatters-2-4-06-Nakajima.pdf: status 200, %PDF-, 3 page(s) for 3 of the entry, title found (title) |
 | p0398 | https://ipsj.ixsq.nii.ac.jp/record/80586/files/IPSJ-MGN530304.pdf | https://ipsj.ixsq.nii.ac.jp/record/80586/files/IPSJ-MGN530304.pdf: status 200, %PDF-, 7 page(s) for 7 of the entry, title found (words) |
 
-## Free copy elsewhere (15)
+## Free copy elsewhere (16)
 
 | Id | Address | Evidence |
 |---|---|---|
@@ -140,10 +143,22 @@ Papers with a paper link into `data/`: 69. Of these: official free PDF 29, free 
 | p0181 | https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63953/Recognizing%20and%20Converting%20Cockney%20Rhyming%20Slang%20for%20Cyberbullying%20And%20Crime%20Detection.pdf | https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63953/Recognizing%20and%20Converting%20Cockney%20Rhyming%20Slang%20for%20Cyberbullying%20And%20Crime%20Detection.pdf: status 200, %PDF-, 7 page(s), title found (title). Official source not checked: the entry has no address of an official page and no address rule for its venue |
 | p0214 | https://eprints.lib.hokudai.ac.jp/dspace/bitstream/2115/63988/1/Multi-humoroid-%20joking%20system%20that%20reacts%20with%20humor%20to%20humans%27%20bad%20moods.pdf | https://eprints.lib.hokudai.ac.jp/dspace/bitstream/2115/63988/1/Multi-humoroid-%20joking%20system%20that%20reacts%20with%20humor%20to%20humans%27%20bad%20moods.pdf: status 200, %PDF-, 3 page(s) for 2 of the entry, title found (title). Official source not checked: https://dl.acm.org/doi/10.5555/1838206.1838418: status 403 |
 | p0229 | https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63991/Humoroids%20-%20Coversational%20Agents%20That%20Induce%20Positive%20Emotions%20with%20Humor.pdf | https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63991/Humoroids%20-%20Coversational%20Agents%20That%20Induce%20Positive%20Emotions%20with%20Humor.pdf: status 200, %PDF-, 3 page(s) for 2 of the entry, title found (title). Official source not checked: https://dl.acm.org/doi/10.5555/1558109.1558196: status 403 |
+| p0344 | https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63790/2011-D-7.pdf | hand check of 2026-12-26: The probe read the page of the symposium on 2026-12-26 (https://hokkaido.ipsj.or.jp/info2011/). The only file on that page is the programme, which lists the paper as H-8, and the page says that the proceedings are printed. A second reader found a copy of the paper in the repository HUSCAP of Hokkaido University (https://hdl.handle.net/2115/63790), which is a free copy elsewhere. The scan: https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63790/2011-D-7.pdf: status 200, %PDF-, 3 page(s), title found (title). Official source not checked: the entry has no address of an o |
 | p0356 | https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63664/110007114650.pdf | https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63664/110007114650.pdf: status 200, %PDF-, 5 page(s) for 4 of the entry, title found (title_alt). Official source not checked: the entry has no address of an official page and no address rule for its venue |
 | p0389 | https://arxiv.org/pdf/1808.00926 | https://arxiv.org/pdf/1808.00926: status 200, %PDF-, 10 page(s), title found (title). Official source not checked: the entry has no address of an official page and no address rule for its venue |
 
-## Not checked (264)
+## No free PDF (6)
+
+| Id | Address | Evidence |
+|---|---|---|
+| p0194 |  | hand check of 2026-12-26: A reader opened the call for papers of the workshop, and the probe read it again on 2026-12-26 (https://www.fedu.uec.ac.jp/en/exchanges_programs/2014/04/30/announcement-and-call-for-papers-IWMST2014.pdf). The call says that a printed version of the proceedings is distributed among the participants, and it has no address of a workshop site. Web searches for the title found no official copy. The scan: the entry has no address of an official page and no address rule for its venue |
+| p0212 |  | hand check of 2026-12-26: Two readers opened the programme of the workshop on the site of the host university (https://www.kitami-it.ac.jp/research_cooperation/docs/Program). The programme lists the paper as Paper ID 71, which is the number in the name of the local file, and it has no links to paper files. The repository of the host university was searched only through a web search for the title, which found no copy. The scan: https://www.kitami-it.ac.jp/research_cooperation/docs/Program: the first two pages do not contain the title |
+| p0275 |  | The scan read the official page https://www.jstage.jst.go.jp/article/jsmeshd/2023/0/2023_A-1-1/_article/-char/ja/ (title "実データを用いた戦術推論AIの構築に向けて"). Its PDF address https://www.jstage.jst.go.jp/article/jsmeshd/2023/0/2023_A-1-1/_pdf leads to a page that shows "Purchase this article". |
+| p0334 |  | hand check of 2026-12-26: The probe read the page of the symposium on 2026-12-26 (https://hokkaido.ipsj.or.jp/info2013/). The only file on that page is the list of sessions, and the page offers no papers. The page of the symposium of 2014 links its proceedings, so the two pages differ in this point. A web search for the title found no copy. The scan: the entry has no address of an official page and no address rule for its venue |
+| p0335 |  | hand check of 2026-12-26: The probe read the page of the symposium on 2026-12-26 (https://hokkaido.ipsj.or.jp/info2013/). The only file on that page is the list of sessions, and the page offers no papers. The page of the symposium of 2014 links its proceedings, so the two pages differ in this point. A web search for the title found no copy. The scan: the entry has no address of an official page and no address rule for its venue |
+| p0374 |  | hand check of 2026-12-26: The probe opened the file of the Hokkaido University Library on 2026-12-26 (https://www.lib.hokudai.ac.jp/gakui/2010/9712_ptaszynski.pdf). The file has 3 pages with the abstract and the summary of the examination, and the local file of the dissertation has 213 pages. Web searches for the title, limited to the repository HUSCAP, to the National Diet Library and to CiNii, found no full text. The search form of HUSCAP itself was not used. The scan: the entry has no address of an official page and no address rule for its venue |
+
+## Not checked (256)
 
 | Id | Address | Evidence |
 |---|---|---|
@@ -197,8 +212,8 @@ Papers with a paper link into `data/`: 69. Of these: official free PDF 29, free 
 | p0074 |  | https://doi.org/10.13189/lls.2017.050103: certificate. https://www.hrpub.org/download/20161130/LLS3-19307934.pdf: certificate |
 | p0075 |  | https://www.sciencedirect.com/science/article/pii/S221286891630054X: status 403 |
 | p0077 |  | the official page https://www.fujipress.jp/ijat/au/ijate001000020244/ shows "PDF", but the scan found no PDF address on it |
-| p0079 |  | https://ejournals.eu/en/journal_article_files/full_text/018eced7-0838-7231-8dcb-9b0fcdc090bb/download: certificate. https://ejournals.eu/en/journal/czasopismo-techniczne/article/a-modular-system-for-support-of-experiments-in-text-classification: certificate |
-| p0080 |  | https://ejournals.eu/en/journal_article_files/full_text/018ececa-051e-7084-b00d-e7a3ddf1af74/download: certificate. https://ejournals.eu/en/journal/czasopismo-techniczne/article/modeling-learning-motivation-of-students-based-on-analysis-of-class-evaluation-questionnaire: certificate |
+| p0079 |  | hand check of 2026-12-26: A reader opened the page of the article on ejournals.eu and its PDF with the web fetch tool. The page shows the status Open, and the PDF shows the title on the printed pages 230 to 243. The scan could not repeat this proof, because the server of the site sends an incomplete certificate chain and GitHub's network refuses it. The local file has 15 pages. The scan: https://ejournals.eu/en/journal_article_files/full_text/018eced7-0838-7231-8dcb-9b0fcdc090bb/download: certificate. https://ejournals.eu/en/journal/czasopismo-techniczne/article/a-modular-system-for-support-of |
+| p0080 |  | hand check of 2026-12-26: A reader opened the page of the article on ejournals.eu with the web fetch tool. The page shows the status Open, the pages 193 to 201 and a link to the PDF. The PDF itself was not opened, and the scan could not open it, because the server of the site sends an incomplete certificate chain. The scan: https://ejournals.eu/en/journal_article_files/full_text/018ececa-051e-7084-b00d-e7a3ddf1af74/download: certificate. https://ejournals.eu/en/journal/czasopismo-techniczne/article/modeling-learning-motivation-of-students-based-on-analysis-of-class-evaluation-questionnaire: ce |
 | p0081 |  | the entry has no address of an official page and no address rule for its venue |
 | p0084 |  | no request reached the official page of the paper (https://doi.org/10.1016/j.csl.2013.04.010: a page that does not show the title) |
 | p0085 |  | https://doi.org/10.4018/jdet.2013040102: status 429. https://www.igi-global.com/article/content/77839: status 429 |
@@ -249,10 +264,10 @@ Papers with a paper link into `data/`: 69. Of these: official free PDF 29, free 
 | p0163 |  | the entry has no address of an official page and no address rule for its venue |
 | p0164 |  | the entry has no address of an official page and no address rule for its venue |
 | p0165 |  | https://doi.org/10.1109/icawst.2018.8517232: status 202. http://xplorestaging.ieee.org/ielx7/8501354/8517185/08517232.pdf?arnumber=8517232: status 502 |
-| p0167 |  | the entry has no address of an official page and no address rule for its venue |
-| p0168 |  | the entry has no address of an official page and no address rule for its venue |
-| p0169 |  | the entry has no address of an official page and no address rule for its venue |
-| p0170 |  | the entry has no address of an official page and no address rule for its venue |
+| p0167 |  | hand check of 2026-12-26: A stored copy of the programme page of the conference shows the label PDF beside this paper, and the target of that link could not be read. On 2026-12-26 the site of the conference answered the probe with a notice that it opens only inside the network of the university. The scan: the entry has no address of an official page and no address rule for its venue |
+| p0168 |  | hand check of 2026-12-26: A stored copy of the programme page of the conference shows the label PDF beside this paper, and the target of that link could not be read. On 2026-12-26 the site of the conference answered the probe with a notice that it opens only inside the network of the university. The scan: the entry has no address of an official page and no address rule for its venue |
+| p0169 |  | hand check of 2026-12-26: A stored copy of the programme page of the conference shows the label PDF beside this paper, and the target of that link could not be read. On 2026-12-26 the site of the conference answered the probe with a notice that it opens only inside the network of the university. The scan: the entry has no address of an official page and no address rule for its venue |
+| p0170 |  | hand check of 2026-12-26: The probe read the first page of the conference site on 2026-12-26. That page links no proceedings and no abstracts. Web searches for the title, also limited to the sites of the organiser, found no copy of the abstract. The scan: the entry has no address of an official page and no address rule for its venue |
 | p0171 |  | no request reached the official page of the paper (https://doi.org/10.5220/0006498800890095: a page that does not show the title) |
 | p0172 |  | the entry has no address of an official page and no address rule for its venue |
 | p0173 |  | the entry has no address of an official page and no address rule for its venue |
@@ -262,43 +277,41 @@ Papers with a paper link into `data/`: 69. Of these: official free PDF 29, free 
 | p0177 |  | the entry has no address of an official page and no address rule for its venue |
 | p0178 |  | the entry has no address of an official page and no address rule for its venue |
 | p0179 |  | https://link.springer.com/chapter/10.1007/978-3-319-41661-8_64: status 503. https://doi.org/10.1007/978-3-319-41661-8_64: status 503. http://link.springer.com/content/pdf/10.1007/978-3-319-41661-8_64: status 503 |
-| p0182 |  | the entry has no address of an official page and no address rule for its venue |
-| p0183 |  | the entry has no address of an official page and no address rule for its venue |
-| p0184 |  | the entry has no address of an official page and no address rule for its venue |
-| p0185 |  | the entry has no address of an official page and no address rule for its venue |
+| p0182 |  | hand check of 2026-12-26: The probe read the page of the accepted workshops of IJCAI-16 on 2026-12-26. That page links no proceedings of the workshop. Two web searches for the title found no copy and no site of the workshop. The scan: the entry has no address of an official page and no address rule for its venue |
+| p0183 |  | hand check of 2026-12-26: The probe read the first page of the conference site on 2026-12-26. That page links no proceedings and no abstracts. Web searches for the title, also limited to the sites of the organiser, found no copy of the abstract. The scan: the entry has no address of an official page and no address rule for its venue |
+| p0184 |  | hand check of 2026-12-26: Stored copies of the site of the conference show the papers of 2015 as single files in the folder a2015/book/papers, and the name of the local file (EDO-10.pdf) fits that form. On 2026-12-26 the site of the conference answered the probe with a notice that it opens only inside the network of the university. The scan: the entry has no address of an official page and no address rule for its venue |
+| p0185 |  | hand check of 2026-12-26: Stored copies of the site of the conference show the papers of 2015 as single files in the folder a2015/book/papers, and the name of the local file (EDO-3.pdf) fits that form. On 2026-12-26 the site of the conference answered the probe with a notice that it opens only inside the network of the university. The scan: the entry has no address of an official page and no address rule for its venue |
 | p0186 |  | the entry has no address of an official page and no address rule for its venue |
 | p0187 |  | https://doi.org/10.1109/CIG.2015.7317911: status 202. http://xplorestaging.ieee.org/ielx7/7302806/7317656/07317911.pdf?arnumber=7317911: status 502 |
-| p0189 |  | the entry has no address of an official page and no address rule for its venue |
+| p0189 |  | hand check of 2026-12-26: The list of workshops of IJCAI-15 links the site of the workshop. A stored copy of that site says that the files of the accepted papers will be placed on it, and it shows no file. On 2026-12-26 the site did not answer the probe (time-out). Three web searches for the title found no copy. The scan: the entry has no address of an official page and no address rule for its venue |
 | p0191 |  | the entry has no address of an official page and no address rule for its venue |
 | p0192 |  | the entry has no address of an official page and no address rule for its venue |
-| p0194 |  | the entry has no address of an official page and no address rule for its venue |
-| p0195 |  | the entry has no address of an official page and no address rule for its venue |
-| p0196 |  | the entry has no address of an official page and no address rule for its venue |
+| p0195 |  | hand check of 2026-12-26: On 2026-12-26 the addresses of the digital library of the society (sdiwc.net) redirected the probe to an unrelated site, so this record has no address to open. Web searches for the title, also limited to sdiwc.net, found no page of the paper. The scan: the entry has no address of an official page and no address rule for its venue |
+| p0196 |  | hand check of 2026-12-26: The call of the symposium promised the abstracts on the site of the event, at the address given here. A reader reported that this address redirects to https://www.samsung.com/pl/hlt/workshop/. On 2026-12-26 that second address answered the probe with status 404. A web search for the title found no copy. The scan: the entry has no address of an official page and no address rule for its venue |
 | p0197 |  | https://www.sciencedirect.com/science/article/pii/S1877050914010941/pdf?md5=178cc726252970d0e8bf159c20071a67&pid=1-s2.0-S1877050914010941-main.pdf: status 403 |
 | p0199 |  | the entry has no address of an official page and no address rule for its venue |
-| p0203 |  | https://hai-conference.net/ihai2013/proceedings/pdf/II-2-p9.pdf: status 404. https://hai-conference.net/ihai2013/proceedings/html/paper/paper-II-2-p9.html: status 404 |
-| p0204 |  | the entry has no address of an official page and no address rule for its venue |
-| p0205 |  | the entry has no address of an official page and no address rule for its venue |
-| p0208 |  | the entry has no address of an official page and no address rule for its venue |
-| p0209 |  | the entry has no address of an official page and no address rule for its venue |
+| p0203 |  | hand check of 2026-12-26: The address form of the proceedings and the poster number P09 lead to this address. A reader saw the paper there in a stored copy. On 2026-12-26 the address and the proceedings page answered the scan with status 404. The scan: https://hai-conference.net/ihai2013/proceedings/pdf/II-2-p9.pdf: status 404. https://hai-conference.net/ihai2013/proceedings/html/paper/paper-II-2-p9.html: status 404 |
+| p0204 |  | hand check of 2026-12-26: The call for papers said that the abstracts of the demo session would appear on the site of the conference. On 2026-12-26 the name of that site did not resolve (lpiis.ipipan.waw.pl). A web search for the title found no copy of this abstract. The scan: the entry has no address of an official page and no address rule for its venue |
+| p0205 |  | hand check of 2026-12-26: The call for papers said that the abstracts of the demo session would appear on the site of the conference. On 2026-12-26 the name of that site did not resolve (lpiis.ipipan.waw.pl). A web search for the title found no copy of this abstract. The scan: the entry has no address of an official page and no address rule for its venue |
+| p0208 |  | hand check of 2026-12-26: The society offers the proceedings of the convention free of charge as one zip file for all symposia (42 MB), and its proceedings page has no PDF of the single paper. The zip file was not downloaded, so the paper inside it is not confirmed. The scan: the entry has no address of an official page and no address rule for its venue |
+| p0209 |  | hand check of 2026-12-26: The society offers the proceedings of the convention free of charge as one zip file for all symposia (42 MB), and its proceedings page has no PDF of the single paper. The zip file was not downloaded, so the paper inside it is not confirmed. The scan: the entry has no address of an official page and no address rule for its venue |
 | p0211 |  | the entry has no address of an official page and no address rule for its venue |
-| p0212 |  | https://www.kitami-it.ac.jp/research_cooperation/docs/Program: the first two pages do not contain the title |
 | p0213 |  | https://doi.org/10.1609/aaai.v24i1.7715: a waiting page for robots. https://ojs.aaai.org/index.php/AAAI/article/view/7715: a waiting page for robots. https://ojs.aaai.org/index.php/AAAI/article/download/7715/7576: a waiting page for robots |
-| p0215 |  | the entry has no address of an official page and no address rule for its venue |
-| p0216 |  | the entry has no address of an official page and no address rule for its venue |
+| p0215 |  | hand check of 2026-12-26: The society offers the proceedings of the convention free of charge as one zip file for all symposia (155 MB), and its proceedings page has no PDF of the single paper. The zip file was not downloaded, so the paper inside it is not confirmed. The scan: the entry has no address of an official page and no address rule for its venue |
+| p0216 |  | hand check of 2026-12-26: The society offers the proceedings of the convention free of charge as one zip file for all symposia (155 MB), and its proceedings page has no PDF of the single paper. The zip file was not downloaded, so the paper inside it is not confirmed. The scan: the entry has no address of an official page and no address rule for its venue |
 | p0217 |  | the entry has no address of an official page and no address rule for its venue |
 | p0218 |  | the entry has no address of an official page and no address rule for its venue |
-| p0219 |  | https://scispace.com/pdf/development-of-emoticon-database-for-affect-analysis-in-1giasqsgse.pdf: status 202 |
+| p0219 |  | hand check of 2026-12-26: Web searches for the name of the venue and for the title found no official page and no copy of the paper on an official site, so this record has no address to open. A copy without a stated origin stands on the aggregator SciSpace (https://scispace.com/pdf/development-of-emoticon-database-for-affect-analysis-in-1giasqsgse.pdf), which answered the scan with status 202. The scan: https://scispace.com/pdf/development-of-emoticon-database-for-affect-analysis-in-1giasqsgse.pdf: status 202 |
 | p0220 |  | the entry has no address of an official page and no address rule for its venue |
 | p0222 |  | the entry has no address of an official page and no address rule for its venue |
 | p0223 |  | the entry has no address of an official page and no address rule for its venue |
 | p0224 |  | the entry has no address of an official page and no address rule for its venue |
 | p0225 |  | the entry has no address of an official page and no address rule for its venue |
-| p0226 |  | the entry has no address of an official page and no address rule for its venue |
+| p0226 |  | hand check of 2026-12-26: The probe read the workshop page of IJCAI-09 on 2026-12-26. That page has no link to the working notes of the workshop. Three web searches for the title found no copy on an official site. The scan: the entry has no address of an official page and no address rule for its venue |
 | p0228 |  | the entry has no address of an official page and no address rule for its venue |
 | p0230 |  | https://doi.org/10.1007/978-3-642-01129-0_51: status 503. http://link.springer.com/content/pdf/10.1007/978-3-642-01129-0_51: status 503 |
 | p0240 |  | https://doi.org/10.1145/1502650.1502728: status 403. https://dl.acm.org/doi/pdf/10.1145/1502650.1502728: status 403 |
-| p0231 |  | the entry has no address of an official page and no address rule for its venue |
+| p0231 |  | hand check of 2026-12-26: Web searches for the name of the venue and for the title found no official page and no copy of the paper, so this record has no address to open. The scan: the entry has no address of an official page and no address rule for its venue |
 | p0232 |  | the entry has no address of an official page and no address rule for its venue |
 | p0233 |  | the entry has no address of an official page and no address rule for its venue |
 | p0234 |  | https://doi.org/10.1109/cimca.2008.122: status 202. http://xplorestaging.ieee.org/ielx5/5172579/5172580/05172745.pdf?arnumber=5172745: status 502 |
@@ -335,10 +348,9 @@ Papers with a paper link into `data/`: 69. Of these: official free PDF 29, free 
 | p0269 |  | the entry has no address of an official page and no address rule for its venue |
 | p0270 |  | the entry has no address of an official page and no address rule for its venue |
 | p0271 |  | the entry has no address of an official page and no address rule for its venue |
-| p0272 |  | https://ipsj.ixsq.nii.ac.jp/record/234998/files/IPSJ-SI24001015.pdf: the first two pages do not contain the title. https://ipsj.ixsq.nii.ac.jp/login/?next=%2Frecords%2F234998%2Ffile_details%2FIPSJ-SI24001015.pdf: an address with a session token or a login |
+| p0272 |  | hand check of 2026-12-26: A web search for the title returned record 234998 of the IPSJ Digital Library. The scan opened its PDF on 2026-12-26 (status 200, without a login). The PDF is report No. 15 of the series of 2024-06-21, which agrees with the venue of the entry, and it prints another title (ストーントラッキングシステムの精緻化手法の実装と応用可能性に関する考察). The owner of the site has to say whether this record is the report of the entry. The scan: the entry has no address of an official page and no address rule for its venue |
 | p0273 |  | the entry has no address of an official page and no address rule for its venue |
-| p0274 |  | https://www.jstage.jst.go.jp/static/files/ja/howToContactInformation.pdf: unreadable: the first two pages contain no text (a scanned paper). https://www.jstage.jst.go.jp/static/files/en/howToContactInformation.pdf: the first two pages do not contain the title |
-| p0275 |  | https://www.jstage.jst.go.jp/static/files/ja/howToContactInformation.pdf: unreadable: the first two pages contain no text (a scanned paper). https://www.jstage.jst.go.jp/static/files/en/howToContactInformation.pdf: the first two pages do not contain the title |
+| p0274 |  | the entry has no address of an official page and no address rule for its venue |
 | p0276 |  | the entry has no address of an official page and no address rule for its venue |
 | p0277 |  | the entry has no address of an official page and no address rule for its venue |
 | p0278 |  | the entry has no address of an official page and no address rule for its venue |
@@ -358,13 +370,13 @@ Papers with a paper link into `data/`: 69. Of these: official free PDF 29, free 
 | p0294 |  | the entry has no address of an official page and no address rule for its venue |
 | p0295 |  | the entry has no address of an official page and no address rule for its venue |
 | p0363 |  | the entry has no address of an official page and no address rule for its venue |
-| p0364 |  | https://ken.ieice.org/ken/paper/20210218QCcc/: status 403 |
+| p0364 |  | hand check of 2026-12-26: A web search for the title returned this page of the technical reports of IEICE. The result showed no title, and the site answered the scan with status 403. The scan: https://ken.ieice.org/ken/paper/20210218QCcc/: status 403 |
 | p0366 |  | the entry has no address of an official page and no address rule for its venue |
 | p0367 |  | the entry has no address of an official page and no address rule for its venue |
 | p0368 |  | the entry has no address of an official page and no address rule for its venue |
 | p0369 |  | the entry has no address of an official page and no address rule for its venue |
 | p0370 |  | the entry has no address of an official page and no address rule for its venue |
-| p0296 |  | https://pub-files.atlas.jp/fs/public/jami2019/ver_3/cover/ja/PO-16.pdf: status 403 |
+| p0296 |  | hand check of 2026-12-26: A web search for the title returned this file of the conference system of the meeting. The result showed no title, and the file server answered the scan with status 403. The scan: https://pub-files.atlas.jp/fs/public/jami2019/ver_3/cover/ja/PO-16.pdf: status 403 |
 | p0298 |  | https://www.jstage.jst.go.jp/article/pjsai/JSAI2019/0/JSAI2019_2E4OS903/_pdf: the first two pages do not contain the title. https://www.jstage.jst.go.jp/article/pjsai/JSAI2019/0/JSAI2019_2E4OS903/_pdf/-char/ja: the first two pages do not contain the title |
 | p0299 |  | https://www.jstage.jst.go.jp/article/pjsai/JSAI2019/0/JSAI2019_3Rin238/_pdf: the first two pages do not contain the title. https://www.jstage.jst.go.jp/article/pjsai/JSAI2019/0/JSAI2019_3Rin238/_pdf/-char/ja: the first two pages do not contain the title |
 | p0302 |  | the entry has no address of an official page and no address rule for its venue |
@@ -373,29 +385,24 @@ Papers with a paper link into `data/`: 69. Of these: official free PDF 29, free 
 | p0306 |  | the entry has no address of an official page and no address rule for its venue |
 | p0307 |  | the entry has no address of an official page and no address rule for its venue |
 | p0308 |  | the entry has no address of an official page and no address rule for its venue |
-| p0320 |  | https://www.jstage.jst.go.jp/article/jsmeshd/2015/0/2015__D-5-1_/_pdf/-char/ja: the first two pages do not contain the title. https://www.jstage.jst.go.jp/article/jsmeshd/2015/0/2015__D-5-1_/_pdf: the first two pages do not contain the title |
 | p0321 |  | the entry has no address of an official page and no address rule for its venue |
 | p0322 |  | the entry has no address of an official page and no address rule for its venue |
 | p0323 |  | the entry has no address of an official page and no address rule for its venue |
 | p0325 |  | the entry has no address of an official page and no address rule for its venue |
 | p0326 |  | the entry has no address of an official page and no address rule for its venue |
 | p0327 |  | the entry has no address of an official page and no address rule for its venue |
-| p0328 |  | the entry has no address of an official page and no address rule for its venue |
+| p0328 |  | hand check of 2026-12-26: A reader opened the first page of the site of the research group in a stored copy. That page lists no reports and has no PDF links. On 2026-12-26 the site did not answer the probe (time-out). A web search for the title found no copy. The scan: the entry has no address of an official page and no address rule for its venue |
 | p0329 |  | the entry has no address of an official page and no address rule for its venue |
-| p0330 |  | https://www.ai-gakkai.or.jp/jsai2014/webprogram/2014/pdf/848.pdf: the first two pages do not contain the title |
+| p0330 |  | hand check of 2026-12-26: The scan opened this PDF of the web programme of the conference on 2026-12-26 (status 200, 4 pages). It prints the paper number 3O1-11in of the entry, and its printed title differs from the title of the entry in two places, so the title check of the scan failed. The scan: https://www.ai-gakkai.or.jp/jsai2014/webprogram/2014/pdf/848.pdf: the first two pages do not contain the title |
 | p0333 |  | the entry has no address of an official page and no address rule for its venue |
-| p0334 |  | the entry has no address of an official page and no address rule for its venue |
-| p0335 |  | the entry has no address of an official page and no address rule for its venue |
-| p0338 |  | the entry has no address of an official page and no address rule for its venue |
-| p0344 |  | the entry has no address of an official page and no address rule for its venue |
-| p0351 |  | the entry has no address of an official page and no address rule for its venue |
+| p0338 |  | hand check of 2026-12-26: Web searches for the name of the venue and for the title found no official page and no copy of the paper, so this record has no address to open. The scan: the entry has no address of an official page and no address rule for its venue |
+| p0351 |  | hand check of 2026-12-26: Web searches for the name of the venue and for the title found no official page and no copy of the paper, so this record has no address to open. The scan: the entry has no address of an official page and no address rule for its venue |
 | p0352 |  | the entry has no address of an official page and no address rule for its venue |
-| p0353 |  | the entry has no address of an official page and no address rule for its venue |
-| p0359 |  | the entry has no address of an official page and no address rule for its venue |
-| p0360 |  | https://www.jstage.jst.go.jp/article/itetr/31.47/0/31.47_39/_pdf/-char/ja: status 500. https://www.jstage.jst.go.jp/article/itetr/31.47/0/31.47_39/_article/-char/ja: status 500 |
-| p0361 |  | the entry has no address of an official page and no address rule for its venue |
-| p0374 |  | the entry has no address of an official page and no address rule for its venue |
-| p0375 |  | the entry has no address of an official page and no address rule for its venue |
+| p0353 |  | hand check of 2026-12-26: Web searches for the name of the venue and for the title found no official page and no copy of the paper, so this record has no address to open. The scan: the entry has no address of an official page and no address rule for its venue |
+| p0359 |  | hand check of 2026-12-26: Web searches for the title and for the name of the convention found no site of the convention of 2007 and no proceedings of that year online, so this record has no address to open. The scan: the entry has no address of an official page and no address rule for its venue |
+| p0360 |  | hand check of 2026-12-26: The address that follows from the address form of the report series on J-STAGE (volume 31, number 47, first page 39) answered the scan with status 500 on 2026-12-26. Web searches for the title found no copy on J-STAGE, in CiNii or in a repository. The scan: https://www.jstage.jst.go.jp/article/itetr/31.47/0/31.47_39/_pdf/-char/ja: status 500. https://www.jstage.jst.go.jp/article/itetr/31.47/0/31.47_39/_article/-char/ja: status 500 |
+| p0361 |  | hand check of 2026-12-26: A reader opened the first page of the site of the research group in a stored copy. That page lists no reports and has no PDF links. On 2026-12-26 the site did not answer the probe (time-out). A web search for the title found no copy. The scan: the entry has no address of an official page and no address rule for its venue |
+| p0375 |  | hand check of 2026-12-26: Web searches for the Japanese and the English title with the name of the university found no record of the thesis, so this record has no address to open. The probe read the first page of the repository of the university on 2026-12-26 (https://repozytorium.amu.edu.pl), and the search form of the repository was not used. The scan: the entry has no address of an official page and no address rule for its venue |
 | p0376 |  | the entry has no address of an official page and no address rule for its venue |
 | p0377 |  | the entry has no address of an official page and no address rule for its venue |
 | p0378 |  | the entry has no address of an official page and no address rule for its venue |
@@ -410,4 +417,4 @@ Papers with a paper link into `data/`: 69. Of these: official free PDF 29, free 
 | p0396 |  | https://www.semanticscholar.org/paper/An-Extraction-Method-for-Future-Reference-Using-and-%E6%A1%9D%E4%BA%95%E6%96%87%E4%BA%BA/3e145d7e80a8c923e8aa0fa7a6db51a14caff37c: status 202 |
 | p0399 |  | https://ipsj.ixsq.nii.ac.jp/record/80595/files/IPSJ-MGN530313.pdf: the first two pages do not contain the title. https://ipsj.ixsq.nii.ac.jp/login/?next=%2Frecords%2F80595%2Ffile_details%2FIPSJ-MGN530313.pdf: an address with a session token or a login |
 | p0401 |  | https://cir.nii.ac.jp/crid/1390285697603965568?lang=en: status 202 |
-| p0402 |  | the entry has no address of an official page and no address rule for its venue |
+| p0402 |  | hand check of 2026-12-26: The probe read the page of publications of the centre on 2026-12-26. The files on that page are from 2016 and later. Web searches for the name of the report collection and for the title found no record. The scan: the entry has no address of an official page and no address rule for its venue |
