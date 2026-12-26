@@ -4,9 +4,6 @@
 name: Search free PDFs
 
 on:
-  # TEMPORARY, for the test of the session. Removed before the pull request.
-  push:
-    branches: [claude/project-thread-u94aly]
   workflow_dispatch:
     inputs:
       ids:
@@ -17,6 +14,10 @@ on:
         description: 'Hand check: prove these addresses, separated by spaces. An id such as p0001 before an address names its entry'
         required: false
         default: ''
+      update:
+        description: 'Second pass: with ids, write "yes" to replace the records of these entries in the report of the branch'
+        required: false
+        default: 'no'
       branch:
         description: 'Branch that receives the report files'
         required: false
@@ -38,15 +39,18 @@ jobs:
     timeout-minutes: 150
     env:
       REPORT_BRANCH: ${{ inputs.branch || 'reports' }}
-      IDS: ${{ inputs.ids || 'p0298,p0398,p0001,p0017,p0014,p0071,p0110,p0254,p0255,p0287,p0290,p0365,p0301' }}
-      ADDRESSES: ${{ inputs.addresses || 'p0286 https://www.anlp.jp/proceedings/annual_meeting/2023/index.html p0309 https://www.anlp.jp/proceedings/annual_meeting/2018/index.html p0254 https://www.anlp.jp/proceedings/annual_meeting/2025/index.html p0229 https://www.ifaamas.org/Proceedings/aamas09/pdf/02_Extended_Abstract/B_SP_0365.pdf p0071 https://www.fujipress.jp/jaciii/jc/jacii002100071189/ p0110 https://www.scitepress.org/Link.aspx?doi=10.5220/0013319500003905 p0014 https://ebooks.iospress.nl/publication/28197' }}
+      IDS: ${{ inputs.ids || '' }}
+      ADDRESSES: ${{ inputs.addresses || '' }}
+      UPDATE: ${{ inputs.update || 'no' }}
     steps:
       - uses: actions/checkout@v7
 
       - name: Choose the report branch
         run: |
           # A run can write only to `reports` or to a branch that begins with
-          # `reports-`, and a test or a hand check never writes to `reports`.
+          # `reports-`. A test or a hand check never writes to `reports`. A
+          # second pass (ids with update "yes") replaces the records of its
+          # entries in the report of the branch.
           case "$REPORT_BRANCH" in
             *[!a-z0-9-]*) echo "The name of the report branch may contain only small letters, digits and hyphens." >&2; exit 1 ;;
           esac
@@ -57,7 +61,11 @@ jobs:
           case "$IDS" in
             *[!p0-9,]*) echo "The ids are written as p0001,p0002 without spaces." >&2; exit 1 ;;
           esac
-          if [ -n "$IDS$ADDRESSES" ] && [ "$REPORT_BRANCH" = "reports" ]; then
+          if [ "$UPDATE" = "yes" ]; then
+            if [ -z "$IDS" ] || [ -n "$ADDRESSES" ]; then
+              echo "A second pass needs ids and no addresses." >&2; exit 1
+            fi
+          elif [ -n "$IDS$ADDRESSES" ] && [ "$REPORT_BRANCH" = "reports" ]; then
             REPORT_BRANCH=reports-test
           fi
           echo "REPORT_BRANCH=$REPORT_BRANCH" >> "$GITHUB_ENV"
@@ -75,7 +83,11 @@ jobs:
             printf '%s\n' "$ADDRESSES" > "$RUNNER_TEMP/addresses.txt"
             python3 scripts/open_pdfs.py probe --out "$RUNNER_TEMP/report" --addresses "$RUNNER_TEMP/addresses.txt"
           fi
-          if [ -n "$IDS" ]; then
+          if [ "$UPDATE" = "yes" ]; then
+            git fetch --quiet --depth 1 origin "+refs/heads/$REPORT_BRANCH:refs/remotes/origin/$REPORT_BRANCH"
+            git show "origin/$REPORT_BRANCH:open_pdfs.json" > "$RUNNER_TEMP/earlier.json"
+            python3 scripts/open_pdfs.py scan --out "$RUNNER_TEMP/report" --ids "$IDS" --update "$RUNNER_TEMP/earlier.json"
+          elif [ -n "$IDS" ]; then
             python3 scripts/open_pdfs.py scan --out "$RUNNER_TEMP/report" --ids "$IDS"
           elif [ -z "$ADDRESSES" ]; then
             python3 scripts/open_pdfs.py scan --out "$RUNNER_TEMP/report"

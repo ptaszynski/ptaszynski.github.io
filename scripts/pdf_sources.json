@@ -1,5 +1,5 @@
 {
- "_comment": "Sources of free PDFs for scripts/open_pdfs.py. 'hosts' states the class of every host of the links of the publication list: official (the site of the publisher, the society or the conference), free copy elsewhere (arXiv, a university repository, another site), never (a shop, video, code, a network with a login), or to review. A host name that begins with a dot stands for every host that ends with it. A host that is absent has the class to review. 'venues' lists the venues of the papers that had a local copy on 2026-12-26, with the access to their PDFs, the form of the PDF address and the terms for a copy on the author's homepage, each with its source and the date of reading. 'candidates' lists addresses that were found by hand for single entries; the scan requests them first and accepts them only after its proof. See scripts/README.md.",
+ "_comment": "Sources of free PDFs for scripts/open_pdfs.py. 'hosts' states the class of every host of the links of the publication list: official (the site of the publisher, the society or the conference), free copy elsewhere (arXiv, a university repository, another site), never (a shop, video, code, a network with a login), or to review. A host name that begins with a dot stands for every host that ends with it. A host that is absent has the class to review. 'venues' lists the venues of the papers that had a local copy on 2026-12-26, with the access to their PDFs, the form of the PDF address and the terms for a copy on the author's homepage, each with its source and the date of reading. 'candidates' lists addresses that were found by hand for single entries; the scan requests them first and accepts them only after its proof. 'hand_checks' records, for an entry that the scan could not check, the verdict of a check by hand with its method and its date. A link changes only after the proof of the scan. See scripts/README.md.",
  "classes": {
   "official": "the site of the publisher, the society or the conference. A PDF that this site offers free of charge and without a login is an official free PDF",
   "free copy elsewhere": "arXiv, a university repository or another site. Such a copy is recorded, and it replaces a local link only when the owner of the site says so",
@@ -26,7 +26,7 @@
    "class": "official",
    "label": "MDPI",
    "site_of": "the publisher MDPI",
-   "source": "answers to the scan: page 3",
+   "source": "answers to the scan: page 6",
    "date": "2026-12-26"
   },
   {
@@ -34,7 +34,7 @@
    "class": "official",
    "label": "MDPI",
    "site_of": "the file host of the publisher MDPI",
-   "source": "answers to the scan: PDF 3",
+   "source": "answers to the scan: PDF 4",
    "date": "2026-12-26"
   },
   {
@@ -42,7 +42,7 @@
    "class": "official",
    "label": "J-STAGE",
    "site_of": "the journal platform of the Japan Science and Technology Agency, on which the societies publish",
-   "source": "answers to the scan: PDF 7, page 9",
+   "source": "answers to the scan: PDF 9, page 10",
    "date": "2026-12-26"
   },
   {
@@ -58,7 +58,7 @@
    "class": "official",
    "label": "ANLP proceedings",
    "site_of": "the Association for Natural Language Processing (言語処理学会)",
-   "source": "answers to the scan: PDF 5, page 6",
+   "source": "answers to the scan: PDF 14, page 15",
    "date": "2026-12-26"
   },
   {
@@ -120,7 +120,7 @@
    "class": "official",
    "label": "IFAAMAS",
    "site_of": "the International Foundation for Autonomous Agents and Multiagent Systems",
-   "source": "answers to the scan: time-out 1",
+   "source": "answers to the scan: time-out 2",
    "date": "2026-12-26"
   },
   {
@@ -242,7 +242,7 @@
    "class": "official",
    "label": "IPSJ Digital Library",
    "site_of": "the Information Processing Society of Japan (情報処理学会)",
-   "source": "answers to the scan: page 3",
+   "source": "answers to the scan: page 4",
    "date": "2026-12-26"
   },
   {
@@ -316,7 +316,7 @@
    "class": "official",
    "label": "IOS Press",
    "site_of": "the publisher IOS Press",
-   "source": "answers to the scan: page 3",
+   "source": "answers to the scan: page 7",
    "date": "2026-12-26"
   },
   {
@@ -324,7 +324,7 @@
    "class": "official",
    "label": "IntechOpen",
    "site_of": "the publisher IntechOpen",
-   "source": "answers to the scan: page 4, status 404 1",
+   "source": "answers to the scan: page 7, status 404 1",
    "date": "2026-12-26"
   },
   {
@@ -332,7 +332,7 @@
    "class": "official",
    "label": "IntechOpen",
    "site_of": "the file host of the publisher IntechOpen",
-   "source": "answers to the scan: PDF 1",
+   "source": "answers to the scan: PDF 2",
    "date": "2026-12-26"
   },
   {
@@ -348,7 +348,7 @@
    "class": "official",
    "label": "Fuji Press",
    "site_of": "the publisher Fuji Technology Press",
-   "source": "answers to the scan: page 1",
+   "source": "answers to the scan: page 3",
    "date": "2026-12-26"
   },
   {
@@ -380,7 +380,7 @@
    "class": "official",
    "label": "SciTePress",
    "site_of": "the publisher SciTePress",
-   "source": "answers to the scan: page 1",
+   "source": "answers to the scan: page 3",
    "date": "2026-12-26"
   },
   {
@@ -1290,5 +1290,6 @@
     "date": "2026-12-26"
    }
   ]
- }
+ },
+ "hand_checks": {}
 }

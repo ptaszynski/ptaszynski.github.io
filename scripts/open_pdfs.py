@@ -3,6 +3,8 @@
 
     python3 scripts/open_pdfs.py scan --out reports            request the candidates of every paper
     python3 scripts/open_pdfs.py scan --out reports --ids p0317,p0331   the same for a few entries (a test)
+    python3 scripts/open_pdfs.py scan --out reports --ids p0317 --update OLD.json   a second pass: replace
+                                                                        the records of these entries in a report
     python3 scripts/open_pdfs.py probe --out reports --addresses FILE   prove single addresses (a hand check)
     python3 scripts/open_pdfs.py list --report reports/open_pdfs.json   print the verdict of every paper
     python3 scripts/open_pdfs.py apply --report reports/open_pdfs.json --dry-run
@@ -173,6 +175,7 @@ class Sources:
         self.hosts = [h for h in data.get("hosts", []) if isinstance(h, dict) and h.get("host")]
         self.venues = [v for v in data.get("venues", []) if isinstance(v, dict)]
         self.candidates = data.get("candidates", {})
+        self.hand_checks = data.get("hand_checks", {})
 
     def host_entry(self, host):
         """The entry of a host: the exact name first, then the longest entry that ends the name."""
@@ -564,20 +567,31 @@ def pdf_beside_title(text, base, entry):
     """The PDF address that stands in the same table row, list item or paragraph as the title.
 
     The search goes from the smallest block to the largest, and a block counts
-    only when it names exactly one PDF address."""
+    only when it names exactly one PDF address. Some programmes print the file
+    in the table row under the row of the title, so for a title row without a
+    PDF address the next row of the same table counts as well. The proof of the
+    PDF itself decides in every case whether the file is the paper."""
     wanted = [norm(title) for _, title in titles_of(entry)]
     if not wanted:
         return ""
+
+    def pdf_hrefs(block):
+        hrefs = []
+        for href in re.findall(r"""(?i)href\s*=\s*["']?([^"'\s>]+)""", block):
+            href = html.unescape(href)
+            if PDF_HREF_RE.search(href) and href not in hrefs:
+                hrefs.append(href)
+        return hrefs
+
     for tag in BLOCK_TAGS:
-        for block in re.split(r"(?i)<%s\b" % tag, text)[1:]:      # [0] is the text before the first block
+        blocks = re.split(r"(?i)<%s\b" % tag, text)[1:]           # [0] is the text before the first block
+        for at, block in enumerate(blocks):
             plain = norm(html.unescape(re.sub(r"<[^>]*>", " ", block)))
             if not any(w in plain for w in wanted):
                 continue
-            hrefs = []
-            for href in re.findall(r"""(?i)href\s*=\s*["']?([^"'\s>]+)""", block):
-                href = html.unescape(href)
-                if PDF_HREF_RE.search(href) and href not in hrefs:
-                    hrefs.append(href)
+            hrefs = pdf_hrefs(block)
+            if not hrefs and tag == "tr" and at + 1 < len(blocks) and not re.search(r"(?i)</table", block):
+                hrefs = pdf_hrefs(blocks[at + 1])
             if len(hrefs) == 1:
                 try:
                     return urllib.parse.urljoin(base, hrefs[0]).split("#", 1)[0]
@@ -825,7 +839,7 @@ def scan_entry(entry, sources, pause):
             for url in crossref["links"]:
                 push(url, "Crossref record of the DOI")
     result = {"id": eid, "type": entry.get("type"), "year": entry.get("year"), "title": entry.get("title"),
-              "venue_rule": (venue or {}).get("venue", ""), "requests": rows,
+              "checked": today(), "venue_rule": (venue or {}).get("venue", ""), "requests": rows,
               "local": [l.get("url") for l in paper_links_into_data(entry)],
               "left_out": [a for a, _, _ in queue]}
     if crossref is not None:
@@ -866,7 +880,8 @@ def verdict_of(result, sources):
     listed = [r for r in rows if r.get("kind") == "page" and r["page"].get("index")
               and r["page"].get("paper_page") and not r["page"].get("pdf_addresses")]
     out = {"id": result.get("id"), "verdict": "not checked", "address": "", "source": "", "evidence": "",
-           "official_state": "not checked", "copy_elsewhere": elsewhere[0]["address"] if elsewhere else ""}
+           "by": "scan", "official_state": "not checked",
+           "copy_elsewhere": elsewhere[0]["address"] if elsewhere else ""}
     if official:
         best = official[0]
         out.update(verdict="official free PDF", address=best["address"], official_state="free",
@@ -943,7 +958,9 @@ def verdict_of(result, sources):
     if incomplete and pages:
         reasons.append("the official page %s names more PDF addresses than the scan requests for one paper"
                        % pages[0]["final_address"])
-    if not rows:
+    if result.get("error"):
+        reasons.append("the scan of this entry ended with a fault (%s)" % result["error"])
+    elif not rows:
         reasons.append("the entry has no address of an official page, and its venue has no address rule")
     elif not reasons and not pages:
         reasons.append("no request reached the official page of the paper (%s)" % "; ".join(
@@ -956,6 +973,36 @@ def verdict_of(result, sources):
         out["evidence"] = "; ".join(reasons)[:900]
     elif reasons:
         out["evidence"] += "; official source not checked: " + "; ".join(reasons)[:500]
+    return with_hand_check(out, sources)
+
+
+def with_hand_check(out, sources):
+    """The verdict after the hand check of scripts/pdf_sources.json, where the scan left the official source open.
+
+    A hand check never replaces a verdict that the scan proved. It is recorded
+    with its method and its date, and `apply` does not use it: a link changes
+    only after the proof of the scan."""
+    hand = sources.hand_checks.get(out.get("id"))
+    if not isinstance(hand, dict) or hand.get("verdict") not in VERDICTS[:3] or out["official_state"] != "not checked":
+        return out
+    note = "hand check of %s: %s" % (hand.get("date", ""), hand.get("method", ""))
+    scan = out["evidence"]
+    if hand["verdict"] == "official free PDF":
+        out.update(verdict="official free PDF", address=hand.get("address", ""), official_state="free",
+                   source=sources.label_of(hand.get("address", "")) if hand.get("address") else "")
+    elif hand["verdict"] == "no free PDF":
+        out["official_state"] = "no free PDF"
+        if out["verdict"] == "not checked":
+            out["verdict"] = "no free PDF"
+    elif hand["verdict"] == "free copy elsewhere":
+        if out["verdict"] == "not checked":
+            out.update(verdict="free copy elsewhere", address=hand.get("address", ""),
+                       source=sources.label_of(hand.get("address", "")) if hand.get("address") else "")
+        out["copy_elsewhere"] = out["copy_elsewhere"] or hand.get("address", "")
+        if hand.get("official") == "no free PDF":
+            out["official_state"] = "no free PDF"
+    out["by"] = "hand check"
+    out["evidence"] = (note + ("; the scan: " + scan if scan else ""))[:1200]
     return out
 
 
@@ -988,6 +1035,10 @@ def write_report(out_dir, name, report, sources, title):
     lines += ["", "Papers with a paper link into `data/`: %d. Of these: %s." % (
         len(with_local), ", ".join("%s %d" % (v, sum(1 for x in verdicts if x["verdict"] == v and x["id"] in with_local))
                                    for v in VERDICTS))]
+    by_hand = sum(1 for x in verdicts if x.get("by") == "hand check")
+    if by_hand:
+        lines += ["", "%d verdict(s) come from a hand check that `scripts/pdf_sources.json` records "
+                      "with its method and its date." % by_hand]
     if not report.get("poppler"):
         lines += ["", "The programs pdfinfo and pdftotext were not installed, so no PDF could be read."]
     for v in VERDICTS:
@@ -1000,6 +1051,17 @@ def write_report(out_dir, name, report, sources, title):
     with open(os.path.join(out_dir, name + ".md"), "w", encoding="utf-8") as handle:
         handle.write("\n".join(lines) + "\n")
     return verdicts
+
+
+def safe_scan(entry, sources, pause):
+    """The scan of one entry. A fault in one entry must not end the scan of the others."""
+    try:
+        return scan_entry(entry, sources, pause)
+    except Exception as exc:                                  # pragma: no cover
+        return {"id": entry.get("id"), "type": entry.get("type"), "year": entry.get("year"),
+                "title": entry.get("title"), "checked": today(), "venue_rule": "", "requests": [],
+                "local": [l.get("url") for l in paper_links_into_data(entry)], "left_out": [],
+                "error": "%s: %s" % (type(exc).__name__, str(exc)[:200])}
 
 
 def cmd_scan(args):
@@ -1016,9 +1078,18 @@ def cmd_scan(args):
         print("note: pdfinfo and pdftotext are not installed. Every PDF will be \"not checked\".")
     started = time.monotonic()
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        papers = list(pool.map(lambda e: scan_entry(e, sources, args.pause), entries))
+        papers = list(pool.map(lambda e: safe_scan(e, sources, args.pause), entries))
     report = {"checked": today(), "client": CLIENT, "pause_seconds": args.pause, "poppler": have_poppler(),
               "seconds": round(time.monotonic() - started), "papers": papers}
+    if args.update:
+        # A second pass: the new records take the place of the records of the same ids in an earlier report.
+        earlier = read_json(args.update)
+        fresh = {p["id"]: p for p in papers}
+        merged = [fresh.pop(p.get("id"), p) for p in earlier.get("papers", [])]
+        report["papers"] = merged + list(fresh.values())
+        report["updated"] = sorted(p["id"] for p in papers)
+        report["first_scan"] = earlier.get("first_scan") or earlier.get("checked")
+        report["poppler"] = report["poppler"] and earlier.get("poppler", True)
     verdicts = write_report(args.out, "open_pdfs", report, sources, "Search for free PDFs")
     for v in VERDICTS:
         print("%-22s %d" % (v, sum(1 for x in verdicts if x["verdict"] == v)))
@@ -1091,7 +1162,11 @@ def planned_changes(data, report, sources):
         links = paper_links_into_data(entry)
         if not links:
             continue
-        row = next(r for r in result["requests"] if r["address"] == v["address"] and pdf_state(r) == "ok")
+        row = next((r for r in result["requests"] if r["address"] == v["address"] and pdf_state(r) == "ok"), None)
+        if v.get("by") != "scan" or row is None:
+            notes.append("%s: the official PDF %s was confirmed by hand and not by the scan. A link changes only "
+                         "after the proof of the scan" % (entry["id"], v["address"]))
+            continue
         address = official_address(row, sources)
         if not address:
             notes.append("%s: the official PDF has no https address on an official host (%s)" % (entry["id"], v["address"]))
@@ -1110,7 +1185,8 @@ def planned_changes(data, report, sources):
             notes.append("%s: another link of the entry already has the label PDF. Decide by hand" % entry["id"])
             continue
         plan.append({"id": entry["id"], "link": link, "old_label": link.get("label"), "old_url": link.get("url"),
-                     "new_url": address, "pdf_source": v["source"], "checked": report["checked"],
+                     "new_url": address, "pdf_source": v["source"],
+                     "checked": result.get("checked") or report["checked"],
                      "pages": row["pdf"]["pages"], "range_pages": row["pdf"].get("range_pages"),
                      "title_found": row["pdf"]["title_found"], "status": row["status"]})
     return plan, notes
@@ -1187,7 +1263,7 @@ def cmd_list(args):
                      "title": entry.get("title"), "venue": entry.get("venue"), "local": "; ".join(local),
                      "verdict": v["verdict"], "address": v["address"], "source": v["source"],
                      "official_state": v["official_state"], "copy_elsewhere": v["copy_elsewhere"],
-                     "evidence": v["evidence"]})
+                     "by": v.get("by", "scan"), "evidence": v["evidence"]})
     if args.verdict:
         rows = [r for r in rows if r["verdict"] == args.verdict]
     if args.csv:
@@ -1209,6 +1285,8 @@ def main(argv=None):
     p = sub.add_parser("scan", help="request the candidates of every paper and write the report")
     p.add_argument("--out", required=True)
     p.add_argument("--ids", default="", help="check only these entries, separated by commas (a test)")
+    p.add_argument("--update", default="", help="with --ids: an earlier report. Its records of these entries "
+                                                "are replaced, and the others are kept (a second pass)")
     p.add_argument("--pause", type=float, default=PAUSE)
     p.add_argument("--workers", type=int, default=WORKERS)
     p = sub.add_parser("probe", help="prove single addresses (a hand check)")
