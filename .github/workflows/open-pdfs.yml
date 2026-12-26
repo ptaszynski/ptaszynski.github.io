@@ -4,6 +4,9 @@
 name: Search free PDFs
 
 on:
+  # TEMPORARY, for the test of the session. Removed before the pull request.
+  push:
+    branches: [claude/project-thread-u94aly]
   workflow_dispatch:
     inputs:
       ids:
@@ -35,8 +38,8 @@ jobs:
     timeout-minutes: 150
     env:
       REPORT_BRANCH: ${{ inputs.branch || 'reports' }}
-      IDS: ${{ inputs.ids || '' }}
-      ADDRESSES: ${{ inputs.addresses || '' }}
+      IDS: ${{ inputs.ids || 'p0001,p0027,p0006,p0095,p0038,p0044,p0107,p0210,p0104,p0398,p0213,p0214,p0229,p0339,p0286,p0309,p0350,p0355,p0079,p0227,p0200,p0198,p0180,p0203,p0188,p0181,p0091,p0092,p0090,p0099,p0009,p0064,p0065,p0023,p0085,p0014,p0017,p0071,p0078,p0089,p0067,p0068,p0074,p0076,p0103,p0193,p0313,p0391,p0401,p0396,p0384,p0002,p0110,p0298,p0240,p0252,p0082,p0354,p0358,p0072,p0195,p0219,p0212' }}
+      ADDRESSES: ${{ inputs.addresses || 'p0229 https://eprints.lib.hokudai.ac.jp/dspace/handle/2115/63991 p0229 https://dl.acm.org/doi/10.5555/1558109.1558196 p0214 https://dl.acm.org/doi/10.5555/1838206.1838418 p0214 https://eprints.lib.hokudai.ac.jp/dspace/bitstream/2115/63988/1/Multi-humoroid-%20joking%20system%20that%20reacts%20with%20humor%20to%20humans%27%20bad%20moods.pdf p0090 https://www.cscjournals.org/manuscript/Journals/IJCL/Volume2/Issue1/IJCL-17.pdf p0090 https://www.cscjournals.org/manuscript/Journals/IJCL/volume2/Issue1/IJCL-17.pdf p0090 https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63623/IJCL-17.pdf p0072 https://reference-global.com/article/10.4467/2353737XCT.17.200.7429 p0195 https://www.academia.edu/attachments/34819073/download_file p0091 https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63640/5.pdf p0086 https://www.dline.info/jcl/fulltext/v4n1/1.pdf p0397 https://wmi.amu.edu.pl/__data/assets/pdf_file/0021/218244/2013-lipiec.pdf p0091 https://www.dline.info/jcl/v1n3.php p0380 https://kit-safer.com/publication/ p0380 https://kit-safer.com/wp-content/uploads/2022/11/SAFER-RD-Report-Vol.2-Mar.2022.pdf p0380 https://kit-safer.com/wp-content/uploads/2023/03/SAFERReport2023_Vol3_%E6%94%B9%E8%A8%82.pdf p0264 https://huggingface.co/kit-nlp/bert-base-japanese-review-feature-multi-label-analysis p0396 https://www.semanticscholar.org/paper/An-Extraction-Method-for-Future-Reference-Using-and-%E6%A1%9D%E4%BA%95%E6%96%87%E4%BA%BA/3e145d7e80a8c923e8aa0fa7a6db51a14caff37c p0387 https://researchmap.jp/pp_ny/published_papers/31344267 p0384 https://researchmap.jp/pp_ny/misc/45725061' }}
     steps:
       - uses: actions/checkout@v7
 
