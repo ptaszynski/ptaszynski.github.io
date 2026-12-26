@@ -42,9 +42,9 @@ jobs:
     timeout-minutes: 150
     env:
       REPORT_BRANCH: ${{ inputs.branch || 'reports' }}
-      IDS: ${{ inputs.ids || '' }}
-      ADDRESSES: ${{ inputs.addresses || 'p0328 http://arakilab.media.eng.hokudai.ac.jp/LAU/LAU/Home.html p0361 http://arakilab.media.eng.hokudai.ac.jp/LAU/LAU/Next.html p0170 http://imeti.org/IMETI2017/ p0183 https://imeti.org/ICATI2016/ p0374 https://www.lib.hokudai.ac.jp/gakui/2010/9712_ptaszynski.pdf p0226 https://ijcai.org/past/ijcai-09/workshops_participation_program.html p0189 https://ijcai-15.org/list-of-workshops p0182 https://ijcai-16.org/index.php/welcome/view/accepted_workshops p0203 http://hai-conference.net/ihai2013/proceedings/pdf/II-2-p9.pdf p0203 https://hai-conference.net/ihai2013/proceedings/ p0360 https://www.jstage.jst.go.jp/browse/itetr/list/-char/ja p0215 https://aisb.org.uk/convention-proceedings/ p0167 http://ltc.amu.edu.pl/a2017/content.en.html p0184 http://ltc.amu.edu.pl/a2015/content.en.html p0204 http://lpiis.ipipan.waw.pl/ p0334 https://hokkaido.ipsj.or.jp/info2013/abstract.pdf p0335 https://hokkaido.ipsj.or.jp/info2013/ p0344 https://hokkaido.ipsj.or.jp/info2011/program20110916.pdf p0196 https://www.samsung.com/pl/hlt/workshop/ p0195 http://sdiwc.net/digital-library/all_publications.php p0375 https://repozytorium.amu.edu.pl p0402 https://isc.high.hokudai.ac.jp/seminar/ p0194 https://www.fedu.uec.ac.jp/en/exchanges_programs/2014/04/30/announcement-and-call-for-papers-IWMST2014.pdf p0314 https://www.ai-gakkai.or.jp/jsai2016/webprogram/2016/pdf/33.pdf' }}
-      UPDATE: ${{ inputs.update || 'no' }}
+      IDS: ${{ inputs.ids || 'p0324,p0330,p0296,p0320,p0274,p0297,p0117,p0305,p0272,p0364,p0127,p0128,p0356,p0130,p0135,p0136,p0141,p0145,p0147,p0187' }}
+      ADDRESSES: ${{ inputs.addresses || '' }}
+      UPDATE: ${{ inputs.update || 'yes' }}
     steps:
       - uses: actions/checkout@v7
 
