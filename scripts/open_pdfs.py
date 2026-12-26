@@ -963,11 +963,14 @@ def verdict_of(result, sources):
         reasons.append("the scan of this entry ended with a fault (%s)" % result["error"])
     elif not rows:
         reasons.append("the entry has no address of an official page and no address rule for its venue")
+    elif not reasons and not pages and all(r["class"] == "free copy elsewhere" for r in rows):
+        reasons.append("the entry has no address of an official page and no address rule for its venue")
     elif not reasons and not pages:
         reasons.append("no request reached the official page of the paper (%s)" % ", ".join(
             "%s: %s" % (r["address"], "status %s" % r.get("status") if r.get("kind") == "status" else
                         "a page that does not show the title" if r.get("kind") == "page" else
-                        pdf_state(r) if r.get("kind") == "pdf" else r.get("kind")) for r in rows[:4]))
+                        pdf_state(r) if r.get("kind") == "pdf" else r.get("kind"))
+            for r in [r for r in rows if r["class"] != "free copy elsewhere"][:4]))
     elif not reasons:
         reasons.append("the scan read the official page, but its search for the PDF is incomplete")
     if out["verdict"] == "not checked":
@@ -982,13 +985,17 @@ def with_hand_check(out, sources):
 
     A hand check never replaces a verdict that the scan proved. It is recorded
     with its method and its date, and `apply` does not use it: a link changes
-    only after the proof of the scan."""
+    only after the proof of the scan. A hand check with the verdict "not
+    checked" records a search that found no official source, or an address
+    that a person still has to open."""
     hand = sources.hand_checks.get(out.get("id"))
-    if not isinstance(hand, dict) or hand.get("verdict") not in VERDICTS[:3] or out["official_state"] != "not checked":
+    if not isinstance(hand, dict) or hand.get("verdict") not in VERDICTS or out["official_state"] != "not checked":
         return out
     note = "hand check of %s: %s" % (hand.get("date", ""), hand.get("method", ""))
     scan = out["evidence"]
-    if hand["verdict"] == "official free PDF":
+    if hand["verdict"] == "not checked":
+        out["open"] = hand.get("address", "")
+    elif hand["verdict"] == "official free PDF":
         out.update(verdict="official free PDF", address=hand.get("address", ""), official_state="free",
                    source=sources.label_of(hand.get("address", "")) if hand.get("address") else "")
     elif hand["verdict"] == "no free PDF":
@@ -1264,7 +1271,7 @@ def cmd_list(args):
                      "title": entry.get("title"), "venue": entry.get("venue"), "local": ", ".join(local),
                      "verdict": v["verdict"], "address": v["address"], "source": v["source"],
                      "official_state": v["official_state"], "copy_elsewhere": v["copy_elsewhere"],
-                     "by": v.get("by", "scan"), "evidence": v["evidence"]})
+                     "by": v.get("by", "scan"), "open": v.get("open", ""), "evidence": v["evidence"]})
     if args.verdict:
         rows = [r for r in rows if r["verdict"] == args.verdict]
     if args.csv:
