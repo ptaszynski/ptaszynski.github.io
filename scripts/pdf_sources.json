@@ -12,7 +12,7 @@
    "class": "official",
    "label": "ACL Anthology",
    "site_of": "the archive of the Association for Computational Linguistics",
-   "source": "answers to the scan: PDF 2, page 1",
+   "source": "answers to the scan: PDF 8, page 5",
    "date": "2026-12-26"
   },
   {
@@ -26,7 +26,7 @@
    "class": "official",
    "label": "MDPI",
    "site_of": "the publisher MDPI",
-   "source": "answers to the scan: page 6",
+   "source": "answers to the scan: page 41",
    "date": "2026-12-26"
   },
   {
@@ -34,7 +34,7 @@
    "class": "official",
    "label": "MDPI",
    "site_of": "the file host of the publisher MDPI",
-   "source": "answers to the scan: PDF 4",
+   "source": "answers to the scan: PDF 24",
    "date": "2026-12-26"
   },
   {
@@ -42,7 +42,7 @@
    "class": "official",
    "label": "J-STAGE",
    "site_of": "the journal platform of the Japan Science and Technology Agency, on which the societies publish",
-   "source": "answers to the scan: PDF 9, page 10",
+   "source": "answers to the scan: PDF 31, page 35",
    "date": "2026-12-26"
   },
   {
@@ -50,7 +50,7 @@
    "class": "official",
    "label": "CEUR-WS",
    "site_of": "the workshop proceedings CEUR-WS",
-   "source": "answers to the scan: PDF 1",
+   "source": "answers to the scan: PDF 4",
    "date": "2026-12-26"
   },
   {
@@ -58,7 +58,7 @@
    "class": "official",
    "label": "ANLP proceedings",
    "site_of": "the Association for Natural Language Processing (言語処理学会)",
-   "source": "answers to the scan: PDF 14, page 15",
+   "source": "answers to the scan: PDF 39, page 27",
    "date": "2026-12-26"
   },
   {
@@ -72,7 +72,7 @@
    "class": "official",
    "label": "JSAI",
    "site_of": "the Japanese Society for Artificial Intelligence (人工知能学会)",
-   "source": "answers to the scan: PDF 1",
+   "source": "answers to the scan: PDF 5",
    "date": "2026-12-26"
   },
   {
@@ -86,7 +86,7 @@
    "class": "official",
    "label": "AAAI",
    "site_of": "the Association for the Advancement of Artificial Intelligence",
-   "source": "answers to the scan: status 200 3",
+   "source": "answers to the scan: status 200 6",
    "date": "2026-12-26"
   },
   {
@@ -94,7 +94,7 @@
    "class": "official",
    "label": "AAAI",
    "site_of": "the Association for the Advancement of Artificial Intelligence",
-   "source": "answers to the scan: PDF 1",
+   "source": "answers to the scan: PDF 4",
    "date": "2026-12-26"
   },
   {
@@ -134,14 +134,16 @@
    "class": "official",
    "label": "ACM Digital Library",
    "site_of": "the Association for Computing Machinery",
-   "source": "answers to the scan: status 403 5",
+   "source": "answers to the scan: status 403 10",
    "date": "2026-12-26"
   },
   {
    "host": "sigai.acm.org",
    "class": "official",
    "label": "ACM SIGAI",
-   "site_of": "the ACM Special Interest Group on Artificial Intelligence"
+   "site_of": "the ACM Special Interest Group on Artificial Intelligence",
+   "source": "answers to the scan: PDF 1",
+   "date": "2026-12-26"
   },
   {
    "host": "acmsocc.org",
@@ -154,7 +156,7 @@
    "class": "official",
    "label": "DLINE",
    "site_of": "the publisher DLINE (Digital Information Research Foundation)",
-   "source": "answers to the scan: PDF 3, status 404 1",
+   "source": "answers to the scan: PDF 9, status 404 1",
    "date": "2026-12-26"
   },
   {
@@ -162,7 +164,7 @@
    "class": "official",
    "label": "CSC Journals",
    "site_of": "the publisher Computer Science Journals",
-   "source": "answers to the scan: status 403 3",
+   "source": "answers to the scan: status 403 4",
    "date": "2026-12-26"
   },
   {
@@ -170,7 +172,7 @@
    "class": "official",
    "label": "MATEC Web of Conferences",
    "site_of": "the publisher EDP Sciences",
-   "source": "answers to the scan: status 403 3",
+   "source": "answers to the scan: status 403 6",
    "date": "2026-12-26"
   },
   {
@@ -178,7 +180,7 @@
    "class": "official",
    "label": "ejournals.eu",
    "site_of": "the journal portal of the Jagiellonian University Press",
-   "source": "answers to the scan: certificate 3",
+   "source": "answers to the scan: certificate 6",
    "date": "2026-12-26"
   },
   {
@@ -186,7 +188,7 @@
    "class": "official",
    "label": "Reference Global",
    "site_of": "the journal platform that hosts Technical Transactions",
-   "source": "answers to the scan: PDF 1, page 1",
+   "source": "answers to the scan: PDF 3, page 3",
    "date": "2026-12-26"
   },
   {
@@ -194,7 +196,7 @@
    "class": "official",
    "label": "ISSJ",
    "site_of": "the Information Systems Society of Japan (情報システム学会)",
-   "source": "answers to the scan: PDF 1",
+   "source": "answers to the scan: PDF 2",
    "date": "2026-12-26"
   },
   {
@@ -202,7 +204,7 @@
    "class": "official",
    "label": "Horizon Research Publishing",
    "site_of": "the publisher Horizon Research Publishing",
-   "source": "answers to the scan: certificate 2",
+   "source": "answers to the scan: certificate 4",
    "date": "2026-12-26"
   },
   {
@@ -210,7 +212,7 @@
    "class": "official",
    "label": "IJETI",
    "site_of": "the Taiwan Association of Engineering and Technology Innovation",
-   "source": "answers to the scan: PDF 1",
+   "source": "answers to the scan: PDF 2",
    "date": "2026-12-26"
   },
   {
@@ -218,7 +220,7 @@
    "class": "official",
    "label": "Hindawi",
    "site_of": "the publisher Hindawi (Wiley)",
-   "source": "answers to the scan: status 403 3",
+   "source": "answers to the scan: status 403 6",
    "date": "2026-12-26"
   },
   {
@@ -226,7 +228,7 @@
    "class": "official",
    "label": "Wiley Online Library",
    "site_of": "the publisher Wiley",
-   "source": "answers to the scan: status 403 1",
+   "source": "answers to the scan: status 403 2",
    "date": "2026-12-26"
   },
   {
@@ -234,7 +236,7 @@
    "class": "official",
    "label": "JCSS",
    "site_of": "the Japanese Cognitive Science Society (日本認知科学会)",
-   "source": "answers to the scan: PDF 1",
+   "source": "answers to the scan: PDF 2",
    "date": "2026-12-26"
   },
   {
@@ -242,7 +244,7 @@
    "class": "official",
    "label": "IPSJ Digital Library",
    "site_of": "the Information Processing Society of Japan (情報処理学会)",
-   "source": "answers to the scan: page 4",
+   "source": "answers to the scan: page 8",
    "date": "2026-12-26"
   },
   {
@@ -250,21 +252,23 @@
    "class": "official",
    "label": "SpringerLink",
    "site_of": "the publisher Springer",
-   "source": "answers to the scan: status 503 3",
+   "source": "answers to the scan: status 503 49",
    "date": "2026-12-26"
   },
   {
    "host": "www.springer.com",
    "class": "official",
    "label": "Springer",
-   "site_of": "the publisher Springer"
+   "site_of": "the publisher Springer",
+   "source": "answers to the scan: status 503 1",
+   "date": "2026-12-26"
   },
   {
    "host": "www.sciencedirect.com",
    "class": "official",
    "label": "ScienceDirect",
    "site_of": "the publisher Elsevier",
-   "source": "answers to the scan: status 403 2",
+   "source": "answers to the scan: status 403 18",
    "date": "2026-12-26"
   },
   {
@@ -272,7 +276,7 @@
    "class": "official",
    "label": "IEEE Xplore",
    "site_of": "the Institute of Electrical and Electronics Engineers",
-   "source": "answers to the scan: status 202 2",
+   "source": "answers to the scan: page 1, status 202 26",
    "date": "2026-12-26"
   },
   {
@@ -280,7 +284,7 @@
    "class": "official",
    "label": "IEEE Xplore",
    "site_of": "the host of IEEE Xplore that the records of Crossref name",
-   "source": "answers to the scan: status 502 1",
+   "source": "answers to the scan: status 502 16",
    "date": "2026-12-26"
   },
   {
@@ -294,21 +298,23 @@
    "class": "official",
    "label": "Taylor & Francis",
    "site_of": "the publisher Taylor & Francis",
-   "source": "answers to the scan: status 403 3",
+   "source": "answers to the scan: status 403 6",
    "date": "2026-12-26"
   },
   {
    "host": "www.routledge.com",
    "class": "official",
    "label": "Routledge",
-   "site_of": "the publisher Taylor & Francis"
+   "site_of": "the publisher Taylor & Francis",
+   "source": "answers to the scan: page 1",
+   "date": "2026-12-26"
   },
   {
    "host": "www.igi-global.com",
    "class": "official",
    "label": "IGI Global",
    "site_of": "the publisher IGI Global",
-   "source": "answers to the scan: status 429 2",
+   "source": "answers to the scan: status 429 5",
    "date": "2026-12-26"
   },
   {
@@ -316,7 +322,7 @@
    "class": "official",
    "label": "IOS Press",
    "site_of": "the publisher IOS Press",
-   "source": "answers to the scan: page 7",
+   "source": "answers to the scan: page 10",
    "date": "2026-12-26"
   },
   {
@@ -324,7 +330,7 @@
    "class": "official",
    "label": "IntechOpen",
    "site_of": "the publisher IntechOpen",
-   "source": "answers to the scan: page 7, status 404 1",
+   "source": "answers to the scan: page 10, status 404 1",
    "date": "2026-12-26"
   },
   {
@@ -332,7 +338,7 @@
    "class": "official",
    "label": "IntechOpen",
    "site_of": "the file host of the publisher IntechOpen",
-   "source": "answers to the scan: PDF 2",
+   "source": "answers to the scan: PDF 3",
    "date": "2026-12-26"
   },
   {
@@ -348,7 +354,7 @@
    "class": "official",
    "label": "Fuji Press",
    "site_of": "the publisher Fuji Technology Press",
-   "source": "answers to the scan: page 3",
+   "source": "answers to the scan: page 6",
    "date": "2026-12-26"
   },
   {
@@ -356,7 +362,7 @@
    "class": "official",
    "label": "IEICE",
    "site_of": "the Institute of Electronics, Information and Communication Engineers (電子情報通信学会)",
-   "source": "answers to the scan: status 403 1",
+   "source": "answers to the scan: status 403 2",
    "date": "2026-12-26"
   },
   {
@@ -364,7 +370,7 @@
    "class": "official",
    "label": "AIS eLibrary",
    "site_of": "the Association for Information Systems",
-   "source": "answers to the scan: page 2, status 403 1",
+   "source": "answers to the scan: page 4, status 403 2",
    "date": "2026-12-26"
   },
   {
@@ -372,7 +378,7 @@
    "class": "official",
    "label": "NII (NTCIR)",
    "site_of": "the National Institute of Informatics, which runs the NTCIR workshops",
-   "source": "answers to the scan: PDF 1",
+   "source": "answers to the scan: PDF 2",
    "date": "2026-12-26"
   },
   {
@@ -380,7 +386,7 @@
    "class": "official",
    "label": "SciTePress",
    "site_of": "the publisher SciTePress",
-   "source": "answers to the scan: page 3",
+   "source": "answers to the scan: page 8",
    "date": "2026-12-26"
   },
   {
@@ -388,14 +394,16 @@
    "class": "official",
    "label": "ISBS Proceedings Archive",
    "site_of": "the proceedings archive of the International Society of Biomechanics in Sports",
-   "source": "answers to the scan: PDF 1",
+   "source": "answers to the scan: PDF 2",
    "date": "2026-12-26"
   },
   {
    "host": "www.morikita.co.jp",
    "class": "official",
    "label": "森北出版",
-   "site_of": "the publisher Morikita"
+   "site_of": "the publisher Morikita",
+   "source": "answers to the scan: status 503 1",
+   "date": "2026-12-26"
   },
   {
    "host": "zil.ipipan.waw.pl",
@@ -422,7 +430,7 @@
    "class": "official",
    "label": "Kitami Institute of Technology",
    "site_of": "the university that held the event",
-   "source": "answers to the scan: PDF 1",
+   "source": "answers to the scan: PDF 2",
    "date": "2026-12-26"
   },
   {
@@ -469,7 +477,7 @@
    "class": "free copy elsewhere",
    "label": "arXiv",
    "site_of": "a preprint server",
-   "source": "answers to the scan: PDF 1, page 1",
+   "source": "answers to the scan: PDF 4, page 4",
    "date": "2026-12-26"
   },
   {
@@ -477,7 +485,7 @@
    "class": "free copy elsewhere",
    "label": "HUSCAP",
    "site_of": "the repository of Hokkaido University",
-   "source": "answers to the scan: PDF 9, page 1",
+   "source": "answers to the scan: PDF 16, page 1",
    "date": "2026-12-26"
   },
   {
@@ -497,7 +505,7 @@
    "class": "free copy elsewhere",
    "label": "Internet Archive",
    "site_of": "stored copies of pages and files",
-   "source": "answers to the scan: connection 1, page 1",
+   "source": "answers to the scan: connection 2, page 5, status 404 2",
    "date": "2026-12-26"
   },
   {
@@ -505,7 +513,7 @@
    "class": "free copy elsewhere",
    "label": "Semantic Scholar",
    "site_of": "an index of papers with links to copies",
-   "source": "answers to the scan: status 202 2",
+   "source": "answers to the scan: status 202 3",
    "date": "2026-12-26"
   },
   {
@@ -513,7 +521,7 @@
    "class": "free copy elsewhere",
    "label": "researchmap",
    "site_of": "the researcher database of the Japan Science and Technology Agency",
-   "source": "answers to the scan: page 3",
+   "source": "answers to the scan: page 5",
    "date": "2026-12-26"
   },
   {
@@ -521,7 +529,7 @@
    "class": "free copy elsewhere",
    "label": "CiNii",
    "site_of": "the index of the National Institute of Informatics",
-   "source": "answers to the scan: status 202 1",
+   "source": "answers to the scan: status 202 2",
    "date": "2026-12-26"
   },
   {
@@ -529,7 +537,7 @@
    "class": "free copy elsewhere",
    "label": "SciSpace",
    "site_of": "an aggregator that does not state where a file comes from",
-   "source": "answers to the scan: status 202 1",
+   "source": "answers to the scan: status 202 2",
    "date": "2026-12-26"
   },
   {
@@ -679,7 +687,7 @@
    "class": "official",
    "label": "ejournals.eu",
    "site_of": "the journal portal of the Jagiellonian University Press",
-   "source": "answers to the scan: certificate 2",
+   "source": "answers to the scan: certificate 6",
    "date": "2026-12-26"
   },
   {
@@ -687,7 +695,7 @@
    "class": "official",
    "label": "IJCAI",
    "site_of": "the International Joint Conferences on Artificial Intelligence Organization",
-   "source": "answers to the scan: PDF 1",
+   "source": "answers to the scan: PDF 3",
    "date": "2026-12-26"
   },
   {
@@ -695,7 +703,7 @@
    "class": "official",
    "label": "HAI conference",
    "site_of": "the conference on Human-Agent Interaction",
-   "source": "answers to the scan: status 404 2",
+   "source": "answers to the scan: status 404 4",
    "date": "2026-12-26"
   },
   {
@@ -703,7 +711,7 @@
    "class": "official",
    "label": "IP 2015 workshop",
    "site_of": "the site of the workshop at TU Dortmund",
-   "source": "answers to the scan: PDF 1",
+   "source": "answers to the scan: PDF 2",
    "date": "2026-12-26"
   },
   {
@@ -711,7 +719,7 @@
    "class": "official",
    "label": "Inderscience",
    "site_of": "the publisher Inderscience",
-   "source": "answers to the scan: page 2",
+   "source": "answers to the scan: page 4",
    "date": "2026-12-26"
   },
   {
@@ -751,6 +759,90 @@
    "class": "official",
    "label": "LTC",
    "site_of": "the Language & Technology Conference at Adam Mickiewicz University"
+  },
+  {
+   "host": "ai-gakkai.or.jp",
+   "class": "official",
+   "label": "JSAI",
+   "site_of": "the Japanese Society for Artificial Intelligence"
+  },
+  {
+   "host": "hokkaido.ipsj.or.jp",
+   "class": "official",
+   "label": "IPSJ Hokkaido Chapter",
+   "site_of": "the Hokkaido chapter of the Information Processing Society of Japan"
+  },
+  {
+   "host": "linkinghub.elsevier.com",
+   "class": "official",
+   "label": "Elsevier",
+   "site_of": "the redirect service of the publisher Elsevier. It only passes a request on to ScienceDirect",
+   "resolver": true,
+   "source": "answers to the scan: page 27",
+   "date": "2026-12-26"
+  },
+  {
+   "host": "services.igi-global.com",
+   "class": "official",
+   "label": "IGI Global",
+   "site_of": "the DOI service of the publisher IGI Global. It only redirects to the page of the publisher",
+   "resolver": true,
+   "source": "answers to the scan: status 429 3",
+   "date": "2026-12-26"
+  },
+  {
+   "host": "journals.colorado.edu",
+   "class": "official",
+   "label": "ComputEL proceedings",
+   "site_of": "the journal site of the University of Colorado Boulder Libraries, which publishes the proceedings of the workshop ComputEL",
+   "source": "answers to the scan: PDF 2, page 2",
+   "date": "2026-12-26"
+  },
+  {
+   "host": "www.worldscientific.com",
+   "class": "official",
+   "label": "World Scientific",
+   "site_of": "the publisher World Scientific",
+   "source": "answers to the scan: status 403 2",
+   "date": "2026-12-26"
+  },
+  {
+   "host": "www.taylorfrancis.com",
+   "class": "official",
+   "label": "Taylor & Francis",
+   "site_of": "the book site of the publisher Taylor & Francis",
+   "source": "answers to the scan: page 2",
+   "date": "2026-12-26"
+  },
+  {
+   "host": "api.taylorfrancis.com",
+   "class": "official",
+   "label": "Taylor & Francis",
+   "site_of": "the download service of the publisher Taylor & Francis"
+  },
+  {
+   "host": "www.hindawi.com",
+   "class": "official",
+   "label": "Hindawi",
+   "site_of": "the publisher Hindawi (now part of Wiley)",
+   "source": "answers to the scan: status 403 4",
+   "date": "2026-12-26"
+  },
+  {
+   "host": "openresearchsoftware.metajnl.com",
+   "class": "official",
+   "label": "Journal of Open Research Software",
+   "site_of": "the site of the journal at Ubiquity Press",
+   "source": "answers to the scan: time-out 1",
+   "date": "2026-12-26"
+  },
+  {
+   "host": "journals.sagepub.com",
+   "class": "official",
+   "label": "Sage Journals",
+   "site_of": "the publisher Sage, which now hosts the journals of IOS Press",
+   "source": "answers to the scan: status 403 1",
+   "date": "2026-12-26"
   }
  ],
  "venues": [
@@ -1147,6 +1239,77 @@
    "terms": "unknown",
    "terms_note": "The call says nothing about copyright.",
    "date": "2026-12-26"
+  },
+  {
+   "venue": "Annual Conference of the Japanese Society for Artificial Intelligence (人工知能学会全国大会)",
+   "papers": [
+    "p0314",
+    "p0315",
+    "p0316",
+    "p0357"
+   ],
+   "site": "https://www.jstage.jst.go.jp/browse/pjsai/-char/ja",
+   "access": "official free PDF",
+   "pdf_form": "https://www.jstage.jst.go.jp/article/pjsai/JSAI{year}/0/JSAI{year}_{paper ID without hyphens}/_pdf/-char/ja for 2016. The volume of 2008 uses a running number in the place of the paper ID. The site of the conference has a second copy under the number of the submission.",
+   "source": "https://www.jstage.jst.go.jp/browse/pjsai/-char/ja",
+   "terms": "no stated policy",
+   "terms_note": "The copyright of the papers belongs to the society. The regulation of 2018-12-25 allows a copy on the author's own site, with the source and a notice of the society. Its supplementary provision leaves the handling of earlier papers as it was, so the regulation does not formally cover the papers of 2008 and 2016. No rule for these years was found.",
+   "terms_source": "https://www.ai-gakkai.or.jp/pdf/national-convention/AC_copyright_jp.pdf",
+   "date": "2026-12-26"
+  },
+  {
+   "venue": "Fuzzy System Symposium (ファジィシステムシンポジウム), Japan Society for Fuzzy Theory and Intelligent Informatics",
+   "papers": [
+    "p0348"
+   ],
+   "site": "https://www.jstage.jst.go.jp/browse/fss/list/-char/ja",
+   "access": "official free PDF",
+   "pdf_form": "https://www.jstage.jst.go.jp/article/fss/{volume}/0/{volume}_0_{running number}/_pdf/-char/ja. Volume 26 is the symposium of 2010.",
+   "source": "https://www.jstage.jst.go.jp/browse/fss/26/0/_contents/-char/ja?from=4",
+   "terms": "allowed with conditions",
+   "terms_note": "The copyright regulation of the society (in force since 2005, revised in 2007) lets an author place a submitted paper on the author's own site or on the site of the author's organisation at any time. The source has to be stated. The regulation states no version.",
+   "terms_source": "https://www.j-soft.org/post/tyosakukenkitei",
+   "date": "2026-12-26"
+  },
+  {
+   "venue": "ITE Technical Report (映像情報メディア学会技術報告)",
+   "papers": [
+    "p0360"
+   ],
+   "site": "https://www.jstage.jst.go.jp/browse/itetr/-char/ja",
+   "access": "not online",
+   "source": "https://www.jstage.jst.go.jp/browse/itetr/list/-char/ja",
+   "terms": "allowed with conditions",
+   "terms_note": "The list of volumes on J-STAGE was read without a volume 31 (2007), while other volumes are free there. The copyright belongs to the society. Its copyright page states that an author needs no permission for a use that is not commercial. The page does not mention web sites and states no version.",
+   "terms_source": "https://www.ite.or.jp/content/copyright/",
+   "date": "2026-12-26"
+  },
+  {
+   "venue": "Joint Convention of the Hokkaido Chapters of the Institutes of Electrical and Information Engineers (電気・情報関係学会北海道支部連合大会)",
+   "papers": [
+    "p0359"
+   ],
+   "site": "https://www.ieice.org/hokkaido/shibukai2025/",
+   "access": "unknown",
+   "source": "https://www.ieice.org/hokkaido/shibukai2025/?page_id=9",
+   "terms": "unknown",
+   "terms_note": "No site of the convention of 2007 and no proceedings of that year were found online. The page of the convention of 2025 says nothing about copyright.",
+   "date": "2026-12-26"
+  },
+  {
+   "venue": "Information Processing Hokkaido Symposium (情報処理北海道シンポジウム), IPSJ Hokkaido Chapter",
+   "papers": [
+    "p0334",
+    "p0335",
+    "p0344"
+   ],
+   "site": "https://hokkaido.ipsj.or.jp/",
+   "access": "not online",
+   "source": "https://hokkaido.ipsj.or.jp/info2013/",
+   "terms": "allowed with conditions",
+   "terms_note": "The pages of the symposia of 2011 and 2013 offer the programme and no papers, and the proceedings were printed. The copyright regulation of IPSJ lets an author place a paper on the author's own site or on the site of the author's organisation, with the source and the usage notice of the society. The regulation does not say whether it covers a symposium of a chapter.",
+   "terms_source": "https://www.ipsj.or.jp/copyright/ronbun/copyright.html",
+   "date": "2026-12-26"
   }
  ],
  "candidates": {
@@ -1365,6 +1528,76 @@
     "url": "https://scispace.com/pdf/development-of-emoticon-database-for-affect-analysis-in-1giasqsgse.pdf",
     "kind": "pdf",
     "found": "web search for the title",
+    "date": "2026-12-26"
+   }
+  ],
+  "p0314": [
+   {
+    "url": "https://www.jstage.jst.go.jp/article/pjsai/JSAI2016/0/JSAI2016_3P16in2/_pdf/-char/ja",
+    "kind": "pdf",
+    "found": "page of the article",
+    "date": "2026-12-26"
+   },
+   {
+    "url": "https://www.jstage.jst.go.jp/article/pjsai/JSAI2016/0/JSAI2016_3P16in2/_article/-char/ja",
+    "kind": "page",
+    "found": "web search for the title",
+    "date": "2026-12-26"
+   }
+  ],
+  "p0315": [
+   {
+    "url": "https://www.jstage.jst.go.jp/article/pjsai/JSAI2016/0/JSAI2016_3H4OS17b2/_pdf/-char/ja",
+    "kind": "pdf",
+    "found": "page of the article",
+    "date": "2026-12-26"
+   },
+   {
+    "url": "https://www.jstage.jst.go.jp/article/pjsai/JSAI2016/0/JSAI2016_3H4OS17b2/_article/-char/ja",
+    "kind": "page",
+    "found": "web search for the title",
+    "date": "2026-12-26"
+   }
+  ],
+  "p0316": [
+   {
+    "url": "https://www.jstage.jst.go.jp/article/pjsai/JSAI2016/0/JSAI2016_2P112in1/_pdf/-char/ja",
+    "kind": "pdf",
+    "found": "contents page of the volume",
+    "date": "2026-12-26"
+   },
+   {
+    "url": "https://www.jstage.jst.go.jp/article/pjsai/JSAI2016/0/JSAI2016_2P112in1/_article/-char/ja",
+    "kind": "page",
+    "found": "contents page of the volume",
+    "date": "2026-12-26"
+   }
+  ],
+  "p0357": [
+   {
+    "url": "https://www.jstage.jst.go.jp/article/pjsai/JSAI08/0/JSAI08_0_206/_pdf/-char/ja",
+    "kind": "pdf",
+    "found": "contents page of the volume",
+    "date": "2026-12-26"
+   },
+   {
+    "url": "https://www.jstage.jst.go.jp/article/pjsai/JSAI08/0/JSAI08_0_206/_article/-char/ja",
+    "kind": "page",
+    "found": "contents page of the volume",
+    "date": "2026-12-26"
+   }
+  ],
+  "p0348": [
+   {
+    "url": "https://www.jstage.jst.go.jp/article/fss/26/0/26_0_212/_pdf/-char/ja",
+    "kind": "pdf",
+    "found": "contents page of the volume",
+    "date": "2026-12-26"
+   },
+   {
+    "url": "https://www.jstage.jst.go.jp/article/fss/26/0/26_0_212/_article/-char/ja",
+    "kind": "page",
+    "found": "contents page of the volume",
     "date": "2026-12-26"
    }
   ]
