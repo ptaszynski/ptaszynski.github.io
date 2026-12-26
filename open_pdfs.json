@@ -3,7 +3,7 @@
  "client": "Mozilla/5.0 (compatible; site-pdf-check/1.0)",
  "pause_seconds": 5.0,
  "poppler": true,
- "seconds": 63,
+ "seconds": 11,
  "papers": [
   {
    "id": "p0000",
@@ -14448,7 +14448,36 @@
    "title": "Lexical Analysis of Emotiveness in Utterances for Automatic Joke Generation",
    "checked": "2026-12-26",
    "venue_rule": "",
-   "requests": [],
+   "requests": [
+    {
+     "address": "https://www.jstage.jst.go.jp/article/itetr/31.47/0/31.47_39/_pdf/-char/ja",
+     "origin": "listed in scripts/pdf_sources.json",
+     "final_address": "https://www.jstage.jst.go.jp/sblogin/itetr/31.47/0/31.47_39/-char/ja?sourceurl=%2Farticle%2Fitetr%2F31.47%2F0%2F31.47_39%2F_pdf&backurl=%2Fbrowse%2F-char%2Fja",
+     "redirects": 1,
+     "status": 500,
+     "failure": "",
+     "detail": "",
+     "content_type": "",
+     "kind": "status",
+     "class": "official",
+     "token": false,
+     "login": false
+    },
+    {
+     "address": "https://www.jstage.jst.go.jp/article/itetr/31.47/0/31.47_39/_article/-char/ja",
+     "origin": "listed in scripts/pdf_sources.json",
+     "final_address": "https://www.jstage.jst.go.jp/article/itetr/31.47/0/31.47_39/_article/-char/ja",
+     "redirects": 0,
+     "status": 500,
+     "failure": "",
+     "detail": "",
+     "content_type": "",
+     "kind": "status",
+     "class": "official",
+     "token": false,
+     "login": false
+    }
+   ],
    "local": [
     "data/2007_10_ITE_Emotiveness_for_puns.pdf"
    ],
@@ -15495,26 +15524,7 @@
   }
  ],
  "updated": [
-  "p0117",
-  "p0127",
-  "p0128",
-  "p0130",
-  "p0135",
-  "p0136",
-  "p0141",
-  "p0145",
-  "p0147",
-  "p0187",
-  "p0272",
-  "p0274",
-  "p0296",
-  "p0297",
-  "p0305",
-  "p0320",
-  "p0324",
-  "p0330",
-  "p0356",
-  "p0364"
+  "p0360"
  ],
  "first_scan": "2026-12-26"
 }

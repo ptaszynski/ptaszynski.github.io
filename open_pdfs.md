@@ -392,7 +392,7 @@ Papers with a paper link into `data/`: 69. Of these: official free PDF 29, free 
 | p0352 |  | the entry has no address of an official page and no address rule for its venue |
 | p0353 |  | the entry has no address of an official page and no address rule for its venue |
 | p0359 |  | the entry has no address of an official page and no address rule for its venue |
-| p0360 |  | the entry has no address of an official page and no address rule for its venue |
+| p0360 |  | https://www.jstage.jst.go.jp/article/itetr/31.47/0/31.47_39/_pdf/-char/ja: status 500. https://www.jstage.jst.go.jp/article/itetr/31.47/0/31.47_39/_article/-char/ja: status 500 |
 | p0361 |  | the entry has no address of an official page and no address rule for its venue |
 | p0374 |  | the entry has no address of an official page and no address rule for its venue |
 | p0375 |  | the entry has no address of an official page and no address rule for its venue |
