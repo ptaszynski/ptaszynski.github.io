@@ -17,9 +17,6 @@ on:
         type: boolean
         required: false
         default: false
-  push:
-    branches:
-      - claude/project-thread-q5fvhv
 
 permissions:
   contents: write
@@ -53,18 +50,6 @@ jobs:
         run: |
           set -u
           mkdir -p "$RUNNER_TEMP/report"
-          if [ "$GITHUB_EVENT_NAME" = "push" ]; then
-            # Test of the workflow on a work branch: the pages are requested
-            # and reported, and no file of the site changes.
-            if [ -f scripts/impact_factor_probe.txt ]; then
-              python3 scripts/impact_factors.py probe --out "$RUNNER_TEMP/report" --addresses scripts/impact_factor_probe.txt
-            else
-              python3 scripts/impact_factors.py probe --out "$RUNNER_TEMP/report"
-            fi
-            python3 scripts/impact_factors.py update --dry-run --all --report "$RUNNER_TEMP/report"
-            echo "mode=report" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
           options="--report $RUNNER_TEMP/report"
           if [ "$GITHUB_REF" != "refs/heads/main" ]; then options="$options --dry-run"; fi
           if [ "$RUN_ANYWAY" = "true" ]; then options="$options --run-anyway"; fi
