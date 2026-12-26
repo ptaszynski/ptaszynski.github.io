@@ -44,7 +44,7 @@ The file is ordered by type, in the order of the list above, and by year inside 
 
 `publications.htm` reads four values from its address: a search (`?q=ainu`), a type (`?type=journal`), a year (`?year=2024`) and one entry (`?id=p0102`, which shows exactly this entry). The anchors `#t-journal` (a section) and `#p0102` (an entry) work as well. When the address names a type, a year or an id that the list does not have, the page says so in a remark and shows the list without this value.
 
-The folders `papers/` and `slides/` hold the released files of the publication list: papers in `papers/`, slides and posters in `slides/`. A released file has a name of the form `YYYY.MM.DD_<venue>_<firstauthor>.pdf` in plain ASCII without spaces. A file goes there only after Michal approved its release, and never into `data/`.
+The folders `papers/` and `slides/` hold the released files of the publication list: papers in `papers/`, slides and posters in `slides/`. A released file has a name of the form `YYYY.MM.DD_<venue>_<firstauthor>.pdf` in plain ASCII without spaces, with as much of the date as is known, and with one more word where two files would share a name. A file goes there only after Michal approved its release, and never into `data/`.
 
 ## check_site.py
 

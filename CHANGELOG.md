@@ -8,7 +8,8 @@ All notable changes to the personal homepage.
   posters): the files behind the links of the publication list that opened
   an address in the unpublished folder `data/`, and the slides of p0209.
   Each file has a new name of the form
-  `YYYY.MM.DD_<venue>_<firstauthor>.pdf`. 131 links of the publication list
+  `YYYY.MM.DD_<venue>_<firstauthor>.pdf`, with as much of the date as is
+  known. 131 links of the publication list
   now open a file of these folders, and no link of the list opens an address
   in `data/`. The folder `data/` itself stays outside the repository.
 - 52 entries received a link `PDF` to the free official PDF that the scan of

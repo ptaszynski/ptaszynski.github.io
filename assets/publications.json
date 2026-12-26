@@ -2262,7 +2262,7 @@
           "url": "https://aclanthology.org/2026.iwslt-1.28"
         },
         {
-          "label": "Code",
+          "label": "GitHub",
           "url": "https://github.com/rbg-research/IWSLT-2026-AURA-ST"
         }
       ],
@@ -2281,7 +2281,7 @@
           "url": "https://arxiv.org/abs/2605.13415"
         },
         {
-          "label": "Code",
+          "label": "GitHub",
           "url": "https://github.com/rbg-research/MultiPRIDE-Evalita-2026"
         }
       ],
@@ -2296,7 +2296,7 @@
       "image": null,
       "links": [
         {
-          "label": "Code",
+          "label": "GitHub",
           "url": "https://github.com/rbg-research/FadeIT-EVALITA-2026"
         }
       ],
@@ -5078,7 +5078,7 @@
       "image": null,
       "links": [
         {
-          "label": "IPSJ",
+          "label": "IPSJ Digital Library",
           "url": "https://ipsj.ixsq.nii.ac.jp/records/234998"
         }
       ],
