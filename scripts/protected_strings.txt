@@ -5,8 +5,9 @@
 #
 # Sources: the lines that he added to the pages after the migration of May 2026
 # (git diff 5f2ae14 7330dc2), and his edits of profile.htm of December 2026.
-# The last section protects four links of assets/publications.json that the old
-# homepage does not have.
+# The last section protects links of assets/publications.json: four links that
+# the old homepage does not have, and the addresses that he gave in his answers
+# of 2026-12-26.
 #
 # Format: a line [path] starts the section of a file (path from the root of the
 # repository). Every other line is one protected string. A string must occur in
@@ -299,3 +300,16 @@ kofiwidget2.init('Support me on Ko-fi', '#72a4f2', 'X7L61ZU4Q9');kofiwidget2.dra
 "url": "https://arxiv.org/abs/2203.02116"
 "url": "https://ieeexplore.ieee.org/document/5520657"
 "url": "https://doi.org/10.1109/T-AFFC.2010.3"
+# Addresses that he gave in his answers of 2026-12-26 (p0214, p0090, p0091, p0086, p0072, p0264, p0396, p0387, p0384, p0397, p0195)
+"url": "https://dl.acm.org/doi/10.5555/1838206.1838418"
+"url": "https://eprints.lib.hokudai.ac.jp/dspace/bitstream/2115/63988/1/Multi-humoroid-%20joking%20system%20that%20reacts%20with%20humor%20to%20humans%27%20bad%20moods.pdf"
+"url": "https://www.cscjournals.org/manuscript/Journals/IJCL/Volume2/Issue1/IJCL-17.pdf"
+"url": "https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63640/5.pdf"
+"url": "https://www.dline.info/jcl/fulltext/v4n1/1.pdf"
+"url": "https://reference-global.com/article/10.4467/2353737XCT.17.200.7429"
+"url": "https://huggingface.co/kit-nlp/bert-base-japanese-review-feature-multi-label-analysis"
+"url": "https://www.semanticscholar.org/paper/An-Extraction-Method-for-Future-Reference-Using-and-%E6%A1%9D%E4%BA%95%E6%96%87%E4%BA%BA/3e145d7e80a8c923e8aa0fa7a6db51a14caff37c"
+"url": "https://researchmap.jp/pp_ny/published_papers/31344267"
+"url": "https://researchmap.jp/pp_ny/misc/45725061"
+"url": "https://wmi.amu.edu.pl/__data/assets/pdf_file/0021/218244/2013-lipiec.pdf"
+"url": "https://www.academia.edu/attachments/34819073/download_file"

@@ -27,6 +27,12 @@ The classes of an address:
     blocked   the network of the machine that ran the check refused the request.
               Such a row states nothing about the address
 
+A link of the list of publications with the key `local` is a link that
+scripts/open_pdfs.py changed from a local file to the official free PDF. `run`
+requests such an address once more with GET and without cookies. The report
+lists the address when the answer is no longer a PDF, so that an official PDF
+that stopped being free is seen within a month.
+
 For a plain http:// address the script also requests the https:// form, so that
 the report shows whether the same page answers there. For a dead address the
 script asks the Internet Archive for a stored copy, and so it does for an
@@ -418,6 +424,44 @@ def join_notes(*notes):
     return "; ".join(n for n in notes if n)
 
 
+def official_pdf_links(root):
+    """address -> ids, for the links that scripts/open_pdfs.py changed to an official free PDF (key 'local')."""
+    found = {}
+    for e in publications(cs.Site(root)):
+        for link in e.get("links") or []:
+            if isinstance(link, dict) and link.get("local") and isinstance(link.get("url"), str) \
+                    and link["url"].strip():
+                found.setdefault(link["url"].strip(), []).append(str(e.get("id", "?")))
+    return found
+
+
+def check_official_pdfs(rows, official, timeout=TIMEOUT, pause=PAUSE):
+    """A link with a local copy must still answer with a PDF. Sets the key official_pdf of its row."""
+    asked = False
+    for address in sorted(a for a in official if a in rows):
+        row = rows[address]
+        if row["class"] != "ok":
+            row["official_pdf"] = "no answer of the class ok"
+        else:
+            if asked:
+                time.sleep(pause)       # the sorted addresses of one host follow each other
+            asked = True
+            try:
+                answer = request_once(to_uri(row.get("final_address") or address), "GET", timeout)
+            except ValueError:
+                answer = {}
+            body = answer.get("body") or b""
+            if answer.get("status") == 200 and body.lstrip()[:5] == b"%PDF-":
+                row["official_pdf"] = "pdf"
+                continue
+            ctype = ((answer.get("headers").get("Content-Type") if answer.get("headers") is not None else "")
+                     or "").split(";")[0].strip().lower()
+            row["official_pdf"] = "no PDF (status %s%s)" % (answer.get("status") or answer.get("failure", "none"),
+                                                            ", " + ctype if ctype else "")
+        row["note"] = join_notes(row.get("note", ""), "official PDF of a link with a local copy: "
+                                 + row["official_pdf"])
+
+
 def path_depth(uri):
     try:
         parts = urllib.parse.urlsplit(uri)
@@ -559,7 +603,7 @@ def csv_cell(value):
     return "'" + text if text[:1] in ("=", "+", "-", "@") else text
 
 
-def write_report(folder, external, unpublished, rows, complete, now, remark=""):
+def write_report(folder, external, unpublished, rows, complete, now, remark="", official=None):
     os.makedirs(folder, exist_ok=True)
     day = now.strftime("%Y-%m-%d")
     counts = {c: 0 for c in CLASSES}
@@ -592,6 +636,10 @@ def write_report(folder, external, unpublished, rows, complete, now, remark=""):
     }
     if complete:
         summary["unpublished"] = folders  # a sample and a list from a file do not count these links
+    official = {a: ids for a, ids in (official or {}).items() if a in rows}
+    lost = sorted(a for a in official if rows[a].get("official_pdf") != "pdf")
+    if official:
+        summary["official_pdfs"] = {"links": len(official), "pdf": len(official) - len(lost)}
     server, repo, run_id = (os.environ.get(k, "") for k in ("GITHUB_SERVER_URL", "GITHUB_REPOSITORY", "GITHUB_RUN_ID"))
     if server and repo and run_id:
         summary["run"] = "%s/%s/actions/runs/%s" % (server, repo, run_id)
@@ -648,6 +696,20 @@ def write_report(folder, external, unpublished, rows, complete, now, remark=""):
                                             md_cell(row.get("note", "")),
                                             md_cell("; ".join(external[address]))]) + " |")
         lines.append("")
+    if official:
+        lines += ["## Official PDFs of links with a local copy (%d)" % len(official), "",
+                  "%d link(s) of the list of publications replace a local file by the official free PDF. "
+                  "%d of them answered with a PDF." % (len(official), len(official) - len(lost)), ""]
+        if lost:
+            lines += ["The addresses below did not answer with a PDF. `python3 scripts/open_pdfs.py revert ID` "
+                      "restores the local link of an entry.", "",
+                      "| Address | Class | Answer | Entries |", "|---|---|---|---|"]
+            for address in lost:
+                row = rows[address]
+                lines.append("| " + " | ".join([md_cell(address), md_cell(row["class"]),
+                                                md_cell(row.get("official_pdf", "")),
+                                                md_cell(", ".join(official[address]))]) + " |")
+            lines.append("")
     with open(os.path.join(folder, "links.md"), "w", encoding="utf-8") as fh:
         fh.write("\n".join(lines))
     return summary
@@ -852,6 +914,8 @@ def main(argv=None):
     else:
         print("Checking %d of %d external addresses" % (len(chosen), len(external)), file=sys.stderr, flush=True)
     rows = run_check(chosen, args.pause, args.timeout, not args.no_archive)
+    official = official_pdf_links(args.root)
+    check_official_pdfs(rows, official, args.timeout, args.pause)
     now = datetime.datetime.now(datetime.timezone.utc)
     # A full run in which the network let (almost) no request out is no check. Its
     # report is not complete, and the command fails, so the workflow stores nothing.
@@ -863,7 +927,8 @@ def main(argv=None):
         complete = False
         remark = ("The network of this run let too few requests out (%d of %d addresses answered, %d were "
                   "blocked), so this report does not count as a check." % (answered, len(rows), blocked))
-    summary = write_report(args.out, chosen, unpublished if complete else {}, rows, complete, now, remark)
+    summary = write_report(args.out, chosen, unpublished if complete else {}, rows, complete, now, remark,
+                           official)
     print(json.dumps(summary, indent=2))
     if no_network:
         print(remark, file=sys.stderr)

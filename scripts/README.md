@@ -1,6 +1,6 @@
 # Scripts
 
-This folder contains the two checks of the site, the check of the external addresses and the two scripts of the migration of May 2026.
+This folder contains the two checks of the site, the check of the external addresses, the search for free PDFs and the two scripts of the migration of May 2026.
 
 | File | Purpose |
 |---|---|
@@ -10,6 +10,8 @@ This folder contains the two checks of the site, the check of the external addre
 | `shared_links_allow.txt` | Addresses of links and covers that more than one publication may use. |
 | `bibtex_check.js` | Builds the BibTeX record of every publication with `assets/bibtex.js` and tests the records. |
 | `check_links.py` | Requests every external address of the site and writes a report. It also searches Crossref for missing DOIs. |
+| `open_pdfs.py` | Searches for the free PDF of every paper, tests each candidate against five conditions, and replaces a local link by the official free PDF. |
+| `pdf_sources.json` | The class of every host of the links, the venues with the form of their PDF addresses and their terms, the candidate addresses of single entries, and the hand checks. |
 | `parse_pubs.py`, `parse_profile.py` | The migration scripts, kept as a record. |
 
 Day to day:
@@ -35,7 +37,7 @@ Day to day:
 | `note` | Optional. Award, invited talk or paper, reprint, language of the paper. Two or more notes are separated by a semicolon and a space. The page shows each note as a small label, and BibTeX receives the notes as `note`. |
 | `doi` | Optional. The DOI without the address part, for example `10.1109/T-AFFC.2010.3`. BibTeX reads the DOI from this field only. |
 | `image` | The cover of the book or of the journal issue, or a photograph, or `null`. A badge is never a cover. |
-| `links` | A list of `{label, url}` with the links of the entry itself. |
+| `links` | A list of `{label, url}` with the links of the entry itself. A link that received the official free PDF in place of a local copy also has the keys `local`, `pdf_source` and `checked`, and sometimes `local_label` (see "The keys of a changed link" below). The page prints only `label` and `url`. |
 | `bibtex` | Optional. A complete BibTeX record that replaces the generated one. |
 
 The file is ordered by type, in the order of the list above, and by year inside a type, with the newest year first. The place of an entry in the file decides its place on the page among the entries of the same type and year. Put a new entry above the first entry of its type that is not newer. The admin page puts a new entry in this place and leaves every other entry where it is.
@@ -60,7 +62,7 @@ The script prints every test with its result. The last line starts with `RESULT:
 | `--lower-limits` | Stores the present value of every counter that is below its limit. |
 | `--add-limit NAME` | Stores the present value as the first limit of the counter `NAME`, which has no limit yet. `--add-limit all` does this for every such counter. |
 | `--root DIR` | Checks the copy of the site in the folder `DIR`. |
-| `--test-run` | For the test of a workflow on a work branch: skips the test of the push triggers, and allows `links.yml` the temporary trigger `push`. |
+| `--test-run` | For the test of a workflow on a work branch: skips the test of the push triggers, and allows `links.yml` and `open-pdfs.yml` the temporary trigger `push`. |
 
 The script reads the list of files from git (tracked files and new files outside the patterns of `.gitignore`). Outside a git clone, the script reads the folder itself and skips the test of the unpublished folders.
 
@@ -68,7 +70,7 @@ The script reads the list of files from git (tracked files and new files outside
 
 A hard test must always pass.
 
-- `assets/publications.json` parses. Every entry has the fields `id`, `type`, `year`, `authors`, `title`, `venue`, `image` and `links`. The list is not empty. Every id has the form `p0000` and is used once. Every type is one of `book`, `journal`, `conference`, `local`, `talk`, `patent`, `dissertation` and `other`. Every link has a `label` and a `url`. Each of the optional fields `authors_alt`, `title_alt`, `note`, `doi` and `bibtex` is either absent or filled with text. A `doi` has the form `10.1234/abc` and ends without a punctuation mark, and a `bibtex` value begins with a record such as `@article{`. The fields `authors`, `title` and `venue` begin and end without white space. White space includes the characters U+0085, U+200B and U+FEFF, which a copied text can contain. The admin page removes the same characters. A title and a parallel title stand without quotation marks around them. A title with two quoted words (`"Smile" and "Laugh"`) passes, and a quoted title that contains a quoted word in another kind of mark fails. A note has no empty part before or after a semicolon. An entry has no field outside the fields of the table above. The counters read only the entries that pass this test.
+- `assets/publications.json` parses. Every entry has the fields `id`, `type`, `year`, `authors`, `title`, `venue`, `image` and `links`. The list is not empty. Every id has the form `p0000` and is used once. Every type is one of `book`, `journal`, `conference`, `local`, `talk`, `patent`, `dissertation` and `other`. Every link has a `label` and a `url`. A link has no further key apart from `local`, `local_label`, `pdf_source` and `checked`, each of which is filled with text when it is present, and a link without `local` has none of the other three. Each of the optional fields `authors_alt`, `title_alt`, `note`, `doi` and `bibtex` is either absent or filled with text. A `doi` has the form `10.1234/abc` and ends without a punctuation mark, and a `bibtex` value begins with a record such as `@article{`. The fields `authors`, `title` and `venue` begin and end without white space. White space includes the characters U+0085, U+200B and U+FEFF, which a copied text can contain. The admin page removes the same characters. A title and a parallel title stand without quotation marks around them. A title with two quoted words (`"Smile" and "Laugh"`) passes, and a quoted title that contains a quoted word in another kind of mark fails. A note has no empty part before or after a semicolon. An entry has no field outside the fields of the table above. The counters read only the entries that pass this test.
 - `publications.htm` draws a section for every type of the list above (`TYPE_ORDER` in the page).
 - `assets/search-index.json` parses and contains at least one address.
 - `feed.xml` parses and is an RSS feed with at least one item.
@@ -77,6 +79,8 @@ A hard test must always pass.
 - `index.html` has one news list, with as many items as `feed.xml`.
 - Every string of `protected_strings.txt` is present in its file. In an HTML file, a string inside a comment does not count.
 - The repository tracks no file in the folders `data/` and `photos/`. These folders are not published, and a working copy can contain local files there.
+- A link with the key `local` has an `https://` address on a host of the class `official` in `pdf_sources.json`. Its `local` begins with `data/`, and the link has a `pdf_source` and a `checked` of the form `2026-12-26`. The test also fails when `pdf_sources.json` is missing or cannot be read.
+- `.github/workflows/open-pdfs.yml` has the trigger `workflow_dispatch` alone and the permission `contents: write` alone at the top level. A job or a step sets no permissions of its own, and the word `secrets` appears only in comments.
 - `.github/workflows/links.yml` has exactly the triggers `schedule` and `workflow_dispatch` and exactly the permissions `contents: write` and `actions: write` at the top level. A job or a step sets no permissions of its own, and the word `secrets` appears only in comments.
 - A push starts a workflow only for the branches `improvement` and `main`. A workflow may be tested through a temporary push trigger for one work branch. That trigger is removed before the merge, and this test fails while the trigger exists. The option `--test-run` skips this one test.
 - No file contains a string in the form of a GitHub token (`ghp_` and the related prefixes with 36 characters, or `github_pat_` with 22 or more characters). The test reads the files that git tracks and the files of `.github/workflows`. In a folder that is not a git clone, it reads only the workflow files.
@@ -112,7 +116,9 @@ Counters over the pages, the style sheets, the scripts, the search index and the
 | Counter | A case is |
 |---|---|
 | `missing_local_file` | a named local file that does not exist with exactly this letter case |
-| `data_links` | a link into the unpublished folder `data/` |
+| `data_links_papers` | a link of the publication list to a paper in the unpublished folder `data/`. `open_pdfs.py` lowers this number when it replaces a local link by the official free PDF |
+| `data_links_slides` | a link of the publication list to slides, a poster or a cover slide in `data/` (a label that begins with `Slides`, `Poster` or `Cover slide`) |
+| `data_links_other` | a link into `data/` outside the publication list |
 | `photos_links` | a link into the unpublished folder `photos/` |
 | `missing_anchor` | a link to an anchor (`page.htm#id`) whose page has no such id |
 | `folder_without_index` | a link to a folder that has no `index.html` |
@@ -146,7 +152,7 @@ python3 scripts/check_site.py --lower-limits
 
 A counter without a stored limit has the limit 0. A change that adds a new counter to the script stores its first limit once, with `--add-limit NAME`. This option leaves a counter unchanged that has a limit already.
 
-When the check fails after an edit, `python3 scripts/check_site.py --list NAME` shows the cases of the counter `NAME`. Repair the new case. Do not raise the limit by hand.
+When the check fails after an edit, `python3 scripts/check_site.py --list NAME` shows the cases of the counter `NAME`. Repair the new case. Do not raise the limit by hand. The one exception is the limit `data_links_papers` after `open_pdfs.py revert` (see "After a scan").
 
 ### protected_strings.txt
 
@@ -186,8 +192,10 @@ The folder `reports/` in the folder of the site is named in `.gitignore`, so a l
 | File | Content |
 |---|---|
 | `links.csv` | One row per address: the class, the status, the final address after the redirects, the title of the page, the result of the `https://` form of a plain `http://` address, a copy in the Internet Archive for a dead address, and the places that use the address. In a complete report, the addresses in `data/` and `photos/` have rows of the class `unpublished`. |
-| `links.md` | The short report: the counts, and the dead addresses with their places. |
-| `link-check.json` | The date of the check, the counts, and `complete` (false for a sample and for a list of addresses from a file). `publications.htm` reads this file. |
+| `links.md` | The short report: the counts, the dead addresses with their places, and the official PDFs of links with a local copy that stopped answering with a PDF. |
+| `link-check.json` | The date of the check, the counts, `official_pdfs` (the number of links with the key `local`, and how many of them answered with a PDF), and `complete` (false for a sample and for a list of addresses from a file). `publications.htm` reads this file. |
+
+A link with the key `local` is an official PDF that took the place of a local copy. After the check of the addresses, `run` requests each of these addresses once more with GET and without cookies, with a pause of 2 seconds between two of these requests, and tests that the answer begins with `%PDF-`. An address that fails this test is listed in the part "Official PDFs of links with a local copy" of `links.md`, so the monthly report shows an official PDF that stopped being free. `python3 scripts/open_pdfs.py revert ID` then restores the local link. The restored link points into `data/` again, so raise the limit `data_links_papers` in `scripts/check_limits.json` by one in the same commit.
 
 A full run in which no address answers, or in which the network blocks more than half of the addresses, is not a check. `run` then writes the report with `complete` false and ends with an error, and the workflow stores nothing. In `links.csv`, a cell with text of another server that begins with `=`, `+`, `-` or `@` begins with an apostrophe, so a spreadsheet program reads it as text. The column `redirect_chain` shows the addresses without the part after `?`.
 
@@ -217,6 +225,114 @@ GitHub switches a scheduled workflow off after 60 days without activity in the r
 - Repair a `dead` address in `assets/publications.json` or in the page that `links.csv` names. Replace it with the current address of the same document, or with the copy in the Internet Archive that the column `archive` names. Do not remove a link without a replacement.
 - Change a plain `http://` address to `https://` when the column `https_class` says `ok`.
 - A DOI from `dois` is added only when the row says `equal` (equal normalised titles and the same year), the type of the Crossref record fits the entry, and the first author agrees. Add the DOI in the field `doi` and as a link with the label `DOI` and the address `https://doi.org/` followed by the DOI.
+
+## open_pdfs.py and the search for free PDFs
+
+`open_pdfs.py` needs Python 3.9 or later and no extra package. For the proof of a PDF, the script calls the programs `pdfinfo` and `pdftotext` of the package `poppler-utils`. Without these two programs, every PDF receives the verdict "not checked".
+
+Two terms:
+
+- An official free PDF is the PDF of the published paper that the publisher, the society or the conference offers on its own site, free of charge and without a login.
+- A free copy elsewhere is a copy on arXiv, in a university repository or on another site. The report records such a copy. Such a copy replaces a local link only when the owner of the site says so.
+
+```bash
+python3 scripts/open_pdfs.py scan --out reports
+python3 scripts/open_pdfs.py probe --out reports --addresses FILE
+python3 scripts/open_pdfs.py list --report reports/open_pdfs.json
+python3 scripts/open_pdfs.py apply --report reports/open_pdfs.json --dry-run
+python3 scripts/open_pdfs.py apply --report reports/open_pdfs.json
+python3 scripts/open_pdfs.py revert p0317
+```
+
+| Command | Effect |
+|---|---|
+| `scan` | Requests the candidate addresses of every entry of the types `book`, `journal`, `conference`, `local`, `dissertation` and `other`. It writes `open_pdfs.json` (every request with its answer) and `open_pdfs.md` (the short report) into the folder of `--out`. `--ids p0317,p0331` checks only these entries. With `--ids`, the option `--update OLD.json` writes a report in which the new records replace the records of these entries in the earlier report. Use this option for a second pass after a hand check. |
+| `probe` | Requests the addresses of a text file (`--addresses FILE`) and writes `open_pdfs_probe.json` and `open_pdfs_probe.md` into the folder of `--out`. With an id before an address (`p0317 https://...`), the script reads the title and the page range for the proof from that entry. For a page, `probe` also requests the first three PDF addresses of the page (`--follow N` changes this number). The report lists the PDF addresses of the page, the start of the text of the page, the source around the title, and the source around the words "pdf" and "download". The script replaces every e-mail address in these texts by the word "(address)". Use `probe` for a hand check. |
+| `list` | Prints the verdict of every paper of a report. `--verdict "not checked"` prints the papers with one verdict. `--csv FILE` also writes the rows to a file with the columns `id`, `year`, `type`, `title`, `venue`, `local`, `verdict`, `address`, `source`, `official_state`, `copy_elsewhere`, `by`, `open` and `evidence`. The script computes the verdicts from the report and from the present `pdf_sources.json`, so a host that you class after a scan changes the verdict without a new scan. |
+| `apply` | Writes the official addresses into `assets/publications.json` (see "After a scan"). With `--dry-run`, the command prints the changes without writing the file. `--csv FILE` also writes the changes to a file, except in a dry run. |
+| `revert ID` | Restores the local link of one entry from the key `local`, and prints the step for the limit `data_links_papers` (see "After a scan"). |
+
+### Candidates and proof
+
+For each entry, `scan` collects candidate addresses in this order:
+
+1. The addresses that `pdf_sources.json` lists for the entry under `candidates`.
+2. The address that the rule of the venue (`pdf_rule`) builds from the year and the paper number. The paper number is the name of the local file without its ending, for example `B2-4`, or the paper ID of the venue text. For an entry without a candidate after these two steps, the scan reads the index pages of the venue (`index`). On an index page, the scan uses the PDF link that stands beside the title of the entry, or in the table row under the title.
+3. The entry's own links, except the links on a host of the class `never`, and its DOI. On each page, the scan reads the meta tag `citation_pdf_url` and the PDF links. Links with the labels of slides, posters, recordings, code and data are left out. Some sites answer a PDF address with a page in place of the file: the redirect ends on a page that sells the paper or asks for a login, and this page does not show the title. The scan does not follow the links of such a page, because they lead to help files of the platform.
+4. For an entry with a DOI, the PDF addresses in the open record of Crossref.
+
+The scan requests every candidate with GET and without cookies. It accepts a candidate as a free PDF only when five conditions are met:
+
+1. The request ends with status 200 after at most five redirects.
+2. The body starts with `%PDF-`.
+3. The address is free of session tokens, and the request passed no login address. The class of a site stays the same when the site hands the request to a file store with a signed address, because every visitor receives such an address.
+4. When the venue text of the entry states a page range, the PDF has at least as many pages as the range covers, and at most four more. The four pages allow for a cover sheet of the publisher. Without a page range, the scan does not test the number of pages.
+5. The first two pages contain the title of the entry or its `title_alt`. The layout of a PDF often splits a title, so the scan also accepts a title of four or more words whose words all stand on these two pages. The evidence then says "title found (words)". Check such a PDF by hand before its address becomes a link, because the words of a title can also stand on the first pages of another paper.
+
+A paywall often answers with status 200 and an HTML page, so the status alone is weak evidence. The scan stops for an entry as soon as a candidate on an official host has passed the proof. For one entry, the scan requests at most 14 candidate addresses, each with at most five redirects, and one more request can go to Crossref. A redirect to an address that is not http or https ends the request.
+
+Each paper receives one verdict with its evidence:
+
+| Verdict | Meaning |
+|---|---|
+| official free PDF | A candidate on a host of the class `official` met the five conditions. |
+| free copy elsewhere | Only a copy on a host of the class `free copy elsewhere` met the five conditions. The report also states what the scan learned about the official source. |
+| no free PDF | The scan read the official page of the paper. One of three cases applies to that page: the page sells the paper, the page shows no PDF and no download, or the PDF address of the page leads to a login or to a page that sells the paper. The scan does not return this verdict after a refused request. |
+| not checked | Every other case: a refused request (401, 403, 429, a time-out, a waiting page for robots), an entry that has no address, a PDF whose text cannot be read (a scanned paper, or a PDF with fewer than 200 letters and digits on its first two pages), a PDF without the title on its first two pages, a page that offers a download without a PDF address, and a PDF on a host that is not classed. |
+
+### The terms of the services
+
+The scan sends the neutral client name `Mozilla/5.0 (compatible; site-pdf-check/1.0)`, no e-mail address and no key. The scan waits five seconds between two requests to one host and reads each index page of a venue once per run.
+
+- Crossref: the page "Access and authentication" of its REST API (last updated on 2025-10-16, read on 2026-12-26) states that anyone can use the API without a registration. Requests without an e-mail address belong to the public pool, which has the lowest rate limit. The scan sends at most one request per entry with a DOI, and only when no earlier candidate passed the proof on an official host.
+- OpenAlex: the announcement "API keys required starting Feb 13" of 2026 (mailing list `openalex-users`) states that its API requires a key. The scan sends no key and therefore omits OpenAlex.
+
+### pdf_sources.json
+
+| Key | Content |
+|---|---|
+| `hosts` | One item per host: `host`, `class`, `label` (the value of `pdf_source` for a PDF of this host), `site_of` (who runs the host), `source` and `date`. Each class was set by hand from the owner of the host. `source` states what the host answered to the scan and the probes of `date`, or that the scan sent no request to the host. A host name that begins with a dot stands for every host whose name ends with this text. `"resolver": true` marks a host that only redirects, such as `doi.org`. A host that is absent has the class `to review`. |
+| `classes` | The four classes: `official`, `free copy elsewhere`, `never` (ResearchGate, Academia.edu, shops, video, code, patent databases, short addresses, and every address with a login or a session token) and `to review`. |
+| `venues` | One item per venue of the papers that had a local copy: `papers` (the ids), `match` (a regular expression for the venue text), `pdf_rule` and `index` where the venue has them, `access` (the access to the PDFs) with `access_note` where the access needs a sentence, `pdf_form` (the form of the PDF address) for the venues that have one, and `terms` (the terms for a copy on the author's homepage) with `terms_note`, `terms_source` and the date of reading. `terms` is `unknown` where the searches found no source. |
+| `candidates` | Addresses that were found by hand for single entries. The scan requests these addresses first and accepts an address only after the proof. |
+| `hand_checks` | For an entry that the scan could not check: the verdict of a check by hand, with `method` and `date`, and with `address` where the check has one. `list` and the short report show this verdict and mark it as a hand check. `apply` does not use a verdict of a hand check. A hand check with the verdict `not checked` records a search that found no official source, or an address that a person still has to open. `list` shows this address in the column `open`. After a refused request of the scan, the verdict `no free PDF` of a hand check counts only when the key `page` names the official page that a person read. |
+
+After a scan, class every host that the report lists as "not classed", and add the candidate addresses that a hand check found. Then run `scan` again only for the entries of these hosts and addresses, with `--ids` and `--update`. Such a pass also writes the short report again, with the hand checks of that moment.
+
+### The workflow
+
+`.github/workflows/open-pdfs.yml` ("Search free PDFs") runs the scan on GitHub's network and commits `open_pdfs.json` and `open_pdfs.md` to the branch `reports`. The workflow starts only by hand: open the tab "Actions", choose "Search free PDFs" and press "Run workflow". The workflow has no schedule for two reasons: a scan requests every paper again, and the monthly link check already watches the applied links.
+
+| Field | Use |
+|---|---|
+| `ids` | A test: check only these entries. The report goes to the branch `reports-test`. |
+| `addresses` | A hand check with `probe`: addresses separated by spaces, each with an id before it where the proof needs a title. The report goes to `reports-test`. |
+| `update` | With `ids`: write `yes` for a second pass. The new records replace the records of these entries in the report of the branch `reports`. |
+| `branch` | The branch that receives the report. Only `reports` and names that begin with `reports-` are accepted. |
+
+Some publishers answer a home network and refuse GitHub's network. Their papers receive the verdict "not checked" and need a check by hand.
+
+### After a scan
+
+1. Read `open_pdfs.md`. Check by hand every paper with the verdict "not checked" that has a local copy: open the address that the report states, and compare the title and the number of pages with the local file.
+2. Run `apply --dry-run` and read every change. Then run `apply`.
+3. Run `python3 scripts/check_site.py --lower-limits`, which stores the lower number of paper links into `data/`.
+4. When the monthly link check reports an official PDF that stopped being free, run `revert ID`. The restored link points into `data/` again, so the counter `data_links_papers` rises. Raise its limit in `scripts/check_limits.json` by one in the same commit. This is the one case in which a limit rises by hand.
+
+`apply` changes a link only when the entry has one paper link into `data/` and the report shows an official free PDF that passed the five conditions of the scan. The link stays in its place in the entry. An entry with two paper links into `data/`, with another link that already has the official address, or with another link that already has the label `PDF` is left as it is. For such an entry, `apply` prints a note. After a second `apply` with the same report, the file is unchanged.
+
+### The keys of a changed link
+
+| Key | Content |
+|---|---|
+| `url` | The official address, an `https://` address on a host of the class `official`. |
+| `label` | `PDF`. |
+| `local` | The earlier address in `data/`. `revert` restores the link from this key. |
+| `local_label` | The earlier label, when it was not `PDF` (for example `Thesis`). `revert` restores it. |
+| `pdf_source` | The label of the official host, for example `ACL Anthology`. |
+| `checked` | The date of the proof, in the form `2026-12-26`. |
+
+The keys `local`, `local_label`, `pdf_source` and `checked` do not appear on `publications.htm` or on the BibTeX cards. The admin page preserves the four keys when it saves the file. The form of the admin page for a new entry omits the four keys.
 
 ## bibtex_check.js and assets/bibtex.js
 

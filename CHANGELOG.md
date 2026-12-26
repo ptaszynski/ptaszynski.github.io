@@ -2,6 +2,81 @@
 
 All notable changes to the personal homepage.
 
+## 2026-12-26: Official free PDFs, and the answers after the link check
+
+- New `scripts/open_pdfs.py` with the commands `scan`, `probe`, `list`,
+  `apply` and `revert`: searches for the free PDF of every paper of the list
+  on the site of its publisher, society or conference. A candidate counts as
+  a free PDF only when five conditions are met: status 200, a body that
+  starts with `%PDF-`, an address without a session token, a plausible number
+  of pages where the entry states a page range, and the title on the first
+  two pages. Each paper receives one verdict with its evidence: official free
+  PDF, free copy elsewhere, no free PDF, or not checked.
+- New `scripts/pdf_sources.json`: the class of 118 hosts with a source and a
+  date, 34 venues of the papers that had a local copy, the candidate
+  addresses of 41 entries, and 43 checks by hand with their method and date.
+  A venue record states the access to the PDFs, the form of the PDF address
+  for the 13 venues that have one, and what the session found about the
+  terms for a copy on the author's homepage (for 17 venues).
+- New `.github/workflows/open-pdfs.yml` ("Search free PDFs"): runs the scan
+  on GitHub's network when it is started by hand in the tab "Actions", and
+  commits `open_pdfs.json` and `open_pdfs.md` to the branch `reports`.
+- The scan of 2026-12-26 covered the 386 entries of the types book, journal,
+  conference, local, dissertation and other. With the 43 checks by hand, 108
+  have an official free PDF (107 by the scan, and 1 by hand because the PDF
+  is a scanned paper), 16 have a free copy elsewhere, 6 have no free PDF (1
+  by the scan and 5 by hand), and 256 are not checked.
+- Of the 256 papers that are not checked, 127 have no address of the paper.
+  For 97, the entry has an address, but no PDF passed the proof. In 51 of
+  these cases the site refused the request from GitHub's network or the
+  request failed, in 18 the site was not available (17 of them at Springer),
+  in 9 the DOI ended on a forwarding page, in 9 the official page showed no
+  PDF address, in 6 a PDF on an official host did not pass the test of the
+  title or of the number of pages, and in 4 the entry links only a record on
+  researchmap or a copy in the Internet Archive. The other 32 are papers
+  with a local copy. For 26 of them, the official source did not answer, is
+  gone or was not found. For 4, the society offers the proceedings only as
+  one zip file. For 2, GitHub's network refuses the certificate of the site.
+- `assets/publications.json`: 28 links to a paper in the unpublished folder
+  `data/` now open the official free PDF: 16 in the proceedings of the ANLP
+  meetings, 5 on J-STAGE, 2 on ijcai.org, 2 at AAAI, and 1 each in the ACL
+  Anthology, in the ISBS Proceedings Archive and on the site of an IJCAI
+  workshop. The old address of each of these links is stored in the new key
+  `local`, beside `pdf_source` and `checked`, so
+  `python3 scripts/open_pdfs.py revert <id>` can restore the old link. 42
+  paper links and 91 links to slides and posters still point into `data/`.
+- Answers of the owner of the site after the link check: p0121, p0133,
+  p0139, p0347 and p0382 are talks now and stand in "Talks & Lectures".
+  p0010 loses its link HMV. The links of p0072, p0086, p0090, p0091, p0195,
+  p0214, p0229, p0264, p0384, p0387, p0396 and p0397 follow the addresses
+  that he named, and p0229 also receives the page of the ACM Digital
+  Library, which the session proposed. 15 entries receive the pages of their
+  official records. p0181 loses the placeholder "pp. ??-??". p0336 receives
+  its Japanese title and its DOI. The names in p0050, p0163, p0319 and p0369
+  are corrected.
+- p0187 receives the DOI 10.1109/CIG.2015.7317911, which a web search by
+  title found. The Crossref record of this DOI agrees with the entry in the
+  title, the year and the first author.
+- `assets/bibtex.js`: 14 more readings of first authors in Japanese script
+  are confirmed, so the BibTeX keys of 16 entries now begin with the family
+  name and the year (for example `Tamori2025p0251` in place of `p0251`).
+- `photos.htm`: the dead item of 2007 is removed, so the earliest year of
+  the page is 2008. `profile.htm` in the three languages: the links of HUMAINE and of
+  the Design & Emotion Society are removed, and the line of HUMAINE receives
+  the note "now AAAC".
+- `scripts/check_site.py`: two new hard tests (17 in place of 15). They
+  check the keys of a link (`local`, `local_label`, `pdf_source`,
+  `checked`) and the new workflow. The counter `data_links` is split into
+  `data_links_papers` (limit 42), `data_links_slides` (limit 91) and
+  `data_links_other` (limit 0), so the script has 28 counters in place of
+  26. `scripts/protected_strings.txt` receives the 12 addresses that the
+  owner of the site named in his answers.
+- `scripts/check_links.py`: a link with the key `local` must still answer
+  with a PDF, so the monthly check shows an official PDF that stopped being
+  free. `link-check.json` reports the number of these links.
+- `admin/index.html` preserves the four keys of a link when it saves the
+  file.
+
 ## 2026-12-25: Links: monthly check, repaired addresses and DOIs
 
 - New `scripts/check_links.py`: requests every external address of the site
