@@ -1651,20 +1651,6 @@
     "date": "2026-12-26"
    }
   ],
-  "p0274": [
-   {
-    "url": "https://www.jstage.jst.go.jp/article/jsmeshd/2023/0/2023_B-8-4/_pdf/-char/ja",
-    "kind": "pdf",
-    "found": "page of the article",
-    "date": "2026-12-26"
-   },
-   {
-    "url": "https://www.jstage.jst.go.jp/article/jsmeshd/2023/0/2023_B-8-4/_article/-char/ja",
-    "kind": "page",
-    "found": "web search for the title on 2026-12-26; the result showed no title, so the proof of the scan decides",
-    "date": "2026-12-26"
-   }
-  ],
   "p0297": [
    {
     "url": "https://www.jstage.jst.go.jp/article/pjsai/JSAI2019/0/JSAI2019_2A4E203/_pdf/-char/en",
@@ -1696,14 +1682,6 @@
    },
    {
     "url": "https://ipsj.ixsq.nii.ac.jp/records/191438",
-    "kind": "page",
-    "found": "web search for the title on 2026-12-26; the result showed no title, so the proof of the scan decides",
-    "date": "2026-12-26"
-   }
-  ],
-  "p0272": [
-   {
-    "url": "https://ipsj.ixsq.nii.ac.jp/records/234998",
     "kind": "page",
     "found": "web search for the title on 2026-12-26; the result showed no title, so the proof of the scan decides",
     "date": "2026-12-26"
@@ -1786,14 +1764,6 @@
   "p0141": [
    {
     "url": "https://arxiv.org/pdf/2206.01950v1.pdf",
-    "kind": "pdf",
-    "found": "web search for the title on 2026-12-26 (copy on arXiv)",
-    "date": "2026-12-26"
-   }
-  ],
-  "p0145": [
-   {
-    "url": "https://arxiv.org/pdf/2111.01689v1",
     "kind": "pdf",
     "found": "web search for the title on 2026-12-26 (copy on arXiv)",
     "date": "2026-12-26"
