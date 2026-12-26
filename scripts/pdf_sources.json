@@ -1729,20 +1729,6 @@
     "date": "2026-12-26"
    }
   ],
-  "p0360": [
-   {
-    "url": "https://www.jstage.jst.go.jp/article/itetr/31.47/0/31.47_39/_pdf/-char/ja",
-    "kind": "pdf",
-    "found": "address form of the report series on J-STAGE (volume, number and first page of the entry)",
-    "date": "2026-12-26"
-   },
-   {
-    "url": "https://www.jstage.jst.go.jp/article/itetr/31.47/0/31.47_39/_article/-char/ja",
-    "kind": "page",
-    "found": "address form of the report series on J-STAGE",
-    "date": "2026-12-26"
-   }
-  ],
   "p0356": [
    {
     "url": "https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63664/110007114650.pdf",
@@ -1792,5 +1778,238 @@
    }
   ]
  },
- "hand_checks": {}
+ "hand_checks": {
+  "p0079": {
+   "verdict": "not checked",
+   "date": "2026-12-26",
+   "method": "A reader opened the page of the article on ejournals.eu and its PDF with the web fetch tool. The page shows the status Open, and the PDF shows the title on the printed pages 230 to 243. The scan could not repeat this proof, because the server of the site sends an incomplete certificate chain and GitHub's network refuses it. The local file has 15 pages",
+   "address": "https://ejournals.eu/en/journal_article_files/full_text/018eced7-0838-7231-8dcb-9b0fcdc090bb/download"
+  },
+  "p0080": {
+   "verdict": "not checked",
+   "date": "2026-12-26",
+   "method": "A reader opened the page of the article on ejournals.eu with the web fetch tool. The page shows the status Open, the pages 193 to 201 and a link to the PDF. The PDF itself was not opened, and the scan could not open it, because the server of the site sends an incomplete certificate chain",
+   "address": "https://ejournals.eu/en/journal_article_files/full_text/018ececa-051e-7084-b00d-e7a3ddf1af74/download"
+  },
+  "p0167": {
+   "verdict": "not checked",
+   "date": "2026-12-26",
+   "method": "A stored copy of the programme page of the conference shows the label PDF beside this paper, and the target of that link could not be read. On 2026-12-26 the site of the conference answered the probe with a notice that it opens only inside the network of the university",
+   "address": "http://ltc.amu.edu.pl/a2017/content.en.html"
+  },
+  "p0168": {
+   "verdict": "not checked",
+   "date": "2026-12-26",
+   "method": "A stored copy of the programme page of the conference shows the label PDF beside this paper, and the target of that link could not be read. On 2026-12-26 the site of the conference answered the probe with a notice that it opens only inside the network of the university",
+   "address": "http://ltc.amu.edu.pl/a2017/content.en.html"
+  },
+  "p0169": {
+   "verdict": "not checked",
+   "date": "2026-12-26",
+   "method": "A stored copy of the programme page of the conference shows the label PDF beside this paper, and the target of that link could not be read. On 2026-12-26 the site of the conference answered the probe with a notice that it opens only inside the network of the university",
+   "address": "http://ltc.amu.edu.pl/a2017/content.en.html"
+  },
+  "p0184": {
+   "verdict": "not checked",
+   "date": "2026-12-26",
+   "method": "Stored copies of the site of the conference show the papers of 2015 as single files in the folder a2015/book/papers, and the name of the local file (EDO-10.pdf) fits that form. On 2026-12-26 the site of the conference answered the probe with a notice that it opens only inside the network of the university",
+   "address": "http://ltc.amu.edu.pl/a2015/book/papers/EDO-10.pdf"
+  },
+  "p0185": {
+   "verdict": "not checked",
+   "date": "2026-12-26",
+   "method": "Stored copies of the site of the conference show the papers of 2015 as single files in the folder a2015/book/papers, and the name of the local file (EDO-3.pdf) fits that form. On 2026-12-26 the site of the conference answered the probe with a notice that it opens only inside the network of the university",
+   "address": "http://ltc.amu.edu.pl/a2015/book/papers/EDO-3.pdf"
+  },
+  "p0170": {
+   "verdict": "not checked",
+   "date": "2026-12-26",
+   "method": "The probe read the first page of the conference site on 2026-12-26. That page links no proceedings and no abstracts. Web searches for the title, also limited to the sites of the organiser, found no copy of the abstract",
+   "address": "https://imeti.org/IMETI2017/"
+  },
+  "p0183": {
+   "verdict": "not checked",
+   "date": "2026-12-26",
+   "method": "The probe read the first page of the conference site on 2026-12-26. That page links no proceedings and no abstracts. Web searches for the title, also limited to the sites of the organiser, found no copy of the abstract",
+   "address": "https://imeti.org/ICATI2016/"
+  },
+  "p0182": {
+   "verdict": "not checked",
+   "date": "2026-12-26",
+   "method": "The probe read the page of the accepted workshops of IJCAI-16 on 2026-12-26. That page links no proceedings of the workshop. Two web searches for the title found no copy and no site of the workshop"
+  },
+  "p0189": {
+   "verdict": "not checked",
+   "date": "2026-12-26",
+   "method": "The list of workshops of IJCAI-15 links the site of the workshop. A stored copy of that site says that the files of the accepted papers will be placed on it, and it shows no file. On 2026-12-26 the site did not answer the probe (time-out). Three web searches for the title found no copy",
+   "address": "http://ultimavi.arc.net.my/ave/IJCAI2015/"
+  },
+  "p0226": {
+   "verdict": "not checked",
+   "date": "2026-12-26",
+   "method": "The probe read the workshop page of IJCAI-09 on 2026-12-26. That page has no link to the working notes of the workshop. Three web searches for the title found no copy on an official site"
+  },
+  "p0194": {
+   "verdict": "no free PDF",
+   "date": "2026-12-26",
+   "method": "A reader opened the call for papers of the workshop, and the probe read it again on 2026-12-26 (https://www.fedu.uec.ac.jp/en/exchanges_programs/2014/04/30/announcement-and-call-for-papers-IWMST2014.pdf). The call says that a printed version of the proceedings is distributed among the participants, and it has no address of a workshop site. Web searches for the title found no official copy"
+  },
+  "p0212": {
+   "verdict": "no free PDF",
+   "date": "2026-12-26",
+   "method": "Two readers opened the programme of the workshop on the site of the host university (https://www.kitami-it.ac.jp/research_cooperation/docs/Program). The programme lists the paper as Paper ID 71, which is the number in the name of the local file, and it has no links to paper files"
+  },
+  "p0195": {
+   "verdict": "not checked",
+   "date": "2026-12-26",
+   "method": "On 2026-12-26 the addresses of the digital library of the society (sdiwc.net) redirected the probe to an unrelated site. Web searches for the title, also limited to sdiwc.net, found no page of the paper"
+  },
+  "p0196": {
+   "verdict": "not checked",
+   "date": "2026-12-26",
+   "method": "The call of the symposium promised the abstracts on the site of the event. On 2026-12-26 the address of that site answered the probe with status 404. A web search for the title found no copy"
+  },
+  "p0203": {
+   "verdict": "not checked",
+   "date": "2026-12-26",
+   "method": "The address form of the proceedings and the poster number P09 lead to this address. A reader saw the paper there in a stored copy. On 2026-12-26 the address and the proceedings page answered the scan with status 404",
+   "address": "https://hai-conference.net/ihai2013/proceedings/pdf/II-2-p9.pdf"
+  },
+  "p0204": {
+   "verdict": "not checked",
+   "date": "2026-12-26",
+   "method": "The call for papers said that the abstracts of the demo session would appear on the site of the conference. On 2026-12-26 the name of that site did not resolve (lpiis.ipipan.waw.pl). A web search for the title found no copy of this abstract"
+  },
+  "p0205": {
+   "verdict": "not checked",
+   "date": "2026-12-26",
+   "method": "The call for papers said that the abstracts of the demo session would appear on the site of the conference. On 2026-12-26 the name of that site did not resolve (lpiis.ipipan.waw.pl). A web search for the title found no copy of this abstract"
+  },
+  "p0208": {
+   "verdict": "not checked",
+   "date": "2026-12-26",
+   "method": "The society offers the proceedings of the convention free of charge as one zip file for all symposia (42 MB), and its proceedings page has no PDF of the single paper. The zip file was not downloaded, so the paper inside it is not confirmed",
+   "address": "https://aisb.org.uk/wp-content/uploads/2019/09/aisb2012.zip"
+  },
+  "p0209": {
+   "verdict": "not checked",
+   "date": "2026-12-26",
+   "method": "The society offers the proceedings of the convention free of charge as one zip file for all symposia (42 MB), and its proceedings page has no PDF of the single paper. The zip file was not downloaded, so the paper inside it is not confirmed",
+   "address": "https://aisb.org.uk/wp-content/uploads/2019/09/aisb2012.zip"
+  },
+  "p0215": {
+   "verdict": "not checked",
+   "date": "2026-12-26",
+   "method": "The society offers the proceedings of the convention free of charge as one zip file for all symposia (155 MB), and its proceedings page has no PDF of the single paper. The zip file was not downloaded, so the paper inside it is not confirmed",
+   "address": "https://aisb.org.uk/wp-content/uploads/2019/12/aisb2010.zip"
+  },
+  "p0216": {
+   "verdict": "not checked",
+   "date": "2026-12-26",
+   "method": "The society offers the proceedings of the convention free of charge as one zip file for all symposia (155 MB), and its proceedings page has no PDF of the single paper. The zip file was not downloaded, so the paper inside it is not confirmed",
+   "address": "https://aisb.org.uk/wp-content/uploads/2019/12/aisb2010.zip"
+  },
+  "p0219": {
+   "verdict": "not checked",
+   "date": "2026-12-26",
+   "method": "Web searches for the name of the venue and for the title found no official page and no copy of the paper on an official site. A copy without a stated origin stands on the aggregator SciSpace (https://scispace.com/pdf/development-of-emoticon-database-for-affect-analysis-in-1giasqsgse.pdf), which answered the scan with status 202"
+  },
+  "p0231": {
+   "verdict": "not checked",
+   "date": "2026-12-26",
+   "method": "Web searches for the name of the venue and for the title found no official page and no copy of the paper"
+  },
+  "p0338": {
+   "verdict": "not checked",
+   "date": "2026-12-26",
+   "method": "Web searches for the name of the venue and for the title found no official page and no copy of the paper"
+  },
+  "p0351": {
+   "verdict": "not checked",
+   "date": "2026-12-26",
+   "method": "Web searches for the name of the venue and for the title found no official page and no copy of the paper"
+  },
+  "p0353": {
+   "verdict": "not checked",
+   "date": "2026-12-26",
+   "method": "Web searches for the name of the venue and for the title found no official page and no copy of the paper"
+  },
+  "p0359": {
+   "verdict": "not checked",
+   "date": "2026-12-26",
+   "method": "Web searches for the title and for the name of the convention found no site of the convention of 2007 and no proceedings of that year online"
+  },
+  "p0360": {
+   "verdict": "not checked",
+   "date": "2026-12-26",
+   "method": "The address that follows from the address form of the report series on J-STAGE (volume 31, number 47, first page 39) answered the scan with status 500 on 2026-12-26. Web searches for the title found no copy on J-STAGE, in CiNii or in a repository",
+   "address": "https://www.jstage.jst.go.jp/browse/itetr/list/-char/ja"
+  },
+  "p0328": {
+   "verdict": "not checked",
+   "date": "2026-12-26",
+   "method": "A reader opened the first page of the site of the research group in a stored copy. That page lists no reports and has no PDF links. On 2026-12-26 the site did not answer the probe (time-out). A web search for the title found no copy",
+   "address": "http://arakilab.media.eng.hokudai.ac.jp/LAU/LAU/Home.html"
+  },
+  "p0361": {
+   "verdict": "not checked",
+   "date": "2026-12-26",
+   "method": "A reader opened the first page of the site of the research group in a stored copy. That page lists no reports and has no PDF links. On 2026-12-26 the site did not answer the probe (time-out). A web search for the title found no copy",
+   "address": "http://arakilab.media.eng.hokudai.ac.jp/LAU/LAU/Home.html"
+  },
+  "p0334": {
+   "verdict": "no free PDF",
+   "date": "2026-12-26",
+   "method": "The probe read the page of the symposium on 2026-12-26 (https://hokkaido.ipsj.or.jp/info2013/). The only file on that page is the list of sessions, and the page offers no papers. The page of the symposium of 2014 links its proceedings, so the two pages differ in this point. A web search for the title found no copy"
+  },
+  "p0335": {
+   "verdict": "no free PDF",
+   "date": "2026-12-26",
+   "method": "The probe read the page of the symposium on 2026-12-26 (https://hokkaido.ipsj.or.jp/info2013/). The only file on that page is the list of sessions, and the page offers no papers. The page of the symposium of 2014 links its proceedings, so the two pages differ in this point. A web search for the title found no copy"
+  },
+  "p0344": {
+   "verdict": "no free PDF",
+   "date": "2026-12-26",
+   "method": "The probe read the page of the symposium on 2026-12-26 (https://hokkaido.ipsj.or.jp/info2011/). The only file on that page is the programme, which lists the paper as H-8, and the page says that the proceedings are printed. A web search for the title found no copy"
+  },
+  "p0374": {
+   "verdict": "no free PDF",
+   "date": "2026-12-26",
+   "method": "The probe opened the file of the Hokkaido University Library on 2026-12-26 (https://www.lib.hokudai.ac.jp/gakui/2010/9712_ptaszynski.pdf). The file has 3 pages with the abstract and the summary of the examination, and the local file of the dissertation has 213 pages. Web searches for the title found no full text in the repository HUSCAP, in the National Diet Library or in CiNii"
+  },
+  "p0375": {
+   "verdict": "not checked",
+   "date": "2026-12-26",
+   "method": "Web searches for the Japanese and the English title with the name of the university found no record of the thesis"
+  },
+  "p0402": {
+   "verdict": "not checked",
+   "date": "2026-12-26",
+   "method": "The probe read the page of publications of the centre on 2026-12-26 (https://isc.high.hokudai.ac.jp/seminar/). The files on that page are from 2016 and later. Web searches for the name of the report collection and for the title found no record"
+  },
+  "p0320": {
+   "verdict": "official free PDF",
+   "date": "2026-12-26",
+   "method": "The scan read the page of the article on J-STAGE on 2026-12-26. The page shows the title of the paper and offers this PDF free of charge (status 200, 6 pages). The PDF is a scanned paper, so the scan could not find the title in its text",
+   "address": "https://www.jstage.jst.go.jp/article/jsmeshd/2015/0/2015__D-5-1_/_pdf/-char/ja"
+  },
+  "p0330": {
+   "verdict": "not checked",
+   "date": "2026-12-26",
+   "method": "The scan opened this PDF of the web programme of the conference on 2026-12-26 (status 200, 4 pages). It prints the paper number 3O1-11in of the entry, and its printed title differs from the title of the entry in two places, so the title check of the scan failed",
+   "address": "https://www.ai-gakkai.or.jp/jsai2014/webprogram/2014/pdf/848.pdf"
+  },
+  "p0296": {
+   "verdict": "not checked",
+   "date": "2026-12-26",
+   "method": "A web search for the title returned this file of the conference system of the meeting. The result showed no title, and the file server answered the scan with status 403",
+   "address": "https://pub-files.atlas.jp/fs/public/jami2019/ver_3/cover/ja/PO-16.pdf"
+  },
+  "p0364": {
+   "verdict": "not checked",
+   "date": "2026-12-26",
+   "method": "A web search for the title returned this page of the technical reports of IEICE. The result showed no title, and the site answered the scan with status 403",
+   "address": "https://ken.ieice.org/ken/paper/20210218QCcc/"
+  }
+ }
 }
