@@ -1,5 +1,5 @@
 {
- "_comment": "Sources of free PDFs for scripts/open_pdfs.py. 'hosts' states the class of every host of the links of the publication list: official (the site of the publisher, the society or the conference), free copy elsewhere (arXiv, a university repository, another site), never (a shop, video, code, a network with a login), or to review. Every class was set by hand from the owner of the host (site_of), and 'source' says what the host answered to the scan and the probes of 'date'. A host name that begins with a dot stands for every host that ends with it. A host that is absent has the class to review. 'venues' lists the venues of the papers that had a local copy on 2026-12-26, with the access to their PDFs (access, and access_note where a sentence is needed), the form of the PDF address and the terms for a copy on the author's homepage, each with its source and the date of reading. 'candidates' lists addresses that were found by hand for single entries; the scan requests them first and accepts them only after its proof. 'hand_checks' records, for an entry that the scan could not check, the verdict of a check by hand with its method and its date. A link changes only after the proof of the scan. See scripts/README.md.",
+ "_comment": "Sources of free PDFs for scripts/open_pdfs.py. 'hosts' states the class of every host of the links of the publication list: official (the site of the publisher, the society or the conference), free copy elsewhere (arXiv, a university repository, another site), never (a shop, video, code, a network with a login), or to review. Every class was set by hand from the owner of the host (site_of), and 'source' shows what the host answered to the scan and the probes of 'date'. A host name that begins with a dot stands for every host that ends with it. A host that is absent has the class to review. 'venues' lists the venues of the papers that had a local copy on 2026-12-26, with the access to their PDFs (access, and access_note where a sentence is needed), the form of the PDF address and the terms for a copy on the author's homepage, each with its source and the date of reading. 'candidates' lists addresses that were found by hand for single entries; the scan requests them first and accepts them only after its proof. 'hand_checks' records, for an entry that the scan could not check, the verdict of a check by hand with its method and its date. A link changes only after the proof of the scan. See scripts/README.md.",
  "classes": {
   "official": "the site of the publisher, the society or the conference. A PDF that this site offers free of charge and without a login is an official free PDF",
   "free copy elsewhere": "arXiv, a university repository or another site. Such a copy is recorded, and it replaces a local link only when the owner of the site says so",
@@ -1004,7 +1004,7 @@
    "pdf_form": "The page of the article links the file. The address contains a number of the file that cannot be built from the paper.",
    "source": "https://ejournals.eu/en/journal/czasopismo-techniczne/article/a-modular-system-for-support-of-experiments-in-text-classification",
    "terms": "no stated policy",
-   "terms_note": "The pages of the two articles of 2015 show the status Open and the licence None. The page of the journal on copyright names only the permitted use under the Polish copyright act.",
+   "terms_note": "The pages of the two articles of 2015 show the status Open and the licence None. The page of the journal on copyright mentions only the permitted use under the Polish copyright act.",
    "terms_source": "https://ejournals.eu/en/journal/czasopismo-techniczne/page/copyrights-and-sharing",
    "date": "2026-12-26"
   },
@@ -1060,7 +1060,7 @@
    "pdf_form": "https://ojs.ub.uni-konstanz.de/cpa/article/view/{article}/{file}",
    "source": "https://ojs.ub.uni-konstanz.de/cpa/article/view/6894",
    "terms": "no stated policy",
-   "terms_note": "The authors can keep the copyright and grant the society the right of first publication. The page for authors says nothing about a copy on a homepage.",
+   "terms_note": "The authors can keep the copyright and grant the society the right of first publication. The page for authors does not mention a copy on a homepage.",
    "terms_source": "https://ojs.ub.uni-konstanz.de/cpa/about/submissions",
    "date": "2026-12-26"
   },
@@ -1141,7 +1141,7 @@
    "pdf_form": "https://cdn.aaai.org/ocs/{paper}/{paper}-{file}-1-PB.pdf. The number of the file cannot be built from the paper.",
    "source": "https://aaai.org/proceeding/01-spring-2014/",
    "terms": "allowed with conditions",
-   "terms_note": "The two PDFs carry the line \"Copyright 2014, Association for the Advancement of Artificial Intelligence. All rights reserved.\" The page of AAAI on returned rights, read on 2026-12-26 in a stored copy, says: \"Authors may post the peer-reviewed camera-ready version (the Accepted Version).\" The use has to be noncommercial and has to state the source. The same page says that the published version is not available for posting outside the AAAI Digital Library. The page states today's terms and does not mention symposium reports. The form that the authors signed in 2014 was not found.",
+   "terms_note": "The two PDFs carry the line \"Copyright 2014, Association for the Advancement of Artificial Intelligence. All rights reserved.\" The page of AAAI on returned rights, read on 2026-12-26 in a stored copy, states: \"Authors may post the peer-reviewed camera-ready version (the Accepted Version).\" The use has to be noncommercial and has to state the source. The same page states that the published version is not available for posting outside the AAAI Digital Library. The page states today's terms and does not mention symposium reports. The form that the authors signed in 2014 was not found.",
    "terms_source": "https://aaai.org/aaai-publications/request-to-reproduce-copyrighted-materials/",
    "date": "2026-12-26"
   },
@@ -1155,7 +1155,7 @@
    "pdf_form": "The page of the accepted papers on the site of the workshop links one PDF per paper in the folder /homepage/ip2015/papers/. The same nine papers are in the volume CEUR-WS Vol-1440 as https://ceur-ws.org/Vol-1440/Paper{n}.pdf.",
    "source": "https://ls13-www.cs.tu-dortmund.de/homepage/ip2015/acceptedpapers.shtml",
    "terms": "allowed",
-   "terms_note": "The page of the volume CEUR-WS Vol-1440 says: \"Copyright © 2015 for the individual papers by the papers' authors. Copying permitted for private and academic purposes.\" The authors therefore hold the copyright. The site of the workshop itself states no terms. The workshop papers are outside the IJCAI proceedings.",
+   "terms_note": "The page of the volume CEUR-WS Vol-1440 states: \"Copyright © 2015 for the individual papers by the papers' authors. Copying permitted for private and academic purposes.\" The authors therefore hold the copyright. The site of the workshop itself states no terms. The workshop papers are outside the IJCAI proceedings.",
    "terms_source": "https://ceur-ws.org/Vol-1440/",
    "date": "2026-12-26"
   },
@@ -1166,7 +1166,7 @@
    ],
    "site": "http://ultimavi.arc.net.my/ave/IJCAI2015/",
    "access": "unknown",
-   "access_note": "The list of workshops of IJCAI-15 links the site of the workshop. A stored copy of that site says that the files of the accepted papers will be placed on it, and it shows no paper file. The site did not answer the probe on 2026-12-26.",
+   "access_note": "The list of workshops of IJCAI-15 links the site of the workshop. A stored copy of that site states that the files of the accepted papers will be placed on it, and it shows no paper file. The site did not answer the probe on 2026-12-26.",
    "source": "https://ijcai-15.org/list-of-workshops",
    "terms": "unknown",
    "terms_note": "The stored copy of the workshop site has no copyright statement.",
@@ -1203,8 +1203,8 @@
    "access": "not online",
    "source": "https://www.kitami-it.ac.jp/research_cooperation/docs/Program",
    "terms": "no stated policy",
-   "access_note": "The call for papers of 2014 says that the proceedings are printed and distributed among the participants. For 2010 only the programme was found, and it has no links to files. The repository of the host university was searched only through a web search.",
-   "terms_note": "The programme of 2010 and the call of 2014 state no terms, and the call names no site of the workshop.",
+   "access_note": "The call for papers of 2014 states that the proceedings are printed and distributed among the participants. For 2010 only the programme was found, and it has no links to files. The repository of the host university was searched only through a web search.",
+   "terms_note": "The programme of 2010 and the call of 2014 state no terms, and the call does not mention a site of the workshop.",
    "date": "2026-12-26"
   },
   {
@@ -1261,7 +1261,7 @@
    "access_note": "The library offers the abstract and the summary of the examination (three pages), which is another document than the dissertation. The university must publish the full text only for degrees since April 2013. Web searches limited to the repository HUSCAP, to the National Diet Library and to CiNii found no record of the full text. The search form of HUSCAP itself was not used.",
    "source": "https://www.lib.hokudai.ac.jp/gakui/2010/9712_ptaszynski.pdf",
    "terms": "no stated policy",
-   "terms_note": "Article 5 of the rules of HUSCAP says that the copyright of items published there does not move to the university. The searches found no source that names the holder of the copyright of this dissertation.",
+   "terms_note": "Article 5 of the rules of HUSCAP states that the copyright of items published there does not move to the university. The searches found no source that identifies the holder of the copyright of this dissertation.",
    "terms_source": "https://eprints.lib.hokudai.ac.jp/dspace/thesis/hotline_en_qa.jsp",
    "date": "2026-12-26"
   },
@@ -1346,7 +1346,7 @@
    "access_note": "The call of 2014-07-14 promised the abstracts on the site of the event. A reader reported that the address of that site redirects to https://www.samsung.com/pl/hlt/workshop/. On 2026-12-26 that address answered the probe with status 404.",
    "source": "https://listserv.linguistlist.org/pipermail/corpora/2014-July/024972.html",
    "terms": "unknown",
-   "terms_note": "The call says nothing about copyright.",
+   "terms_note": "The call does not mention copyright.",
    "date": "2026-12-26"
   },
   {
@@ -1361,7 +1361,7 @@
    "access_note": "The call of 2013-01-11 promised the demonstration abstracts on the site of the conference. On 2026-12-26 the name of that site did not resolve.",
    "source": "https://listserv.linguistlist.org/pipermail/corpora/2013-January/021512.html",
    "terms": "unknown",
-   "terms_note": "The call says nothing about copyright.",
+   "terms_note": "The call does not mention copyright.",
    "date": "2026-12-26"
   },
   {
@@ -1377,7 +1377,7 @@
    "pdf_form": "https://www.jstage.jst.go.jp/article/pjsai/JSAI{year}/0/JSAI{year}_{paper ID without hyphens}/_pdf/-char/ja for 2016. The volume of 2008 uses a running number in the place of the paper ID. The site of the conference has a second copy under the number of the submission.",
    "source": "https://www.jstage.jst.go.jp/browse/pjsai/-char/ja",
    "terms": "no stated policy",
-   "terms_note": "The copyright of the papers belongs to the society. The regulation of 2018-12-25 allows a copy on the author's own site, with the source and a notice of the society. Its supplementary provision leaves the handling of earlier papers as it was, so the regulation does not formally cover the papers of 2008 and 2016. No rule for these years was found.",
+   "terms_note": "The copyright of the papers belongs to the society. The regulation of 2018-12-25 allows a copy on the author's own site, with the source and a notice of the society. Under its supplementary provision, the handling of earlier papers stays as it was, so the regulation does not formally cover the papers of 2008 and 2016. No rule for these years was found.",
    "terms_source": "https://www.ai-gakkai.or.jp/pdf/national-convention/AC_copyright_jp.pdf",
    "date": "2026-12-26"
   },
@@ -1405,7 +1405,7 @@
    "access_note": "The word concerns volume 31 (2007) only. Two readers read the list of volumes on J-STAGE. The list showed the volumes 21 to 27 and 32 to 42 and no volume 31. On 2026-12-26 the two addresses that follow from the address form for issue 31(47) answered the scan with status 500, one of them after a redirect to a login address of J-STAGE, so the hand check of p0360 stays at \"not checked\". The online service of the society offers the reports since 2015.",
    "source": "https://www.jstage.jst.go.jp/browse/itetr/list/-char/ja",
    "terms": "allowed with conditions",
-   "terms_note": "The copyright belongs to the society. Its copyright regulation (enacted on 2002-12-16, revised on 2008-07-30) says in Article 5(2) that an author needs no permission of the society for a use that is not commercial. Article 5(3) asks the author to state that the copyright belongs to the society. The regulation names no version and no web site. The copyright page of the society says that the society handles applications for a use on the web. The regulation was read through a tool that summarizes, so Article 5(3) should be read once by hand before a file is published under it.",
+   "terms_note": "The copyright belongs to the society. Its copyright regulation (enacted on 2002-12-16, revised on 2008-07-30) states in Article 5(2) that an author needs no permission of the society for a use that is not commercial. Article 5(3) asks the author to state that the copyright belongs to the society. The regulation does not mention a version or a web site. The copyright page of the society states that the society handles applications for a use on the web. The regulation was read through a tool that summarizes, so Article 5(3) should be read once by hand before a file is published under it.",
    "terms_source": "https://www.ite.or.jp/content/copyright/",
    "date": "2026-12-26"
   },
@@ -1418,7 +1418,7 @@
    "access": "unknown",
    "source": "https://www.ieice.org/hokkaido/shibukai2025/?page_id=9",
    "terms": "unknown",
-   "terms_note": "No site of the convention of 2007 and no proceedings of that year were found online. The page of the convention of 2025 says nothing about copyright.",
+   "terms_note": "No site of the convention of 2007 and no proceedings of that year were found online. The page of the convention of 2025 does not mention copyright.",
    "date": "2026-12-26"
   },
   {
@@ -1963,7 +1963,7 @@
   "p0189": {
    "verdict": "not checked",
    "date": "2026-12-26",
-   "method": "The list of workshops of IJCAI-15 links the site of the workshop. A stored copy of that site says that the files of the accepted papers will be placed on it, and it shows no file. On 2026-12-26 the site did not answer the probe (time-out). Three web searches for the title found no copy",
+   "method": "The list of workshops of IJCAI-15 links the site of the workshop. A stored copy of that site states that the files of the accepted papers will be placed on it, and it shows no file. On 2026-12-26 the site did not answer the probe (time-out). Three web searches for the title found no copy",
    "address": "http://ultimavi.arc.net.my/ave/IJCAI2015/"
   },
   "p0226": {
@@ -1975,7 +1975,7 @@
   "p0194": {
    "verdict": "no free PDF",
    "date": "2026-12-26",
-   "method": "A reader opened the call for papers of the workshop, and the probe read it again on 2026-12-26 (https://www.fedu.uec.ac.jp/en/exchanges_programs/2014/04/30/announcement-and-call-for-papers-IWMST2014.pdf). The call says that a printed version of the proceedings is distributed among the participants, and it has no address of a workshop site. Web searches for the title found no official copy"
+   "method": "A reader opened the call for papers of the workshop, and the probe read it again on 2026-12-26 (https://www.fedu.uec.ac.jp/en/exchanges_programs/2014/04/30/announcement-and-call-for-papers-IWMST2014.pdf). The call states that a printed version of the proceedings is distributed among the participants, and it has no address of a workshop site. Web searches for the title found no official copy"
   },
   "p0212": {
    "verdict": "no free PDF",
@@ -2096,7 +2096,7 @@
   "p0344": {
    "verdict": "no free PDF",
    "date": "2026-12-26",
-   "method": "The probe read the page of the symposium on 2026-12-26 (https://hokkaido.ipsj.or.jp/info2011/). The only file on that page is the programme, which lists the paper as H-8, and the page says that the proceedings are printed. A second reader found a copy of the paper in the repository HUSCAP of Hokkaido University (https://hdl.handle.net/2115/63790), which is a free copy elsewhere"
+   "method": "The probe read the page of the symposium on 2026-12-26 (https://hokkaido.ipsj.or.jp/info2011/). The only file on that page is the programme, which lists the paper as H-8, and the page states that the proceedings are printed. A second reader found a copy of the paper in the repository HUSCAP of Hokkaido University (https://hdl.handle.net/2115/63790), which is a free copy elsewhere"
   },
   "p0374": {
    "verdict": "no free PDF",
