@@ -739,6 +739,18 @@
    "class": "official",
    "label": "Hokkaido University Library",
    "site_of": "the library of the university of the degree"
+  },
+  {
+   "host": "aisb.org.uk",
+   "class": "official",
+   "label": "AISB",
+   "site_of": "the Society for the Study of Artificial Intelligence and the Simulation of Behaviour"
+  },
+  {
+   "host": "ltc.amu.edu.pl",
+   "class": "official",
+   "label": "LTC",
+   "site_of": "the Language & Technology Conference at Adam Mickiewicz University"
   }
  ],
  "venues": [
@@ -798,11 +810,11 @@
     "p0091"
    ],
    "site": "https://www.dline.info/jcl/index.php",
-   "access": "unknown",
+   "access": "official free PDF",
    "pdf_form": "https://www.dline.info/jcl/fulltext/v{volume}n{issue}/{number of the paper in the issue}.pdf for the early volumes.",
-   "source": "https://www.dline.info/jcl/v1n3.php",
-   "terms": "unknown",
-   "terms_note": "The terms of the publisher were not read. The menu of the issue page names a self-archiving policy.",
+   "source": "https://www.dline.info/jcl/fulltext/v1n3/5.pdf",
+   "terms": "allowed with conditions",
+   "terms_note": "The archiving policy of the publisher was read on 2026-12-26 in a summary and not word for word. Authors may place a copy of their paper on a personal homepage or in the repository of their institution one month after publication. The copy has to state the source and show the name of the journal on each page. The policy states no version of the paper. The official PDF prints the line (c) 2010 DLINE. All rights reserved.",
    "terms_source": "https://www.dline.info/jcl/pages/archiving-policy/archiving-policy.php",
    "date": "2026-12-26"
   },
@@ -813,9 +825,9 @@
    ],
    "site": "https://www.inderscience.com/",
    "access": "unknown",
-   "source": "https://www.inderscience.com/copyright",
-   "terms": "not allowed",
-   "terms_note": "The published PDF may be posted only when the article is Open Access. The author may post the version before review on a personal page, with a full citation of the journal.",
+   "source": "https://www.inderscience.com/info/inarticle.php?artid=31793",
+   "terms": "allowed with conditions",
+   "terms_note": "The terms depend on the version. The author may post the version before review on a personal page, with a full citation of the journal. The accepted manuscript may go only to a repository, 12 months after publication. The published PDF may be posted only when the article is Open Access. The copy in the repository HUSCAP is the published version.",
    "terms_source": "https://www.inderscience.com/copyright",
    "date": "2026-12-26"
   },
@@ -868,7 +880,7 @@
    "access": "unknown",
    "source": "http://imeti.org/IMETI2017/",
    "terms": "unknown",
-   "terms_note": "The entry is a one-page abstract of the abstract book. No copy of the abstract was found on the site of the conference.",
+   "terms_note": "The entry is a one-page abstract of the abstract book. No copy of the abstract was found on the site of the conference. MATEC Web of Conferences 169 (2018), article 01008, is the full paper of the same conference with another title, free under CC BY 4.0.",
    "date": "2026-12-26"
   },
   {
@@ -1068,6 +1080,72 @@
    "access": "unknown",
    "terms": "unknown",
    "terms_note": "No page of the event was found.",
+   "date": "2026-12-26"
+  },
+  {
+   "venue": "AISB Convention (AISB 2010, and the AISB/IACAP World Congress 2012), symposium LaCATODA",
+   "match": "AISB",
+   "papers": [
+    "p0208",
+    "p0209",
+    "p0215",
+    "p0216"
+   ],
+   "site": "https://aisb.org.uk/convention-proceedings/",
+   "access": "free, but only as one archive of the whole convention",
+   "pdf_form": "The society offers the proceedings of 2010 (155 MB) and of 2012 (42 MB) each as one zip file. A single paper has no address of its own.",
+   "source": "https://aisb.org.uk/convention-proceedings/",
+   "terms": "no stated policy",
+   "terms_note": "The reprint of the 2012 proceedings by Curran Associates carries the line \"Copyright (2012) by AISB\". The page of the society states no rule for a copy on the author's homepage. The imprint of the symposium volumes was not opened.",
+   "terms_source": "https://www.proceedings.com/content/021/021428webtoc.pdf",
+   "date": "2026-12-26"
+  },
+  {
+   "venue": "Language & Technology Conference (LTC), Poznan: LTC 2015 with the workshop EDO 2015, and LTC 2017 with the workshops EDO 2017 and LT-LRL 2017",
+   "match": "Language (?:&|and) Technology Conference",
+   "papers": [
+    "p0167",
+    "p0168",
+    "p0169",
+    "p0184",
+    "p0185"
+   ],
+   "site": "https://ltc.amu.edu.pl/content.en.html",
+   "access": "not online",
+   "pdf_form": "The proceedings were printed and issued on CD-ROM. The pages of the editions of 2015 and 2017 offer no paper for download.",
+   "source": "http://ltc.amu.edu.pl/a2017/content.en.html",
+   "terms": "no stated policy",
+   "terms_note": "The pages of the conference name no publisher, no holder of the copyright and no rule for a copy on the author's homepage.",
+   "terms_source": "http://ltc.amu.edu.pl/a2017/content.en.html",
+   "date": "2026-12-26"
+  },
+  {
+   "venue": "Samsung HLT Young Researchers Symposium at PolTAL 2014 (Warsaw)",
+   "match": "Samsung HLT Young Researchers Symposium",
+   "papers": [
+    "p0196"
+   ],
+   "site": "http://rd.samsung.pl/hlt/workshop",
+   "access": "unknown",
+   "pdf_form": "The call of 2014-07-14 promised the abstracts on the site of the event. That address now leads to another site, which answered with an error.",
+   "source": "https://listserv.linguistlist.org/pipermail/corpora/2014-July/024972.html",
+   "terms": "unknown",
+   "terms_note": "The call says nothing about copyright.",
+   "date": "2026-12-26"
+  },
+  {
+   "venue": "LP&IIS 2013, Demo Session (Warsaw)",
+   "match": "Language Processing and Intelligent Information Systems",
+   "papers": [
+    "p0204",
+    "p0205"
+   ],
+   "site": "http://lpiis.ipipan.waw.pl/",
+   "access": "unknown",
+   "pdf_form": "The call of 2013-01-11 promised the demonstration abstracts on the site of the conference. The site did not answer.",
+   "source": "https://listserv.linguistlist.org/pipermail/corpora/2013-January/021512.html",
+   "terms": "unknown",
+   "terms_note": "The call says nothing about copyright.",
    "date": "2026-12-26"
   }
  ],

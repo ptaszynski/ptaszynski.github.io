@@ -671,7 +671,8 @@ def request_row(address, origin, entry, sources, pause, keep_text=False, index=F
     answer = index_answer(address, pause) if index else fetch(address, pause=pause)
     row = {"address": address, "origin": origin, "final_address": answer["final_address"],
            "redirects": max(0, len(answer["chain"]) - 1), "status": answer["status"],
-           "failure": answer["failure"], "content_type": answer["content_type"], "kind": "",
+           "failure": answer["failure"], "detail": answer.get("detail", ""),
+           "content_type": answer["content_type"], "kind": "",
            "class": sources.class_of_answer(address, answer["final_address"]),
            "token": bool(TOKEN_RE.search(address)),
            "login": any(is_login(u) for u in answer["chain"])}
@@ -716,9 +717,9 @@ def pdf_state(row):
         return "the first two pages do not contain the title"
     need = pdf.get("range_pages")
     if need and pdf["pages"] < need:
-        return "the PDF has %d pages, and the entry covers %d" % (pdf["pages"], need)
+        return "the PDF has %d pages, while the entry covers %d" % (pdf["pages"], need)
     if need and pdf["pages"] > need + EXTRA_PAGES:
-        return "the PDF has %d pages, and the entry covers %d (a whole volume?)" % (pdf["pages"], need)
+        return "the PDF has %d pages, while the entry covers %d (perhaps a whole volume)" % (pdf["pages"], need)
     return "ok"
 
 
@@ -903,22 +904,22 @@ def verdict_of(result, sources):
         if any(r.get("kind") == "pdf" for r in named):
             why = ""
         elif selling:
-            page, why = selling, "the page shows \"%s\"" % selling["page"]["sells"]
+            page, why = selling, "The page shows \"%s\"." % selling["page"]["sells"]
         elif walls:
             wall = walls[0]
-            why = "its PDF address %s leads to %s" % (
+            why = "Its PDF address %s leads to %s." % (
                 wall["address"], "a page that shows \"%s\"" % wall["page"]["sells"]
                 if wall.get("kind") == "page" else "a login")
         elif not incomplete and not any(p["page"].get("pdf_addresses") or p["page"].get("offers") for p in pages):
-            why = "the page names no PDF and no download"
+            why = "The page shows no PDF and no download."
         if why:
             out["official_state"] = "no free PDF"
-            evidence = "the official page %s was read (title \"%s\"), and %s" % (
+            evidence = "The scan read the official page %s (title \"%s\"). %s" % (
                 page["final_address"], page["page"].get("title", "")[:80], why)
             if elsewhere:
                 out.update(verdict="free copy elsewhere", address=elsewhere[0]["address"],
                            source=sources.label_of(elsewhere[0]["final_address"]),
-                           evidence=describe(elsewhere[0]) + "; " + evidence)
+                           evidence=describe(elsewhere[0]) + ". " + evidence)
             else:
                 out.update(verdict="no free PDF", evidence=evidence)
             return out
@@ -945,34 +946,34 @@ def verdict_of(result, sources):
                                       if TOKEN_RE.search(address) or is_login(address)
                                       else "a host of the class \"never\""))
     for r in listed:
-        reasons.append("the index page %s lists the title, and the scan found no PDF link beside it"
+        reasons.append("the index page %s lists the title, but the scan found no PDF link beside it"
                        % r["final_address"])
     for r in rows:
         if r.get("kind") == "status" and r not in refused:
             reasons.append("%s: status %s" % (r["address"], r.get("status")))
     for r in pages:
         if not r["page"].get("pdf_addresses") and r["page"].get("offers"):
-            reasons.append("the official page %s shows \"%s\", and the scan found no PDF address on it"
+            reasons.append("the official page %s shows \"%s\", but the scan found no PDF address on it"
                            % (r["final_address"], r["page"]["offers"]))
             break
     if incomplete and pages:
-        reasons.append("the official page %s names more PDF addresses than the scan requests for one paper"
+        reasons.append("the official page %s has more PDF addresses than the scan requests for one paper"
                        % pages[0]["final_address"])
     if result.get("error"):
         reasons.append("the scan of this entry ended with a fault (%s)" % result["error"])
     elif not rows:
-        reasons.append("the entry has no address of an official page, and its venue has no address rule")
+        reasons.append("the entry has no address of an official page and no address rule for its venue")
     elif not reasons and not pages:
-        reasons.append("no request reached the official page of the paper (%s)" % "; ".join(
+        reasons.append("no request reached the official page of the paper (%s)" % ", ".join(
             "%s: %s" % (r["address"], "status %s" % r.get("status") if r.get("kind") == "status" else
                         "a page that does not show the title" if r.get("kind") == "page" else
                         pdf_state(r) if r.get("kind") == "pdf" else r.get("kind")) for r in rows[:4]))
     elif not reasons:
-        reasons.append("the official page was read, and the search for its PDF is incomplete")
+        reasons.append("the scan read the official page, but its search for the PDF is incomplete")
     if out["verdict"] == "not checked":
-        out["evidence"] = "; ".join(reasons)[:900]
+        out["evidence"] = ". ".join(reasons)[:900]
     elif reasons:
-        out["evidence"] += "; official source not checked: " + "; ".join(reasons)[:500]
+        out["evidence"] += ". Official source not checked: " + ". ".join(reasons)[:500]
     return with_hand_check(out, sources)
 
 
@@ -1002,7 +1003,7 @@ def with_hand_check(out, sources):
         if hand.get("official") == "no free PDF":
             out["official_state"] = "no free PDF"
     out["by"] = "hand check"
-    out["evidence"] = (note + ("; the scan: " + scan if scan else ""))[:1200]
+    out["evidence"] = (note + (". The scan: " + scan if scan else ""))[:1200]
     return out
 
 
@@ -1260,7 +1261,7 @@ def cmd_list(args):
         local = [l.get("local") or l.get("url") for l in entry.get("links") or []
                  if is_data_link(l) and is_paper_label(l.get("label")) or (isinstance(l, dict) and l.get("local"))]
         rows.append({"id": v["id"], "year": entry.get("year"), "type": entry.get("type"),
-                     "title": entry.get("title"), "venue": entry.get("venue"), "local": "; ".join(local),
+                     "title": entry.get("title"), "venue": entry.get("venue"), "local": ", ".join(local),
                      "verdict": v["verdict"], "address": v["address"], "source": v["source"],
                      "official_state": v["official_state"], "copy_elsewhere": v["copy_elsewhere"],
                      "by": v.get("by", "scan"), "evidence": v["evidence"]})
