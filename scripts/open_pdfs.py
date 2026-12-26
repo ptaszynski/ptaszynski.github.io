@@ -26,7 +26,9 @@ as a free PDF only when five conditions are met:
 
     1. the request ends with status 200 after at most five redirects
     2. the body starts with %PDF-
-    3. no address of the chain contains a session token or a login
+    3. the address is free of session tokens, and the request passed no login
+       address. A site that hands the request to a file store with a signed
+       address keeps its class, because every visitor receives such an address
     4. the PDF has at least as many pages as the page range of the entry covers,
        and at most EXTRA_PAGES more
     5. the first two pages contain the title of the entry
@@ -36,11 +38,15 @@ The number of pages and the text come from the programs pdfinfo and pdftotext
 
     official free PDF     a candidate on an official host met the five conditions
     free copy elsewhere   only a copy on another host met them
-    no free PDF           the official page of the paper was read, and it names no
-                          PDF or its PDF address answers with a page. This verdict
-                          is never given after a refused request
+    no free PDF           the official page of the paper was read, and it sells
+                          the paper, or it shows no PDF and no download, or the
+                          PDF address that it names leads to a login or to a
+                          page that sells the paper. This verdict is never given
+                          after a refused request
     not checked           every other case: a refused request, no address, a PDF
-                          whose text cannot be read, a host that is not classed
+                          whose text cannot be read, a PDF without the title on
+                          its first two pages, a page that offers a download
+                          without a PDF address, a host that is not classed
 
 `scan` writes open_pdfs.json (every request with its answer) and open_pdfs.md
 (the short report) into the folder of --out. It sends a neutral client name, no
@@ -119,6 +125,16 @@ SELLS_RE = re.compile(
     r"get access|access through your institution|log in via an institution|subscribe to (?:this )?journal|"
     r"rent this article|price excludes vat|pay per view|purchase instant access|buy now)\b|"
     r"購入する|有料|ご購入", re.I)
+# Words of a page that offers a file or the full text. A page with such a word
+# and without a PDF address goes to the hand check: the address can come from a
+# button that a program of the page builds.
+OFFERS_RE = re.compile(
+    r"\bpdf\b|open[- ]access|free access|full[- ]text|\bdownload|creative commons|\bcc[- ]by\b|"
+    r"オープンアクセス|フリーアクセス|全文|本文|ダウンロード|pełny tekst|pobierz", re.I)
+# Files beside the paper that a page of a publisher offers.
+NOT_PAPER_RE = re.compile(
+    r"flyer|brochure|order[ _%20-]*form|ordering[ _%20-]*form|copyright[ _%20-]*form|"
+    r"instructions?[ _%20-]*(?:for|to)[ _%20-]*authors|guidelines|template|media[ _-]?kit|price[ _-]?list", re.I)
 REFUSED_STATUS = {202, 401, 402, 403, 406, 407, 409, 418, 429, 451, 999}
 
 
@@ -135,6 +151,13 @@ def write_data(path, data):
     """The data file in its written form: two spaces, letters outside ASCII kept, no final line end."""
     with open(path, "w", encoding="utf-8") as handle:
         handle.write(json.dumps(data, ensure_ascii=False, indent=2))
+
+
+def is_login(address):
+    try:
+        return bool(LOGIN_RE.search(urllib.parse.urlsplit(address).path or ""))
+    except ValueError:
+        return False
 
 
 def host_of(address):
@@ -163,12 +186,34 @@ class Sources:
                 best = h
         return best
 
-    def class_of(self, address):
-        """The class of an address: the class of its host, and "never" for a token or a login."""
-        if TOKEN_RE.search(address) or LOGIN_RE.search(urllib.parse.urlsplit(address).path or ""):
-            return "never"
+    def host_class(self, address):
+        """The class of the host of an address."""
         h = self.host_entry(host_of(address))
         return h["class"] if h and h.get("class") in CLASSES else "to review"
+
+    def class_of(self, address):
+        """The class of an address: the class of its host, and "never" for a token or a login."""
+        if TOKEN_RE.search(address) or is_login(address):
+            return "never"
+        return self.host_class(address)
+
+    def class_of_answer(self, address, final):
+        """The class of a request from the address that was asked and the address that answered.
+
+        A resolver (doi.org) takes the class of the host that answered. A site
+        that passes the request to a file store without a class keeps its own
+        class, because the address that a link receives is the address that was
+        asked. A signed address of such a store is no session token of the
+        visitor: every visitor without a login receives one."""
+        final = final or address
+        if self.class_of(address) == "never" or is_login(final):
+            return "never"
+        asked, answered = self.host_class(address), self.host_class(final)
+        if self.is_resolver(address):
+            return answered
+        if host_of(final) == host_of(address) or answered == "to review":
+            return asked
+        return answered
 
     def label_of(self, address):
         h = self.host_entry(host_of(address))
@@ -465,18 +510,51 @@ def read_page(answer, entry, probe=False):
             add(href, "link of the type PDF")
     for href, how in parser.links:
         if how != "link type pdf" and (PDF_HREF_RE.search(href) or re.search(r"\bpdf\b", how, re.I)):
+            if NOT_PAPER_RE.search(href) or NOT_PAPER_RE.search(how):
+                continue
             if len(pdfs) < (40 if probe else MAX_PDF_LINKS_PER_PAGE) + len(parser.meta.get("citation_pdf_url", [])):
                 add(href, "link '%s'" % (how or "PDF")[:40])
             else:
                 cut = True
     sells = SELLS_RE.search(visible)
+    offers = OFFERS_RE.search(visible)
     out = {"title": title, "wall": bool(WALL_RE.match(title)) or answer.get("status") == 202,
            "paper_page": found, "pdf_addresses": pdfs, "more_pdf_links": cut,
            "sells": sells.group(0)[:40] if sells else "",
+           "offers": " ".join(offers.group(0).split())[:40] if offers else "",
            "licence": (parser.meta.get("dc.rights") or parser.meta.get("citation_license") or [""])[0][:120]}
     if probe:
         out["text_head"] = " ".join(visible.split())[:400]
+        out["context"] = context_of(text, entry)
+        out["hints"] = hints_of(text)
     return out
+
+
+def hints_of(text, limit=12, width=110):
+    """For a hand check: short pieces of the source of a page around the words pdf and download.
+
+    A button that a program of the page builds stands in the source and not among the links."""
+    out, last = [], -width
+    for m in re.finditer(r"(?i)pdf|download", text):
+        if m.start() - last < width:
+            continue
+        last = m.start()
+        out.append(" ".join(text[max(0, m.start() - width):m.end() + width].split()))
+        if len(out) >= limit:
+            break
+    return out
+
+
+def context_of(text, entry, before=500, after=1300):
+    """For a hand check: the source of a page around the first place that shows the start of the title."""
+    for _, title in titles_of(entry):
+        start = " ".join(title.split())[:12]
+        at = text.find(start)
+        if at < 0:
+            at = text.find(html.escape(start))
+        if at >= 0:
+            return " ".join(text[max(0, at - before):at + after].split())
+    return ""
 
 
 BLOCK_TAGS = ("tr", "li", "dd", "p", "div", "table")
@@ -560,8 +638,10 @@ def read_pdf(body, entry, keep_text=False):
         plain = text.stdout.decode("utf-8", "replace")
         out["text_chars"] = len(norm(plain))
         out["title_found"] = title_in(entry, plain)
-        if keep_text:
-            out["text_head"] = " ".join(plain.split())[:200]
+        if keep_text or not out["title_found"]:
+            # For the hand check. Addresses of people are left out of the report.
+            head = re.sub(r"\S+@\S+", "(address)", " ".join(plain.split()))
+            out["text_head"] = head[:200]
     except (OSError, subprocess.SubprocessError) as exc:
         out["note"] = "pdfinfo or pdftotext failed: %s" % type(exc).__name__
     finally:
@@ -578,9 +658,9 @@ def request_row(address, origin, entry, sources, pause, keep_text=False, index=F
     row = {"address": address, "origin": origin, "final_address": answer["final_address"],
            "redirects": max(0, len(answer["chain"]) - 1), "status": answer["status"],
            "failure": answer["failure"], "content_type": answer["content_type"], "kind": "",
-           "class": sources.class_of(answer["final_address"] or address),
-           "token": bool(any(TOKEN_RE.search(u) or LOGIN_RE.search(urllib.parse.urlsplit(u).path or "")
-                             for u in answer["chain"]))}
+           "class": sources.class_of_answer(address, answer["final_address"]),
+           "token": bool(TOKEN_RE.search(address)),
+           "login": any(is_login(u) for u in answer["chain"])}
     body = answer["body"]
     if answer["failure"]:
         row["kind"] = "failure"
@@ -606,7 +686,9 @@ def pdf_state(row):
     if row.get("kind") != "pdf":
         return "no PDF"
     if row.get("token"):
-        return "an address of the chain contains a session token or a login"
+        return "the address contains a session token"
+    if row.get("login"):
+        return "the request passed a login address"
     if row.get("redirects", 0) > MAX_REDIRECTS:
         return "more than %d redirects" % MAX_REDIRECTS
     pdf = row["pdf"]
@@ -762,9 +844,7 @@ def verdict_of(result, sources):
     classed after a scan changes the verdict without a new scan."""
     rows = result.get("requests", [])
     for row in rows:
-        row["class"] = sources.class_of(row.get("final_address") or row.get("address") or "")
-        if row["class"] != "never" and sources.class_of(row.get("address") or "") == "never":
-            row["class"] = "never"
+        row["class"] = sources.class_of_answer(row.get("address") or "", row.get("final_address") or "")
     good = [r for r in rows if pdf_state(r) == "ok"]
 
     def describe(r):
@@ -790,32 +870,43 @@ def verdict_of(result, sources):
     if official:
         best = official[0]
         out.update(verdict="official free PDF", address=best["address"], official_state="free",
-                   source=sources.label_of(best["final_address"] or best["address"]), evidence=describe(best))
+                   source=sources.label_of(official_address(best, sources) or best["address"]),
+                   evidence=describe(best))
         return out
     incomplete = bool(result.get("left_out")) or any(r["page"].get("more_pdf_links") for r in pages)
-    if pages and not refused and not unreadable and not review and (not incomplete or pages[0]["page"].get("sells")):
-        page = pages[0]
-        failed = [r for r in rows if r.get("kind") in ("page", "status", "other", "pdf")
-                  and r.get("origin", "").endswith(page["final_address"])]
-        if page["page"].get("sells"):
-            why = "the page shows \"%s\"" % page["page"]["sells"]
-        elif failed:
-            why = "its PDF address %s answers with %s" % (
-                failed[0]["address"],
-                "another document" if failed[0].get("kind") == "pdf" else
-                "a page" if failed[0].get("kind") == "page" else "status %s" % failed[0].get("status"))
-        else:
-            why = "the page names no PDF"
-        out["official_state"] = "no free PDF"
-        evidence = "the official page %s was read (title \"%s\"), and %s" % (
-            page["final_address"], page["page"].get("title", "")[:80], why)
-        if elsewhere:
-            out.update(verdict="free copy elsewhere", address=elsewhere[0]["address"],
-                       source=sources.label_of(elsewhere[0]["final_address"]),
-                       evidence=describe(elsewhere[0]) + "; " + evidence)
-        else:
-            out.update(verdict="no free PDF", evidence=evidence)
-        return out
+    # "no free PDF" needs positive evidence: the official page was read, and it
+    # sells the paper, or it names no file and no download at all, or the PDF
+    # address that it names leads to a page that sells the paper or to a login.
+    # A PDF address that answers with a file whose title the scan did not find
+    # goes to the hand check.
+    if pages and not refused and not unreadable and not review:
+        named = [r for r in rows if any(r.get("origin", "").endswith(" on " + p["final_address"]) for p in pages)]
+        selling = next((p for p in pages if p["page"].get("sells")), None)
+        walls = [r for r in named if (r.get("kind") == "page" and r["page"].get("sells")) or r.get("login")
+                 or (r.get("kind") == "never" and is_login(r.get("address") or ""))]
+        why, page = "", pages[0]
+        if any(r.get("kind") == "pdf" for r in named):
+            why = ""
+        elif selling:
+            page, why = selling, "the page shows \"%s\"" % selling["page"]["sells"]
+        elif walls:
+            wall = walls[0]
+            why = "its PDF address %s leads to %s" % (
+                wall["address"], "a page that shows \"%s\"" % wall["page"]["sells"]
+                if wall.get("kind") == "page" else "a login")
+        elif not incomplete and not any(p["page"].get("pdf_addresses") or p["page"].get("offers") for p in pages):
+            why = "the page names no PDF and no download"
+        if why:
+            out["official_state"] = "no free PDF"
+            evidence = "the official page %s was read (title \"%s\"), and %s" % (
+                page["final_address"], page["page"].get("title", "")[:80], why)
+            if elsewhere:
+                out.update(verdict="free copy elsewhere", address=elsewhere[0]["address"],
+                           source=sources.label_of(elsewhere[0]["final_address"]),
+                           evidence=describe(elsewhere[0]) + "; " + evidence)
+            else:
+                out.update(verdict="no free PDF", evidence=evidence)
+            return out
     reasons = []
     if elsewhere:
         out.update(verdict="free copy elsewhere", address=elsewhere[0]["address"],
@@ -834,11 +925,21 @@ def verdict_of(result, sources):
             reasons.append("%s: %s" % (r["address"], pdf_state(r)))
     for r in rows:
         if r["class"] == "never" and r.get("kind") in ("pdf", "never"):
-            reasons.append("%s: %s" % (r["address"], "an address with a session token or a login"
-                                      if r.get("token") else "a host of the class \"never\""))
+            address = r.get("address") or ""
+            reasons.append("%s: %s" % (address, "an address with a session token or a login"
+                                      if TOKEN_RE.search(address) or is_login(address)
+                                      else "a host of the class \"never\""))
     for r in listed:
         reasons.append("the index page %s lists the title, and the scan found no PDF link beside it"
                        % r["final_address"])
+    for r in rows:
+        if r.get("kind") == "status" and r not in refused:
+            reasons.append("%s: status %s" % (r["address"], r.get("status")))
+    for r in pages:
+        if not r["page"].get("pdf_addresses") and r["page"].get("offers"):
+            reasons.append("the official page %s shows \"%s\", and the scan found no PDF address on it"
+                           % (r["final_address"], r["page"]["offers"]))
+            break
     if incomplete and pages:
         reasons.append("the official page %s names more PDF addresses than the scan requests for one paper"
                        % pages[0]["final_address"])

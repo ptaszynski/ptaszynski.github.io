@@ -11,7 +11,9 @@
    "host": "aclanthology.org",
    "class": "official",
    "label": "ACL Anthology",
-   "site_of": "the archive of the Association for Computational Linguistics"
+   "site_of": "the archive of the Association for Computational Linguistics",
+   "source": "answers to the scan: PDF 2, page 1",
+   "date": "2026-12-26"
   },
   {
    "host": "www.aclweb.org",
@@ -23,25 +25,41 @@
    "host": "www.mdpi.com",
    "class": "official",
    "label": "MDPI",
-   "site_of": "the publisher MDPI"
+   "site_of": "the publisher MDPI",
+   "source": "answers to the scan: page 3",
+   "date": "2026-12-26"
+  },
+  {
+   "host": "mdpi-res.com",
+   "class": "official",
+   "label": "MDPI",
+   "site_of": "the file host of the publisher MDPI",
+   "source": "answers to the scan: PDF 3",
+   "date": "2026-12-26"
   },
   {
    "host": "www.jstage.jst.go.jp",
    "class": "official",
    "label": "J-STAGE",
-   "site_of": "the journal platform of the Japan Science and Technology Agency, on which the societies publish"
+   "site_of": "the journal platform of the Japan Science and Technology Agency, on which the societies publish",
+   "source": "answers to the scan: PDF 7, page 9",
+   "date": "2026-12-26"
   },
   {
    "host": "ceur-ws.org",
    "class": "official",
    "label": "CEUR-WS",
-   "site_of": "the workshop proceedings CEUR-WS"
+   "site_of": "the workshop proceedings CEUR-WS",
+   "source": "answers to the scan: PDF 1",
+   "date": "2026-12-26"
   },
   {
    "host": "www.anlp.jp",
    "class": "official",
    "label": "ANLP proceedings",
-   "site_of": "the Association for Natural Language Processing (言語処理学会)"
+   "site_of": "the Association for Natural Language Processing (言語処理学会)",
+   "source": "answers to the scan: PDF 5, page 6",
+   "date": "2026-12-26"
   },
   {
    "host": "anlp.jp",
@@ -53,7 +71,9 @@
    "host": "www.ai-gakkai.or.jp",
    "class": "official",
    "label": "JSAI",
-   "site_of": "the Japanese Society for Artificial Intelligence (人工知能学会)"
+   "site_of": "the Japanese Society for Artificial Intelligence (人工知能学会)",
+   "source": "answers to the scan: PDF 1",
+   "date": "2026-12-26"
   },
   {
    "host": "jsai.ixsq.nii.ac.jp",
@@ -65,13 +85,17 @@
    "host": "ojs.aaai.org",
    "class": "official",
    "label": "AAAI",
-   "site_of": "the Association for the Advancement of Artificial Intelligence"
+   "site_of": "the Association for the Advancement of Artificial Intelligence",
+   "source": "answers to the scan: status 200 3",
+   "date": "2026-12-26"
   },
   {
    "host": "cdn.aaai.org",
    "class": "official",
    "label": "AAAI",
-   "site_of": "the Association for the Advancement of Artificial Intelligence"
+   "site_of": "the Association for the Advancement of Artificial Intelligence",
+   "source": "answers to the scan: PDF 1",
+   "date": "2026-12-26"
   },
   {
    "host": "aaai.org",
@@ -95,7 +119,9 @@
    "host": "www.ifaamas.org",
    "class": "official",
    "label": "IFAAMAS",
-   "site_of": "the International Foundation for Autonomous Agents and Multiagent Systems"
+   "site_of": "the International Foundation for Autonomous Agents and Multiagent Systems",
+   "source": "answers to the scan: time-out 1",
+   "date": "2026-12-26"
   },
   {
    "host": "www.aamas-conference.org",
@@ -107,7 +133,9 @@
    "host": "dl.acm.org",
    "class": "official",
    "label": "ACM Digital Library",
-   "site_of": "the Association for Computing Machinery"
+   "site_of": "the Association for Computing Machinery",
+   "source": "answers to the scan: status 403 5",
+   "date": "2026-12-26"
   },
   {
    "host": "sigai.acm.org",
@@ -125,79 +153,105 @@
    "host": "www.dline.info",
    "class": "official",
    "label": "DLINE",
-   "site_of": "the publisher DLINE (Digital Information Research Foundation)"
+   "site_of": "the publisher DLINE (Digital Information Research Foundation)",
+   "source": "answers to the scan: PDF 3, status 404 1",
+   "date": "2026-12-26"
   },
   {
    "host": "www.cscjournals.org",
    "class": "official",
    "label": "CSC Journals",
-   "site_of": "the publisher Computer Science Journals"
+   "site_of": "the publisher Computer Science Journals",
+   "source": "answers to the scan: status 403 3",
+   "date": "2026-12-26"
   },
   {
    "host": "www.matec-conferences.org",
    "class": "official",
    "label": "MATEC Web of Conferences",
-   "site_of": "the publisher EDP Sciences"
+   "site_of": "the publisher EDP Sciences",
+   "source": "answers to the scan: status 403 3",
+   "date": "2026-12-26"
   },
   {
    "host": "www.ejournals.eu",
    "class": "official",
    "label": "ejournals.eu",
-   "site_of": "the journal portal of the Jagiellonian University Press"
+   "site_of": "the journal portal of the Jagiellonian University Press",
+   "source": "answers to the scan: certificate 3",
+   "date": "2026-12-26"
   },
   {
    "host": "reference-global.com",
    "class": "official",
    "label": "Reference Global",
-   "site_of": "the journal platform that hosts Technical Transactions"
+   "site_of": "the journal platform that hosts Technical Transactions",
+   "source": "answers to the scan: PDF 1, page 1",
+   "date": "2026-12-26"
   },
   {
    "host": "www.issj.net",
    "class": "official",
    "label": "ISSJ",
-   "site_of": "the Information Systems Society of Japan (情報システム学会)"
+   "site_of": "the Information Systems Society of Japan (情報システム学会)",
+   "source": "answers to the scan: PDF 1",
+   "date": "2026-12-26"
   },
   {
    "host": "www.hrpub.org",
    "class": "official",
    "label": "Horizon Research Publishing",
-   "site_of": "the publisher Horizon Research Publishing"
+   "site_of": "the publisher Horizon Research Publishing",
+   "source": "answers to the scan: certificate 2",
+   "date": "2026-12-26"
   },
   {
    "host": "ojs.imeti.org",
    "class": "official",
    "label": "IJETI",
-   "site_of": "the Taiwan Association of Engineering and Technology Innovation"
+   "site_of": "the Taiwan Association of Engineering and Technology Innovation",
+   "source": "answers to the scan: PDF 1",
+   "date": "2026-12-26"
   },
   {
    "host": "downloads.hindawi.com",
    "class": "official",
    "label": "Hindawi",
-   "site_of": "the publisher Hindawi (Wiley)"
+   "site_of": "the publisher Hindawi (Wiley)",
+   "source": "answers to the scan: status 403 3",
+   "date": "2026-12-26"
   },
   {
    "host": "onlinelibrary.wiley.com",
    "class": "official",
    "label": "Wiley Online Library",
-   "site_of": "the publisher Wiley"
+   "site_of": "the publisher Wiley",
+   "source": "answers to the scan: status 403 1",
+   "date": "2026-12-26"
   },
   {
    "host": "www.jcss.gr.jp",
    "class": "official",
    "label": "JCSS",
-   "site_of": "the Japanese Cognitive Science Society (日本認知科学会)"
+   "site_of": "the Japanese Cognitive Science Society (日本認知科学会)",
+   "source": "answers to the scan: PDF 1",
+   "date": "2026-12-26"
   },
   {
    "host": "ipsj.ixsq.nii.ac.jp",
    "class": "official",
    "label": "IPSJ Digital Library",
-   "site_of": "the Information Processing Society of Japan (情報処理学会)"
+   "site_of": "the Information Processing Society of Japan (情報処理学会)",
+   "source": "answers to the scan: page 3",
+   "date": "2026-12-26"
   },
   {
    "host": "link.springer.com",
    "class": "official",
    "label": "SpringerLink",
-   "site_of": "the publisher Springer"
+   "site_of": "the publisher Springer",
+   "source": "answers to the scan: status 503 3",
+   "date": "2026-12-26"
   },
   {
    "host": "www.springer.com",
@@ -209,13 +263,25 @@
    "host": "www.sciencedirect.com",
    "class": "official",
    "label": "ScienceDirect",
-   "site_of": "the publisher Elsevier"
+   "site_of": "the publisher Elsevier",
+   "source": "answers to the scan: status 403 2",
+   "date": "2026-12-26"
   },
   {
    "host": "ieeexplore.ieee.org",
    "class": "official",
    "label": "IEEE Xplore",
-   "site_of": "the Institute of Electrical and Electronics Engineers"
+   "site_of": "the Institute of Electrical and Electronics Engineers",
+   "source": "answers to the scan: status 202 2",
+   "date": "2026-12-26"
+  },
+  {
+   "host": "xplorestaging.ieee.org",
+   "class": "official",
+   "label": "IEEE Xplore",
+   "site_of": "the host of IEEE Xplore that the records of Crossref name",
+   "source": "answers to the scan: status 502 1",
+   "date": "2026-12-26"
   },
   {
    "host": "standards.ieee.org",
@@ -227,7 +293,9 @@
    "host": "www.tandfonline.com",
    "class": "official",
    "label": "Taylor & Francis",
-   "site_of": "the publisher Taylor & Francis"
+   "site_of": "the publisher Taylor & Francis",
+   "source": "answers to the scan: status 403 3",
+   "date": "2026-12-26"
   },
   {
    "host": "www.routledge.com",
@@ -239,55 +307,89 @@
    "host": "www.igi-global.com",
    "class": "official",
    "label": "IGI Global",
-   "site_of": "the publisher IGI Global"
+   "site_of": "the publisher IGI Global",
+   "source": "answers to the scan: status 429 2",
+   "date": "2026-12-26"
   },
   {
    "host": "ebooks.iospress.nl",
    "class": "official",
    "label": "IOS Press",
-   "site_of": "the publisher IOS Press"
+   "site_of": "the publisher IOS Press",
+   "source": "answers to the scan: page 3",
+   "date": "2026-12-26"
   },
   {
    "host": "www.intechopen.com",
    "class": "official",
    "label": "IntechOpen",
-   "site_of": "the publisher IntechOpen"
+   "site_of": "the publisher IntechOpen",
+   "source": "answers to the scan: page 4, status 404 1",
+   "date": "2026-12-26"
+  },
+  {
+   "host": "api.intechopen.com",
+   "class": "official",
+   "label": "IntechOpen",
+   "site_of": "the file host of the publisher IntechOpen",
+   "source": "answers to the scan: PDF 1",
+   "date": "2026-12-26"
+  },
+  {
+   "host": "cdn.intechopen.com",
+   "class": "official",
+   "label": "IntechOpen",
+   "site_of": "the file host of the publisher IntechOpen",
+   "source": "answers to the scan: PDF 1",
+   "date": "2026-12-26"
   },
   {
    "host": "www.fujipress.jp",
    "class": "official",
    "label": "Fuji Press",
-   "site_of": "the publisher Fuji Technology Press"
+   "site_of": "the publisher Fuji Technology Press",
+   "source": "answers to the scan: page 1",
+   "date": "2026-12-26"
   },
   {
    "host": "search.ieice.org",
    "class": "official",
    "label": "IEICE",
-   "site_of": "the Institute of Electronics, Information and Communication Engineers (電子情報通信学会)"
+   "site_of": "the Institute of Electronics, Information and Communication Engineers (電子情報通信学会)",
+   "source": "answers to the scan: status 403 1",
+   "date": "2026-12-26"
   },
   {
    "host": "aisel.aisnet.org",
    "class": "official",
    "label": "AIS eLibrary",
-   "site_of": "the Association for Information Systems"
+   "site_of": "the Association for Information Systems",
+   "source": "answers to the scan: page 2, status 403 1",
+   "date": "2026-12-26"
   },
   {
    "host": "research.nii.ac.jp",
    "class": "official",
    "label": "NII (NTCIR)",
-   "site_of": "the National Institute of Informatics, which runs the NTCIR workshops"
+   "site_of": "the National Institute of Informatics, which runs the NTCIR workshops",
+   "source": "answers to the scan: PDF 1",
+   "date": "2026-12-26"
   },
   {
    "host": "www.scitepress.org",
    "class": "official",
    "label": "SciTePress",
-   "site_of": "the publisher SciTePress"
+   "site_of": "the publisher SciTePress",
+   "source": "answers to the scan: page 1",
+   "date": "2026-12-26"
   },
   {
    "host": "ojs.ub.uni-konstanz.de",
    "class": "official",
    "label": "ISBS Proceedings Archive",
-   "site_of": "the proceedings archive of the International Society of Biomechanics in Sports"
+   "site_of": "the proceedings archive of the International Society of Biomechanics in Sports",
+   "source": "answers to the scan: PDF 1",
+   "date": "2026-12-26"
   },
   {
    "host": "www.morikita.co.jp",
@@ -305,7 +407,9 @@
    "host": "wmi.amu.edu.pl",
    "class": "official",
    "label": "Adam Mickiewicz University",
-   "site_of": "the faculty that held the lecture"
+   "site_of": "the faculty that held the lecture",
+   "source": "answers to the scan: PDF 1",
+   "date": "2026-12-26"
   },
   {
    "host": "www.artsci.kyushu-u.ac.jp",
@@ -317,7 +421,9 @@
    "host": "www.kitami-it.ac.jp",
    "class": "official",
    "label": "Kitami Institute of Technology",
-   "site_of": "the university that held the event"
+   "site_of": "the university that held the event",
+   "source": "answers to the scan: PDF 1",
+   "date": "2026-12-26"
   },
   {
    "host": "kitamicci.or.jp",
@@ -362,13 +468,17 @@
    "host": "arxiv.org",
    "class": "free copy elsewhere",
    "label": "arXiv",
-   "site_of": "a preprint server"
+   "site_of": "a preprint server",
+   "source": "answers to the scan: PDF 1, page 1",
+   "date": "2026-12-26"
   },
   {
    "host": "eprints.lib.hokudai.ac.jp",
    "class": "free copy elsewhere",
    "label": "HUSCAP",
-   "site_of": "the repository of Hokkaido University"
+   "site_of": "the repository of Hokkaido University",
+   "source": "answers to the scan: PDF 9, page 1",
+   "date": "2026-12-26"
   },
   {
    "host": "kitami-it.repo.nii.ac.jp",
@@ -386,31 +496,41 @@
    "host": "web.archive.org",
    "class": "free copy elsewhere",
    "label": "Internet Archive",
-   "site_of": "stored copies of pages and files"
+   "site_of": "stored copies of pages and files",
+   "source": "answers to the scan: connection 1, page 1",
+   "date": "2026-12-26"
   },
   {
    "host": "www.semanticscholar.org",
    "class": "free copy elsewhere",
    "label": "Semantic Scholar",
-   "site_of": "an index of papers with links to copies"
+   "site_of": "an index of papers with links to copies",
+   "source": "answers to the scan: status 202 2",
+   "date": "2026-12-26"
   },
   {
    "host": "researchmap.jp",
    "class": "free copy elsewhere",
    "label": "researchmap",
-   "site_of": "the researcher database of the Japan Science and Technology Agency"
+   "site_of": "the researcher database of the Japan Science and Technology Agency",
+   "source": "answers to the scan: page 3",
+   "date": "2026-12-26"
   },
   {
    "host": "cir.nii.ac.jp",
    "class": "free copy elsewhere",
    "label": "CiNii",
-   "site_of": "the index of the National Institute of Informatics"
+   "site_of": "the index of the National Institute of Informatics",
+   "source": "answers to the scan: status 202 1",
+   "date": "2026-12-26"
   },
   {
    "host": "scispace.com",
    "class": "free copy elsewhere",
    "label": "SciSpace",
-   "site_of": "an aggregator that does not state where a file comes from"
+   "site_of": "an aggregator that does not state where a file comes from",
+   "source": "answers to the scan: status 202 1",
+   "date": "2026-12-26"
   },
   {
    "host": "www.researchgate.net",
@@ -428,7 +548,9 @@
    "host": "www.academia.edu",
    "class": "never",
    "label": "Academia.edu",
-   "site_of": "a network with a login (rule of the search)"
+   "site_of": "a network with a login (rule of the search)",
+   "source": "answers to the scan: status 403 1",
+   "date": "2026-12-26"
   },
   {
    "host": ".academia.edu",
@@ -530,7 +652,9 @@
    "host": "huggingface.co",
    "class": "never",
    "label": "Hugging Face",
-   "site_of": "models and datasets"
+   "site_of": "models and datasets",
+   "source": "answers to the scan: page 1",
+   "date": "2026-12-26"
   },
   {
    "host": "github.com",
@@ -554,31 +678,41 @@
    "host": "ejournals.eu",
    "class": "official",
    "label": "ejournals.eu",
-   "site_of": "the journal portal of the Jagiellonian University Press"
+   "site_of": "the journal portal of the Jagiellonian University Press",
+   "source": "answers to the scan: certificate 2",
+   "date": "2026-12-26"
   },
   {
    "host": "ijcai.org",
    "class": "official",
    "label": "IJCAI",
-   "site_of": "the International Joint Conferences on Artificial Intelligence Organization"
+   "site_of": "the International Joint Conferences on Artificial Intelligence Organization",
+   "source": "answers to the scan: PDF 1",
+   "date": "2026-12-26"
   },
   {
    "host": "hai-conference.net",
    "class": "official",
    "label": "HAI conference",
-   "site_of": "the conference on Human-Agent Interaction"
+   "site_of": "the conference on Human-Agent Interaction",
+   "source": "answers to the scan: status 404 2",
+   "date": "2026-12-26"
   },
   {
    "host": "ls13-www.cs.tu-dortmund.de",
    "class": "official",
    "label": "IP 2015 workshop",
-   "site_of": "the site of the workshop at TU Dortmund"
+   "site_of": "the site of the workshop at TU Dortmund",
+   "source": "answers to the scan: PDF 1",
+   "date": "2026-12-26"
   },
   {
    "host": "www.inderscience.com",
    "class": "official",
    "label": "Inderscience",
-   "site_of": "the publisher Inderscience"
+   "site_of": "the publisher Inderscience",
+   "source": "answers to the scan: page 2",
+   "date": "2026-12-26"
   },
   {
    "host": "sdiwc.net",
@@ -596,7 +730,9 @@
    "host": "kit-safer.com",
    "class": "official",
    "label": "SAFER",
-   "site_of": "the centre SAFER of the Kitami Institute of Technology, which publishes the report"
+   "site_of": "the centre SAFER of the Kitami Institute of Technology, which publishes the report",
+   "source": "answers to the scan: PDF 5, page 1",
+   "date": "2026-12-26"
   },
   {
    "host": "www.lib.hokudai.ac.jp",
