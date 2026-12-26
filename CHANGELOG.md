@@ -60,8 +60,8 @@ All notable changes to the personal homepage.
 - `assets/bibtex.js`: 14 more readings of first authors in Japanese script
   are confirmed, so the BibTeX keys of 16 entries now begin with the family
   name and the year (for example `Tamori2025p0251` in place of `p0251`).
-- `photos.htm`: the dead item of 2007 is removed, and the page starts with
-  2008. `profile.htm` in the three languages: the links of HUMAINE and of
+- `photos.htm`: the dead item of 2007 is removed, so the earliest year of
+  the page is 2008. `profile.htm` in the three languages: the links of HUMAINE and of
   the Design & Emotion Society are removed, and the line of HUMAINE receives
   the note "now AAAC".
 - `scripts/check_site.py`: two new hard tests (17 in place of 15). They
