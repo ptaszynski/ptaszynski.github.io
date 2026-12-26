@@ -4,6 +4,9 @@
 name: Search free PDFs
 
 on:
+  # TEMPORARY, for the test of the session. Removed before the pull request.
+  push:
+    branches: [claude/project-thread-u94aly]
   workflow_dispatch:
     inputs:
       ids:
