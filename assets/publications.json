@@ -3031,7 +3031,10 @@
       "links": [
         {
           "label": "PDF",
-          "url": "data/ISBS2016_Kohsuke_Hirata.pdf"
+          "url": "https://ojs.ub.uni-konstanz.de/cpa/article/view/6894/6190",
+          "local": "data/ISBS2016_Kohsuke_Hirata.pdf",
+          "pdf_source": "ISBS Proceedings Archive",
+          "checked": "2026-12-26"
         },
         {
           "label": "Poster",
@@ -3180,7 +3183,10 @@
       "links": [
         {
           "label": "PDF",
-          "url": "data/Brute_Force_Works_Best.pdf"
+          "url": "https://ls13-www.cs.tu-dortmund.de/homepage/ip2015/papers/Brute%20Force%20Works%20Best.pdf",
+          "local": "data/Brute_Force_Works_Best.pdf",
+          "pdf_source": "IP 2015 workshop",
+          "checked": "2026-12-26"
         },
         {
           "label": "Slides",
@@ -3218,7 +3224,10 @@
       "links": [
         {
           "label": "PDF",
-          "url": "data/IJCAI15-640.pdf"
+          "url": "https://ijcai.org/proceedings/2015/0640.pdf",
+          "local": "data/IJCAI15-640.pdf",
+          "pdf_source": "IJCAI",
+          "checked": "2026-12-26"
         },
         {
           "label": "Slides",
@@ -3380,7 +3389,10 @@
         },
         {
           "label": "PDF",
-          "url": "data/WASSA_2014_Ptaszynski.pdf"
+          "url": "https://aclanthology.org/W14-2610.pdf",
+          "local": "data/WASSA_2014_Ptaszynski.pdf",
+          "pdf_source": "ACL Anthology",
+          "checked": "2026-12-26"
         },
         {
           "label": "Slides",
@@ -3415,7 +3427,10 @@
       "links": [
         {
           "label": "PDF",
-          "url": "data/SS-14-01_Nakajima.pdf"
+          "url": "https://cdn.aaai.org/ocs/7691/7691-34405-1-PB.pdf",
+          "local": "data/SS-14-01_Nakajima.pdf",
+          "pdf_source": "AAAI",
+          "checked": "2026-12-26"
         },
         {
           "label": "Slides",
@@ -3438,7 +3453,10 @@
       "links": [
         {
           "label": "PDF",
-          "url": "data/SS-14-01_Fukushima.pdf"
+          "url": "https://cdn.aaai.org/ocs/7707/7707-34397-1-PB.pdf",
+          "local": "data/SS-14-01_Fukushima.pdf",
+          "pdf_source": "AAAI",
+          "checked": "2026-12-26"
         },
         {
           "label": "Slides",
@@ -3852,7 +3870,10 @@
       "links": [
         {
           "label": "PDF",
-          "url": "data/IJCAI09-246.pdf"
+          "url": "https://ijcai.org/proceedings/2009/0246.pdf",
+          "local": "data/IJCAI09-246.pdf",
+          "pdf_source": "IJCAI",
+          "checked": "2026-12-26"
         },
         {
           "label": "Slides",
@@ -5120,7 +5141,10 @@
       "links": [
         {
           "label": "PDF",
-          "url": "data/33.pdf"
+          "url": "https://www.jstage.jst.go.jp/article/pjsai/JSAI2016/0/JSAI2016_3P16in2/_pdf/-char/ja",
+          "local": "data/33.pdf",
+          "pdf_source": "J-STAGE",
+          "checked": "2026-12-26"
         },
         {
           "label": "Poster",
@@ -5140,7 +5164,10 @@
       "links": [
         {
           "label": "PDF",
-          "url": "data/779.pdf"
+          "url": "https://www.jstage.jst.go.jp/article/pjsai/JSAI2016/0/JSAI2016_3H4OS17b2/_pdf/-char/ja",
+          "local": "data/779.pdf",
+          "pdf_source": "J-STAGE",
+          "checked": "2026-12-26"
         },
         {
           "label": "Slides",
@@ -5160,7 +5187,10 @@
       "links": [
         {
           "label": "PDF",
-          "url": "data/297.pdf"
+          "url": "https://www.jstage.jst.go.jp/article/pjsai/JSAI2016/0/JSAI2016_2P112in1/_pdf/-char/ja",
+          "local": "data/297.pdf",
+          "pdf_source": "J-STAGE",
+          "checked": "2026-12-26"
         },
         {
           "label": "Poster",
@@ -5179,7 +5209,10 @@
       "links": [
         {
           "label": "PDF",
-          "url": "data/P16-2.pdf"
+          "url": "https://www.anlp.jp/proceedings/annual_meeting/2016/pdf_dir/P16-2.pdf",
+          "local": "data/P16-2.pdf",
+          "pdf_source": "ANLP proceedings",
+          "checked": "2026-12-26"
         },
         {
           "label": "Poster",
@@ -5198,7 +5231,10 @@
       "links": [
         {
           "label": "PDF",
-          "url": "data/P2-3.pdf"
+          "url": "https://www.anlp.jp/proceedings/annual_meeting/2016/pdf_dir/P2-3.pdf",
+          "local": "data/P2-3.pdf",
+          "pdf_source": "ANLP proceedings",
+          "checked": "2026-12-26"
         },
         {
           "label": "Poster",
@@ -5219,7 +5255,10 @@
       "links": [
         {
           "label": "PDF",
-          "url": "data/P2-6.pdf"
+          "url": "https://www.anlp.jp/proceedings/annual_meeting/2016/pdf_dir/P2-6.pdf",
+          "local": "data/P2-6.pdf",
+          "pdf_source": "ANLP proceedings",
+          "checked": "2026-12-26"
         }
       ],
       "id": "p0319"
@@ -5381,7 +5420,10 @@
       "links": [
         {
           "label": "PDF",
-          "url": "data/P7-17.pdf"
+          "url": "https://www.anlp.jp/proceedings/annual_meeting/2014/pdf_dir/P7-17.pdf",
+          "local": "data/P7-17.pdf",
+          "pdf_source": "ANLP proceedings",
+          "checked": "2026-12-26"
         },
         {
           "label": "Poster",
@@ -5400,7 +5442,10 @@
       "links": [
         {
           "label": "PDF",
-          "url": "data/P1-1.pdf"
+          "url": "https://www.anlp.jp/proceedings/annual_meeting/2014/pdf_dir/P1-1.pdf",
+          "local": "data/P1-1.pdf",
+          "pdf_source": "ANLP proceedings",
+          "checked": "2026-12-26"
         },
         {
           "label": "Poster",
@@ -5487,7 +5532,10 @@
       "links": [
         {
           "label": "PDF",
-          "url": "data/P2-5.pdf"
+          "url": "https://www.anlp.jp/proceedings/annual_meeting/2013/pdf_dir/P2-5.pdf",
+          "local": "data/P2-5.pdf",
+          "pdf_source": "ANLP proceedings",
+          "checked": "2026-12-26"
         },
         {
           "label": "Poster",
@@ -5527,7 +5575,10 @@
       "links": [
         {
           "label": "PDF",
-          "url": "data/B2-4.pdf"
+          "url": "https://www.anlp.jp/proceedings/annual_meeting/2012/pdf_dir/B2-4.pdf",
+          "local": "data/B2-4.pdf",
+          "pdf_source": "ANLP proceedings",
+          "checked": "2026-12-26"
         },
         {
           "label": "Slides",
@@ -5546,7 +5597,10 @@
       "links": [
         {
           "label": "PDF",
-          "url": "data/B2-9.pdf"
+          "url": "https://www.anlp.jp/proceedings/annual_meeting/2012/pdf_dir/B2-9.pdf",
+          "local": "data/B2-9.pdf",
+          "pdf_source": "ANLP proceedings",
+          "checked": "2026-12-26"
         },
         {
           "label": "Slides",
@@ -5565,7 +5619,10 @@
       "links": [
         {
           "label": "PDF",
-          "url": "data/F3-6.pdf"
+          "url": "https://www.anlp.jp/proceedings/annual_meeting/2012/pdf_dir/F3-6.pdf",
+          "local": "data/F3-6.pdf",
+          "pdf_source": "ANLP proceedings",
+          "checked": "2026-12-26"
         },
         {
           "label": "Slides",
@@ -5584,7 +5641,10 @@
       "links": [
         {
           "label": "PDF",
-          "url": "data/P2-8.pdf"
+          "url": "https://www.anlp.jp/proceedings/annual_meeting/2012/pdf_dir/P2-8.pdf",
+          "local": "data/P2-8.pdf",
+          "pdf_source": "ANLP proceedings",
+          "checked": "2026-12-26"
         },
         {
           "label": "Poster",
@@ -5603,7 +5663,10 @@
       "links": [
         {
           "label": "PDF",
-          "url": "data/B5-1.pdf"
+          "url": "https://www.anlp.jp/proceedings/annual_meeting/2012/pdf_dir/B5-1.pdf",
+          "local": "data/B5-1.pdf",
+          "pdf_source": "ANLP proceedings",
+          "checked": "2026-12-26"
         },
         {
           "label": "Slides",
@@ -5639,7 +5702,10 @@
       "links": [
         {
           "label": "PDF",
-          "url": "data/P3-22.pdf"
+          "url": "https://www.anlp.jp/proceedings/annual_meeting/2011/pdf_dir/P3-22.pdf",
+          "local": "data/P3-22.pdf",
+          "pdf_source": "ANLP proceedings",
+          "checked": "2026-12-26"
         },
         {
           "label": "Poster",
@@ -5658,7 +5724,10 @@
       "links": [
         {
           "label": "PDF",
-          "url": "data/E5-6.pdf"
+          "url": "https://www.anlp.jp/proceedings/annual_meeting/2011/pdf_dir/E5-6.pdf",
+          "local": "data/E5-6.pdf",
+          "pdf_source": "ANLP proceedings",
+          "checked": "2026-12-26"
         },
         {
           "label": "Slides",
@@ -5677,7 +5746,10 @@
       "links": [
         {
           "label": "PDF",
-          "url": "data/TG4-3_003.pdf"
+          "url": "https://www.jstage.jst.go.jp/article/fss/26/0/26_0_212/_pdf/-char/ja",
+          "local": "data/TG4-3_003.pdf",
+          "pdf_source": "J-STAGE",
+          "checked": "2026-12-26"
         },
         {
           "label": "Slides",
@@ -5696,7 +5768,10 @@
       "links": [
         {
           "label": "PDF",
-          "url": "data/PA2-28.pdf"
+          "url": "https://www.anlp.jp/proceedings/annual_meeting/2010/pdf_dir/PA2-28.pdf",
+          "local": "data/PA2-28.pdf",
+          "pdf_source": "ANLP proceedings",
+          "checked": "2026-12-26"
         },
         {
           "label": "Poster",
@@ -5773,7 +5848,10 @@
       "links": [
         {
           "label": "PDF",
-          "url": "data/P3-31-825-828.pdf"
+          "url": "https://www.anlp.jp/proceedings/annual_meeting/2009/pdf_dir/P3-31.pdf",
+          "local": "data/P3-31-825-828.pdf",
+          "pdf_source": "ANLP proceedings",
+          "checked": "2026-12-26"
         },
         {
           "label": "Poster",
@@ -5813,7 +5891,10 @@
       "links": [
         {
           "label": "PDF",
-          "url": "data/2008_06_JSAI_Double_Standpoint_Evaluation.pdf"
+          "url": "https://www.jstage.jst.go.jp/article/pjsai/JSAI08/0/JSAI08_0_206/_pdf/-char/ja",
+          "local": "data/2008_06_JSAI_Double_Standpoint_Evaluation.pdf",
+          "pdf_source": "J-STAGE",
+          "checked": "2026-12-26"
         },
         {
           "label": "Poster",
@@ -5832,7 +5913,10 @@
       "links": [
         {
           "label": "PDF",
-          "url": "data/2008_03_NLP_Analysis_of_Emotiveness.pdf"
+          "url": "https://www.anlp.jp/proceedings/annual_meeting/2008/pdf_dir/PA1-6.pdf",
+          "local": "data/2008_03_NLP_Analysis_of_Emotiveness.pdf",
+          "pdf_source": "ANLP proceedings",
+          "checked": "2026-12-26"
         },
         {
           "label": "Poster",
