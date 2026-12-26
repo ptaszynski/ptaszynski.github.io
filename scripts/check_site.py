@@ -62,6 +62,12 @@ PUB_TYPES = ("book", "journal", "conference", "local", "talk", "patent", "disser
 PUB_FIELDS = ("id", "type", "year", "authors", "title", "venue", "image", "links")
 # Fields that an entry may leave out. A field that is present contains text.
 PUB_OPTIONAL = ("authors_alt", "title_alt", "note", "doi", "bibtex")
+# The keys of a link. 'label' and 'url' are printed by the page. The other keys are
+# written by scripts/open_pdfs.py for a link that it changed to an official free PDF.
+LINK_KEYS = ("label", "url")
+LINK_OPTIONAL = ("local", "local_label", "pdf_source", "checked")
+PDF_SOURCES = "scripts/pdf_sources.json"
+SLIDES_LABEL_RE = re.compile(r"^(?:slides|poster|cover slide)", re.I)
 # White space at the ends of a field, between the parts of a note and inside a DOI.
 # Python's strip() and JavaScript's trim() do not remove the same characters, so
 # this script and admin/index.html both use this written class.
@@ -71,6 +77,7 @@ DOI_RE = re.compile(r"10\.[0-9]{4,9}/[^%s]+" % WS_CLASS)
 # An opening quotation mark and the marks that can close it.
 QUOTE_PAIRS = {'"': '"”', "'": "'’", "“": "”\"", "”": "”", "„": "”“\"", "‘": "’'", "’": "’",
                "«": "»", "»": "«", "「": "」", "『": "』", "《": "》", "〈": "〉", "＂": "＂"}
+
 
 
 def strip_ws(text):
@@ -582,6 +589,51 @@ class Results:
         self.counters[name] = {"text": text, "items": sorted(items)}
 
 
+def pdf_source_classes(site):
+    """The class of every host in scripts/pdf_sources.json, and the problems of the file."""
+    if PDF_SOURCES not in site.files:
+        return {}, ["%s is missing" % PDF_SOURCES]
+    try:
+        data = json.loads(site.text(PDF_SOURCES))
+    except ValueError as exc:
+        return {}, ["%s does not parse: %s" % (PDF_SOURCES, exc)]
+    hosts = data.get("hosts") if isinstance(data, dict) else None
+    if not isinstance(hosts, list) or not all(isinstance(h, dict) and isinstance(h.get("host"), str)
+                                              and isinstance(h.get("class"), str) for h in hosts):
+        return {}, ["%s: 'hosts' must be a list of objects with the texts 'host' and 'class'" % PDF_SOURCES]
+    return {h["host"].lower(): h["class"] for h in hosts}, []
+
+
+def host_class(classes, host):
+    """The class of a host. A name that begins with a dot stands for every host that ends with it."""
+    host = (host or "").lower()
+    if host in classes:
+        return classes[host]
+    for name, value in classes.items():
+        if name.startswith(".") and host.endswith(name):
+            return value
+    return "to review"
+
+
+def local_link_problems(link, where, classes):
+    """A link that scripts/open_pdfs.py changed to an official free PDF."""
+    problems = []
+    who = "%s: the link '%s'" % (where, link["label"])
+    if not isinstance(link.get("local"), str) or not link["local"].startswith("data/"):
+        problems.append("%s has a 'local' that does not begin with data/" % who)
+    parts = urlsplit(link["url"])
+    if parts.scheme != "https" or not parts.hostname:
+        problems.append("%s has the key 'local' and an address that is not https://: %s" % (who, link["url"]))
+    elif host_class(classes, parts.hostname) != "official":
+        problems.append("%s has the key 'local' and an address on the host %s, which has the class '%s' in %s"
+                        % (who, parts.hostname, host_class(classes, parts.hostname), PDF_SOURCES))
+    if not isinstance(link.get("pdf_source"), str):
+        problems.append("%s has the key 'local' without 'pdf_source'" % who)
+    if not isinstance(link.get("checked"), str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", link["checked"]):
+        problems.append("%s has the key 'local' without a 'checked' of the form YYYY-MM-DD" % who)
+    return problems
+
+
 def check_publications(site, res):
     problems = []
     entries = []
@@ -599,6 +651,7 @@ def check_publications(site, res):
     if not data["publications"]:
         problems.append("the list 'publications' is empty")
     seen = {}
+    classes, local_problems = pdf_source_classes(site)
     for n, e in enumerate(data["publications"]):
         where = "entry %d" % n
         before = len(problems)
@@ -655,9 +708,27 @@ def check_publications(site, res):
             if not isinstance(link, dict) or not isinstance(link.get("label"), str) \
                     or not isinstance(link.get("url"), str):
                 problems.append("%s: a link lacks a text 'label' or a text 'url'" % where)
+                continue
+            for key in link:
+                if key not in LINK_KEYS and key not in LINK_OPTIONAL:
+                    problems.append("%s: a link has the unknown key %r (the keys are listed in '_schema')"
+                                    % (where, key))
+            for key in LINK_OPTIONAL:
+                if key in link and (not isinstance(link[key], str) or not strip_ws(link[key])
+                                    or link[key] != strip_ws(link[key])):
+                    problems.append("%s: the key '%s' of a link is empty, is not text, or begins or ends "
+                                    "with white space" % (where, key))
+            if "local" in link:
+                local_problems += local_link_problems(link, where, classes)
+            elif any(key in link for key in LINK_OPTIONAL):
+                local_problems.append("%s: the link '%s' has %s without the key 'local'" % (
+                    where, link["label"], ", ".join("'%s'" % k for k in LINK_OPTIONAL if k in link)))
         if len(problems) == before:
             entries.append(e)      # the counters read only entries that are well formed
     res.hard_test("every entry of assets/publications.json is well formed", problems)
+    res.hard_test("a link with the key 'local' has an https address on a host of the class official "
+                  "(%s), its 'local' begins with data/, and it has 'pdf_source' and 'checked'" % PDF_SOURCES,
+                  local_problems)
 
     # publications.htm draws a section for every type that an entry may have.
     drawn = []
@@ -860,12 +931,15 @@ def check_site(site, res, entries):
         return dynamic_id(page, fragment)
 
     missing, data_links, photos_links, anchors, folders = [], [], [], [], []
+    data_papers, data_slides = [], []
     page_http = []
     local_refs = {}      # page -> list of (attr, path, fragment, ref)
     external_refs = {}   # page -> set of addresses
 
-    def handle(ref_value, from_file, where, base_dir=None, record=None):
-        """Check one reference. Returns its classification."""
+    def handle(ref_value, from_file, where, base_dir=None, record=None, kind=None):
+        """Check one reference. Returns its classification.
+
+        kind is 'paper' or 'slides' for a link of the publication list."""
         c = classify(ref_value, from_file, site, base_dir)
         if c["kind"] == "external":
             if record is not None:
@@ -881,7 +955,14 @@ def check_site(site, res, entries):
             missing.append("%s: %s (leaves the site)" % (where, ref_value))
             return c
         if first in UNPUBLISHED_DIRS and "/" in path:
-            (data_links if first == "data" else photos_links).append("%s: %s" % (where, ref_value))
+            if first == "photos":
+                photos_links.append("%s: %s" % (where, ref_value))
+            elif kind == "slides":
+                data_slides.append("%s: %s" % (where, ref_value))
+            elif kind == "paper":
+                data_papers.append("%s: %s" % (where, ref_value))
+            else:
+                data_links.append("%s: %s" % (where, ref_value))
             return c
         target = path
         if path == "" or path in site.dirs or c.get("dir_form"):
@@ -938,7 +1019,8 @@ def check_site(site, res, entries):
             handle(image, "publications.htm", where + " image")
         for link in links_of(e):
             if link["url"].strip():
-                handle(link["url"], "publications.htm", where + " link '%s'" % link["label"][:30])
+                handle(link["url"], "publications.htm", where + " link '%s'" % link["label"][:30],
+                       kind="slides" if SLIDES_LABEL_RE.match(link["label"].strip()) else "paper")
     if "assets/search-index.json" in site.files:
         try:
             index = json.loads(site.text("assets/search-index.json"))
@@ -971,7 +1053,12 @@ def check_site(site, res, entries):
                         handle(address, "index.html", "feed.xml %s <%s>" % (label, name))
 
     res.counter("missing_local_file", "local file that is named but does not exist (exact letter case)", missing)
-    res.counter("data_links", "link into the unpublished folder data/", data_links)
+    res.counter("data_links_papers", "link of the publication list to a paper in the unpublished folder data/",
+                data_papers)
+    res.counter("data_links_slides", "link of the publication list to slides or a poster in the unpublished "
+                "folder data/", data_slides)
+    res.counter("data_links_other", "link into the unpublished folder data/ outside the publication list",
+                data_links)
     res.counter("photos_links", "link into the unpublished folder photos/", photos_links)
     res.counter("missing_anchor", "link to an anchor that does not exist", anchors)
     res.counter("folder_without_index", "link to a folder without index.html", folders)
@@ -1263,6 +1350,7 @@ def check_reserved(site, res):
 
 WORKFLOW_DIR = ".github/workflows"
 LINKS_WORKFLOW = WORKFLOW_DIR + "/links.yml"
+PDFS_WORKFLOW = WORKFLOW_DIR + "/open-pdfs.yml"
 # The branches whose pushes may start a workflow. A workflow is tested through a
 # temporary push trigger for one work branch, which is removed before the merge.
 PUSH_BRANCHES = {"improvement", "main"}
@@ -1434,10 +1522,32 @@ def check_workflows(site, res, test_run):
     res.hard_test("%s has the triggers schedule and workflow_dispatch only, the permissions "
                   "contents: write and actions: write only, and reads no secret" % LINKS_WORKFLOW, problems)
 
+    # The search for free PDFs. It starts only by hand, because it requests the PDFs
+    # of the papers, and a publisher should receive these requests seldom.
+    problems = []
+    if PDFS_WORKFLOW not in triggers:
+        problems.append("%s is missing" % PDFS_WORKFLOW)
+    else:
+        found, text = triggers[PDFS_WORKFLOW]
+        allowed = {"workflow_dispatch"} | ({"push"} if test_run else set())
+        if not ({"workflow_dispatch"} <= set(found) <= allowed):
+            problems.append("the triggers are %s, expected workflow_dispatch only"
+                            % (", ".join(sorted(found)) or "(not found)"))
+        if any(re.search(r"\bsecrets\b", line, re.I) for _, line in yaml_lines(text)):
+            problems.append("the file names the context 'secrets' outside a comment")
+        permissions = workflow_permissions(text)
+        if permissions != {"contents": "write"}:
+            problems.append("the permissions are %s, expected contents: write only"
+                            % (json.dumps(permissions, sort_keys=True)))
+        if workflow_inner_permissions(text):
+            problems.append("a job or a step sets permissions of its own, and only the top level may set them")
+    res.hard_test("%s has the trigger workflow_dispatch only, the permission contents: write only, "
+                  "and reads no secret" % PDFS_WORKFLOW, problems)
+
     # A push trigger starts a workflow only for the work branch and the live branch.
     if test_run:
-        res.notes.append("--test-run: the test of the push triggers was skipped, and %s may have "
-                         "the temporary trigger push." % LINKS_WORKFLOW)
+        res.notes.append("--test-run: the test of the push triggers was skipped, and %s and %s may have "
+                         "the temporary trigger push." % (LINKS_WORKFLOW, PDFS_WORKFLOW))
     else:
         problems = list(unread)
         for rel in sorted(triggers):

@@ -1,0 +1,1158 @@
+{
+ "_comment": "Sources of free PDFs for scripts/open_pdfs.py. 'hosts' states the class of every host of the links of the publication list: official (the site of the publisher, the society or the conference), free copy elsewhere (arXiv, a university repository, another site), never (a shop, video, code, a network with a login), or to review. A host name that begins with a dot stands for every host that ends with it. A host that is absent has the class to review. 'venues' lists the venues of the papers that had a local copy on 2026-12-26, with the access to their PDFs, the form of the PDF address and the terms for a copy on the author's homepage, each with its source and the date of reading. 'candidates' lists addresses that were found by hand for single entries; the scan requests them first and accepts them only after its proof. See scripts/README.md.",
+ "classes": {
+  "official": "the site of the publisher, the society or the conference. A PDF that this site offers free of charge and without a login is an official free PDF",
+  "free copy elsewhere": "arXiv, a university repository or another site. Such a copy is recorded, and it replaces a local link only when the owner of the site says so",
+  "never": "never a source of the PDF of a paper: ResearchGate, Academia.edu, shops, video, code, short addresses, and every address with a login or a session token",
+  "to review": "a host that nobody has classed yet. A PDF there leads to the verdict not checked"
+ },
+ "hosts": [
+  {
+   "host": "aclanthology.org",
+   "class": "official",
+   "label": "ACL Anthology",
+   "site_of": "the archive of the Association for Computational Linguistics"
+  },
+  {
+   "host": "www.aclweb.org",
+   "class": "official",
+   "label": "ACL Anthology",
+   "site_of": "the earlier address of the ACL Anthology"
+  },
+  {
+   "host": "www.mdpi.com",
+   "class": "official",
+   "label": "MDPI",
+   "site_of": "the publisher MDPI"
+  },
+  {
+   "host": "www.jstage.jst.go.jp",
+   "class": "official",
+   "label": "J-STAGE",
+   "site_of": "the journal platform of the Japan Science and Technology Agency, on which the societies publish"
+  },
+  {
+   "host": "ceur-ws.org",
+   "class": "official",
+   "label": "CEUR-WS",
+   "site_of": "the workshop proceedings CEUR-WS"
+  },
+  {
+   "host": "www.anlp.jp",
+   "class": "official",
+   "label": "ANLP proceedings",
+   "site_of": "the Association for Natural Language Processing (言語処理学会)"
+  },
+  {
+   "host": "anlp.jp",
+   "class": "official",
+   "label": "ANLP proceedings",
+   "site_of": "the Association for Natural Language Processing (言語処理学会)"
+  },
+  {
+   "host": "www.ai-gakkai.or.jp",
+   "class": "official",
+   "label": "JSAI",
+   "site_of": "the Japanese Society for Artificial Intelligence (人工知能学会)"
+  },
+  {
+   "host": "jsai.ixsq.nii.ac.jp",
+   "class": "official",
+   "label": "JSAI repository",
+   "site_of": "the repository of the Japanese Society for Artificial Intelligence"
+  },
+  {
+   "host": "ojs.aaai.org",
+   "class": "official",
+   "label": "AAAI",
+   "site_of": "the Association for the Advancement of Artificial Intelligence"
+  },
+  {
+   "host": "cdn.aaai.org",
+   "class": "official",
+   "label": "AAAI",
+   "site_of": "the Association for the Advancement of Artificial Intelligence"
+  },
+  {
+   "host": "aaai.org",
+   "class": "official",
+   "label": "AAAI",
+   "site_of": "the Association for the Advancement of Artificial Intelligence"
+  },
+  {
+   "host": "www.aaai.org",
+   "class": "official",
+   "label": "AAAI",
+   "site_of": "the Association for the Advancement of Artificial Intelligence"
+  },
+  {
+   "host": "www.ijcai.org",
+   "class": "official",
+   "label": "IJCAI",
+   "site_of": "the International Joint Conferences on Artificial Intelligence Organization"
+  },
+  {
+   "host": "www.ifaamas.org",
+   "class": "official",
+   "label": "IFAAMAS",
+   "site_of": "the International Foundation for Autonomous Agents and Multiagent Systems"
+  },
+  {
+   "host": "www.aamas-conference.org",
+   "class": "official",
+   "label": "IFAAMAS",
+   "site_of": "the AAMAS conference"
+  },
+  {
+   "host": "dl.acm.org",
+   "class": "official",
+   "label": "ACM Digital Library",
+   "site_of": "the Association for Computing Machinery"
+  },
+  {
+   "host": "sigai.acm.org",
+   "class": "official",
+   "label": "ACM SIGAI",
+   "site_of": "the ACM Special Interest Group on Artificial Intelligence"
+  },
+  {
+   "host": "acmsocc.org",
+   "class": "official",
+   "label": "ACM SoCC",
+   "site_of": "the ACM Symposium on Cloud Computing"
+  },
+  {
+   "host": "www.dline.info",
+   "class": "official",
+   "label": "DLINE",
+   "site_of": "the publisher DLINE (Digital Information Research Foundation)"
+  },
+  {
+   "host": "www.cscjournals.org",
+   "class": "official",
+   "label": "CSC Journals",
+   "site_of": "the publisher Computer Science Journals"
+  },
+  {
+   "host": "www.matec-conferences.org",
+   "class": "official",
+   "label": "MATEC Web of Conferences",
+   "site_of": "the publisher EDP Sciences"
+  },
+  {
+   "host": "www.ejournals.eu",
+   "class": "official",
+   "label": "ejournals.eu",
+   "site_of": "the journal portal of the Jagiellonian University Press"
+  },
+  {
+   "host": "reference-global.com",
+   "class": "official",
+   "label": "Reference Global",
+   "site_of": "the journal platform that hosts Technical Transactions"
+  },
+  {
+   "host": "www.issj.net",
+   "class": "official",
+   "label": "ISSJ",
+   "site_of": "the Information Systems Society of Japan (情報システム学会)"
+  },
+  {
+   "host": "www.hrpub.org",
+   "class": "official",
+   "label": "Horizon Research Publishing",
+   "site_of": "the publisher Horizon Research Publishing"
+  },
+  {
+   "host": "ojs.imeti.org",
+   "class": "official",
+   "label": "IJETI",
+   "site_of": "the Taiwan Association of Engineering and Technology Innovation"
+  },
+  {
+   "host": "downloads.hindawi.com",
+   "class": "official",
+   "label": "Hindawi",
+   "site_of": "the publisher Hindawi (Wiley)"
+  },
+  {
+   "host": "onlinelibrary.wiley.com",
+   "class": "official",
+   "label": "Wiley Online Library",
+   "site_of": "the publisher Wiley"
+  },
+  {
+   "host": "www.jcss.gr.jp",
+   "class": "official",
+   "label": "JCSS",
+   "site_of": "the Japanese Cognitive Science Society (日本認知科学会)"
+  },
+  {
+   "host": "ipsj.ixsq.nii.ac.jp",
+   "class": "official",
+   "label": "IPSJ Digital Library",
+   "site_of": "the Information Processing Society of Japan (情報処理学会)"
+  },
+  {
+   "host": "link.springer.com",
+   "class": "official",
+   "label": "SpringerLink",
+   "site_of": "the publisher Springer"
+  },
+  {
+   "host": "www.springer.com",
+   "class": "official",
+   "label": "Springer",
+   "site_of": "the publisher Springer"
+  },
+  {
+   "host": "www.sciencedirect.com",
+   "class": "official",
+   "label": "ScienceDirect",
+   "site_of": "the publisher Elsevier"
+  },
+  {
+   "host": "ieeexplore.ieee.org",
+   "class": "official",
+   "label": "IEEE Xplore",
+   "site_of": "the Institute of Electrical and Electronics Engineers"
+  },
+  {
+   "host": "standards.ieee.org",
+   "class": "official",
+   "label": "IEEE Standards",
+   "site_of": "the Institute of Electrical and Electronics Engineers"
+  },
+  {
+   "host": "www.tandfonline.com",
+   "class": "official",
+   "label": "Taylor & Francis",
+   "site_of": "the publisher Taylor & Francis"
+  },
+  {
+   "host": "www.routledge.com",
+   "class": "official",
+   "label": "Routledge",
+   "site_of": "the publisher Taylor & Francis"
+  },
+  {
+   "host": "www.igi-global.com",
+   "class": "official",
+   "label": "IGI Global",
+   "site_of": "the publisher IGI Global"
+  },
+  {
+   "host": "ebooks.iospress.nl",
+   "class": "official",
+   "label": "IOS Press",
+   "site_of": "the publisher IOS Press"
+  },
+  {
+   "host": "www.intechopen.com",
+   "class": "official",
+   "label": "IntechOpen",
+   "site_of": "the publisher IntechOpen"
+  },
+  {
+   "host": "www.fujipress.jp",
+   "class": "official",
+   "label": "Fuji Press",
+   "site_of": "the publisher Fuji Technology Press"
+  },
+  {
+   "host": "search.ieice.org",
+   "class": "official",
+   "label": "IEICE",
+   "site_of": "the Institute of Electronics, Information and Communication Engineers (電子情報通信学会)"
+  },
+  {
+   "host": "aisel.aisnet.org",
+   "class": "official",
+   "label": "AIS eLibrary",
+   "site_of": "the Association for Information Systems"
+  },
+  {
+   "host": "research.nii.ac.jp",
+   "class": "official",
+   "label": "NII (NTCIR)",
+   "site_of": "the National Institute of Informatics, which runs the NTCIR workshops"
+  },
+  {
+   "host": "www.scitepress.org",
+   "class": "official",
+   "label": "SciTePress",
+   "site_of": "the publisher SciTePress"
+  },
+  {
+   "host": "ojs.ub.uni-konstanz.de",
+   "class": "official",
+   "label": "ISBS Proceedings Archive",
+   "site_of": "the proceedings archive of the International Society of Biomechanics in Sports"
+  },
+  {
+   "host": "www.morikita.co.jp",
+   "class": "official",
+   "label": "森北出版",
+   "site_of": "the publisher Morikita"
+  },
+  {
+   "host": "zil.ipipan.waw.pl",
+   "class": "official",
+   "label": "IPI PAN",
+   "site_of": "the Institute of Computer Science of the Polish Academy of Sciences (host of a seminar)"
+  },
+  {
+   "host": "wmi.amu.edu.pl",
+   "class": "official",
+   "label": "Adam Mickiewicz University",
+   "site_of": "the faculty that held the lecture"
+  },
+  {
+   "host": "www.artsci.kyushu-u.ac.jp",
+   "class": "official",
+   "label": "Kyushu University",
+   "site_of": "the school that held the lecture"
+  },
+  {
+   "host": "www.kitami-it.ac.jp",
+   "class": "official",
+   "label": "Kitami Institute of Technology",
+   "site_of": "the university that held the event"
+  },
+  {
+   "host": "kitamicci.or.jp",
+   "class": "official",
+   "label": "Kitami Chamber of Commerce & Industry",
+   "site_of": "the organiser of the event"
+  },
+  {
+   "host": "patents.google.com",
+   "class": "official",
+   "label": "Google Patents",
+   "site_of": "a public patent database (patents are outside the scan)"
+  },
+  {
+   "host": "jglobal.jst.go.jp",
+   "class": "official",
+   "label": "J-GLOBAL",
+   "site_of": "the database of the Japan Science and Technology Agency (patents are outside the scan)"
+  },
+  {
+   "host": "doi.org",
+   "class": "official",
+   "label": "DOI",
+   "site_of": "the resolver of the DOI system. It only redirects to the publisher",
+   "resolver": true
+  },
+  {
+   "host": "dx.doi.org",
+   "class": "official",
+   "label": "DOI",
+   "site_of": "the resolver of the DOI system. It only redirects to the publisher",
+   "resolver": true
+  },
+  {
+   "host": "id.nii.ac.jp",
+   "class": "official",
+   "label": "NII permanent link",
+   "site_of": "the resolver of the repositories of the National Institute of Informatics",
+   "resolver": true
+  },
+  {
+   "host": "arxiv.org",
+   "class": "free copy elsewhere",
+   "label": "arXiv",
+   "site_of": "a preprint server"
+  },
+  {
+   "host": "eprints.lib.hokudai.ac.jp",
+   "class": "free copy elsewhere",
+   "label": "HUSCAP",
+   "site_of": "the repository of Hokkaido University"
+  },
+  {
+   "host": "kitami-it.repo.nii.ac.jp",
+   "class": "free copy elsewhere",
+   "label": "KIT repository",
+   "site_of": "the repository of the Kitami Institute of Technology"
+  },
+  {
+   "host": "zenodo.org",
+   "class": "free copy elsewhere",
+   "label": "Zenodo",
+   "site_of": "a general repository"
+  },
+  {
+   "host": "web.archive.org",
+   "class": "free copy elsewhere",
+   "label": "Internet Archive",
+   "site_of": "stored copies of pages and files"
+  },
+  {
+   "host": "www.semanticscholar.org",
+   "class": "free copy elsewhere",
+   "label": "Semantic Scholar",
+   "site_of": "an index of papers with links to copies"
+  },
+  {
+   "host": "researchmap.jp",
+   "class": "free copy elsewhere",
+   "label": "researchmap",
+   "site_of": "the researcher database of the Japan Science and Technology Agency"
+  },
+  {
+   "host": "cir.nii.ac.jp",
+   "class": "free copy elsewhere",
+   "label": "CiNii",
+   "site_of": "the index of the National Institute of Informatics"
+  },
+  {
+   "host": "scispace.com",
+   "class": "free copy elsewhere",
+   "label": "SciSpace",
+   "site_of": "an aggregator that does not state where a file comes from"
+  },
+  {
+   "host": "www.researchgate.net",
+   "class": "never",
+   "label": "ResearchGate",
+   "site_of": "a network with a login (rule of the search)"
+  },
+  {
+   "host": ".researchgate.net",
+   "class": "never",
+   "label": "ResearchGate",
+   "site_of": "a network with a login (rule of the search)"
+  },
+  {
+   "host": "www.academia.edu",
+   "class": "never",
+   "label": "Academia.edu",
+   "site_of": "a network with a login (rule of the search)"
+  },
+  {
+   "host": ".academia.edu",
+   "class": "never",
+   "label": "Academia.edu",
+   "site_of": "a network with a login (rule of the search)"
+  },
+  {
+   "host": "api.elsevier.com",
+   "class": "never",
+   "label": "Elsevier API",
+   "site_of": "an interface that needs a key"
+  },
+  {
+   "host": "api.wiley.com",
+   "class": "never",
+   "label": "Wiley API",
+   "site_of": "an interface that needs a key"
+  },
+  {
+   "host": "www.amazon.com",
+   "class": "never",
+   "label": "Amazon",
+   "site_of": "a shop"
+  },
+  {
+   "host": "www.amazon.co.jp",
+   "class": "never",
+   "label": "Amazon",
+   "site_of": "a shop"
+  },
+  {
+   "host": "www.amazon.co.uk",
+   "class": "never",
+   "label": "Amazon",
+   "site_of": "a shop"
+  },
+  {
+   "host": "www.kinokuniya.co.jp",
+   "class": "never",
+   "label": "Kinokuniya",
+   "site_of": "a shop"
+  },
+  {
+   "host": "books.rakuten.co.jp",
+   "class": "never",
+   "label": "Rakuten Books",
+   "site_of": "a shop"
+  },
+  {
+   "host": "7net.omni7.jp",
+   "class": "never",
+   "label": "7net",
+   "site_of": "a shop"
+  },
+  {
+   "host": "www.exlibris.ch",
+   "class": "never",
+   "label": "Ex Libris",
+   "site_of": "a shop"
+  },
+  {
+   "host": "www.youtube.com",
+   "class": "never",
+   "label": "YouTube",
+   "site_of": "video"
+  },
+  {
+   "host": "youtu.be",
+   "class": "never",
+   "label": "YouTube",
+   "site_of": "video"
+  },
+  {
+   "host": "t.ly",
+   "class": "never",
+   "label": "t.ly",
+   "site_of": "a short address for slides"
+  },
+  {
+   "host": "tinyurl.com",
+   "class": "never",
+   "label": "TinyURL",
+   "site_of": "a short address"
+  },
+  {
+   "host": "sdrv.ms",
+   "class": "never",
+   "label": "OneDrive",
+   "site_of": "a short address for slides"
+  },
+  {
+   "host": "www.dropbox.com",
+   "class": "never",
+   "label": "Dropbox",
+   "site_of": "a file share"
+  },
+  {
+   "host": "huggingface.co",
+   "class": "never",
+   "label": "Hugging Face",
+   "site_of": "models and datasets"
+  },
+  {
+   "host": "github.com",
+   "class": "never",
+   "label": "GitHub",
+   "site_of": "code"
+  },
+  {
+   "host": "pypi.org",
+   "class": "never",
+   "label": "PyPI",
+   "site_of": "code"
+  },
+  {
+   "host": "qwals-app.streamlit.app",
+   "class": "never",
+   "label": "Streamlit",
+   "site_of": "a demo"
+  },
+  {
+   "host": "ejournals.eu",
+   "class": "official",
+   "label": "ejournals.eu",
+   "site_of": "the journal portal of the Jagiellonian University Press"
+  },
+  {
+   "host": "ijcai.org",
+   "class": "official",
+   "label": "IJCAI",
+   "site_of": "the International Joint Conferences on Artificial Intelligence Organization"
+  },
+  {
+   "host": "hai-conference.net",
+   "class": "official",
+   "label": "HAI conference",
+   "site_of": "the conference on Human-Agent Interaction"
+  },
+  {
+   "host": "ls13-www.cs.tu-dortmund.de",
+   "class": "official",
+   "label": "IP 2015 workshop",
+   "site_of": "the site of the workshop at TU Dortmund"
+  },
+  {
+   "host": "www.inderscience.com",
+   "class": "official",
+   "label": "Inderscience",
+   "site_of": "the publisher Inderscience"
+  },
+  {
+   "host": "sdiwc.net",
+   "class": "official",
+   "label": "SDIWC",
+   "site_of": "the Society of Digital Information and Wireless Communications"
+  },
+  {
+   "host": "imeti.org",
+   "class": "official",
+   "label": "TAETI",
+   "site_of": "the Taiwan Association of Engineering and Technology Innovation"
+  },
+  {
+   "host": "kit-safer.com",
+   "class": "official",
+   "label": "SAFER",
+   "site_of": "the centre SAFER of the Kitami Institute of Technology, which publishes the report"
+  },
+  {
+   "host": "www.lib.hokudai.ac.jp",
+   "class": "official",
+   "label": "Hokkaido University Library",
+   "site_of": "the library of the university of the degree"
+  }
+ ],
+ "venues": [
+  {
+   "venue": "Annual Meeting of the Association for Natural Language Processing (言語処理学会 年次大会)",
+   "match": "言語処理学会.{0,12}年次大会|Annual Meeting of The Association for Natural Language Processing",
+   "papers": [
+    "p0317",
+    "p0318",
+    "p0319",
+    "p0331",
+    "p0332",
+    "p0337",
+    "p0339",
+    "p0340",
+    "p0341",
+    "p0342",
+    "p0343",
+    "p0345",
+    "p0346",
+    "p0349",
+    "p0354",
+    "p0358"
+   ],
+   "site": "https://www.anlp.jp/guide/nenji.html",
+   "access": "official free PDF",
+   "pdf_rule": "https://www.anlp.jp/proceedings/annual_meeting/{year}/pdf_dir/{paper}.pdf",
+   "index": [
+    "https://www.anlp.jp/proceedings/annual_meeting/{year}/index.html",
+    "https://www.anlp.jp/proceedings/annual_meeting/{year}/html/program.html"
+   ],
+   "pdf_form": "The paper number of the programme is the name of the file, for example B2-4.pdf.",
+   "source": "https://www.anlp.jp/guide/nenji.html",
+   "terms": "allowed with conditions",
+   "terms_note": "The copyright rules of the society, published on 2026-10-02, leave the copyright with the authors. Article 6 lets an author use the work without permission when the use does not go against the purpose of the society. The rules name no version of the paper. An older rule for repositories, abolished in January 2023, asked for the consent of all co-authors and for a statement of the source. The official PDFs of 2012 and 2016 carry a copyright line of the society.",
+   "terms_source": "https://www.anlp.jp/rules/copyright_rules.html",
+   "date": "2026-12-26"
+  },
+  {
+   "venue": "Technical Transactions (Czasopismo Techniczne), Cracow University of Technology",
+   "papers": [
+    "p0079",
+    "p0080"
+   ],
+   "site": "https://ejournals.eu/en/journal/czasopismo-techniczne",
+   "access": "official free PDF",
+   "pdf_form": "The page of the article links the file. The address contains a number of the file that cannot be built from the paper.",
+   "source": "https://ejournals.eu/en/journal/czasopismo-techniczne/article/a-modular-system-for-support-of-experiments-in-text-classification",
+   "terms": "no stated policy",
+   "terms_note": "The pages of the two articles of 2015 show the status Open and the licence None. The page of the journal on copyright names only the permitted use under the Polish copyright act.",
+   "terms_source": "https://ejournals.eu/en/journal/czasopismo-techniczne/page/copyrights-and-sharing",
+   "date": "2026-12-26"
+  },
+  {
+   "venue": "International Journal of Computational Linguistics Research (DLINE)",
+   "papers": [
+    "p0091"
+   ],
+   "site": "https://www.dline.info/jcl/index.php",
+   "access": "unknown",
+   "pdf_form": "https://www.dline.info/jcl/fulltext/v{volume}n{issue}/{number of the paper in the issue}.pdf for the early volumes.",
+   "source": "https://www.dline.info/jcl/v1n3.php",
+   "terms": "unknown",
+   "terms_note": "The terms of the publisher were not read. The menu of the issue page names a self-archiving policy.",
+   "terms_source": "https://www.dline.info/jcl/pages/archiving-policy/archiving-policy.php",
+   "date": "2026-12-26"
+  },
+  {
+   "venue": "International Journal of Biometrics (Inderscience)",
+   "papers": [
+    "p0099"
+   ],
+   "site": "https://www.inderscience.com/",
+   "access": "unknown",
+   "source": "https://www.inderscience.com/copyright",
+   "terms": "not allowed",
+   "terms_note": "The published PDF may be posted only when the article is Open Access. The author may post the version before review on a personal page, with a full citation of the journal.",
+   "terms_source": "https://www.inderscience.com/copyright",
+   "date": "2026-12-26"
+  },
+  {
+   "venue": "WASSA 2014, a workshop of ACL 2014 (ACL Anthology)",
+   "papers": [
+    "p0198"
+   ],
+   "site": "https://aclanthology.org/",
+   "access": "official free PDF",
+   "pdf_form": "https://aclanthology.org/{Anthology ID}.pdf",
+   "source": "https://aclanthology.org/W14-2610/",
+   "terms": "allowed with conditions",
+   "terms_note": "The materials of the Anthology from before 2016 have the licence CC BY-NC-SA 3.0: credit, non-commercial use, and the same licence for a copy.",
+   "terms_source": "https://aclanthology.org/W14-2610/",
+   "date": "2026-12-26"
+  },
+  {
+   "venue": "Conference of the International Society of Biomechanics in Sports (ISBS Proceedings Archive)",
+   "papers": [
+    "p0180"
+   ],
+   "site": "https://ojs.ub.uni-konstanz.de/cpa",
+   "access": "official free PDF",
+   "pdf_form": "https://ojs.ub.uni-konstanz.de/cpa/article/view/{article}/{file}",
+   "source": "https://ojs.ub.uni-konstanz.de/cpa/article/view/6894",
+   "terms": "no stated policy",
+   "terms_note": "The authors can keep the copyright and grant the society the right of first publication. The page for authors says nothing about a copy on a homepage.",
+   "terms_source": "https://ojs.ub.uni-konstanz.de/cpa/about/submissions",
+   "date": "2026-12-26"
+  },
+  {
+   "venue": "ICIEIS 2014 (SDIWC)",
+   "papers": [
+    "p0195"
+   ],
+   "site": "http://sdiwc.net/digital-library/",
+   "access": "unknown",
+   "source": "http://sdiwc.net/digital-library/all_publications.php",
+   "terms": "unknown",
+   "terms_note": "No page of the paper was found in the digital library of the publisher, and its terms were not read.",
+   "date": "2026-12-26"
+  },
+  {
+   "venue": "IMETI 2017 (TAETI)",
+   "papers": [
+    "p0170"
+   ],
+   "site": "http://imeti.org/IMETI2017/",
+   "access": "unknown",
+   "source": "http://imeti.org/IMETI2017/",
+   "terms": "unknown",
+   "terms_note": "The entry is a one-page abstract of the abstract book. No copy of the abstract was found on the site of the conference.",
+   "date": "2026-12-26"
+  },
+  {
+   "venue": "ICATI 2016 (TAETI)",
+   "papers": [
+    "p0183"
+   ],
+   "site": "https://imeti.org/ICATI2016/",
+   "access": "unknown",
+   "source": "https://imeti.org/ICATI2016/",
+   "terms": "unknown",
+   "terms_note": "The entry is an abstract of the abstract book. No copy of the abstract was found on the site of the conference.",
+   "date": "2026-12-26"
+  },
+  {
+   "venue": "iHAI 2013, the First International Conference on Human-Agent Interaction",
+   "papers": [
+    "p0203"
+   ],
+   "site": "https://hai-conference.net/ihai2013/",
+   "access": "official free PDF",
+   "pdf_form": "https://hai-conference.net/ihai2013/proceedings/pdf/{paper}.pdf, with a paper number such as II-2-p9 for the ninth poster.",
+   "source": "https://hai-conference.net/ihai2013/program/schedule/",
+   "terms": "unknown",
+   "terms_note": "No terms for authors were found on the site of the conference.",
+   "date": "2026-12-26"
+  },
+  {
+   "venue": "IJCAI, the International Joint Conference on Artificial Intelligence (main proceedings)",
+   "papers": [
+    "p0227",
+    "p0190"
+   ],
+   "site": "https://ijcai.org/past_conferences",
+   "access": "official free PDF",
+   "pdf_form": "https://ijcai.org/proceedings/{year}/{paper number with four digits}.pdf",
+   "source": "https://ijcai.org/copyright_and_access/",
+   "terms": "allowed with conditions",
+   "terms_note": "Authors may post any version of the paper, the published version included, on their own website. A reference and a link to the published paper and to IJCAI as the copyright holder must be clearly visible.",
+   "terms_source": "https://ijcai.org/copyright_and_access/",
+   "date": "2026-12-26"
+  },
+  {
+   "venue": "AAAI Spring Symposium Series 2014",
+   "papers": [
+    "p0200",
+    "p0201"
+   ],
+   "site": "https://aaai.org/proceeding/01-spring-2014/",
+   "access": "official free PDF",
+   "pdf_form": "https://cdn.aaai.org/ocs/{paper}/{paper}-{file}-1-PB.pdf. The number of the file cannot be built from the paper.",
+   "source": "https://aaai.org/proceeding/01-spring-2014/",
+   "terms": "unknown",
+   "terms_note": "The two PDFs carry the line \"Copyright 2014, Association for the Advancement of Artificial Intelligence. All rights reserved.\" The terms of AAAI for authors were not read.",
+   "date": "2026-12-26"
+  },
+  {
+   "venue": "Workshop on Intelligent Personalization (IP 2015) at IJCAI 2015",
+   "papers": [
+    "p0188"
+   ],
+   "site": "https://ls13-www.cs.tu-dortmund.de/homepage/ip2015/program.shtml",
+   "access": "unknown",
+   "source": "https://ls13-www.cs.tu-dortmund.de/homepage/ip2015/acceptedpapers.shtml",
+   "terms": "unknown",
+   "terms_note": "The site of the workshop at TU Dortmund lists the accepted papers. No terms of the workshop were found. The workshop papers are outside the IJCAI proceedings.",
+   "date": "2026-12-26"
+  },
+  {
+   "venue": "Workshop on Chance Discovery, Data Synthesis and Data Market at IJCAI 2015",
+   "papers": [
+    "p0189"
+   ],
+   "access": "unknown",
+   "terms": "unknown",
+   "terms_note": "No official site of the workshop and no online proceedings were found.",
+   "date": "2026-12-26"
+  },
+  {
+   "venue": "Language Sense on Computer, a workshop of IJCAI 2016",
+   "papers": [
+    "p0181",
+    "p0182"
+   ],
+   "access": "unknown",
+   "terms": "unknown",
+   "terms_note": "No official site of the workshop and no online proceedings were found.",
+   "date": "2026-12-26"
+  },
+  {
+   "venue": "ARCOE-09, a workshop of IJCAI 2009",
+   "papers": [
+    "p0226"
+   ],
+   "access": "unknown",
+   "terms": "unknown",
+   "terms_note": "No official site with the working notes was found.",
+   "date": "2026-12-26"
+  },
+  {
+   "venue": "International Workshop on Modern Science and Technology (IWMST 2010 and 2014)",
+   "papers": [
+    "p0212",
+    "p0194"
+   ],
+   "site": "https://www.kitami-it.ac.jp/research_cooperation/docs/Program",
+   "access": "not online",
+   "source": "https://www.kitami-it.ac.jp/research_cooperation/docs/Program",
+   "terms": "no stated policy",
+   "terms_note": "The proceedings were printed. The programme of 2010 lists the papers without files, and the call of 2014 names no site and no terms.",
+   "date": "2026-12-26"
+  },
+  {
+   "venue": "International Symposium on Global COE Program of Center for Next-Generation Information Technology Based on Knowledge Discovery and Knowledge Federation (Hokkaido University)",
+   "papers": [
+    "p0231",
+    "p0219"
+   ],
+   "access": "unknown",
+   "terms": "unknown",
+   "terms_note": "No site of the symposium was found.",
+   "date": "2026-12-26"
+  },
+  {
+   "venue": "Joint GCOE Symposium and Seminar for Cultivating Young Researchers (Hokkaido University, 2009)",
+   "papers": [
+    "p0351",
+    "p0353"
+   ],
+   "access": "unknown",
+   "terms": "unknown",
+   "terms_note": "No site of the seminar or of the symposium was found.",
+   "date": "2026-12-26"
+  },
+  {
+   "venue": "Technical Reports of the Language Acquisition and Understanding Research Group (LAU)",
+   "papers": [
+    "p0328",
+    "p0361"
+   ],
+   "site": "http://arakilab.media.eng.hokudai.ac.jp/LAU/LAU/Home.html",
+   "access": "unknown",
+   "terms": "unknown",
+   "terms_note": "The home page of the group states no terms. No address of the reports was found.",
+   "date": "2026-12-26"
+  },
+  {
+   "venue": "Hokkaido University Symposium on Alliance of Young Researchers in Information Science and Technologies 2013",
+   "papers": [
+    "p0338"
+   ],
+   "access": "unknown",
+   "terms": "unknown",
+   "terms_note": "No site of the symposium was found.",
+   "date": "2026-12-26"
+  },
+  {
+   "venue": "Doctoral dissertation, Hokkaido University (2010)",
+   "papers": [
+    "p0374"
+   ],
+   "site": "https://eprints.lib.hokudai.ac.jp/dspace/thesis/hotline_en_qa.jsp",
+   "access": "not online",
+   "source": "https://www.lib.hokudai.ac.jp/gakui/2010/9712_ptaszynski.pdf",
+   "terms": "no stated policy",
+   "terms_note": "The library offers only the abstract and the summary of the examination (three pages), which is another document than the dissertation. The university must publish the full text only for degrees since April 2013. The rules of the repository leave the copyright with the author.",
+   "terms_source": "https://eprints.lib.hokudai.ac.jp/dspace/thesis/hotline_en_qa.jsp",
+   "date": "2026-12-26"
+  },
+  {
+   "venue": "Master thesis, Adam Mickiewicz University, Poznan (2006)",
+   "papers": [
+    "p0375"
+   ],
+   "site": "https://repozytorium.amu.edu.pl",
+   "access": "unknown",
+   "terms": "unknown",
+   "terms_note": "No record of the thesis was found.",
+   "date": "2026-12-26"
+  },
+  {
+   "venue": "日本語・日本文化研修コース研究レポート集, 北海道大学留学生センター (2005)",
+   "papers": [
+    "p0402"
+   ],
+   "site": "https://isc.high.hokudai.ac.jp/seminar/",
+   "access": "unknown",
+   "terms": "unknown",
+   "terms_note": "No result of the search shows the collection online.",
+   "date": "2026-12-26"
+  },
+  {
+   "venue": "Synchronized Lectures \"When Man Meets Machine\", Nicolaus Copernicus University, Torun (2011)",
+   "papers": [
+    "p0400"
+   ],
+   "access": "unknown",
+   "terms": "unknown",
+   "terms_note": "No page of the event was found.",
+   "date": "2026-12-26"
+  }
+ ],
+ "candidates": {
+  "p0354": [
+   {
+    "url": "https://www.anlp.jp/proceedings/annual_meeting/2009/pdf_dir/P3-31.pdf",
+    "kind": "pdf",
+    "found": "address rule of the venue, paper number from the local file name",
+    "date": "2026-12-26"
+   }
+  ],
+  "p0358": [
+   {
+    "url": "https://www.anlp.jp/proceedings/annual_meeting/2008/pdf_dir/PA1-6.pdf",
+    "kind": "pdf",
+    "found": "programme page of the meeting",
+    "date": "2026-12-26"
+   }
+  ],
+  "p0079": [
+   {
+    "url": "https://ejournals.eu/en/journal_article_files/full_text/018eced7-0838-7231-8dcb-9b0fcdc090bb/download",
+    "kind": "pdf",
+    "found": "page of the article",
+    "date": "2026-12-26"
+   },
+   {
+    "url": "https://ejournals.eu/en/journal/czasopismo-techniczne/article/a-modular-system-for-support-of-experiments-in-text-classification",
+    "kind": "page",
+    "found": "web search for the title",
+    "date": "2026-12-26"
+   }
+  ],
+  "p0080": [
+   {
+    "url": "https://ejournals.eu/en/journal_article_files/full_text/018ececa-051e-7084-b00d-e7a3ddf1af74/download",
+    "kind": "pdf",
+    "found": "page of the article",
+    "date": "2026-12-26"
+   },
+   {
+    "url": "https://ejournals.eu/en/journal/czasopismo-techniczne/article/modeling-learning-motivation-of-students-based-on-analysis-of-class-evaluation-questionnaire",
+    "kind": "page",
+    "found": "web search for the title",
+    "date": "2026-12-26"
+   }
+  ],
+  "p0091": [
+   {
+    "url": "https://www.dline.info/jcl/fulltext/v1n3/5.pdf",
+    "kind": "pdf",
+    "found": "web search for the title",
+    "date": "2026-12-26"
+   }
+  ],
+  "p0092": [
+   {
+    "url": "https://www.dline.info/jcl/fulltext/v1n3/3.pdf",
+    "kind": "pdf",
+    "found": "place of the paper on the issue page",
+    "date": "2026-12-26"
+   }
+  ],
+  "p0093": [
+   {
+    "url": "https://www.dline.info/jcl/fulltext/v1n3/6.pdf",
+    "kind": "pdf",
+    "found": "place of the paper on the issue page",
+    "date": "2026-12-26"
+   }
+  ],
+  "p0099": [
+   {
+    "url": "https://www.inderscience.com/info/inarticle.php?artid=31793",
+    "kind": "page",
+    "found": "web search for the title",
+    "date": "2026-12-26"
+   },
+   {
+    "url": "https://eprints.lib.hokudai.ac.jp/repo/huscap/all/47138/IJB2-2_134-154.pdf",
+    "kind": "pdf",
+    "found": "web search for the title",
+    "date": "2026-12-26"
+   }
+  ],
+  "p0198": [
+   {
+    "url": "https://aclanthology.org/W14-2610.pdf",
+    "kind": "pdf",
+    "found": "page of the paper",
+    "date": "2026-12-26"
+   },
+   {
+    "url": "https://aclanthology.org/W14-2610/",
+    "kind": "page",
+    "found": "DOI of the entry",
+    "date": "2026-12-26"
+   }
+  ],
+  "p0180": [
+   {
+    "url": "https://ojs.ub.uni-konstanz.de/cpa/article/view/6894/6190",
+    "kind": "pdf",
+    "found": "page of the article",
+    "date": "2026-12-26"
+   },
+   {
+    "url": "https://ojs.ub.uni-konstanz.de/cpa/article/view/6894",
+    "kind": "page",
+    "found": "web search for the title",
+    "date": "2026-12-26"
+   }
+  ],
+  "p0203": [
+   {
+    "url": "https://hai-conference.net/ihai2013/proceedings/pdf/II-2-p9.pdf",
+    "kind": "pdf",
+    "found": "address form of the proceedings, poster P09",
+    "date": "2026-12-26"
+   },
+   {
+    "url": "https://hai-conference.net/ihai2013/proceedings/html/paper/paper-II-2-p9.html",
+    "kind": "page",
+    "found": "address form of the proceedings, poster P09",
+    "date": "2026-12-26"
+   }
+  ],
+  "p0227": [
+   {
+    "url": "https://ijcai.org/proceedings/2009/0246.pdf",
+    "kind": "pdf",
+    "found": "page of the paper",
+    "date": "2026-12-26"
+   },
+   {
+    "url": "https://ijcai.org/proceedings/2009/246",
+    "kind": "page",
+    "found": "proceedings of the year",
+    "date": "2026-12-26"
+   }
+  ],
+  "p0190": [
+   {
+    "url": "https://ijcai.org/proceedings/2015/0640.pdf",
+    "kind": "pdf",
+    "found": "page of the paper",
+    "date": "2026-12-26"
+   },
+   {
+    "url": "https://ijcai.org/proceedings/2015/640",
+    "kind": "page",
+    "found": "proceedings of the year",
+    "date": "2026-12-26"
+   }
+  ],
+  "p0200": [
+   {
+    "url": "https://cdn.aaai.org/ocs/7691/7691-34405-1-PB.pdf",
+    "kind": "pdf",
+    "found": "web search for the title",
+    "date": "2026-12-26"
+   },
+   {
+    "url": "https://aaai.org/proceeding/01-spring-2014/",
+    "kind": "page",
+    "found": "page of the volume",
+    "date": "2026-12-26"
+   }
+  ],
+  "p0201": [
+   {
+    "url": "https://cdn.aaai.org/ocs/7707/7707-34397-1-PB.pdf",
+    "kind": "pdf",
+    "found": "web search for the title",
+    "date": "2026-12-26"
+   },
+   {
+    "url": "https://aaai.org/papers/07707-7707-macroanalysis-of-microblogs-an-empirical-study-of-communication-strategies-on-twitter-during-disasters-and-elections/",
+    "kind": "page",
+    "found": "web search for the title",
+    "date": "2026-12-26"
+   }
+  ],
+  "p0188": [
+   {
+    "url": "https://ls13-www.cs.tu-dortmund.de/homepage/ip2015/papers/Brute%20Force%20Works%20Best.pdf",
+    "kind": "pdf",
+    "found": "web search for the title",
+    "date": "2026-12-26"
+   },
+   {
+    "url": "https://ls13-www.cs.tu-dortmund.de/homepage/ip2015/acceptedpapers.shtml",
+    "kind": "page",
+    "found": "web search for the title",
+    "date": "2026-12-26"
+   }
+  ],
+  "p0181": [
+   {
+    "url": "https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63953/Recognizing%20and%20Converting%20Cockney%20Rhyming%20Slang%20for%20Cyberbullying%20And%20Crime%20Detection.pdf",
+    "kind": "pdf",
+    "found": "web search for the title",
+    "date": "2026-12-26"
+   }
+  ],
+  "p0212": [
+   {
+    "url": "https://www.kitami-it.ac.jp/research_cooperation/docs/Program",
+    "kind": "page",
+    "found": "web search for the title",
+    "date": "2026-12-26"
+   }
+  ],
+  "p0219": [
+   {
+    "url": "https://scispace.com/pdf/development-of-emoticon-database-for-affect-analysis-in-1giasqsgse.pdf",
+    "kind": "pdf",
+    "found": "web search for the title",
+    "date": "2026-12-26"
+   }
+  ]
+ }
+}
