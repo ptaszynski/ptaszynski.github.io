@@ -1,0 +1,9 @@
+{
+  "_comment": "Fragments of publishers' pages for the command selftest of scripts/impact_factors.py. expect is [value, year] of the Journal Impact Factor that the reader must find, or null.",
+  "samples": [
+    {"name": "value and year in brackets", "text": "<div>Impact Factor: <b>2.5</b> (2024); 5-Year Impact Factor: 2.7 (2024)</div>", "expect": ["2.5", 2024]},
+    {"name": "year before the label", "text": "<p>2025 Journal Impact Factor: 6.9</p><p>CiteScore 14.2</p>", "expect": ["6.9", 2025]},
+    {"name": "only a CiteScore", "text": "<p>CiteScore: 7.7</p>", "expect": null},
+    {"name": "only a 5-year value", "text": "<p>5-Year Impact Factor: 3.3 (2025)</p>", "expect": null}
+  ]
+}
