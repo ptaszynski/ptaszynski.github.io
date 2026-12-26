@@ -1,24 +1,34 @@
 # Impact factors: dry run, 2026-12-26
 
-Expected year of the values: 2025. Requests: 8.
+Expected year of the values: 2025. Requests: 10.
 
 ## Changed values (0)
 
 
-## Journals that need a look (8)
+## Journals that need a look (18)
 
 | Journal | Stored | Read | Reason |
 |---|---|---|---|
+| AI | 6.5 (2025) |  | no page that the program can read |
+| Applied Sciences | 2.9 (2025) |  | no page that the program can read |
+| Data | no value |  | no page that the program can read |
+| Electronics | 2.9 (2025) |  | no page that the program can read |
+| Future Internet | no value |  | no page that the program can read |
+| IEEE Transactions on Affective Computing | 11.3 (2025) |  | no page that the program can read |
+| IEICE Transactions on Information and Systems | no value |  | no page that the program can read |
+| Information | 4.3 (2025) |  | no page that the program can read |
+| International Journal of Distance Education Technologies | no value |  | no page that the program can read |
+| International Journal of Machine Learning and Cybernetics | no value |  | no page that the program can read |
+| Journal of Ambient Intelligence and Smart Environments | no value |  | no page that the program can read |
+| Machine Learning and Knowledge Extraction | 8.4 (2025) |  | no page that the program can read |
+| Sustainability | 4.1 (2025) |  | no page that the program can read |
 | Cognitive Systems Research | no value | 2.9 (no year) | the source prints no year, and fewer than three of its journals changed in this run |
+| Computer Speech and Language | no value | 3.0 (no year) | the source prints no year, and fewer than three of its journals changed in this run |
 | Computers in Human Behavior | no value | 12.2 (no year) | the source prints no year, and fewer than three of its journals changed in this run |
 | Expert Systems With Applications | no value | 9.4 (no year) | the source prints no year, and fewer than three of its journals changed in this run |
-| IEEE Access | no value | 4.2 (2025) | a first value needs a check by a person |
 | Information Processing & Management | no value | 8.1 (no year) | the source prints no year, and fewer than three of its journals changed in this run |
-| International Journal of Biometrics | no value | 0.8 (2025) | a first value needs a check by a person |
-| International Journal of Engineering and Technology Innovation | no value | 1.3 (2023) | the source prints the year 2023, expected 2025 |
-| Journal of Advanced Computational Intelligence and Intelligent Informatics | no value | 0.7 (2025) | a first value needs a check by a person |
 
-Confirmed without a change: 0. Already on the expected year: 0.
+Confirmed without a change: 5. Already on the expected year: 0.
 
 Enter a value that you read at its source with:
 

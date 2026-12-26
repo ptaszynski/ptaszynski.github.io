@@ -1,16 +1,94 @@
 {
  "date": "2026-12-26",
  "expected_year": 2025,
- "requests": 8,
+ "requests": 10,
  "changed": [],
- "confirmed": [],
+ "confirmed": [
+  "IEEE Access",
+  "International Journal of Automation Technology",
+  "International Journal of Biometrics",
+  "International Journal of Engineering and Technology Innovation",
+  "Journal of Advanced Computational Intelligence and Intelligent Informatics"
+ ],
  "look": [
+  {
+   "journal": "AI",
+   "reason": "no page that the program can read",
+   "stored": "6.5 (2025)"
+  },
+  {
+   "journal": "Applied Sciences",
+   "reason": "no page that the program can read",
+   "stored": "2.9 (2025)"
+  },
+  {
+   "journal": "Data",
+   "reason": "no page that the program can read",
+   "stored": "no value"
+  },
+  {
+   "journal": "Electronics",
+   "reason": "no page that the program can read",
+   "stored": "2.9 (2025)"
+  },
+  {
+   "journal": "Future Internet",
+   "reason": "no page that the program can read",
+   "stored": "no value"
+  },
+  {
+   "journal": "IEEE Transactions on Affective Computing",
+   "reason": "no page that the program can read",
+   "stored": "11.3 (2025)"
+  },
+  {
+   "journal": "IEICE Transactions on Information and Systems",
+   "reason": "no page that the program can read",
+   "stored": "no value"
+  },
+  {
+   "journal": "Information",
+   "reason": "no page that the program can read",
+   "stored": "4.3 (2025)"
+  },
+  {
+   "journal": "International Journal of Distance Education Technologies",
+   "reason": "no page that the program can read",
+   "stored": "no value"
+  },
+  {
+   "journal": "International Journal of Machine Learning and Cybernetics",
+   "reason": "no page that the program can read",
+   "stored": "no value"
+  },
+  {
+   "journal": "Journal of Ambient Intelligence and Smart Environments",
+   "reason": "no page that the program can read",
+   "stored": "no value"
+  },
+  {
+   "journal": "Machine Learning and Knowledge Extraction",
+   "reason": "no page that the program can read",
+   "stored": "8.4 (2025)"
+  },
+  {
+   "journal": "Sustainability",
+   "reason": "no page that the program can read",
+   "stored": "4.1 (2025)"
+  },
   {
    "journal": "Cognitive Systems Research",
    "reason": "the source prints no year, and fewer than three of its journals changed in this run",
    "stored": "no value",
    "read": "2.9 (no year)",
    "address": "https://shop.elsevier.com/journals/cognitive-systems-research/1389-0417"
+  },
+  {
+   "journal": "Computer Speech and Language",
+   "reason": "the source prints no year, and fewer than three of its journals changed in this run",
+   "stored": "no value",
+   "read": "3.0 (no year)",
+   "address": "https://shop.elsevier.com/journals/computer-speech-and-language/0885-2308"
   },
   {
    "journal": "Computers in Human Behavior",
@@ -27,39 +105,11 @@
    "address": "https://shop.elsevier.com/journals/expert-systems-with-applications/0957-4174"
   },
   {
-   "journal": "IEEE Access",
-   "reason": "a first value needs a check by a person",
-   "stored": "no value",
-   "read": "4.2 (2025)",
-   "address": "https://ieeeaccess.ieee.org/about/bibliometrics/"
-  },
-  {
    "journal": "Information Processing & Management",
    "reason": "the source prints no year, and fewer than three of its journals changed in this run",
    "stored": "no value",
    "read": "8.1 (no year)",
    "address": "https://shop.elsevier.com/journals/information-processing-and-management/0306-4573"
-  },
-  {
-   "journal": "International Journal of Biometrics",
-   "reason": "a first value needs a check by a person",
-   "stored": "no value",
-   "read": "0.8 (2025)",
-   "address": "https://www.inderscience.com/jhome.php?jcode=ijbm"
-  },
-  {
-   "journal": "International Journal of Engineering and Technology Innovation",
-   "reason": "the source prints the year 2023, expected 2025",
-   "stored": "no value",
-   "read": "1.3 (2023)",
-   "address": "https://ojs.imeti.org/index.php/IJETI"
-  },
-  {
-   "journal": "Journal of Advanced Computational Intelligence and Intelligent Informatics",
-   "reason": "a first value needs a check by a person",
-   "stored": "no value",
-   "read": "0.7 (2025)",
-   "address": "https://www.jstage.jst.go.jp/browse/jaciii/_pubinfo/-char/en"
   }
  ],
  "skipped": []

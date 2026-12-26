@@ -26,9 +26,9 @@
    "year": 0
   },
   "shop.elsevier.com": {
-   "pages": 2,
-   "answered": 2,
-   "value": 0,
+   "pages": 3,
+   "answered": 3,
+   "value": 1,
    "year": 0
   },
   "www.computer.org": {
@@ -201,6 +201,49 @@
     "age processing). Product details ISSN: 0885-2308 Volume 6 Issue 6 5 Year impact factor: 4 Impact factor: 3 Find out more Read the Computer Speech and Language Guide for Authors, Open Access pol"
    ],
    "readings": []
+  },
+  {
+   "journal": "Computer Speech and Language",
+   "address": "https://shop.elsevier.com/journals/computer-speech-and-language/0885-2308",
+   "host": "shop.elsevier.com",
+   "status": 200,
+   "final": "https://shop.elsevier.com/journals/computer-speech-and-language/0885-2308",
+   "value": "3.0",
+   "year": null,
+   "problem": null,
+   "reader": "elsevier-shop",
+   "mentions": [
+    "e Computer Speech and Language Annual issues: 6 volumes , 6 issues ISSN: 0885-2308 5 Year impact factor: 4 Impact factor: 3 Journal metrics An official publication of the International Speech C",
+    " and Language Annual issues: 6 volumes , 6 issues ISSN: 0885-2308 5 Year impact factor: 4 Impact factor: 3 Journal metrics An official publication of the International Speech Communication Asso",
+    "t of spoken language processing). Product details ISSN: 0885-2308 Volume 6 Issue 6 5 Year impact factor: 4 Impact factor: 3 Find out more Read the Computer Speech and Language Guide for Authors",
+    "age processing). Product details ISSN: 0885-2308 Volume 6 Issue 6 5 Year impact factor: 4 Impact factor: 3 Find out more Read the Computer Speech and Language Guide for Authors, Open Access pol"
+   ],
+   "readings": [
+    {
+     "label": "5-2308 5 Year Impact factor",
+     "value": "4.0",
+     "year": null,
+     "near": " Annual issues: 6 volumes , 6 issues ISSN: 0885-2308 5 Year impact factor: 4 Impact factor: 3 Journal metrics An official publication of"
+    },
+    {
+     "label": "act factor: 4 Impact factor",
+     "value": "3.0",
+     "year": null,
+     "near": " volumes , 6 issues ISSN: 0885-2308 5 Year impact factor: 4 Impact factor: 3 Journal metrics An official publication of the Internationa"
+    },
+    {
+     "label": "ssue 6 5 Year Impact factor",
+     "value": "4.0",
+     "year": null,
+     "near": "g). Product details ISSN: 0885-2308 Volume 6 Issue 6 5 Year impact factor: 4 Impact factor: 3 Find out more Read the Computer Speech and"
+    },
+    {
+     "label": "act factor: 4 Impact factor",
+     "value": "3.0",
+     "year": null,
+     "near": "ls ISSN: 0885-2308 Volume 6 Issue 6 5 Year impact factor: 4 Impact factor: 3 Find out more Read the Computer Speech and Language Guide f"
+    }
+   ]
   },
   {
    "journal": "International Journal of Child-Computer Interaction",
