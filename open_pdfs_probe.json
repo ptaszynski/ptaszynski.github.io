@@ -1,0 +1,753 @@
+{
+ "checked": "2026-12-26",
+ "client": "Mozilla/5.0 (compatible; site-pdf-check/1.0)",
+ "pause_seconds": 5.0,
+ "poppler": true,
+ "papers": [
+  {
+   "id": "p0229",
+   "type": "conference",
+   "year": 2009,
+   "title": "Humoroids - Conversational Agents That Induce Positive Emotions with Humor",
+   "requests": [
+    {
+     "address": "https://eprints.lib.hokudai.ac.jp/dspace/handle/2115/63991",
+     "origin": "probe",
+     "final_address": "https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63991/",
+     "redirects": 2,
+     "status": 200,
+     "failure": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "free copy elsewhere",
+     "token": false,
+     "page": {
+      "title": "Humoroids: conversational agents that induce positive emotions with humor | 北海道大学学術成果コレクション : HUSCAP",
+      "wall": false,
+      "paper_page": "title",
+      "pdf_addresses": [
+       {
+        "address": "https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63991/Humoroids - Coversational Agents That Induce Positive Emotions with Humor.pdf",
+        "how": "citation_pdf_url"
+       },
+       {
+        "address": "https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63991/Humoroids%20-%20Coversational%20Agents%20That%20Induce%20Positive%20Emotions%20with%20Humor.pdf",
+        "how": "link 'Humoroids - Coversational Agents That In'"
+       }
+      ],
+      "more_pdf_links": false,
+      "sells": "",
+      "licence": "",
+      "text_head": "Humoroids: conversational agents that induce positive emotions with humor | 北海道大学学術成果コレクション : HUSCAP 登録はこちら 入力補助 English カテゴリ 研究科等一覧 学位論文 紀要・学協会 ランキング アクセスランキング ダウンロードランキング その他 附属図書館 情報科学院・情報科学研究院 雑誌発表論文等 科学技術振興機構ERATO湊離散構造処理系プロジェクト講究録 Humoroids: conversational agents that induce positive emotions with humor Dybala, Pawel; Ptaszynski, Michal; Rzepka, Rafal et al. AAMAS '09 Proceedings of The 8th I"
+     }
+    },
+    {
+     "address": "https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63991/Humoroids - Coversational Agents That Induce Positive Emotions with Humor.pdf",
+     "origin": "citation_pdf_url on https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63991/",
+     "final_address": "https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63991/Humoroids%20-%20Coversational%20Agents%20That%20Induce%20Positive%20Emotions%20with%20Humor.pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "free copy elsewhere",
+     "token": false,
+     "pdf": {
+      "bytes": 351504,
+      "pages": 3,
+      "text_chars": 5122,
+      "title_found": "title",
+      "note": "",
+      "text_head": "Title Humoroids: conversational agents that induce positive emotions with humor Author(s) Dybala, Pawel; Ptaszynski, Michal; Rzepka, Rafal et al. Citation AAMAS '09 Proceedings of The 8th Internationa",
+      "truncated": false,
+      "range_pages": 2
+     }
+    },
+    {
+     "address": "https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63991/Humoroids%20-%20Coversational%20Agents%20That%20Induce%20Positive%20Emotions%20with%20Humor.pdf",
+     "origin": "link 'Humoroids - Coversational Agents That In' on https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63991/",
+     "final_address": "https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63991/Humoroids%20-%20Coversational%20Agents%20That%20Induce%20Positive%20Emotions%20with%20Humor.pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "free copy elsewhere",
+     "token": false,
+     "pdf": {
+      "bytes": 351504,
+      "pages": 3,
+      "text_chars": 5122,
+      "title_found": "title",
+      "note": "",
+      "text_head": "Title Humoroids: conversational agents that induce positive emotions with humor Author(s) Dybala, Pawel; Ptaszynski, Michal; Rzepka, Rafal et al. Citation AAMAS '09 Proceedings of The 8th Internationa",
+      "truncated": false,
+      "range_pages": 2
+     }
+    }
+   ],
+   "local": [],
+   "left_out": []
+  },
+  {
+   "id": "p0229",
+   "type": "conference",
+   "year": 2009,
+   "title": "Humoroids - Conversational Agents That Induce Positive Emotions with Humor",
+   "requests": [
+    {
+     "address": "https://dl.acm.org/doi/10.5555/1558109.1558196",
+     "origin": "probe",
+     "final_address": "https://dl.acm.org/doi/10.5555/1558109.1558196",
+     "redirects": 0,
+     "status": 403,
+     "failure": "",
+     "content_type": "",
+     "kind": "refused",
+     "class": "official",
+     "token": false
+    }
+   ],
+   "local": [],
+   "left_out": []
+  },
+  {
+   "id": "p0214",
+   "type": "conference",
+   "year": 2010,
+   "title": "Multi-humoroid: Joking System That Reacts With Humor To Humans' Bad Moods",
+   "requests": [
+    {
+     "address": "https://dl.acm.org/doi/10.5555/1838206.1838418",
+     "origin": "probe",
+     "final_address": "https://dl.acm.org/doi/10.5555/1838206.1838418",
+     "redirects": 0,
+     "status": 403,
+     "failure": "",
+     "content_type": "",
+     "kind": "refused",
+     "class": "official",
+     "token": false
+    }
+   ],
+   "local": [],
+   "left_out": []
+  },
+  {
+   "id": "p0214",
+   "type": "conference",
+   "year": 2010,
+   "title": "Multi-humoroid: Joking System That Reacts With Humor To Humans' Bad Moods",
+   "requests": [
+    {
+     "address": "https://eprints.lib.hokudai.ac.jp/dspace/bitstream/2115/63988/1/Multi-humoroid-%20joking%20system%20that%20reacts%20with%20humor%20to%20humans%27%20bad%20moods.pdf",
+     "origin": "probe",
+     "final_address": "https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63988/Multi-humoroid-%20joking%20system%20that%20reacts%20with%20humor%20to%20humans'%20bad%20moods.pdf",
+     "redirects": 1,
+     "status": 200,
+     "failure": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "free copy elsewhere",
+     "token": false,
+     "pdf": {
+      "bytes": 257940,
+      "pages": 3,
+      "text_chars": 2489,
+      "title_found": "title",
+      "note": "",
+      "text_head": "Title Multi-humoroid : Joking System That Reacts With Humor To Humans’ Bad Moods Author(s) Dybala, Pawel; Ptaszynski, Michal; Rzepka, Rafal et al. Citation AAMAS '10 Proceedings of the 9th Internation",
+      "truncated": false,
+      "range_pages": 2
+     }
+    }
+   ],
+   "local": [],
+   "left_out": []
+  },
+  {
+   "id": "p0090",
+   "type": "journal",
+   "year": 2011,
+   "title": "Language Combinatorics: A Sentence Pattern Extraction Architecture Based on Combinatorial Explosion",
+   "requests": [
+    {
+     "address": "https://www.cscjournals.org/manuscript/Journals/IJCL/Volume2/Issue1/IJCL-17.pdf",
+     "origin": "probe",
+     "final_address": "https://www.cscjournals.org/manuscript/Journals/IJCL/Volume2/Issue1/IJCL-17.pdf",
+     "redirects": 0,
+     "status": 403,
+     "failure": "",
+     "content_type": "",
+     "kind": "refused",
+     "class": "official",
+     "token": false
+    }
+   ],
+   "local": [],
+   "left_out": []
+  },
+  {
+   "id": "p0090",
+   "type": "journal",
+   "year": 2011,
+   "title": "Language Combinatorics: A Sentence Pattern Extraction Architecture Based on Combinatorial Explosion",
+   "requests": [
+    {
+     "address": "https://www.cscjournals.org/manuscript/Journals/IJCL/volume2/Issue1/IJCL-17.pdf",
+     "origin": "probe",
+     "final_address": "https://www.cscjournals.org/manuscript/Journals/IJCL/volume2/Issue1/IJCL-17.pdf",
+     "redirects": 0,
+     "status": 403,
+     "failure": "",
+     "content_type": "",
+     "kind": "refused",
+     "class": "official",
+     "token": false
+    }
+   ],
+   "local": [],
+   "left_out": []
+  },
+  {
+   "id": "p0090",
+   "type": "journal",
+   "year": 2011,
+   "title": "Language Combinatorics: A Sentence Pattern Extraction Architecture Based on Combinatorial Explosion",
+   "requests": [
+    {
+     "address": "https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63623/IJCL-17.pdf",
+     "origin": "probe",
+     "final_address": "https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63623/IJCL-17.pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "free copy elsewhere",
+     "token": false,
+     "pdf": {
+      "bytes": 969683,
+      "pages": 14,
+      "text_chars": 2700,
+      "title_found": "title",
+      "note": "",
+      "text_head": "Title Language Combinatorics: A Sentence Pattern Extraction Architecture Based on Combinatorial Explosion Author(s) Ptaszynski, Michal; Rzepka, Rafal; Momouchi, Yoshio Citation International Journal o",
+      "truncated": false,
+      "range_pages": 13
+     }
+    }
+   ],
+   "local": [],
+   "left_out": []
+  },
+  {
+   "id": "p0072",
+   "type": "journal",
+   "year": 2017,
+   "title": "Experiments with Language Combinatorics in Text Classification: Lessons Learned and Future Implications",
+   "requests": [
+    {
+     "address": "https://reference-global.com/article/10.4467/2353737XCT.17.200.7429",
+     "origin": "probe",
+     "final_address": "https://reference-global.com/article/10.4467/2353737XCT.17.200.7429",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "official",
+     "token": false,
+     "page": {
+      "title": "Experiments with language combinatorics in text...",
+      "wall": false,
+      "paper_page": "title",
+      "pdf_addresses": [
+       {
+        "address": "https://reference-global.com/download/article/10.4467/2353737XCT.17.200.7429.pdf",
+        "how": "citation_pdf_url"
+       }
+      ],
+      "more_pdf_links": false,
+      "sells": "",
+      "licence": "",
+      "text_head": "Experiments with language combinatorics in text... Skip to main content Have a personal or library account? Click here to login Paradigm reference-global.com Content Services Paradigm Partners Contact EUR Journals Technical Transactions Volume 114 (2017): Issue 11 (November 2017) Experiments with language combinatorics in text classification: lessons learned and future implications Experiments wit"
+     }
+    },
+    {
+     "address": "https://reference-global.com/download/article/10.4467/2353737XCT.17.200.7429.pdf",
+     "origin": "citation_pdf_url on https://reference-global.com/article/10.4467/2353737XCT.17.200.7429",
+     "final_address": "https://reference-global.com/download/article/10.4467/2353737XCT.17.200.7429.pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "binary/octet-stream",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "pdf": {
+      "bytes": 1076567,
+      "pages": 15,
+      "text_chars": 4085,
+      "title_found": "title",
+      "note": "",
+      "text_head": "TECHNICAL TRANSACTIONS 11/2017 CZASOPISMO TECHNICZNE 11/2017 MECHANICS DOI: 10.4467/2353737XCT.17.200.7429 Michal Ptaszynski (ptaszynski@cs.kitami-it.ac.jp) Fumito Masui Department of Computer Science",
+      "truncated": false,
+      "range_pages": 15
+     }
+    }
+   ],
+   "local": [],
+   "left_out": []
+  },
+  {
+   "id": "p0195",
+   "type": "conference",
+   "year": 2014,
+   "title": "SPASS: A Scientific Paper Writing Support System",
+   "requests": [
+    {
+     "address": "https://www.academia.edu/attachments/34819073/download_file",
+     "origin": "probe",
+     "final_address": "https://www.academia.edu/attachments/34819073/download_file",
+     "redirects": 0,
+     "status": 403,
+     "failure": "",
+     "content_type": "",
+     "kind": "refused",
+     "class": "never",
+     "token": false
+    }
+   ],
+   "local": [],
+   "left_out": []
+  },
+  {
+   "id": "p0091",
+   "type": "journal",
+   "year": 2010,
+   "title": "In the Service of Online Order: Tackling Cyber-Bullying with Machine Learning and Affect Analysis",
+   "requests": [
+    {
+     "address": "https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63640/5.pdf",
+     "origin": "probe",
+     "final_address": "https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63640/5.pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "free copy elsewhere",
+     "token": false,
+     "pdf": {
+      "bytes": 397056,
+      "pages": 21,
+      "text_chars": 2362,
+      "title_found": "title",
+      "note": "",
+      "text_head": "Title In the Service of Online Order : Tackling Cyber-Bullying with Machine Learning and Affect Analysis Author(s) Ptaszynski, Michal; Dybala, Pawel; Matsuba, Tatsuaki et al. Citation International Jo",
+      "truncated": false,
+      "range_pages": 20
+     }
+    }
+   ],
+   "local": [],
+   "left_out": []
+  },
+  {
+   "id": "p0086",
+   "type": "journal",
+   "year": 2013,
+   "title": "Metaphor, Humor and Emotion Processing in Human-Computer Interaction",
+   "requests": [
+    {
+     "address": "https://www.dline.info/jcl/fulltext/v4n1/1.pdf",
+     "origin": "probe",
+     "final_address": "https://www.dline.info/jcl/fulltext/v4n1/1.pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "pdf": {
+      "bytes": 451882,
+      "pages": 13,
+      "text_chars": 5579,
+      "title_found": "title",
+      "note": "",
+      "text_head": "Metaphor, Humor and Emotion Processing in Human-Computer Interaction Pawel Dybala1, Michal Ptaszynski2, Rafal Rzepka3, Kenji Araki3, Kohichi Sayama4 1 JSPS Research Fellow / Otaru University of Commer",
+      "truncated": false,
+      "range_pages": 13
+     }
+    }
+   ],
+   "local": [],
+   "left_out": []
+  },
+  {
+   "id": "p0397",
+   "type": "talk",
+   "year": 2013,
+   "title": "Automatic detection of cyberbullying with the use of Natural Language Processing methods",
+   "requests": [
+    {
+     "address": "https://wmi.amu.edu.pl/__data/assets/pdf_file/0021/218244/2013-lipiec.pdf",
+     "origin": "probe",
+     "final_address": "https://wmi.amu.edu.pl/__data/assets/pdf_file/0021/218244/2013-lipiec.pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "pdf": {
+      "bytes": 171083,
+      "pages": 12,
+      "text_chars": 2841,
+      "title_found": "",
+      "note": "",
+      "text_head": "Rok XX, numer 10 (193) Do u»ytku wewn¦trznego INFORMATOR WYDZIAOWY Wydziaª Matematyki i Informatyki UAM, ul. Umultowska 87, 61\u0015614 Pozna« \u000f \u000e lipiec 2013 \b W dniu 28.05.2013 odbyªa si¦ publiczna obro",
+      "truncated": false,
+      "range_pages": null
+     }
+    }
+   ],
+   "local": [],
+   "left_out": []
+  },
+  {
+   "id": "p0091",
+   "type": "journal",
+   "year": 2010,
+   "title": "In the Service of Online Order: Tackling Cyber-Bullying with Machine Learning and Affect Analysis",
+   "requests": [
+    {
+     "address": "https://www.dline.info/jcl/v1n3.php",
+     "origin": "probe",
+     "final_address": "https://www.dline.info/jcl/v1n3.php",
+     "redirects": 0,
+     "status": 404,
+     "failure": "",
+     "content_type": "",
+     "kind": "status",
+     "class": "official",
+     "token": false
+    }
+   ],
+   "local": [],
+   "left_out": []
+  },
+  {
+   "id": "p0380",
+   "type": "other",
+   "year": 2023,
+   "title": "情報トリアージと感情分析を用いた２段階フィルタリングによる状況認識ツイートの抽出",
+   "requests": [
+    {
+     "address": "https://kit-safer.com/publication/",
+     "origin": "probe",
+     "final_address": "https://kit-safer.com/publication/",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "official",
+     "token": false,
+     "page": {
+      "title": "刊行物 | 地域と歩む防災研究センター SAFER",
+      "wall": false,
+      "paper_page": "",
+      "pdf_addresses": [
+       {
+        "address": "https://kit-safer.com/wp-content/uploads/2022/11/SAFER-RD-Report-Vol.1-Mar.2021.pdf",
+        "how": "link 'PDF'"
+       },
+       {
+        "address": "https://kit-safer.com/wp-content/uploads/2022/11/SAFER-RD-Report-Vol.2-Mar.2022.pdf",
+        "how": "link 'PDF'"
+       },
+       {
+        "address": "https://kit-safer.com/wp-content/uploads/2023/03/SAFERReport2023_Vol3_%E6%94%B9%E8%A8%82.pdf",
+        "how": "link 'PDF'"
+       },
+       {
+        "address": "https://kit-safer.com/wp-content/uploads/2024/03/%E3%82%AB%E3%83%A9%E3%83%BC%E7%89%88_2024SAFER%E3%83%9A%E3%83%BC%E3%82%B8%E7%B5%84.pdf",
+        "how": "link 'PDF'"
+       },
+       {
+        "address": "https://kit-safer.com/wp-content/uploads/2025/03/2025%E5%A0%B1%E5%91%8A%E6%9B%B8%E3%82%AB%E3%83%A9%E3%83%BC%E7%89%88.pdf",
+        "how": "link 'PDF'"
+       },
+       {
+        "address": "https://kit-safer.com/wp-content/uploads/2026/03/SAFER-RD-Report-Vol.6-2026.3.pdf",
+        "how": "link 'PDF'"
+       },
+       {
+        "address": "https://kit-safer.com/wp-content/uploads/2025/11/safer251125.pdf",
+        "how": "link 'PDF'"
+       }
+      ],
+      "more_pdf_links": false,
+      "sells": "",
+      "licence": "",
+      "text_head": "刊行物 | 地域と歩む防災研究センター SAFER コンテンツへスキップ ホーム Home センター概要 Outline 各部門 Section 統括 地域協働防災研究部門 インフラ耐災技術研究部門 突発災害調査研究部門 刊行物 Publication アクセス Access 刊行物 2021.03.05 2026.04.20 SAFER R&D Report Vol.1 2021.3 SAFER R&D Report Vol.2 2022.3 SAFER R&D Report Vol.3 2023.3 SAFER R&D Report Vol.4 2024.3 SAFER R&D Report Vol.5 2025.3 SAFER R&D Report Vol.6 2026.3 地域と歩む防災センターパンフレット 郵送ご希望の方は下記へご連絡下さい 〒090-8507 北海道北見市公園町"
+     }
+    },
+    {
+     "address": "https://kit-safer.com/wp-content/uploads/2022/11/SAFER-RD-Report-Vol.1-Mar.2021.pdf",
+     "origin": "link 'PDF' on https://kit-safer.com/publication/",
+     "final_address": "https://kit-safer.com/wp-content/uploads/2022/11/SAFER-RD-Report-Vol.1-Mar.2021.pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "pdf": {
+      "bytes": 28278906,
+      "pages": 19,
+      "text_chars": 0,
+      "title_found": "",
+      "note": "",
+      "text_head": "",
+      "truncated": false,
+      "range_pages": null
+     }
+    },
+    {
+     "address": "https://kit-safer.com/wp-content/uploads/2022/11/SAFER-RD-Report-Vol.2-Mar.2022.pdf",
+     "origin": "link 'PDF' on https://kit-safer.com/publication/",
+     "final_address": "https://kit-safer.com/wp-content/uploads/2022/11/SAFER-RD-Report-Vol.2-Mar.2022.pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "pdf": {
+      "bytes": 33314409,
+      "pages": 23,
+      "text_chars": 0,
+      "title_found": "",
+      "note": "",
+      "text_head": "",
+      "truncated": false,
+      "range_pages": null
+     }
+    },
+    {
+     "address": "https://kit-safer.com/wp-content/uploads/2023/03/SAFERReport2023_Vol3_%E6%94%B9%E8%A8%82.pdf",
+     "origin": "link 'PDF' on https://kit-safer.com/publication/",
+     "final_address": "https://kit-safer.com/wp-content/uploads/2023/03/SAFERReport2023_Vol3_%E6%94%B9%E8%A8%82.pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "pdf": {
+      "bytes": 30971088,
+      "pages": 21,
+      "text_chars": 0,
+      "title_found": "",
+      "note": "",
+      "text_head": "",
+      "truncated": false,
+      "range_pages": null
+     }
+    }
+   ],
+   "local": [],
+   "left_out": []
+  },
+  {
+   "id": "p0380",
+   "type": "other",
+   "year": 2023,
+   "title": "情報トリアージと感情分析を用いた２段階フィルタリングによる状況認識ツイートの抽出",
+   "requests": [
+    {
+     "address": "https://kit-safer.com/wp-content/uploads/2022/11/SAFER-RD-Report-Vol.2-Mar.2022.pdf",
+     "origin": "probe",
+     "final_address": "https://kit-safer.com/wp-content/uploads/2022/11/SAFER-RD-Report-Vol.2-Mar.2022.pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "pdf": {
+      "bytes": 33314409,
+      "pages": 23,
+      "text_chars": 0,
+      "title_found": "",
+      "note": "",
+      "text_head": "",
+      "truncated": false,
+      "range_pages": null
+     }
+    }
+   ],
+   "local": [],
+   "left_out": []
+  },
+  {
+   "id": "p0380",
+   "type": "other",
+   "year": 2023,
+   "title": "情報トリアージと感情分析を用いた２段階フィルタリングによる状況認識ツイートの抽出",
+   "requests": [
+    {
+     "address": "https://kit-safer.com/wp-content/uploads/2023/03/SAFERReport2023_Vol3_%E6%94%B9%E8%A8%82.pdf",
+     "origin": "probe",
+     "final_address": "https://kit-safer.com/wp-content/uploads/2023/03/SAFERReport2023_Vol3_%E6%94%B9%E8%A8%82.pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "pdf": {
+      "bytes": 30971088,
+      "pages": 21,
+      "text_chars": 0,
+      "title_found": "",
+      "note": "",
+      "text_head": "",
+      "truncated": false,
+      "range_pages": null
+     }
+    }
+   ],
+   "local": [],
+   "left_out": []
+  },
+  {
+   "id": "p0264",
+   "type": "local",
+   "year": 2024,
+   "title": "レビューの有用性における特徴分析およびTransformersを用いたレビューの有用性判定",
+   "requests": [
+    {
+     "address": "https://huggingface.co/kit-nlp/bert-base-japanese-review-feature-multi-label-analysis",
+     "origin": "probe",
+     "final_address": "https://huggingface.co/kit-nlp/bert-base-japanese-review-feature-multi-label-analysis",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "never",
+     "token": false,
+     "page": {
+      "title": "kit-nlp/bert-base-japanese-review-feature-multi-label-analysis · Hugging Face",
+      "wall": false,
+      "paper_page": "",
+      "pdf_addresses": [],
+      "more_pdf_links": false,
+      "sells": "",
+      "licence": "",
+      "text_head": "kit-nlp/bert-base-japanese-review-feature-multi-label-analysis · Hugging Face Hugging Face Search models, datasets, users... Ctrl K Models Datasets Spaces Buckets Docs Enterprise Pricing More Website Tasks HuggingChat Container Repos Kernels Collections Organizations Community Blog Posts Daily Papers Hardware Learn Discord Forum GitHub Solutions Team & Enterprise Hugging Face PRO Enterprise Suppor"
+     }
+    }
+   ],
+   "local": [],
+   "left_out": []
+  },
+  {
+   "id": "p0396",
+   "type": "other",
+   "year": 2016,
+   "title": "An Extraction Method for Future Reference Expressions Using Morphological and Semantic Patterns",
+   "requests": [
+    {
+     "address": "https://www.semanticscholar.org/paper/An-Extraction-Method-for-Future-Reference-Using-and-%E6%A1%9D%E4%BA%95%E6%96%87%E4%BA%BA/3e145d7e80a8c923e8aa0fa7a6db51a14caff37c",
+     "origin": "probe",
+     "final_address": "https://www.semanticscholar.org/paper/An-Extraction-Method-for-Future-Reference-Using-and-%E6%A1%9D%E4%BA%95%E6%96%87%E4%BA%BA/3e145d7e80a8c923e8aa0fa7a6db51a14caff37c",
+     "redirects": 0,
+     "status": 202,
+     "failure": "",
+     "content_type": "text/html",
+     "kind": "refused",
+     "class": "free copy elsewhere",
+     "token": false
+    }
+   ],
+   "local": [],
+   "left_out": []
+  },
+  {
+   "id": "p0387",
+   "type": "other",
+   "year": 2020,
+   "title": "将来言及文の分類精度向上を目的とした汎用型分類モデルの構築",
+   "requests": [
+    {
+     "address": "https://researchmap.jp/pp_ny/published_papers/31344267",
+     "origin": "probe",
+     "final_address": "https://researchmap.jp/pp_ny/published_papers/31344267",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "free copy elsewhere",
+     "token": false,
+     "page": {
+      "title": "中島 陽子 (Yoko Nakajima) - 将来言及文の分類精度向上を目的とした汎用型分類モデルの構築 - 論文 - researchmap",
+      "wall": false,
+      "paper_page": "title",
+      "pdf_addresses": [],
+      "more_pdf_links": false,
+      "sells": "",
+      "licence": "",
+      "text_head": "中島 陽子 (Yoko Nakajima) - 将来言及文の分類精度向上を目的とした汎用型分類モデルの構築 - 論文 - researchmap × {{flash.message}} Toggle navigation Toggle navigation 日本語 | English 新規登録 ログイン 中島 陽子 Yoko Nakajima 更新日: 2025/05/01 ホーム 研究キーワード 学歴 論文 MISC 講演・口頭発表等 担当経験のある科目(授業) 所属学協会 共同研究・競争的資金等の研究課題 その他 論文 2020年1月 将来言及文の分類精度向上を目的とした汎用型分類モデルの構築 釧路高専紀要 巻 号 第53号 開始ページ 37 終了ページ 42 記述言語 日本語 掲載種別 研究論文（大学，研究機関等紀要） リンク情報 共同研究・競争的資金等の研究課題 テキストの形態パタ"
+     }
+    }
+   ],
+   "local": [],
+   "left_out": []
+  },
+  {
+   "id": "p0384",
+   "type": "other",
+   "year": 2021,
+   "title": "テキストの形態パターン情報を活用した汎用型将来動向予測支援システムの開発",
+   "requests": [
+    {
+     "address": "https://researchmap.jp/pp_ny/misc/45725061",
+     "origin": "probe",
+     "final_address": "https://researchmap.jp/pp_ny/misc/45725061",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "free copy elsewhere",
+     "token": false,
+     "page": {
+      "title": "中島 陽子 (Yoko Nakajima) - テキストの形態パターン情報を活用した汎用型将来動向予測支援システムの開発 - MISC - researchmap",
+      "wall": false,
+      "paper_page": "title",
+      "pdf_addresses": [],
+      "more_pdf_links": false,
+      "sells": "",
+      "licence": "",
+      "text_head": "中島 陽子 (Yoko Nakajima) - テキストの形態パターン情報を活用した汎用型将来動向予測支援システムの開発 - MISC - researchmap × {{flash.message}} Toggle navigation Toggle navigation 日本語 | English 新規登録 ログイン 中島 陽子 Yoko Nakajima 更新日: 2025/05/01 ホーム 研究キーワード 学歴 論文 MISC 講演・口頭発表等 担当経験のある科目(授業) 所属学協会 共同研究・競争的資金等の研究課題 その他 MISC 2021年 テキストの形態パターン情報を活用した汎用型将来動向予測支援システムの開発 釧路工業高等専門学校紀要(Web) 中島陽子 , PTASZYNSKI Michal , 本間宏利 , 桝井文人 巻 号 54 リンク情報 J-GLOBAL ht"
+     }
+    }
+   ],
+   "local": [],
+   "left_out": []
+  }
+ ]
+}

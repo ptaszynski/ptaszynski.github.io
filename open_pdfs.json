@@ -1,0 +1,3458 @@
+{
+ "checked": "2026-12-26",
+ "client": "Mozilla/5.0 (compatible; site-pdf-check/1.0)",
+ "pause_seconds": 5.0,
+ "poppler": true,
+ "seconds": 164,
+ "papers": [
+  {
+   "id": "p0001",
+   "type": "book",
+   "year": 2024,
+   "title": "Application of Artificial Intelligence Methods in Processing of Emotions, Decisions and Opinions",
+   "venue_rule": "",
+   "requests": [
+    {
+     "address": "https://doi.org/10.3390/books978-3-7258-1716-0",
+     "origin": "link 'DOI' of the entry",
+     "final_address": "https://www.mdpi.com/books/reprint/9649",
+     "redirects": 1,
+     "status": 200,
+     "failure": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "official",
+     "token": false,
+     "page": {
+      "title": "Application of Artificial Intelligence Methods in Processing of Emotions, Decisions and Opinions | MDPI Books",
+      "wall": false,
+      "paper_page": "title",
+      "pdf_addresses": [
+       {
+        "address": "https://mdpi-res.com/bookfiles/book/9649/Application_of_Artificial_Intelligence_Methods_in_Processing_of_Emotions_Decisions_and_Opinions.pdf?v=1798251178",
+        "how": "citation_pdf_url"
+       },
+       {
+        "address": "https://mdpi-res.com/bookfiles/book/9649/Application_of_Artificial_Intelligence_Methods_in_Processing_of_Emotions_Decisions_and_Opinions_flyer.pdf?v=1798251178",
+        "how": "link 'Download Flyer'"
+       }
+      ],
+      "more_pdf_links": false,
+      "sells": "",
+      "licence": ""
+     }
+    },
+    {
+     "address": "https://www.mdpi.com/books/reprint/9649-application-of-artificial-intelligence-methods-in-processing-of-emotions-decisions-and-opinions",
+     "origin": "link 'MDPI Books' of the entry",
+     "final_address": "https://www.mdpi.com/books/reprint/9649-application-of-artificial-intelligence-methods-in-processing-of-emotions-decisions-and-opinions",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "official",
+     "token": false,
+     "page": {
+      "title": "Application of Artificial Intelligence Methods in Processing of Emotions, Decisions and Opinions | MDPI Books",
+      "wall": false,
+      "paper_page": "title",
+      "pdf_addresses": [
+       {
+        "address": "https://mdpi-res.com/bookfiles/book/9649/Application_of_Artificial_Intelligence_Methods_in_Processing_of_Emotions_Decisions_and_Opinions.pdf?v=1798251178",
+        "how": "citation_pdf_url"
+       },
+       {
+        "address": "https://mdpi-res.com/bookfiles/book/9649/Application_of_Artificial_Intelligence_Methods_in_Processing_of_Emotions_Decisions_and_Opinions_flyer.pdf?v=1798251178",
+        "how": "link 'Download Flyer'"
+       }
+      ],
+      "more_pdf_links": false,
+      "sells": "",
+      "licence": ""
+     }
+    },
+    {
+     "address": "https://www.mdpi.com/journal/applsci/special_issues/NTMDOE41MY",
+     "origin": "link 'Special Issue (Applied Sciences)' of the entry",
+     "final_address": "https://www.mdpi.com/journal/applsci/special_issues/NTMDOE41MY",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "official",
+     "token": false,
+     "page": {
+      "title": "Application of Artificial Intelligence Methods in Processing of Emotions, Decisions and Opinions | Applied Sciences | MDPI",
+      "wall": false,
+      "paper_page": "title",
+      "pdf_addresses": [
+       {
+        "address": "https://mdpi-res.com/journals/90/flyer.pdf",
+        "how": "link 'Download Flyer'"
+       }
+      ],
+      "more_pdf_links": false,
+      "sells": "",
+      "licence": ""
+     }
+    },
+    {
+     "address": "https://mdpi-res.com/bookfiles/book/9649/Application_of_Artificial_Intelligence_Methods_in_Processing_of_Emotions_Decisions_and_Opinions.pdf?v=1798251178",
+     "origin": "citation_pdf_url on https://www.mdpi.com/books/reprint/9649",
+     "final_address": "https://mdpi-res.com/bookfiles/book/9649/Application_of_Artificial_Intelligence_Methods_in_Processing_of_Emotions_Decisions_and_Opinions.pdf?v=1798251178",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "to review",
+     "token": false,
+     "pdf": {
+      "bytes": 12334433,
+      "pages": 240,
+      "text_chars": 257,
+      "title_found": "title",
+      "note": "",
+      "truncated": false,
+      "range_pages": null
+     }
+    },
+    {
+     "address": "https://mdpi-res.com/bookfiles/book/9649/Application_of_Artificial_Intelligence_Methods_in_Processing_of_Emotions_Decisions_and_Opinions_flyer.pdf?v=1798251178",
+     "origin": "link 'Download Flyer' on https://www.mdpi.com/books/reprint/9649",
+     "final_address": "https://mdpi-res.com/bookfiles/book/9649/Application_of_Artificial_Intelligence_Methods_in_Processing_of_Emotions_Decisions_and_Opinions_flyer.pdf?v=1798251178",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "to review",
+     "token": false,
+     "pdf": {
+      "bytes": 26064,
+      "pages": 1,
+      "text_chars": 912,
+      "title_found": "title",
+      "note": "",
+      "truncated": false,
+      "range_pages": null
+     }
+    },
+    {
+     "address": "https://mdpi-res.com/journals/90/flyer.pdf",
+     "origin": "link 'Download Flyer' on https://www.mdpi.com/journal/applsci/special_issues/NTMDOE41MY",
+     "final_address": "https://mdpi-res.com/journals/90/flyer.pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "to review",
+     "token": false,
+     "pdf": {
+      "bytes": 1299982,
+      "pages": 4,
+      "text_chars": 1066,
+      "title_found": "",
+      "note": "",
+      "truncated": false,
+      "range_pages": null
+     }
+    }
+   ],
+   "local": [],
+   "left_out": [],
+   "crossref": {
+    "status": 200,
+    "failure": "",
+    "links": [],
+    "licences": []
+   }
+  },
+  {
+   "id": "p0002",
+   "type": "book",
+   "year": 2023,
+   "title": "Moje badania nad językiem Ajnów przy pomocy komputera",
+   "venue_rule": "",
+   "requests": [],
+   "local": [],
+   "left_out": []
+  },
+  {
+   "id": "p0006",
+   "type": "book",
+   "year": 2022,
+   "title": "Evaluating Natural Language Processing tools for Polish during PolEval 2019",
+   "venue_rule": "",
+   "requests": [
+    {
+     "address": "https://link.springer.com/chapter/10.1007/978-3-031-05328-3_20",
+     "origin": "link 'Chapter' of the entry",
+     "final_address": "https://link.springer.com/chapter/10.1007/978-3-031-05328-3_20",
+     "redirects": 0,
+     "status": 503,
+     "failure": "",
+     "content_type": "",
+     "kind": "status",
+     "class": "official",
+     "token": false
+    },
+    {
+     "address": "https://doi.org/10.1007/978-3-031-05328-3_20",
+     "origin": "DOI of the entry",
+     "final_address": "https://link.springer.com/10.1007/978-3-031-05328-3_20",
+     "redirects": 1,
+     "status": 503,
+     "failure": "",
+     "content_type": "",
+     "kind": "status",
+     "class": "official",
+     "token": false
+    },
+    {
+     "address": "https://link.springer.com/content/pdf/10.1007/978-3-031-05328-3_20",
+     "origin": "Crossref record of the DOI",
+     "final_address": "https://link.springer.com/content/pdf/10.1007/978-3-031-05328-3_20",
+     "redirects": 0,
+     "status": 503,
+     "failure": "",
+     "content_type": "",
+     "kind": "status",
+     "class": "official",
+     "token": false
+    }
+   ],
+   "local": [],
+   "left_out": [],
+   "crossref": {
+    "status": 200,
+    "failure": "",
+    "links": [
+     "https://link.springer.com/content/pdf/10.1007/978-3-031-05328-3_20"
+    ],
+    "licences": [
+     {
+      "address": "https://www.springer.com/tdm",
+      "version": "tdm"
+     },
+     {
+      "address": "https://www.springer.com/tdm",
+      "version": "vor"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p0009",
+   "type": "book",
+   "year": 2018,
+   "title": "Automatic Cyberbullying Detection: Emerging Research and Opportunities",
+   "venue_rule": "",
+   "requests": [
+    {
+     "address": "https://www.igi-global.com/book/automatic-cyberbullying-detection/187225",
+     "origin": "link 'IGI Global' of the entry",
+     "final_address": "https://www.igi-global.com/book/automatic-cyberbullying-detection/187225",
+     "redirects": 0,
+     "status": 429,
+     "failure": "",
+     "content_type": "",
+     "kind": "refused",
+     "class": "official",
+     "token": false
+    }
+   ],
+   "local": [],
+   "left_out": []
+  },
+  {
+   "id": "p0014",
+   "type": "book",
+   "year": 2012,
+   "title": "A Step Towards Emotion Aware Joking AI: Multiagent Humor-Equipped Conversational System",
+   "venue_rule": "",
+   "requests": [
+    {
+     "address": "https://doi.org/10.3233/978-1-61499-050-5-289",
+     "origin": "link 'DOI' of the entry",
+     "final_address": "https://ebooks.iospress.nl/publication/28197",
+     "redirects": 4,
+     "status": 200,
+     "failure": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "official",
+     "token": false,
+     "page": {
+      "title": "IOS Press Ebooks - A Step Towards Emotion Aware Joking AI: Multiagent Humor-Equipped Conversational System",
+      "wall": false,
+      "paper_page": "title",
+      "pdf_addresses": [],
+      "more_pdf_links": false,
+      "sells": "",
+      "licence": ""
+     }
+    },
+    {
+     "address": "https://ebooks.iospress.nl/volumearticle/28197",
+     "origin": "link 'IOS Press' of the entry",
+     "final_address": "https://ebooks.iospress.nl/volumearticle/28197",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "official",
+     "token": false,
+     "page": {
+      "title": "IOS Press Ebooks - A Step Towards Emotion Aware Joking AI: Multiagent Humor-Equipped Conversational System",
+      "wall": false,
+      "paper_page": "title",
+      "pdf_addresses": [],
+      "more_pdf_links": false,
+      "sells": "",
+      "licence": ""
+     }
+    },
+    {
+     "address": "https://ebooks.iospress.nl/ISBN/978-1-61499-049-9",
+     "origin": "link 'Book (IOS Press)' of the entry",
+     "final_address": "https://ebooks.iospress.nl/ISBN/978-1-61499-049-9",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "official",
+     "token": false,
+     "page": {
+      "title": "IOS Press Ebooks - Agents and Ambient Intelligence - Achievements and Challenges in the Intersection of Agent Technology and Ambient Intelligence",
+      "wall": false,
+      "paper_page": "title",
+      "pdf_addresses": [],
+      "more_pdf_links": false,
+      "sells": "",
+      "licence": ""
+     }
+    }
+   ],
+   "local": [],
+   "left_out": [],
+   "crossref": {
+    "status": 200,
+    "failure": "",
+    "links": [],
+    "licences": []
+   }
+  },
+  {
+   "id": "p0017",
+   "type": "book",
+   "year": 2010,
+   "title": "Towards Socialized Machines: Emotions and Sense of Humour in Conversational Agents",
+   "venue_rule": "",
+   "requests": [
+    {
+     "address": "https://doi.org/10.5772/8384",
+     "origin": "link 'DOI' of the entry",
+     "final_address": "https://www.intechopen.com/chapters/9601",
+     "redirects": 4,
+     "status": 200,
+     "failure": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "official",
+     "token": false,
+     "page": {
+      "title": "Towards Socialized Machines: Emotions and Sense of Humour in Conversational Agents | IntechOpen",
+      "wall": false,
+      "paper_page": "title",
+      "pdf_addresses": [
+       {
+        "address": "https://www.intechopen.com/citation-pdf-url/9601",
+        "how": "citation_pdf_url"
+       },
+       {
+        "address": "https://www.intechopen.com/pdf-legacy/web/viewer.html?file=https%3A%2F%2Fcdn.intechopen.com%2Fpdfs%2F9601.pdf&type=chapter&id=9601",
+        "how": "link 'VIEW PDF'"
+       }
+      ],
+      "more_pdf_links": false,
+      "sells": "",
+      "licence": ""
+     }
+    },
+    {
+     "address": "https://www.intechopen.com/chapters/9601",
+     "origin": "link 'Chapter' of the entry",
+     "final_address": "https://www.intechopen.com/chapters/9601",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "official",
+     "token": false,
+     "page": {
+      "title": "Towards Socialized Machines: Emotions and Sense of Humour in Conversational Agents | IntechOpen",
+      "wall": false,
+      "paper_page": "title",
+      "pdf_addresses": [
+       {
+        "address": "https://www.intechopen.com/citation-pdf-url/9601",
+        "how": "citation_pdf_url"
+       },
+       {
+        "address": "https://www.intechopen.com/pdf-legacy/web/viewer.html?file=https%3A%2F%2Fcdn.intechopen.com%2Fpdfs%2F9601.pdf&type=chapter&id=9601",
+        "how": "link 'VIEW PDF'"
+       }
+      ],
+      "more_pdf_links": false,
+      "sells": "",
+      "licence": ""
+     }
+    },
+    {
+     "address": "https://www.intechopen.com/books/6123",
+     "origin": "link 'Book (IntechOpen)' of the entry",
+     "final_address": "https://www.intechopen.com/books/6123",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "official",
+     "token": false,
+     "page": {
+      "title": "Web Intelligence and Intelligent Agents | IntechOpen",
+      "wall": false,
+      "paper_page": "title",
+      "pdf_addresses": [
+       {
+        "address": "https://cdn.intechopen.com/public/docs/Exam%20Ordering%20Form%202021.pdf",
+        "how": "link 'Instructor? Request an Exam Copy'"
+       }
+      ],
+      "more_pdf_links": false,
+      "sells": "",
+      "licence": ""
+     }
+    },
+    {
+     "address": "https://www.intechopen.com/citation-pdf-url/9601",
+     "origin": "citation_pdf_url on https://www.intechopen.com/chapters/9601",
+     "final_address": "https://api.intechopen.com/chapter/pdf-download/9601.pdf",
+     "redirects": 2,
+     "status": 200,
+     "failure": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "to review",
+     "token": false,
+     "pdf": {
+      "bytes": 1123617,
+      "pages": 36,
+      "text_chars": 5499,
+      "title_found": "title",
+      "note": "",
+      "truncated": false,
+      "range_pages": null
+     }
+    },
+    {
+     "address": "https://www.intechopen.com/pdf-legacy/web/viewer.html?file=https%3A%2F%2Fcdn.intechopen.com%2Fpdfs%2F9601.pdf&type=chapter&id=9601",
+     "origin": "link 'VIEW PDF' on https://www.intechopen.com/chapters/9601",
+     "final_address": "https://www.intechopen.com/pdf-legacy/web/viewer.html?file=https%3A%2F%2Fcdn.intechopen.com%2Fpdfs%2F9601.pdf&type=chapter&id=9601",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "official",
+     "token": false,
+     "page": {
+      "title": "PDF.js viewer",
+      "wall": false,
+      "paper_page": "",
+      "pdf_addresses": [],
+      "more_pdf_links": false,
+      "sells": "",
+      "licence": ""
+     }
+    },
+    {
+     "address": "https://cdn.intechopen.com/public/docs/Exam%20Ordering%20Form%202021.pdf",
+     "origin": "link 'Instructor? Request an Exam Copy' on https://www.intechopen.com/books/6123",
+     "final_address": "https://cdn.intechopen.com/public/docs/Exam%20Ordering%20Form%202021.pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "to review",
+     "token": false,
+     "pdf": {
+      "bytes": 95038,
+      "pages": 1,
+      "text_chars": 776,
+      "title_found": "",
+      "note": "",
+      "truncated": false,
+      "range_pages": null
+     }
+    },
+    {
+     "address": "https://www.intechopen.com/download/pdf/9601",
+     "origin": "Crossref record of the DOI",
+     "final_address": "https://www.intechopen.com/download/pdf/9601",
+     "redirects": 0,
+     "status": 404,
+     "failure": "",
+     "content_type": "",
+     "kind": "status",
+     "class": "official",
+     "token": false
+    }
+   ],
+   "local": [],
+   "left_out": [],
+   "crossref": {
+    "status": 200,
+    "failure": "",
+    "links": [
+     "https://www.intechopen.com/download/pdf/9601"
+    ],
+    "licences": []
+   }
+  },
+  {
+   "id": "p0023",
+   "type": "journal",
+   "year": 2025,
+   "title": "Automated evaluation of tourism motivation from Chinese tourists in Japan using transformers",
+   "venue_rule": "",
+   "requests": [
+    {
+     "address": "https://www.tandfonline.com/doi/full/10.1080/13683500.2025.2531456",
+     "origin": "link 'Taylor & Francis' of the entry",
+     "final_address": "https://www.tandfonline.com/doi/full/10.1080/13683500.2025.2531456",
+     "redirects": 0,
+     "status": 403,
+     "failure": "",
+     "content_type": "",
+     "kind": "refused",
+     "class": "official",
+     "token": false
+    },
+    {
+     "address": "https://doi.org/10.1080/13683500.2025.2531456",
+     "origin": "DOI of the entry",
+     "final_address": "https://www.tandfonline.com/doi/full/10.1080/13683500.2025.2531456",
+     "redirects": 1,
+     "status": 403,
+     "failure": "",
+     "content_type": "",
+     "kind": "refused",
+     "class": "official",
+     "token": false
+    },
+    {
+     "address": "https://www.tandfonline.com/doi/pdf/10.1080/13683500.2025.2531456",
+     "origin": "Crossref record of the DOI",
+     "final_address": "https://www.tandfonline.com/doi/pdf/10.1080/13683500.2025.2531456",
+     "redirects": 0,
+     "status": 403,
+     "failure": "",
+     "content_type": "",
+     "kind": "refused",
+     "class": "official",
+     "token": false
+    }
+   ],
+   "local": [],
+   "left_out": [],
+   "crossref": {
+    "status": 200,
+    "failure": "",
+    "links": [
+     "https://www.tandfonline.com/doi/pdf/10.1080/13683500.2025.2531456"
+    ],
+    "licences": []
+   }
+  },
+  {
+   "id": "p0027",
+   "type": "journal",
+   "year": 2025,
+   "title": "Token and part-of-speech fusion for pretraining of transformers with application in automatic cyberbullying detection",
+   "venue_rule": "",
+   "requests": [
+    {
+     "address": "https://doi.org/10.1016/j.nlp.2025.100132",
+     "origin": "link 'DOI' of the entry",
+     "final_address": "https://linkinghub.elsevier.com/retrieve/pii/S2949719125000081",
+     "redirects": 1,
+     "status": 200,
+     "failure": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "to review",
+     "token": false,
+     "page": {
+      "title": "Redirecting",
+      "wall": false,
+      "paper_page": "",
+      "pdf_addresses": [],
+      "more_pdf_links": false,
+      "sells": "",
+      "licence": ""
+     }
+    },
+    {
+     "address": "https://www.sciencedirect.com/science/article/pii/S2949719125000081",
+     "origin": "link 'ScienceDirect' of the entry",
+     "final_address": "https://www.sciencedirect.com/science/article/pii/S2949719125000081",
+     "redirects": 0,
+     "status": 403,
+     "failure": "",
+     "content_type": "",
+     "kind": "refused",
+     "class": "official",
+     "token": false
+    }
+   ],
+   "local": [],
+   "left_out": [],
+   "crossref": {
+    "status": 200,
+    "failure": "",
+    "links": [],
+    "licences": [
+     {
+      "address": "https://www.elsevier.com/tdm/userlicense/1.0/",
+      "version": "tdm"
+     },
+     {
+      "address": "https://www.elsevier.com/legal/tdmrep-license",
+      "version": "tdm"
+     },
+     {
+      "address": "http://creativecommons.org/licenses/by/4.0/",
+      "version": "vor"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p0038",
+   "type": "journal",
+   "year": 2023,
+   "title": "有害情報検出研究の始まり・今・未来",
+   "venue_rule": "",
+   "requests": [
+    {
+     "address": "https://doi.org/10.3156/jsoft.35.3_38",
+     "origin": "link 'DOI' of the entry",
+     "final_address": "https://www.jstage.jst.go.jp/article/jsoft/35/3/35_38/_article",
+     "redirects": 1,
+     "status": 200,
+     "failure": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "official",
+     "token": false,
+     "page": {
+      "title": "Past, Present, and Future of Automatic Cyberbullying Detection Research",
+      "wall": false,
+      "paper_page": "",
+      "pdf_addresses": [
+       {
+        "address": "https://www.jstage.jst.go.jp/article/jsoft/35/3/35_38/_pdf",
+        "how": "citation_pdf_url"
+       },
+       {
+        "address": "https://www.jstage.jst.go.jp/article/jsoft/35/3/35_38/_pdf/-char/en",
+        "how": "link 'Download PDF (2462K)'"
+       }
+      ],
+      "more_pdf_links": false,
+      "sells": "",
+      "licence": ""
+     }
+    },
+    {
+     "address": "https://www.jstage.jst.go.jp/browse/jsoft/35/3/_contents/-char/ja",
+     "origin": "link 'J-STAGE (issue)' of the entry",
+     "final_address": "https://www.jstage.jst.go.jp/browse/jsoft/35/3/_contents/-char/ja",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "official",
+     "token": false,
+     "page": {
+      "title": "知能と情報",
+      "wall": false,
+      "paper_page": "title",
+      "pdf_addresses": [
+       {
+        "address": "https://www.jstage.jst.go.jp/article/jsoft/35/3/35_toc/_pdf/-char/ja",
+        "how": "link 'PDF形式でダウンロード'"
+       },
+       {
+        "address": "https://www.jstage.jst.go.jp/article/jsoft/35/3/35_35/_pdf/-char/ja",
+        "how": "link 'PDF形式でダウンロード'"
+       },
+       {
+        "address": "https://www.jstage.jst.go.jp/article/jsoft/35/3/35_36/_pdf/-char/ja",
+        "how": "link 'PDF形式でダウンロード'"
+       },
+       {
+        "address": "https://www.jstage.jst.go.jp/article/jsoft/35/3/35_37/_pdf/-char/ja",
+        "how": "link 'PDF形式でダウンロード'"
+       },
+       {
+        "address": "https://www.jstage.jst.go.jp/article/jsoft/35/3/35_38/_pdf/-char/ja",
+        "how": "link 'PDF形式でダウンロード'"
+       },
+       {
+        "address": "https://www.jstage.jst.go.jp/article/jsoft/35/3/35_48/_pdf/-char/ja",
+        "how": "link 'PDF形式でダウンロード'"
+       }
+      ],
+      "more_pdf_links": true,
+      "sells": "",
+      "licence": ""
+     }
+    },
+    {
+     "address": "https://www.jstage.jst.go.jp/article/jsoft/35/3/35_38/_pdf",
+     "origin": "citation_pdf_url on https://www.jstage.jst.go.jp/article/jsoft/35/3/35_38/_article",
+     "final_address": "https://www.jstage.jst.go.jp/article/jsoft/35/3/35_38/_pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "pdf": {
+      "bytes": 2461842,
+      "pages": 10,
+      "text_chars": 4885,
+      "title_found": "title",
+      "note": "",
+      "truncated": false,
+      "range_pages": 10
+     }
+    }
+   ],
+   "local": [],
+   "left_out": [
+    "https://www.jstage.jst.go.jp/article/jsoft/35/3/35_38/_pdf/-char/en",
+    "https://www.jstage.jst.go.jp/article/jsoft/35/3/35_toc/_pdf/-char/ja",
+    "https://www.jstage.jst.go.jp/article/jsoft/35/3/35_35/_pdf/-char/ja",
+    "https://www.jstage.jst.go.jp/article/jsoft/35/3/35_36/_pdf/-char/ja",
+    "https://www.jstage.jst.go.jp/article/jsoft/35/3/35_37/_pdf/-char/ja",
+    "https://www.jstage.jst.go.jp/article/jsoft/35/3/35_38/_pdf/-char/ja",
+    "https://www.jstage.jst.go.jp/article/jsoft/35/3/35_48/_pdf/-char/ja"
+   ]
+  },
+  {
+   "id": "p0044",
+   "type": "journal",
+   "year": 2023,
+   "title": "Adapting multilingual speech representation model for a new, underresourced language through multilingual fine-tuning and continued pretraining",
+   "venue_rule": "",
+   "requests": [
+    {
+     "address": "https://doi.org/10.1016/j.ipm.2022.103148",
+     "origin": "link 'DOI' of the entry",
+     "final_address": "https://linkinghub.elsevier.com/retrieve/pii/S0306457322002497",
+     "redirects": 1,
+     "status": 200,
+     "failure": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "to review",
+     "token": false,
+     "page": {
+      "title": "Redirecting",
+      "wall": false,
+      "paper_page": "",
+      "pdf_addresses": [],
+      "more_pdf_links": false,
+      "sells": "",
+      "licence": ""
+     }
+    },
+    {
+     "address": "https://arxiv.org/abs/2301.07295",
+     "origin": "link 'Preprint' of the entry",
+     "final_address": "https://arxiv.org/abs/2301.07295",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "free copy elsewhere",
+     "token": false,
+     "page": {
+      "title": "[2301.07295] Adapting Multilingual Speech Representation Model for a New, Underresourced Language through Multilingual Fine-tuning and Continued Pretraining",
+      "wall": false,
+      "paper_page": "title",
+      "pdf_addresses": [
+       {
+        "address": "https://arxiv.org/pdf/2301.07295",
+        "how": "citation_pdf_url"
+       }
+      ],
+      "more_pdf_links": false,
+      "sells": "",
+      "licence": ""
+     }
+    },
+    {
+     "address": "https://www.sciencedirect.com/science/article/pii/S0306457322002497",
+     "origin": "link 'ScienceDirect' of the entry",
+     "final_address": "https://www.sciencedirect.com/science/article/pii/S0306457322002497",
+     "redirects": 0,
+     "status": 403,
+     "failure": "",
+     "content_type": "",
+     "kind": "refused",
+     "class": "official",
+     "token": false
+    },
+    {
+     "address": "https://arxiv.org/pdf/2301.07295",
+     "origin": "citation_pdf_url on https://arxiv.org/abs/2301.07295",
+     "final_address": "https://arxiv.org/pdf/2301.07295",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "free copy elsewhere",
+     "token": false,
+     "pdf": {
+      "bytes": 536868,
+      "pages": 14,
+      "text_chars": 7964,
+      "title_found": "title",
+      "note": "",
+      "truncated": false,
+      "range_pages": null
+     }
+    }
+   ],
+   "local": [],
+   "left_out": [],
+   "crossref": {
+    "status": 200,
+    "failure": "",
+    "links": [],
+    "licences": [
+     {
+      "address": "https://www.elsevier.com/tdm/userlicense/1.0/",
+      "version": "tdm"
+     },
+     {
+      "address": "https://www.elsevier.com/legal/tdmrep-license",
+      "version": "tdm"
+     },
+     {
+      "address": "https://doi.org/10.15223/policy-017",
+      "version": "stm-asf"
+     },
+     {
+      "address": "https://doi.org/10.15223/policy-037",
+      "version": "stm-asf"
+     },
+     {
+      "address": "https://doi.org/10.15223/policy-012",
+      "version": "stm-asf"
+     },
+     {
+      "address": "https://doi.org/10.15223/policy-029",
+      "version": "stm-asf"
+     },
+     {
+      "address": "https://doi.org/10.15223/policy-004",
+      "version": "stm-asf"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p0064",
+   "type": "journal",
+   "year": 2019,
+   "title": "Brute Force Sentence Pattern Extortion from Harmful Messages for Cyberbullying Detection",
+   "venue_rule": "",
+   "requests": [
+    {
+     "address": "https://doi.org/10.17705/1jais.00562",
+     "origin": "link 'DOI' of the entry",
+     "final_address": "https://aisel.aisnet.org/jais/vol20/iss8/4/",
+     "redirects": 1,
+     "status": 200,
+     "failure": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "official",
+     "token": false,
+     "page": {
+      "title": "\"Brute - Force Sentence Pattern Extortion from Harmful Messages for Cyb\" by Michal Ptaszynski, Pawel Lempa et al.",
+      "wall": false,
+      "paper_page": "title",
+      "pdf_addresses": [
+       {
+        "address": "https://aisel.aisnet.org/cgi/viewcontent.cgi?article=1892&context=jais",
+        "how": "link 'Brute - Force Sentence Pattern Extortion'"
+       }
+      ],
+      "more_pdf_links": false,
+      "sells": "",
+      "licence": ""
+     }
+    },
+    {
+     "address": "https://aisel.aisnet.org/jais/vol20/iss8/4/",
+     "origin": "link 'AIS eLibrary' of the entry",
+     "final_address": "https://aisel.aisnet.org/jais/vol20/iss8/4/",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "official",
+     "token": false,
+     "page": {
+      "title": "\"Brute - Force Sentence Pattern Extortion from Harmful Messages for Cyb\" by Michal Ptaszynski, Pawel Lempa et al.",
+      "wall": false,
+      "paper_page": "title",
+      "pdf_addresses": [
+       {
+        "address": "https://aisel.aisnet.org/cgi/viewcontent.cgi?article=1892&context=jais",
+        "how": "link 'Brute - Force Sentence Pattern Extortion'"
+       }
+      ],
+      "more_pdf_links": false,
+      "sells": "",
+      "licence": ""
+     }
+    },
+    {
+     "address": "https://aisel.aisnet.org/cgi/viewcontent.cgi?article=1892&context=jais",
+     "origin": "link 'Brute - Force Sentence Pattern Extortion' on https://aisel.aisnet.org/jais/vol20/iss8/4/",
+     "final_address": "https://aisel.aisnet.org/cgi/viewcontent.cgi?article=1892&context=jais",
+     "redirects": 0,
+     "status": 403,
+     "failure": "",
+     "content_type": "",
+     "kind": "refused",
+     "class": "official",
+     "token": false
+    }
+   ],
+   "local": [],
+   "left_out": [],
+   "crossref": {
+    "status": 200,
+    "failure": "",
+    "links": [
+     "https://aisel.aisnet.org/cgi/viewcontent.cgi?article=1892&context=jais"
+    ],
+    "licences": []
+   }
+  },
+  {
+   "id": "p0065",
+   "type": "journal",
+   "year": 2019,
+   "title": "Language Sense and Communication on Computer",
+   "venue_rule": "",
+   "requests": [
+    {
+     "address": "https://doi.org/10.1155/2019/3081602",
+     "origin": "link 'DOI' of the entry",
+     "final_address": "https://www.hindawi.com/journals/ahci/2019/3081602/",
+     "redirects": 1,
+     "status": 403,
+     "failure": "",
+     "content_type": "",
+     "kind": "refused",
+     "class": "to review",
+     "token": false
+    },
+    {
+     "address": "https://onlinelibrary.wiley.com/doi/epdf/10.1155/2019/3081602",
+     "origin": "link 'PDF' of the entry",
+     "final_address": "https://onlinelibrary.wiley.com/doi/epdf/10.1155/2019/3081602",
+     "redirects": 0,
+     "status": 403,
+     "failure": "",
+     "content_type": "",
+     "kind": "refused",
+     "class": "official",
+     "token": false
+    },
+    {
+     "address": "http://downloads.hindawi.com/journals/ahci/2019/3081602.pdf",
+     "origin": "Crossref record of the DOI",
+     "final_address": "https://downloads.hindawi.com/journals/ahci/2019/3081602.pdf",
+     "redirects": 1,
+     "status": 403,
+     "failure": "",
+     "content_type": "",
+     "kind": "refused",
+     "class": "official",
+     "token": false
+    }
+   ],
+   "local": [],
+   "left_out": [],
+   "crossref": {
+    "status": 200,
+    "failure": "",
+    "links": [
+     "http://downloads.hindawi.com/journals/ahci/2019/3081602.pdf",
+     "http://downloads.hindawi.com/journals/ahci/2019/3081602.pdf"
+    ],
+    "licences": [
+     {
+      "address": "http://creativecommons.org/licenses/by/4.0/",
+      "version": "unspecified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p0067",
+   "type": "journal",
+   "year": 2018,
+   "title": "Big data analytics - towards the enrichment of content tourism for revitalization of Japanese rural area",
+   "venue_rule": "",
+   "requests": [
+    {
+     "address": "https://doi.org/10.1051/matecconf/201816901008",
+     "origin": "link 'DOI' of the entry",
+     "final_address": "https://www.matec-conferences.org/10.1051/matecconf/201816901008",
+     "redirects": 1,
+     "status": 403,
+     "failure": "",
+     "content_type": "",
+     "kind": "refused",
+     "class": "official",
+     "token": false
+    },
+    {
+     "address": "https://www.matec-conferences.org/articles/matecconf/pdf/2018/28/matecconf_imeti2018_01008.pdf",
+     "origin": "link 'PDF' of the entry",
+     "final_address": "https://www.matec-conferences.org/articles/matecconf/pdf/2018/28/matecconf_imeti2018_01008.pdf",
+     "redirects": 0,
+     "status": 403,
+     "failure": "",
+     "content_type": "",
+     "kind": "refused",
+     "class": "official",
+     "token": false
+    },
+    {
+     "address": "https://www.matec-conferences.org/10.1051/matecconf/201816901008/pdf",
+     "origin": "Crossref record of the DOI",
+     "final_address": "https://www.matec-conferences.org/10.1051/matecconf/201816901008/pdf",
+     "redirects": 0,
+     "status": 403,
+     "failure": "",
+     "content_type": "",
+     "kind": "refused",
+     "class": "official",
+     "token": false
+    }
+   ],
+   "local": [],
+   "left_out": [],
+   "crossref": {
+    "status": 200,
+    "failure": "",
+    "links": [
+     "https://www.matec-conferences.org/10.1051/matecconf/201816901008/pdf"
+    ],
+    "licences": [
+     {
+      "address": "http://creativecommons.org/licenses/by/4.0/",
+      "version": "vor"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p0068",
+   "type": "journal",
+   "year": 2018,
+   "title": "The use of Genetic Algorithm to optimize Quantitative Learner's Motivation Model",
+   "venue_rule": "",
+   "requests": [
+    {
+     "address": "https://doi.org/10.4467/2353737xct.18.066.8378",
+     "origin": "link 'DOI' of the entry",
+     "final_address": "https://www.ejournals.eu/Czasopismo-Techniczne/2018/Volume-4/art/11535/",
+     "redirects": 2,
+     "status": null,
+     "failure": "certificate",
+     "content_type": "",
+     "kind": "failure",
+     "class": "official",
+     "token": false
+    },
+    {
+     "address": "https://www.ejournals.eu/pliki/art/11535/",
+     "origin": "link 'PDF' of the entry",
+     "final_address": "https://www.ejournals.eu/pliki/art/11535/",
+     "redirects": 0,
+     "status": null,
+     "failure": "certificate",
+     "content_type": "",
+     "kind": "failure",
+     "class": "official",
+     "token": false
+    }
+   ],
+   "local": [],
+   "left_out": [],
+   "crossref": {
+    "status": 200,
+    "failure": "",
+    "links": [],
+    "licences": []
+   }
+  },
+  {
+   "id": "p0103",
+   "type": "journal",
+   "year": 2018,
+   "title": "ID交換掲示板における書きこみの隠語表記揺れを考慮した有害性評価",
+   "venue_rule": "",
+   "requests": [
+    {
+     "address": "https://doi.org/10.19014/jissj.13.2_41",
+     "origin": "link 'DOI' of the entry",
+     "final_address": "https://www.jstage.jst.go.jp/article/jissj/13/2/13_41/_article/-char/ja/",
+     "redirects": 1,
+     "status": 200,
+     "failure": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "official",
+     "token": false,
+     "page": {
+      "title": "ID交換掲示板における書きこみの隠語表記揺れを考慮した有害性評価",
+      "wall": false,
+      "paper_page": "title",
+      "pdf_addresses": [
+       {
+        "address": "https://www.jstage.jst.go.jp/article/jissj/13/2/13_41/_pdf",
+        "how": "citation_pdf_url"
+       },
+       {
+        "address": "https://www.jstage.jst.go.jp/article/jissj/13/2/13_41/_pdf/-char/ja",
+        "how": "link 'PDFをダウンロード (1962K)'"
+       }
+      ],
+      "more_pdf_links": false,
+      "sells": "",
+      "licence": ""
+     }
+    },
+    {
+     "address": "https://www.issj.net/journal/jissj/Vol13_No2/P3V13N2.pdf",
+     "origin": "link 'PDF' of the entry",
+     "final_address": "https://www.issj.net/journal/jissj/Vol13_No2/P3V13N2.pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "pdf": {
+      "bytes": 2008831,
+      "pages": 18,
+      "text_chars": 4158,
+      "title_found": "title",
+      "note": "",
+      "truncated": false,
+      "range_pages": 18
+     }
+    }
+   ],
+   "local": [],
+   "left_out": [
+    "https://www.jstage.jst.go.jp/article/jissj/13/2/13_41/_pdf",
+    "https://www.jstage.jst.go.jp/article/jissj/13/2/13_41/_pdf/-char/ja"
+   ]
+  },
+  {
+   "id": "p0071",
+   "type": "journal",
+   "year": 2017,
+   "title": "A Method for Detection of Harmful Entries on Informal School Websites with Morphosemantic Patterns",
+   "venue_rule": "",
+   "requests": [
+    {
+     "address": "https://www.fujipress.jp/jaciii/jc/jacii002100071189/",
+     "origin": "link 'Fuji Press' of the entry",
+     "final_address": "https://www.fujipress.jp/jaciii/jc/jacii002100071189/",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "official",
+     "token": false,
+     "page": {
+      "title": "JACIII Vol.21 p.1189 (2017) | Fuji Technology Press: academic journal publisher",
+      "wall": false,
+      "paper_page": "words",
+      "pdf_addresses": [],
+      "more_pdf_links": false,
+      "sells": "",
+      "licence": ""
+     }
+    }
+   ],
+   "local": [],
+   "left_out": []
+  },
+  {
+   "id": "p0072",
+   "type": "journal",
+   "year": 2017,
+   "title": "Experiments with Language Combinatorics in Text Classification: Lessons Learned and Future Implications",
+   "venue_rule": "",
+   "requests": [
+    {
+     "address": "https://doi.org/10.4467/2353737xct.17.200.7429",
+     "origin": "link 'DOI' of the entry",
+     "final_address": "https://www.ejournals.eu/Czasopismo-Techniczne/2017/Volume-11/art/10350/",
+     "redirects": 2,
+     "status": null,
+     "failure": "certificate",
+     "content_type": "",
+     "kind": "failure",
+     "class": "official",
+     "token": false
+    },
+    {
+     "address": "https://web.archive.org/web/20250410025538/https://suw.biblos.pk.edu.pl/downloadResource&mId=2287227",
+     "origin": "link 'PDF' of the entry",
+     "final_address": "https://web.archive.org/web/20250410025538/https://suw.biblos.pk.edu.pl/downloadResource&mId=2287227",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "free copy elsewhere",
+     "token": false,
+     "page": {
+      "title": "Wayback Machine",
+      "wall": false,
+      "paper_page": "",
+      "pdf_addresses": [],
+      "more_pdf_links": false,
+      "sells": "",
+      "licence": ""
+     }
+    }
+   ],
+   "local": [],
+   "left_out": [],
+   "crossref": {
+    "status": 200,
+    "failure": "",
+    "links": [],
+    "licences": []
+   }
+  },
+  {
+   "id": "p0074",
+   "type": "journal",
+   "year": 2017,
+   "title": "Subjective? Emotional? Emotive?: Language Combinatorics based Automatic Detection of Emotionally Loaded Sentences",
+   "venue_rule": "",
+   "requests": [
+    {
+     "address": "https://doi.org/10.13189/lls.2017.050103",
+     "origin": "link 'DOI' of the entry",
+     "final_address": "https://www.hrpub.org/journals/article_info.php?aid=5325",
+     "redirects": 2,
+     "status": null,
+     "failure": "certificate",
+     "content_type": "",
+     "kind": "failure",
+     "class": "official",
+     "token": false
+    },
+    {
+     "address": "https://www.hrpub.org/download/20161130/LLS3-19307934.pdf",
+     "origin": "link 'PDF' of the entry",
+     "final_address": "https://www.hrpub.org/download/20161130/LLS3-19307934.pdf",
+     "redirects": 0,
+     "status": null,
+     "failure": "certificate",
+     "content_type": "",
+     "kind": "failure",
+     "class": "official",
+     "token": false
+    }
+   ],
+   "local": [],
+   "left_out": [],
+   "crossref": {
+    "status": 200,
+    "failure": "",
+    "links": [],
+    "licences": []
+   }
+  },
+  {
+   "id": "p0076",
+   "type": "journal",
+   "year": 2016,
+   "title": "Statistical Analysis of Automatic Seed Word Acquisition to Improve Harmful Expression Extraction in Cyberbullying Detection",
+   "venue_rule": "",
+   "requests": [
+    {
+     "address": "https://ojs.imeti.org/index.php/IJETI/article/view/124/152",
+     "origin": "link 'PDF' of the entry",
+     "final_address": "https://ojs.imeti.org/index.php/IJETI/article/download/124/152",
+     "redirects": 1,
+     "status": 200,
+     "failure": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "pdf": {
+      "bytes": 967010,
+      "pages": 8,
+      "text_chars": 4602,
+      "title_found": "title",
+      "note": "",
+      "truncated": false,
+      "range_pages": 8
+     }
+    }
+   ],
+   "local": [],
+   "left_out": []
+  },
+  {
+   "id": "p0078",
+   "type": "journal",
+   "year": 2016,
+   "title": "A Method for Extraction of Future Reference Sentences Based on Semantic Role Labeling",
+   "venue_rule": "",
+   "requests": [
+    {
+     "address": "https://doi.org/10.1587/transinf.2015edp7115",
+     "origin": "link 'DOI' of the entry",
+     "final_address": "https://www.jstage.jst.go.jp/article/transinf/E99.D/2/E99.D_2015EDP7115/_article",
+     "redirects": 1,
+     "status": 200,
+     "failure": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "official",
+     "token": false,
+     "page": {
+      "title": "A Method for Extraction of Future Reference Sentences Based on Semantic Role Labeling",
+      "wall": false,
+      "paper_page": "title",
+      "pdf_addresses": [
+       {
+        "address": "https://www.jstage.jst.go.jp/article/transinf/E99.D/2/E99.D_2015EDP7115/_pdf",
+        "how": "citation_pdf_url"
+       },
+       {
+        "address": "https://www.jstage.jst.go.jp/article/transinf/E99.D/2/E99.D_2015EDP7115/_pdf/-char/en",
+        "how": "link 'Download PDF (627K)'"
+       }
+      ],
+      "more_pdf_links": false,
+      "sells": "",
+      "licence": ""
+     }
+    },
+    {
+     "address": "https://search.ieice.org/bin/summary.php?id=e99-d_2_514",
+     "origin": "link 'IEICE' of the entry",
+     "final_address": "https://search.ieice.org/bin/summary.php?id=e99-d_2_514",
+     "redirects": 0,
+     "status": 403,
+     "failure": "",
+     "content_type": "",
+     "kind": "refused",
+     "class": "official",
+     "token": false
+    },
+    {
+     "address": "https://www.jstage.jst.go.jp/article/transinf/E99.D/2/E99.D_2015EDP7115/_pdf",
+     "origin": "citation_pdf_url on https://www.jstage.jst.go.jp/article/transinf/E99.D/2/E99.D_2015EDP7115/_article",
+     "final_address": "https://www.jstage.jst.go.jp/article/transinf/E99.D/2/E99.D_2015EDP7115/_pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "pdf": {
+      "bytes": 626336,
+      "pages": 11,
+      "text_chars": 9554,
+      "title_found": "title",
+      "note": "",
+      "truncated": false,
+      "range_pages": 11
+     }
+    }
+   ],
+   "local": [],
+   "left_out": [
+    "https://www.jstage.jst.go.jp/article/transinf/E99.D/2/E99.D_2015EDP7115/_pdf/-char/en"
+   ]
+  },
+  {
+   "id": "p0079",
+   "type": "journal",
+   "year": 2015,
+   "title": "A Modular System for Support of Experiments in Text Classification",
+   "venue_rule": "",
+   "requests": [
+    {
+     "address": "https://ejournals.eu/en/journal_article_files/full_text/018eced7-0838-7231-8dcb-9b0fcdc090bb/download",
+     "origin": "listed in scripts/pdf_sources.json",
+     "final_address": "https://ejournals.eu/en/journal_article_files/full_text/018eced7-0838-7231-8dcb-9b0fcdc090bb/download",
+     "redirects": 0,
+     "status": null,
+     "failure": "certificate",
+     "content_type": "",
+     "kind": "failure",
+     "class": "official",
+     "token": false
+    },
+    {
+     "address": "https://ejournals.eu/en/journal/czasopismo-techniczne/article/a-modular-system-for-support-of-experiments-in-text-classification",
+     "origin": "listed in scripts/pdf_sources.json",
+     "final_address": "https://ejournals.eu/en/journal/czasopismo-techniczne/article/a-modular-system-for-support-of-experiments-in-text-classification",
+     "redirects": 0,
+     "status": null,
+     "failure": "certificate",
+     "content_type": "",
+     "kind": "failure",
+     "class": "official",
+     "token": false
+    }
+   ],
+   "local": [
+    "data/PtaszynskiM_ModularSystem-final.pdf"
+   ],
+   "left_out": []
+  },
+  {
+   "id": "p0082",
+   "type": "journal",
+   "year": 2014,
+   "title": "A Survey on Large Scale Corpora and Emotion Corpora",
+   "venue_rule": "",
+   "requests": [
+    {
+     "address": "https://doi.org/10.11185/imt.9.429",
+     "origin": "link 'DOI' of the entry",
+     "final_address": "https://www.jstage.jst.go.jp/article/imt/9/4/9_429/_article",
+     "redirects": 1,
+     "status": 200,
+     "failure": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "official",
+     "token": false,
+     "page": {
+      "title": "A Survey on Large Scale Corpora and Emotion Corpora",
+      "wall": false,
+      "paper_page": "title",
+      "pdf_addresses": [
+       {
+        "address": "https://www.jstage.jst.go.jp/article/imt/9/4/9_429/_pdf",
+        "how": "citation_pdf_url"
+       },
+       {
+        "address": "https://www.jstage.jst.go.jp/article/imt/9/4/9_429/_pdf/-char/en",
+        "how": "link 'Download PDF (949K)'"
+       }
+      ],
+      "more_pdf_links": false,
+      "sells": "",
+      "licence": ""
+     }
+    },
+    {
+     "address": "https://www.jstage.jst.go.jp/article/imt/9/4/9_429/_pdf",
+     "origin": "citation_pdf_url on https://www.jstage.jst.go.jp/article/imt/9/4/9_429/_article",
+     "final_address": "https://www.jstage.jst.go.jp/article/imt/9/4/9_429/_pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "pdf": {
+      "bytes": 948631,
+      "pages": 17,
+      "text_chars": 6342,
+      "title_found": "title",
+      "note": "",
+      "truncated": false,
+      "range_pages": 17
+     }
+    }
+   ],
+   "local": [],
+   "left_out": [
+    "https://www.jstage.jst.go.jp/article/imt/9/4/9_429/_pdf/-char/en"
+   ]
+  },
+  {
+   "id": "p0085",
+   "type": "journal",
+   "year": 2013,
+   "title": "Towards Computational Fronesis: Verifying Contextual Appropriateness of Emotions",
+   "venue_rule": "",
+   "requests": [
+    {
+     "address": "https://doi.org/10.4018/jdet.2013040102",
+     "origin": "link 'DOI' of the entry",
+     "final_address": "https://services.igi-global.com/resolvedoi/resolve.aspx?doi=10.4018/jdet.2013040102",
+     "redirects": 1,
+     "status": 429,
+     "failure": "",
+     "content_type": "",
+     "kind": "refused",
+     "class": "to review",
+     "token": false
+    },
+    {
+     "address": "https://www.igi-global.com/article/content/77839",
+     "origin": "link 'IGI Global' of the entry",
+     "final_address": "https://www.igi-global.com/article/content/77839",
+     "redirects": 0,
+     "status": 429,
+     "failure": "",
+     "content_type": "",
+     "kind": "refused",
+     "class": "official",
+     "token": false
+    }
+   ],
+   "local": [],
+   "left_out": [],
+   "crossref": {
+    "status": 200,
+    "failure": "",
+    "links": [],
+    "licences": []
+   }
+  },
+  {
+   "id": "p0089",
+   "type": "journal",
+   "year": 2011,
+   "title": "Reducing Excessive Amounts of Data: Multiple Web Queries for Generation of Pun Candidates",
+   "venue_rule": "",
+   "requests": [
+    {
+     "address": "https://downloads.hindawi.com/journals/aai/2011/107310.pdf",
+     "origin": "link 'PDF' of the entry",
+     "final_address": "https://downloads.hindawi.com/journals/aai/2011/107310.pdf",
+     "redirects": 0,
+     "status": 403,
+     "failure": "",
+     "content_type": "",
+     "kind": "refused",
+     "class": "official",
+     "token": false
+    },
+    {
+     "address": "https://doi.org/10.1155/2011/107310",
+     "origin": "DOI of the entry",
+     "final_address": "https://www.hindawi.com/archive/2011/107310/",
+     "redirects": 1,
+     "status": 403,
+     "failure": "",
+     "content_type": "",
+     "kind": "refused",
+     "class": "to review",
+     "token": false
+    },
+    {
+     "address": "http://downloads.hindawi.com/archive/2011/107310.pdf",
+     "origin": "Crossref record of the DOI",
+     "final_address": "https://downloads.hindawi.com/archive/2011/107310.pdf",
+     "redirects": 1,
+     "status": 403,
+     "failure": "",
+     "content_type": "",
+     "kind": "refused",
+     "class": "official",
+     "token": false
+    }
+   ],
+   "local": [],
+   "left_out": [],
+   "crossref": {
+    "status": 200,
+    "failure": "",
+    "links": [
+     "http://downloads.hindawi.com/archive/2011/107310.pdf",
+     "http://downloads.hindawi.com/archive/2011/107310.pdf"
+    ],
+    "licences": [
+     {
+      "address": "http://creativecommons.org/licenses/by/3.0/",
+      "version": "unspecified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p0090",
+   "type": "journal",
+   "year": 2011,
+   "title": "Language Combinatorics: A Sentence Pattern Extraction Architecture Based on Combinatorial Explosion",
+   "venue_rule": "",
+   "requests": [
+    {
+     "address": "https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63623/IJCL-17.pdf",
+     "origin": "link 'PDF' of the entry",
+     "final_address": "https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63623/IJCL-17.pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "free copy elsewhere",
+     "token": false,
+     "pdf": {
+      "bytes": 969683,
+      "pages": 14,
+      "text_chars": 2700,
+      "title_found": "title",
+      "note": "",
+      "truncated": false,
+      "range_pages": 13
+     }
+    },
+    {
+     "address": "https://www.cscjournals.org/manuscript/Journals/IJCL/Volume2/Issue1/IJCL-17.pdf",
+     "origin": "link 'PDF (journal)' of the entry",
+     "final_address": "https://www.cscjournals.org/manuscript/Journals/IJCL/Volume2/Issue1/IJCL-17.pdf",
+     "redirects": 0,
+     "status": 403,
+     "failure": "",
+     "content_type": "",
+     "kind": "refused",
+     "class": "official",
+     "token": false
+    }
+   ],
+   "local": [],
+   "left_out": []
+  },
+  {
+   "id": "p0091",
+   "type": "journal",
+   "year": 2010,
+   "title": "In the Service of Online Order: Tackling Cyber-Bullying with Machine Learning and Affect Analysis",
+   "venue_rule": "",
+   "requests": [
+    {
+     "address": "https://www.dline.info/jcl/fulltext/v1n3/5.pdf",
+     "origin": "listed in scripts/pdf_sources.json",
+     "final_address": "https://www.dline.info/jcl/fulltext/v1n3/5.pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "pdf": {
+      "bytes": 270704,
+      "pages": 20,
+      "text_chars": 6425,
+      "title_found": "title",
+      "note": "",
+      "truncated": false,
+      "range_pages": 20
+     }
+    }
+   ],
+   "local": [
+    "data/Ptaszynski_IJCLR2010-Cyberbullying_2011.02.23.pdf"
+   ],
+   "left_out": [
+    "https://eprints.lib.hokudai.ac.jp/dspace/handle/2115/63640",
+    "https://arxiv.org/abs/2203.02116",
+    "https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63640/5.pdf"
+   ]
+  },
+  {
+   "id": "p0092",
+   "type": "journal",
+   "year": 2010,
+   "title": "Extending the Chain: Humor and Emotions in Human Computer Interaction",
+   "venue_rule": "",
+   "requests": [
+    {
+     "address": "https://www.dline.info/jcl/fulltext/v1n3/3.pdf",
+     "origin": "listed in scripts/pdf_sources.json",
+     "final_address": "https://www.dline.info/jcl/fulltext/v1n3/3.pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "pdf": {
+      "bytes": 508065,
+      "pages": 13,
+      "text_chars": 6323,
+      "title_found": "title",
+      "note": "",
+      "truncated": false,
+      "range_pages": 10
+     }
+    }
+   ],
+   "local": [],
+   "left_out": [
+    "https://web.archive.org/web/20250216225530/https://www.dline.info/jcl/v1n3.php"
+   ]
+  },
+  {
+   "id": "p0095",
+   "type": "journal",
+   "year": 2010,
+   "title": "CAO: A Fully Automatic Emoticon Analysis System Based on Theory of Kinesics",
+   "venue_rule": "",
+   "requests": [
+    {
+     "address": "https://ieeexplore.ieee.org/document/5520657",
+     "origin": "link 'IEEE Xplore' of the entry",
+     "final_address": "https://ieeexplore.ieee.org/document/5520657",
+     "redirects": 0,
+     "status": 202,
+     "failure": "",
+     "content_type": "text/html",
+     "kind": "refused",
+     "class": "official",
+     "token": false
+    },
+    {
+     "address": "https://doi.org/10.1109/T-AFFC.2010.3",
+     "origin": "link 'DOI' of the entry",
+     "final_address": "https://ieeexplore.ieee.org/document/5520657/",
+     "redirects": 2,
+     "status": 202,
+     "failure": "",
+     "content_type": "text/html",
+     "kind": "refused",
+     "class": "official",
+     "token": false
+    },
+    {
+     "address": "http://xplorestaging.ieee.org/ielx5/5165369/5565328/05520657.pdf?arnumber=5520657",
+     "origin": "Crossref record of the DOI",
+     "final_address": "https://xplorestaging.ieee.org/ielx5/5165369/5565328/05520657.pdf?arnumber=5520657",
+     "redirects": 1,
+     "status": 502,
+     "failure": "",
+     "content_type": "",
+     "kind": "status",
+     "class": "to review",
+     "token": false
+    }
+   ],
+   "local": [],
+   "left_out": [],
+   "crossref": {
+    "status": 200,
+    "failure": "",
+    "links": [
+     "http://xplorestaging.ieee.org/ielx5/5165369/5565328/05520657.pdf?arnumber=5520657"
+    ],
+    "licences": [
+     {
+      "address": "https://ieeexplore.ieee.org/Xplorehelp/downloads/license-information/IEEE.html",
+      "version": "vor"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p0099",
+   "type": "journal",
+   "year": 2010,
+   "title": "Contextual Affect Analysis: A System for Verification of Emotion Appropriateness Supported with Contextual Valence Shifters",
+   "venue_rule": "",
+   "requests": [
+    {
+     "address": "https://www.inderscience.com/info/inarticle.php?artid=31793",
+     "origin": "listed in scripts/pdf_sources.json",
+     "final_address": "https://www.inderscience.com/info/inarticle.php?artid=31793",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "official",
+     "token": false,
+     "page": {
+      "title": "Article: Contextual affect analysis: a system for verification of emotion appropriateness supported with Contextual Valence Shifters Journal: International Jour",
+      "wall": false,
+      "paper_page": "title",
+      "pdf_addresses": [],
+      "more_pdf_links": false,
+      "sells": "Purchase this article",
+      "licence": ""
+     }
+    },
+    {
+     "address": "https://eprints.lib.hokudai.ac.jp/repo/huscap/all/47138/IJB2-2_134-154.pdf",
+     "origin": "listed in scripts/pdf_sources.json",
+     "final_address": "https://eprints.lib.hokudai.ac.jp/repo/huscap/all/47138/IJB2-2_134-154.pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "free copy elsewhere",
+     "token": false,
+     "pdf": {
+      "bytes": 577545,
+      "pages": 22,
+      "text_chars": 2270,
+      "title_found": "title",
+      "note": "",
+      "truncated": false,
+      "range_pages": 21
+     }
+    },
+    {
+     "address": "https://doi.org/10.1504/ijbm.2010.031793",
+     "origin": "link 'DOI' of the entry",
+     "final_address": "https://www.inderscience.com/filter.php?id=31793",
+     "redirects": 2,
+     "status": 200,
+     "failure": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "official",
+     "token": false,
+     "page": {
+      "title": "",
+      "wall": false,
+      "paper_page": "",
+      "pdf_addresses": [],
+      "more_pdf_links": false,
+      "sells": "",
+      "licence": ""
+     }
+    }
+   ],
+   "local": [
+    "data/IJBM_2(2)_Paper_04.pdf"
+   ],
+   "left_out": [],
+   "crossref": {
+    "status": 200,
+    "failure": "",
+    "links": [],
+    "licences": []
+   }
+  },
+  {
+   "id": "p0104",
+   "type": "conference",
+   "year": 2026,
+   "title": "PhishLLM: Generating Japanese Phishing Emails to Test Cross-Lingual Generalization in English-Trained Models",
+   "venue_rule": "",
+   "requests": [
+    {
+     "address": "https://ceur-ws.org/Vol-4178/paper4.pdf",
+     "origin": "link 'PDF' of the entry",
+     "final_address": "https://ceur-ws.org/Vol-4178/paper4.pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "pdf": {
+      "bytes": 2250607,
+      "pages": 11,
+      "text_chars": 6672,
+      "title_found": "title",
+      "note": "",
+      "truncated": false,
+      "range_pages": 11
+     }
+    }
+   ],
+   "local": [],
+   "left_out": []
+  },
+  {
+   "id": "p0107",
+   "type": "conference",
+   "year": 2025,
+   "title": "RBG-AI: Benefits of Multilingual Language Models for Low-Resource Languages",
+   "venue_rule": "",
+   "requests": [
+    {
+     "address": "https://doi.org/10.18653/v1/2025.wmt-1.100",
+     "origin": "link 'DOI' of the entry",
+     "final_address": "https://aclanthology.org/2025.wmt-1.100/",
+     "redirects": 2,
+     "status": 200,
+     "failure": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "official",
+     "token": false,
+     "page": {
+      "title": "RBG-AI: Benefits of Multilingual Language Models for Low-Resource Languages - ACL Anthology",
+      "wall": false,
+      "paper_page": "title",
+      "pdf_addresses": [
+       {
+        "address": "https://aclanthology.org/2025.wmt-1.100.pdf",
+        "how": "citation_pdf_url"
+       },
+       {
+        "address": "https://aclanthology.org/2025.wmt-1.100/",
+        "how": "link 'the PDF'"
+       }
+      ],
+      "more_pdf_links": false,
+      "sells": "",
+      "licence": ""
+     }
+    },
+    {
+     "address": "https://aclanthology.org/2025.wmt-1.100.pdf",
+     "origin": "link 'PDF' of the entry",
+     "final_address": "https://aclanthology.org/2025.wmt-1.100.pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "pdf": {
+      "bytes": 175321,
+      "pages": 7,
+      "text_chars": 7490,
+      "title_found": "title",
+      "note": "",
+      "truncated": false,
+      "range_pages": 7
+     }
+    }
+   ],
+   "local": [],
+   "left_out": [
+    "https://aclanthology.org/2025.wmt-1.100/"
+   ]
+  },
+  {
+   "id": "p0110",
+   "type": "conference",
+   "year": 2025,
+   "title": "Language-Aware and Language-Agnostic Multilingual Speech Recognition with a Single Model",
+   "venue_rule": "",
+   "requests": [
+    {
+     "address": "https://doi.org/10.5220/0013319500003905",
+     "origin": "link 'DOI' of the entry",
+     "final_address": "https://www.scitepress.org/Link.aspx?doi=10.5220/0013319500003905",
+     "redirects": 2,
+     "status": 200,
+     "failure": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "official",
+     "token": false,
+     "page": {
+      "title": "SciTePress - Publication Details",
+      "wall": false,
+      "paper_page": "title",
+      "pdf_addresses": [],
+      "more_pdf_links": false,
+      "sells": "",
+      "licence": ""
+     }
+    }
+   ],
+   "local": [],
+   "left_out": [],
+   "crossref": {
+    "status": 200,
+    "failure": "",
+    "links": [],
+    "licences": []
+   }
+  },
+  {
+   "id": "p0180",
+   "type": "conference",
+   "year": 2016,
+   "title": "Analysing Roles of Position in Curling Based on Shot-scores",
+   "venue_rule": "",
+   "requests": [
+    {
+     "address": "https://ojs.ub.uni-konstanz.de/cpa/article/view/6894/6190",
+     "origin": "listed in scripts/pdf_sources.json",
+     "final_address": "https://ojs.ub.uni-konstanz.de/cpa/article/download/6894/6190",
+     "redirects": 1,
+     "status": 200,
+     "failure": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "pdf": {
+      "bytes": 1848153,
+      "pages": 4,
+      "text_chars": 6755,
+      "title_found": "title",
+      "note": "",
+      "truncated": false,
+      "range_pages": 4
+     }
+    }
+   ],
+   "local": [
+    "data/ISBS2016_Kohsuke_Hirata.pdf"
+   ],
+   "left_out": [
+    "https://ojs.ub.uni-konstanz.de/cpa/article/view/6894"
+   ]
+  },
+  {
+   "id": "p0181",
+   "type": "conference",
+   "year": 2016,
+   "title": "Recognizing and Converting Cockney Rhyming Slang for Cyberbullying And Crime Detection",
+   "venue_rule": "",
+   "requests": [
+    {
+     "address": "https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63953/Recognizing%20and%20Converting%20Cockney%20Rhyming%20Slang%20for%20Cyberbullying%20And%20Crime%20Detection.pdf",
+     "origin": "listed in scripts/pdf_sources.json",
+     "final_address": "https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63953/Recognizing%20and%20Converting%20Cockney%20Rhyming%20Slang%20for%20Cyberbullying%20And%20Crime%20Detection.pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "free copy elsewhere",
+     "token": false,
+     "pdf": {
+      "bytes": 341677,
+      "pages": 7,
+      "text_chars": 3612,
+      "title_found": "title",
+      "note": "",
+      "truncated": false,
+      "range_pages": null
+     }
+    }
+   ],
+   "local": [
+    "data/Komuda-cameraready.pdf"
+   ],
+   "left_out": []
+  },
+  {
+   "id": "p0188",
+   "type": "conference",
+   "year": 2015,
+   "title": "Brute Force Works Best Against Bullying",
+   "venue_rule": "",
+   "requests": [
+    {
+     "address": "https://ls13-www.cs.tu-dortmund.de/homepage/ip2015/papers/Brute%20Force%20Works%20Best.pdf",
+     "origin": "listed in scripts/pdf_sources.json",
+     "final_address": "https://ls13-www.cs.tu-dortmund.de/homepage/ip2015/papers/Brute%20Force%20Works%20Best.pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "pdf": {
+      "bytes": 1185207,
+      "pages": 2,
+      "text_chars": 8422,
+      "title_found": "title",
+      "note": "",
+      "truncated": false,
+      "range_pages": null
+     }
+    }
+   ],
+   "local": [
+    "data/Brute_Force_Works_Best.pdf"
+   ],
+   "left_out": [
+    "https://ls13-www.cs.tu-dortmund.de/homepage/ip2015/acceptedpapers.shtml"
+   ]
+  },
+  {
+   "id": "p0193",
+   "type": "conference",
+   "year": 2014,
+   "title": "Using Time Periods Comparison for Eliminating Chronological Discrepancies between Question and Answer Candidates at QALab NTCIR11 Task",
+   "venue_rule": "",
+   "requests": [
+    {
+     "address": "https://research.nii.ac.jp/ntcir/workshop/OnlineProceedings11/pdf/NTCIR/QALab/06-NTCIR11-QALAB-KimuraY.pdf",
+     "origin": "link 'PDF' of the entry",
+     "final_address": "https://research.nii.ac.jp/ntcir/workshop/OnlineProceedings11/pdf/NTCIR/QALab/06-NTCIR11-QALAB-KimuraY.pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "pdf": {
+      "bytes": 467740,
+      "pages": 6,
+      "text_chars": 5542,
+      "title_found": "title",
+      "note": "",
+      "truncated": false,
+      "range_pages": 6
+     }
+    }
+   ],
+   "local": [],
+   "left_out": []
+  },
+  {
+   "id": "p0195",
+   "type": "conference",
+   "year": 2014,
+   "title": "SPASS: A Scientific Paper Writing Support System",
+   "venue_rule": "",
+   "requests": [
+    {
+     "address": "https://web.archive.org/web/20160102120729/http://www.sdiwc.net/",
+     "origin": "link 'SDIWC (publisher)' of the entry",
+     "final_address": "https://web.archive.org/web/20160102120729/http://www.sdiwc.net/",
+     "redirects": 0,
+     "status": null,
+     "failure": "connection",
+     "content_type": "",
+     "kind": "failure",
+     "class": "free copy elsewhere",
+     "token": false
+    }
+   ],
+   "local": [
+    "data/ICIEIS_2014_108.pdf"
+   ],
+   "left_out": []
+  },
+  {
+   "id": "p0198",
+   "type": "conference",
+   "year": 2014,
+   "title": "Emotive or Non-emotive: That is The Question",
+   "venue_rule": "",
+   "requests": [
+    {
+     "address": "https://aclanthology.org/W14-2610.pdf",
+     "origin": "listed in scripts/pdf_sources.json",
+     "final_address": "https://aclanthology.org/W14-2610.pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "pdf": {
+      "bytes": 777895,
+      "pages": 7,
+      "text_chars": 6733,
+      "title_found": "title",
+      "note": "",
+      "truncated": false,
+      "range_pages": 7
+     }
+    }
+   ],
+   "local": [
+    "data/WASSA_2014_Ptaszynski.pdf"
+   ],
+   "left_out": [
+    "https://aclanthology.org/W14-2610/",
+    "https://doi.org/10.3115/v1/w14-2610"
+   ]
+  },
+  {
+   "id": "p0200",
+   "type": "conference",
+   "year": 2014,
+   "title": "Investigation of Future Reference Expressions in Trend Information",
+   "venue_rule": "",
+   "requests": [
+    {
+     "address": "https://cdn.aaai.org/ocs/7691/7691-34405-1-PB.pdf",
+     "origin": "listed in scripts/pdf_sources.json",
+     "final_address": "https://cdn.aaai.org/ocs/7691/7691-34405-1-PB.pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "pdf": {
+      "bytes": 366852,
+      "pages": 8,
+      "text_chars": 9258,
+      "title_found": "title",
+      "note": "",
+      "truncated": false,
+      "range_pages": 8
+     }
+    }
+   ],
+   "local": [
+    "data/SS-14-01_Nakajima.pdf"
+   ],
+   "left_out": [
+    "https://aaai.org/proceeding/01-spring-2014/"
+   ]
+  },
+  {
+   "id": "p0203",
+   "type": "conference",
+   "year": 2013,
+   "title": "Open Source Affect Analysis System with Extensions",
+   "venue_rule": "",
+   "requests": [
+    {
+     "address": "https://hai-conference.net/ihai2013/proceedings/pdf/II-2-p9.pdf",
+     "origin": "listed in scripts/pdf_sources.json",
+     "final_address": "https://hai-conference.net/ihai2013/proceedings/pdf/II-2-p9.pdf",
+     "redirects": 0,
+     "status": 404,
+     "failure": "",
+     "content_type": "",
+     "kind": "status",
+     "class": "official",
+     "token": false
+    },
+    {
+     "address": "https://hai-conference.net/ihai2013/proceedings/html/paper/paper-II-2-p9.html",
+     "origin": "listed in scripts/pdf_sources.json",
+     "final_address": "https://hai-conference.net/ihai2013/proceedings/html/paper/paper-II-2-p9.html",
+     "redirects": 0,
+     "status": 404,
+     "failure": "",
+     "content_type": "",
+     "kind": "status",
+     "class": "official",
+     "token": false
+    }
+   ],
+   "local": [
+    "data/templatev_Ptaszynski.pdf"
+   ],
+   "left_out": []
+  },
+  {
+   "id": "p0210",
+   "type": "conference",
+   "year": 2012,
+   "title": "Beyond Conventional Recognition: Concept of a Conversational System Utilizing Metaphor Misunderstanding as a Source of Humor",
+   "venue_rule": "",
+   "requests": [
+    {
+     "address": "https://www.ai-gakkai.or.jp/jsai2012/webprogram/2012/pdf/722.pdf",
+     "origin": "link 'PDF' of the entry",
+     "final_address": "https://www.ai-gakkai.or.jp/jsai2012/webprogram/2012/pdf/722.pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "pdf": {
+      "bytes": 1142311,
+      "pages": 10,
+      "text_chars": 7936,
+      "title_found": "title",
+      "note": "",
+      "truncated": false,
+      "range_pages": null
+     }
+    }
+   ],
+   "local": [],
+   "left_out": []
+  },
+  {
+   "id": "p0212",
+   "type": "conference",
+   "year": 2010,
+   "title": "Developing a Large-Scale Corpus for Natural Language Processing and Emotion Processing Research in Japanese",
+   "venue_rule": "",
+   "requests": [
+    {
+     "address": "https://www.kitami-it.ac.jp/research_cooperation/docs/Program",
+     "origin": "listed in scripts/pdf_sources.json",
+     "final_address": "https://www.kitami-it.ac.jp/research_cooperation/docs/Program",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "pdf": {
+      "bytes": 228623,
+      "pages": 6,
+      "text_chars": 4482,
+      "title_found": "",
+      "note": "",
+      "truncated": false,
+      "range_pages": 4
+     }
+    }
+   ],
+   "local": [
+    "data/paper-00071-8Y5B9Nwa5c-01.pdf"
+   ],
+   "left_out": []
+  },
+  {
+   "id": "p0213",
+   "type": "conference",
+   "year": 2010,
+   "title": "CAO: A Fully Automatic Emoticon Analysis System",
+   "venue_rule": "",
+   "requests": [
+    {
+     "address": "https://doi.org/10.1609/aaai.v24i1.7715",
+     "origin": "link 'DOI' of the entry",
+     "final_address": "https://ojs.aaai.org/index.php/AAAI/article/view/7715",
+     "redirects": 1,
+     "status": 200,
+     "failure": "",
+     "content_type": "text/html",
+     "kind": "refused",
+     "class": "official",
+     "token": false,
+     "page": {
+      "title": "Making sure you're not a bot!",
+      "wall": true,
+      "paper_page": "",
+      "pdf_addresses": [],
+      "more_pdf_links": false,
+      "sells": "",
+      "licence": ""
+     }
+    },
+    {
+     "address": "https://ojs.aaai.org/index.php/AAAI/article/view/7715",
+     "origin": "link 'AAAI' of the entry",
+     "final_address": "https://ojs.aaai.org/index.php/AAAI/article/view/7715",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "text/html",
+     "kind": "refused",
+     "class": "official",
+     "token": false,
+     "page": {
+      "title": "Making sure you're not a bot!",
+      "wall": true,
+      "paper_page": "",
+      "pdf_addresses": [],
+      "more_pdf_links": false,
+      "sells": "",
+      "licence": ""
+     }
+    },
+    {
+     "address": "https://ojs.aaai.org/index.php/AAAI/article/download/7715/7576",
+     "origin": "Crossref record of the DOI",
+     "final_address": "https://ojs.aaai.org/index.php/AAAI/article/download/7715/7576",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "text/html",
+     "kind": "refused",
+     "class": "official",
+     "token": false,
+     "page": {
+      "title": "Making sure you're not a bot!",
+      "wall": true,
+      "paper_page": "",
+      "pdf_addresses": [],
+      "more_pdf_links": false,
+      "sells": "",
+      "licence": ""
+     }
+    }
+   ],
+   "local": [],
+   "left_out": [],
+   "crossref": {
+    "status": 200,
+    "failure": "",
+    "links": [
+     "https://ojs.aaai.org/index.php/AAAI/article/download/7715/7576",
+     "https://ojs.aaai.org/index.php/AAAI/article/download/7715/7576"
+    ],
+    "licences": []
+   }
+  },
+  {
+   "id": "p0214",
+   "type": "conference",
+   "year": 2010,
+   "title": "Multi-humoroid: Joking System That Reacts With Humor To Humans' Bad Moods",
+   "venue_rule": "",
+   "requests": [
+    {
+     "address": "https://dl.acm.org/doi/10.5555/1838206.1838418",
+     "origin": "link 'ACM Digital Library' of the entry",
+     "final_address": "https://dl.acm.org/doi/10.5555/1838206.1838418",
+     "redirects": 0,
+     "status": 403,
+     "failure": "",
+     "content_type": "",
+     "kind": "refused",
+     "class": "official",
+     "token": false
+    },
+    {
+     "address": "https://eprints.lib.hokudai.ac.jp/dspace/bitstream/2115/63988/1/Multi-humoroid-%20joking%20system%20that%20reacts%20with%20humor%20to%20humans%27%20bad%20moods.pdf",
+     "origin": "link 'PDF' of the entry",
+     "final_address": "https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63988/Multi-humoroid-%20joking%20system%20that%20reacts%20with%20humor%20to%20humans'%20bad%20moods.pdf",
+     "redirects": 1,
+     "status": 200,
+     "failure": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "free copy elsewhere",
+     "token": false,
+     "pdf": {
+      "bytes": 257940,
+      "pages": 3,
+      "text_chars": 2489,
+      "title_found": "title",
+      "note": "",
+      "truncated": false,
+      "range_pages": 2
+     }
+    }
+   ],
+   "local": [],
+   "left_out": []
+  },
+  {
+   "id": "p0219",
+   "type": "conference",
+   "year": 2010,
+   "title": "Development of Emoticon Database for Affect Analysis in Japanese",
+   "venue_rule": "",
+   "requests": [
+    {
+     "address": "https://scispace.com/pdf/development-of-emoticon-database-for-affect-analysis-in-1giasqsgse.pdf",
+     "origin": "listed in scripts/pdf_sources.json",
+     "final_address": "https://scispace.com/pdf/development-of-emoticon-database-for-affect-analysis-in-1giasqsgse.pdf",
+     "redirects": 0,
+     "status": 202,
+     "failure": "",
+     "content_type": "text/html",
+     "kind": "refused",
+     "class": "free copy elsewhere",
+     "token": false
+    }
+   ],
+   "local": [
+    "data/GCOE-NGIT_2010.pdf"
+   ],
+   "left_out": []
+  },
+  {
+   "id": "p0227",
+   "type": "conference",
+   "year": 2009,
+   "title": "Towards Context Aware Emotional Intelligence in Machines: Computing Contextual Appropriateness of Affective States",
+   "venue_rule": "",
+   "requests": [
+    {
+     "address": "https://ijcai.org/proceedings/2009/0246.pdf",
+     "origin": "listed in scripts/pdf_sources.json",
+     "final_address": "https://ijcai.org/proceedings/2009/0246.pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "pdf": {
+      "bytes": 1056701,
+      "pages": 6,
+      "text_chars": 9016,
+      "title_found": "title",
+      "note": "",
+      "truncated": false,
+      "range_pages": 6
+     }
+    }
+   ],
+   "local": [
+    "data/IJCAI09-246.pdf"
+   ],
+   "left_out": [
+    "https://ijcai.org/proceedings/2009/246"
+   ]
+  },
+  {
+   "id": "p0229",
+   "type": "conference",
+   "year": 2009,
+   "title": "Humoroids - Conversational Agents That Induce Positive Emotions with Humor",
+   "venue_rule": "",
+   "requests": [
+    {
+     "address": "https://www.ifaamas.org/Proceedings/aamas09/pdf/02_Extended_Abstract/B_SP_0365.pdf",
+     "origin": "link 'PDF' of the entry",
+     "final_address": "https://www.ifaamas.org/Proceedings/aamas09/pdf/02_Extended_Abstract/B_SP_0365.pdf",
+     "redirects": 0,
+     "status": null,
+     "failure": "time-out",
+     "content_type": "",
+     "kind": "failure",
+     "class": "official",
+     "token": false
+    }
+   ],
+   "local": [],
+   "left_out": []
+  },
+  {
+   "id": "p0240",
+   "type": "conference",
+   "year": 2009,
+   "title": "Serious Processing for Frivolous Purpose - A Chatbot Using Web-mining Supported Affect Analysis and Pun Generation",
+   "venue_rule": "",
+   "requests": [
+    {
+     "address": "https://doi.org/10.1145/1502650.1502728",
+     "origin": "link 'DOI' of the entry",
+     "final_address": "https://dl.acm.org/doi/10.1145/1502650.1502728",
+     "redirects": 1,
+     "status": 403,
+     "failure": "",
+     "content_type": "",
+     "kind": "refused",
+     "class": "official",
+     "token": false
+    },
+    {
+     "address": "https://dl.acm.org/doi/pdf/10.1145/1502650.1502728",
+     "origin": "Crossref record of the DOI",
+     "final_address": "https://dl.acm.org/doi/pdf/10.1145/1502650.1502728",
+     "redirects": 0,
+     "status": 403,
+     "failure": "",
+     "content_type": "",
+     "kind": "refused",
+     "class": "official",
+     "token": false
+    }
+   ],
+   "local": [],
+   "left_out": [],
+   "crossref": {
+    "status": 200,
+    "failure": "",
+    "links": [
+     "https://dl.acm.org/doi/pdf/10.1145/1502650.1502728"
+    ],
+    "licences": [
+     {
+      "address": "https://www.acm.org/publications/policies/copyright_policy#Background",
+      "version": "vor"
+     }
+    ]
+   }
+  },
+  {
+   "id": "p0252",
+   "type": "local",
+   "year": 2025,
+   "title": "カーリングストーンの個体差が挙動に及ぼす影響の定量的分析",
+   "venue_rule": "",
+   "requests": [
+    {
+     "address": "https://doi.org/10.82713/sit.2025.0_A-3-1",
+     "origin": "link 'DOI' of the entry",
+     "final_address": "https://www.jstage.jst.go.jp/article/sit/2025/0/2025_A-3-1/_article/-char/ja/",
+     "redirects": 1,
+     "status": 200,
+     "failure": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "official",
+     "token": false,
+     "page": {
+      "title": "カーリングストーンの個体差が挙動に及ぼす影響の定量的分析",
+      "wall": false,
+      "paper_page": "title",
+      "pdf_addresses": [
+       {
+        "address": "https://www.jstage.jst.go.jp/article/sit/2025/0/2025_A-3-1/_pdf",
+        "how": "citation_pdf_url"
+       },
+       {
+        "address": "https://www.jstage.jst.go.jp/article/sit/2025/0/2025_A-3-1/_pdf/-char/ja",
+        "how": "link 'PDFをダウンロード (907K)'"
+       }
+      ],
+      "more_pdf_links": false,
+      "sells": "",
+      "licence": ""
+     }
+    },
+    {
+     "address": "https://www.jstage.jst.go.jp/article/sit/2025/0/2025_A-3-1/_pdf",
+     "origin": "citation_pdf_url on https://www.jstage.jst.go.jp/article/sit/2025/0/2025_A-3-1/_article/-char/ja/",
+     "final_address": "https://www.jstage.jst.go.jp/article/sit/2025/0/2025_A-3-1/_pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "pdf": {
+      "bytes": 906372,
+      "pages": 4,
+      "text_chars": 3460,
+      "title_found": "title",
+      "note": "",
+      "truncated": false,
+      "range_pages": null
+     }
+    }
+   ],
+   "local": [],
+   "left_out": [
+    "https://www.jstage.jst.go.jp/article/sit/2025/0/2025_A-3-1/_pdf/-char/ja"
+   ]
+  },
+  {
+   "id": "p0286",
+   "type": "local",
+   "year": 2023,
+   "title": "利用規約における QA データセットの作成及び検証",
+   "venue_rule": "Annual Meeting of the Association for Natural Language Processing (言語処理学会 年次大会)",
+   "requests": [
+    {
+     "address": "https://www.anlp.jp/proceedings/annual_meeting/2023/index.html",
+     "origin": "index page of the venue",
+     "final_address": "https://www.anlp.jp/proceedings/annual_meeting/2023/index.html",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "official",
+     "token": false,
+     "page": {
+      "title": "言語処理学会第29回年次大会(NLP2023) プログラム",
+      "wall": false,
+      "paper_page": "title",
+      "index": true,
+      "more_pdf_links": false,
+      "sells": "",
+      "licence": "",
+      "pdf_addresses": []
+     }
+    }
+   ],
+   "local": [],
+   "left_out": []
+  },
+  {
+   "id": "p0298",
+   "type": "local",
+   "year": 2019,
+   "title": "顔文字パーツに基づいた顔文字の自動生成の可能性に関する調査",
+   "venue_rule": "",
+   "requests": [
+    {
+     "address": "https://doi.org/10.11517/pjsai.JSAI2019.0_2E4OS903",
+     "origin": "link 'DOI' of the entry",
+     "final_address": "https://www.jstage.jst.go.jp/article/pjsai/JSAI2019/0/JSAI2019_2E4OS903/_article/-char/ja/",
+     "redirects": 1,
+     "status": 200,
+     "failure": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "official",
+     "token": false,
+     "page": {
+      "title": "顔文字パーツに基づいた顔文字の自動生成の可能性に関する調査",
+      "wall": false,
+      "paper_page": "title",
+      "pdf_addresses": [
+       {
+        "address": "https://www.jstage.jst.go.jp/article/pjsai/JSAI2019/0/JSAI2019_2E4OS903/_pdf",
+        "how": "citation_pdf_url"
+       },
+       {
+        "address": "https://www.jstage.jst.go.jp/article/pjsai/JSAI2019/0/JSAI2019_2E4OS903/_pdf/-char/ja",
+        "how": "link 'PDFをダウンロード (1249K)'"
+       }
+      ],
+      "more_pdf_links": false,
+      "sells": "",
+      "licence": ""
+     }
+    },
+    {
+     "address": "https://www.jstage.jst.go.jp/article/pjsai/JSAI2019/0/JSAI2019_2E4OS903/_pdf",
+     "origin": "citation_pdf_url on https://www.jstage.jst.go.jp/article/pjsai/JSAI2019/0/JSAI2019_2E4OS903/_article/-char/ja/",
+     "final_address": "https://www.jstage.jst.go.jp/article/pjsai/JSAI2019/0/JSAI2019_2E4OS903/_pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "pdf": {
+      "bytes": 1248288,
+      "pages": 4,
+      "text_chars": 4079,
+      "title_found": "",
+      "note": "",
+      "truncated": false,
+      "range_pages": null
+     }
+    },
+    {
+     "address": "https://www.jstage.jst.go.jp/article/pjsai/JSAI2019/0/JSAI2019_2E4OS903/_pdf/-char/ja",
+     "origin": "link 'PDFをダウンロード (1249K)' on https://www.jstage.jst.go.jp/article/pjsai/JSAI2019/0/JSAI2019_2E4OS903/_article/-char/ja/",
+     "final_address": "https://www.jstage.jst.go.jp/article/pjsai/JSAI2019/0/JSAI2019_2E4OS903/_pdf/-char/ja",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "pdf": {
+      "bytes": 1248288,
+      "pages": 4,
+      "text_chars": 4079,
+      "title_found": "",
+      "note": "",
+      "truncated": false,
+      "range_pages": null
+     }
+    }
+   ],
+   "local": [],
+   "left_out": [],
+   "crossref": {
+    "status": 404,
+    "failure": "",
+    "links": [],
+    "licences": []
+   }
+  },
+  {
+   "id": "p0309",
+   "type": "local",
+   "year": 2018,
+   "title": "ヒューリスティック手法による隠喩判定システムの精度改善",
+   "venue_rule": "Annual Meeting of the Association for Natural Language Processing (言語処理学会 年次大会)",
+   "requests": [
+    {
+     "address": "https://www.anlp.jp/proceedings/annual_meeting/2018/index.html",
+     "origin": "index page of the venue",
+     "final_address": "https://www.anlp.jp/proceedings/annual_meeting/2018/index.html",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "official",
+     "token": false,
+     "page": {
+      "title": "言語処理学会第24回年次大会(NLP2018) 発表論文集",
+      "wall": false,
+      "paper_page": "title",
+      "index": true,
+      "more_pdf_links": false,
+      "sells": "",
+      "licence": "",
+      "pdf_addresses": []
+     }
+    }
+   ],
+   "local": [],
+   "left_out": []
+  },
+  {
+   "id": "p0313",
+   "type": "local",
+   "year": 2016,
+   "title": "Crime Detection in Text for a Better Moral Reasoning System",
+   "venue_rule": "",
+   "requests": [
+    {
+     "address": "https://www.jcss.gr.jp/meetings/jcss2016/proceedings/pdf/JCSS2016_P1-12.pdf",
+     "origin": "link 'PDF' of the entry",
+     "final_address": "https://www.jcss.gr.jp/meetings/jcss2016/proceedings/pdf/JCSS2016_P1-12.pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "pdf": {
+      "bytes": 166848,
+      "pages": 6,
+      "text_chars": 6333,
+      "title_found": "title",
+      "note": "",
+      "truncated": false,
+      "range_pages": 6
+     }
+    }
+   ],
+   "local": [],
+   "left_out": []
+  },
+  {
+   "id": "p0339",
+   "type": "local",
+   "year": 2012,
+   "title": "Annotating Syntactic Information on 5.5 Billion Word Corpus of Japanese Blogs",
+   "venue_rule": "Annual Meeting of the Association for Natural Language Processing (言語処理学会 年次大会)",
+   "requests": [
+    {
+     "address": "https://www.anlp.jp/proceedings/annual_meeting/2012/pdf_dir/B2-4.pdf",
+     "origin": "address rule of the venue",
+     "final_address": "https://www.anlp.jp/proceedings/annual_meeting/2012/pdf_dir/B2-4.pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "pdf": {
+      "bytes": 1264582,
+      "pages": 4,
+      "text_chars": 7318,
+      "title_found": "title",
+      "note": "",
+      "truncated": false,
+      "range_pages": 4
+     }
+    }
+   ],
+   "local": [
+    "data/B2-4.pdf"
+   ],
+   "left_out": []
+  },
+  {
+   "id": "p0350",
+   "type": "local",
+   "year": 2010,
+   "title": "PUNDA Numbears: Proposal of Goroawase Generating System for Japanese",
+   "venue_rule": "Annual Meeting of the Association for Natural Language Processing (言語処理学会 年次大会)",
+   "requests": [
+    {
+     "address": "https://www.anlp.jp/proceedings/annual_meeting/2010/index.html",
+     "origin": "index page of the venue",
+     "final_address": "https://www.anlp.jp/proceedings/annual_meeting/2010/index.html",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "official",
+     "token": false,
+     "page": {
+      "title": "言語処理学会第16回年次大会(NLP2010)",
+      "wall": false,
+      "paper_page": "",
+      "index": true,
+      "more_pdf_links": false,
+      "sells": "",
+      "licence": "",
+      "pdf_addresses": []
+     }
+    },
+    {
+     "address": "https://www.anlp.jp/proceedings/annual_meeting/2010/html/program.html",
+     "origin": "index page of the venue",
+     "final_address": "https://www.anlp.jp/proceedings/annual_meeting/2010/html/program.html",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "official",
+     "token": false,
+     "page": {
+      "title": "言語処理学会第16回年次大会(NLP2010) 本会議プログラム",
+      "wall": false,
+      "paper_page": "title",
+      "index": true,
+      "more_pdf_links": false,
+      "sells": "",
+      "licence": "",
+      "pdf_addresses": [
+       {
+        "address": "https://www.anlp.jp/proceedings/annual_meeting/2010/pdf_dir/PA1-20.pdf",
+        "how": "link beside the title"
+       }
+      ]
+     }
+    },
+    {
+     "address": "https://www.anlp.jp/proceedings/annual_meeting/2010/pdf_dir/PA1-20.pdf",
+     "origin": "link beside the title on https://www.anlp.jp/proceedings/annual_meeting/2010/html/program.html",
+     "final_address": "https://www.anlp.jp/proceedings/annual_meeting/2010/pdf_dir/PA1-20.pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "pdf": {
+      "bytes": 550649,
+      "pages": 4,
+      "text_chars": 5407,
+      "title_found": "words",
+      "note": "",
+      "truncated": false,
+      "range_pages": 4
+     }
+    }
+   ],
+   "local": [],
+   "left_out": []
+  },
+  {
+   "id": "p0354",
+   "type": "local",
+   "year": 2009,
+   "title": "Contextual Valence Shifters Supporting Affect Analysis of Utterances in Japanese",
+   "venue_rule": "Annual Meeting of the Association for Natural Language Processing (言語処理学会 年次大会)",
+   "requests": [
+    {
+     "address": "https://www.anlp.jp/proceedings/annual_meeting/2009/pdf_dir/P3-31.pdf",
+     "origin": "listed in scripts/pdf_sources.json",
+     "final_address": "https://www.anlp.jp/proceedings/annual_meeting/2009/pdf_dir/P3-31.pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "pdf": {
+      "bytes": 770989,
+      "pages": 4,
+      "text_chars": 7272,
+      "title_found": "title",
+      "note": "",
+      "truncated": false,
+      "range_pages": 4
+     }
+    }
+   ],
+   "local": [
+    "data/P3-31-825-828.pdf"
+   ],
+   "left_out": []
+  },
+  {
+   "id": "p0355",
+   "type": "local",
+   "year": 2009,
+   "title": "When Should Computers Joke? - Concept of Emotiveness Analysis Based Timing Algorithm for Humor-Equipped Conversational Systems",
+   "venue_rule": "Annual Meeting of the Association for Natural Language Processing (言語処理学会 年次大会)",
+   "requests": [
+    {
+     "address": "https://www.anlp.jp/proceedings/annual_meeting/2009/index.html",
+     "origin": "index page of the venue",
+     "final_address": "https://www.anlp.jp/proceedings/annual_meeting/2009/index.html",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "official",
+     "token": false,
+     "page": {
+      "title": "言語処理学会第15回年次大会(NLP2009)",
+      "wall": false,
+      "paper_page": "",
+      "index": true,
+      "more_pdf_links": false,
+      "sells": "",
+      "licence": "",
+      "pdf_addresses": []
+     }
+    },
+    {
+     "address": "https://www.anlp.jp/proceedings/annual_meeting/2009/html/program.html",
+     "origin": "index page of the venue",
+     "final_address": "https://www.anlp.jp/proceedings/annual_meeting/2009/html/program.html",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "official",
+     "token": false,
+     "page": {
+      "title": "NLP2009 program",
+      "wall": false,
+      "paper_page": "title",
+      "index": true,
+      "more_pdf_links": false,
+      "sells": "",
+      "licence": "",
+      "pdf_addresses": [
+       {
+        "address": "https://www.anlp.jp/proceedings/annual_meeting/2009/pdf_dir/P2-18.pdf",
+        "how": "link beside the title"
+       }
+      ]
+     }
+    },
+    {
+     "address": "https://www.anlp.jp/proceedings/annual_meeting/2009/pdf_dir/P2-18.pdf",
+     "origin": "link beside the title on https://www.anlp.jp/proceedings/annual_meeting/2009/html/program.html",
+     "final_address": "https://www.anlp.jp/proceedings/annual_meeting/2009/pdf_dir/P2-18.pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "pdf": {
+      "bytes": 310677,
+      "pages": 4,
+      "text_chars": 4944,
+      "title_found": "title",
+      "note": "",
+      "truncated": false,
+      "range_pages": 4
+     }
+    }
+   ],
+   "local": [],
+   "left_out": []
+  },
+  {
+   "id": "p0358",
+   "type": "local",
+   "year": 2008,
+   "title": "Effective Analysis of Emotiveness in Utterances based on Features of Lexical and Non-Lexical Layer of Speech",
+   "venue_rule": "Annual Meeting of the Association for Natural Language Processing (言語処理学会 年次大会)",
+   "requests": [
+    {
+     "address": "https://www.anlp.jp/proceedings/annual_meeting/2008/pdf_dir/PA1-6.pdf",
+     "origin": "listed in scripts/pdf_sources.json",
+     "final_address": "https://www.anlp.jp/proceedings/annual_meeting/2008/pdf_dir/PA1-6.pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "pdf": {
+      "bytes": 364306,
+      "pages": 4,
+      "text_chars": 7614,
+      "title_found": "title",
+      "note": "",
+      "truncated": false,
+      "range_pages": 4
+     }
+    }
+   ],
+   "local": [
+    "data/2008_03_NLP_Analysis_of_Emotiveness.pdf"
+   ],
+   "left_out": []
+  },
+  {
+   "id": "p0384",
+   "type": "other",
+   "year": 2021,
+   "title": "テキストの形態パターン情報を活用した汎用型将来動向予測支援システムの開発",
+   "venue_rule": "",
+   "requests": [
+    {
+     "address": "https://researchmap.jp/pp_ny/misc/45725061",
+     "origin": "link 'researchmap' of the entry",
+     "final_address": "https://researchmap.jp/pp_ny/misc/45725061",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "free copy elsewhere",
+     "token": false,
+     "page": {
+      "title": "中島 陽子 (Yoko Nakajima) - テキストの形態パターン情報を活用した汎用型将来動向予測支援システムの開発 - MISC - researchmap",
+      "wall": false,
+      "paper_page": "title",
+      "pdf_addresses": [],
+      "more_pdf_links": false,
+      "sells": "",
+      "licence": ""
+     }
+    }
+   ],
+   "local": [],
+   "left_out": []
+  },
+  {
+   "id": "p0391",
+   "type": "other",
+   "year": 2017,
+   "title": "顔文字の現象および研究の概観 ─記号の遊びが科学されるようになった道─",
+   "venue_rule": "",
+   "requests": [
+    {
+     "address": "https://doi.org/10.11517/jjsai.32.3_333",
+     "origin": "link 'DOI' of the entry",
+     "final_address": "https://www.jstage.jst.go.jp/article/jjsai/32/3/32_333/_article/-char/ja/",
+     "redirects": 1,
+     "status": 200,
+     "failure": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "official",
+     "token": false,
+     "page": {
+      "title": "顔文字の現象および研究の概観 —記号の遊びが科学されるようになった道—",
+      "wall": false,
+      "paper_page": "title",
+      "pdf_addresses": [
+       {
+        "address": "https://www.jstage.jst.go.jp/article/jjsai/32/3/32_333/_pdf",
+        "how": "citation_pdf_url"
+       },
+       {
+        "address": "https://www.jstage.jst.go.jp/article/jjsai/32/3/32_333/_pdf/-char/ja",
+        "how": "link 'PDFをダウンロード (1228K)'"
+       }
+      ],
+      "more_pdf_links": false,
+      "sells": "",
+      "licence": ""
+     }
+    },
+    {
+     "address": "http://id.nii.ac.jp/1004/00008697/",
+     "origin": "link 'JSAI repository (permanent link)' of the entry",
+     "final_address": "https://www.jstage.jst.go.jp/article/jjsai/32/3/32_333/_article/-char/ja/",
+     "redirects": 2,
+     "status": 200,
+     "failure": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "official",
+     "token": false,
+     "page": {
+      "title": "顔文字の現象および研究の概観 —記号の遊びが科学されるようになった道—",
+      "wall": false,
+      "paper_page": "title",
+      "pdf_addresses": [
+       {
+        "address": "https://www.jstage.jst.go.jp/article/jjsai/32/3/32_333/_pdf",
+        "how": "citation_pdf_url"
+       },
+       {
+        "address": "https://www.jstage.jst.go.jp/article/jjsai/32/3/32_333/_pdf/-char/ja",
+        "how": "link 'PDFをダウンロード (1228K)'"
+       }
+      ],
+      "more_pdf_links": false,
+      "sells": "",
+      "licence": ""
+     }
+    },
+    {
+     "address": "https://www.jstage.jst.go.jp/article/jjsai/32/3/32_333/_pdf",
+     "origin": "citation_pdf_url on https://www.jstage.jst.go.jp/article/jjsai/32/3/32_333/_article/-char/ja/",
+     "final_address": "https://www.jstage.jst.go.jp/article/jjsai/32/3/32_333/_pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "pdf": {
+      "bytes": 1227237,
+      "pages": 9,
+      "text_chars": 3390,
+      "title_found": "title",
+      "note": "",
+      "truncated": false,
+      "range_pages": 9
+     }
+    }
+   ],
+   "local": [],
+   "left_out": [
+    "https://www.jstage.jst.go.jp/article/jjsai/32/3/32_333/_pdf/-char/ja"
+   ]
+  },
+  {
+   "id": "p0396",
+   "type": "other",
+   "year": 2016,
+   "title": "An Extraction Method for Future Reference Expressions Using Morphological and Semantic Patterns",
+   "venue_rule": "",
+   "requests": [
+    {
+     "address": "https://www.semanticscholar.org/paper/An-Extraction-Method-for-Future-Reference-Using-and-%E6%A1%9D%E4%BA%95%E6%96%87%E4%BA%BA/3e145d7e80a8c923e8aa0fa7a6db51a14caff37c",
+     "origin": "link 'Semantic Scholar' of the entry",
+     "final_address": "https://www.semanticscholar.org/paper/An-Extraction-Method-for-Future-Reference-Using-and-%E6%A1%9D%E4%BA%95%E6%96%87%E4%BA%BA/3e145d7e80a8c923e8aa0fa7a6db51a14caff37c",
+     "redirects": 0,
+     "status": 202,
+     "failure": "",
+     "content_type": "text/html",
+     "kind": "refused",
+     "class": "free copy elsewhere",
+     "token": false
+    }
+   ],
+   "local": [],
+   "left_out": []
+  },
+  {
+   "id": "p0398",
+   "type": "other",
+   "year": 2012,
+   "title": "不自然言語処理 -枠に収まらない「リアルな」言語処理-：1.顔文字処理-取るに足らない表現をコンピュータに理解させるに足るには-",
+   "venue_rule": "",
+   "requests": [
+    {
+     "address": "https://ipsj.ixsq.nii.ac.jp/ej/?action=pages_view_main&active_action=repository_view_main_item_detail&item_id=80586&item_no=1&page_id=13&block_id=8",
+     "origin": "link 'IPSJ Digital Library' of the entry",
+     "final_address": "https://ipsj.ixsq.nii.ac.jp/records/80586",
+     "redirects": 1,
+     "status": 200,
+     "failure": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "official",
+     "token": false,
+     "page": {
+      "title": "情報学広場：情報処理学会電子図書館",
+      "wall": false,
+      "paper_page": "title",
+      "pdf_addresses": [
+       {
+        "address": "https://ipsj.ixsq.nii.ac.jp/record/80586/files/IPSJ-MGN530304.pdf",
+        "how": "citation_pdf_url"
+       },
+       {
+        "address": "https://ipsj.ixsq.nii.ac.jp/records/80586",
+        "how": "link 'IPSJ-MGN530304.pdf (1.4 MB)'"
+       },
+       {
+        "address": "https://ipsj.ixsq.nii.ac.jp/records/80586/file_details/IPSJ-MGN530304.pdf?filename=IPSJ-MGN530304.pdf&file_order=0",
+        "how": "link 'Information'"
+       }
+      ],
+      "more_pdf_links": false,
+      "sells": "",
+      "licence": ""
+     }
+    },
+    {
+     "address": "https://ipsj.ixsq.nii.ac.jp/record/80586/files/IPSJ-MGN530304.pdf",
+     "origin": "citation_pdf_url on https://ipsj.ixsq.nii.ac.jp/records/80586",
+     "final_address": "https://nrjjxl1nnwb4.compat.objectstorage.ap-tokyo-1.oraclecloud.com/contents/ipsj_ixsq_nii_ac_jp/e5/c1/cf3c-45df-4114-a68c-dcccad843fb7/data?response-content-type=application%2Foctet-stream&response-content-disposition=attachment%3B%20filename%3DIPSJ-MGN530304.pdf&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=2933d73c5ea35b566afd770d1a6af5c853196a77%2F20261226%2Fap-tokyo-1%2Fs3%2Faws4_request&X-Amz-Date=20261226T045912Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host&X-Amz-Signature=930726b171be961aafe0492e1b04a625574bedfdfc2c1a4bab47d5b9ca393e13",
+     "redirects": 1,
+     "status": 200,
+     "failure": "",
+     "content_type": "application/octet-stream",
+     "kind": "pdf",
+     "class": "never",
+     "token": true,
+     "pdf": {
+      "bytes": 1374666,
+      "pages": 7,
+      "text_chars": 2944,
+      "title_found": "words",
+      "note": "",
+      "truncated": false,
+      "range_pages": 7
+     }
+    },
+    {
+     "address": "https://ipsj.ixsq.nii.ac.jp/records/80586",
+     "origin": "link 'IPSJ-MGN530304.pdf (1.4 MB)' on https://ipsj.ixsq.nii.ac.jp/records/80586",
+     "final_address": "https://ipsj.ixsq.nii.ac.jp/records/80586",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "official",
+     "token": false,
+     "page": {
+      "title": "情報学広場：情報処理学会電子図書館",
+      "wall": false,
+      "paper_page": "title",
+      "pdf_addresses": [
+       {
+        "address": "https://ipsj.ixsq.nii.ac.jp/record/80586/files/IPSJ-MGN530304.pdf",
+        "how": "citation_pdf_url"
+       },
+       {
+        "address": "https://ipsj.ixsq.nii.ac.jp/records/80586",
+        "how": "link 'IPSJ-MGN530304.pdf (1.4 MB)'"
+       },
+       {
+        "address": "https://ipsj.ixsq.nii.ac.jp/records/80586/file_details/IPSJ-MGN530304.pdf?filename=IPSJ-MGN530304.pdf&file_order=0",
+        "how": "link 'Information'"
+       }
+      ],
+      "more_pdf_links": false,
+      "sells": "",
+      "licence": ""
+     }
+    },
+    {
+     "address": "https://ipsj.ixsq.nii.ac.jp/records/80586/file_details/IPSJ-MGN530304.pdf?filename=IPSJ-MGN530304.pdf&file_order=0",
+     "origin": "link 'Information' on https://ipsj.ixsq.nii.ac.jp/records/80586",
+     "final_address": "https://ipsj.ixsq.nii.ac.jp/records/80586/file_details/IPSJ-MGN530304.pdf?filename=IPSJ-MGN530304.pdf&file_order=0",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "official",
+     "token": false,
+     "page": {
+      "title": "情報学広場：情報処理学会電子図書館",
+      "wall": false,
+      "paper_page": "title",
+      "pdf_addresses": [
+       {
+        "address": "https://ipsj.ixsq.nii.ac.jp/record/80586/files/IPSJ-MGN530304.pdf",
+        "how": "citation_pdf_url"
+       },
+       {
+        "address": "https://ipsj.ixsq.nii.ac.jp/login/?next=%2Frecords%2F80586%2Ffile_details%2FIPSJ-MGN530304.pdf",
+        "how": "link 'ログイン'"
+       },
+       {
+        "address": "https://ipsj.ixsq.nii.ac.jp/records/80586/file_details/IPSJ-MGN530304.pdf?filename=IPSJ-MGN530304.pdf&file_order=0",
+        "how": "link 'IPSJ-MGN530304.pdf (1.4 MB)'"
+       }
+      ],
+      "more_pdf_links": false,
+      "sells": "",
+      "licence": ""
+     }
+    },
+    {
+     "address": "https://ipsj.ixsq.nii.ac.jp/login/?next=%2Frecords%2F80586%2Ffile_details%2FIPSJ-MGN530304.pdf",
+     "origin": "link 'ログイン' on https://ipsj.ixsq.nii.ac.jp/records/80586/file_details/IPSJ-MGN530304.pdf?filename=IPSJ-MGN530304.pdf&file_order=0",
+     "kind": "never",
+     "class": "never",
+     "final_address": "https://ipsj.ixsq.nii.ac.jp/login/?next=%2Frecords%2F80586%2Ffile_details%2FIPSJ-MGN530304.pdf",
+     "status": null,
+     "failure": "",
+     "redirects": 0,
+     "token": false
+    }
+   ],
+   "local": [],
+   "left_out": []
+  },
+  {
+   "id": "p0401",
+   "type": "other",
+   "year": 2011,
+   "title": "Presentation of Doctoral Dissertation （博士論文紹介）: \"Affect Analysis of Textual Input Utterance in Japanese and its Application in Human-Computer Interaction\"",
+   "venue_rule": "",
+   "requests": [
+    {
+     "address": "https://cir.nii.ac.jp/crid/1390285697603965568?lang=en",
+     "origin": "link 'CiNii' of the entry",
+     "final_address": "https://cir.nii.ac.jp/crid/1390285697603965568?lang=en",
+     "redirects": 0,
+     "status": 202,
+     "failure": "",
+     "content_type": "text/html",
+     "kind": "refused",
+     "class": "free copy elsewhere",
+     "token": false
+    }
+   ],
+   "local": [],
+   "left_out": []
+  }
+ ]
+}
