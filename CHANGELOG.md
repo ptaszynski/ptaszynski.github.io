@@ -2,6 +2,35 @@
 
 All notable changes to the personal homepage.
 
+## 2026-12-26: Released papers and slides, and the answers after the search for free PDFs
+
+- New folders `papers/` (39 files) and `slides/` (59 files of slides and
+  posters): the files behind the links of the publication list that opened
+  an address in the unpublished folder `data/`. Each file has a new name of
+  the form `YYYY.MM.DD_<venue>_<firstauthor>.pdf`. 98 links of the
+  publication list now open a file of these folders. 32 links still open an
+  address in `data/`: their files wait for a decision. The folder `data/`
+  itself stays outside the repository.
+- 52 entries received a link `PDF` to the free official PDF that the scan of
+  `scripts/open_pdfs.py` proved. p0099, p0181 and p0344 received a second
+  link `PDF (HUSCAP)`, p0130, p0135, p0136, p0141 and p0147 a link `arXiv`,
+  and p0356 a link `PDF` to the copy in HUSCAP.
+- The link `PDF` of p0079 and p0080 opens the PDF of the journal, and the
+  earlier address stands in the key `local`. The only link of p0173, which
+  opened a placeholder, is deleted.
+- Ten entries follow their official records in authors, pages or venue
+  (p0072, p0078, p0085, p0113, p0115, p0148, p0171, p0234, p0240, and p0112
+  with a new title and its DOI). p0079, p0187 and p0227 have corrected
+  pages, p0330 and p0357 corrected titles, p0380 and p0386 the volume and
+  date of the SAFER report.
+- p0334, p0335, p0344 and p0360 state in a note who holds the copyright of
+  the released paper.
+- New entry p0406 (IPSJ SIG Technical Report, 2024).
+- `assets/bibtex.js`: the reading "Zhang" for 張月出, so the key of p0256 is
+  `Zhang2025p0256`. The key of p0112 is now `Takano2024Predicting`.
+- Profile pages in three languages: the years of the memberships in HUMAINE
+  (2010–2013) and in the Design & Emotion Society (2009–2016).
+
 ## 2026-12-26: Official free PDFs, and the answers after the link check
 
 - New `scripts/open_pdfs.py` with the commands `scan`, `probe`, `list`,

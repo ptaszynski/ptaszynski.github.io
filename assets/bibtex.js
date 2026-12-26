@@ -135,7 +135,7 @@
 		"柴田祥伍": "Shibata", "重延宙": "Shigenobu", "菅原葵": "Sugawara", "田所優一": "Tadokoro",
 		"高野海里": "Takano", "武尾涼子": "Takeo", "田森湧斗": "Tamori", "寺下俊": "Terashita",
 		"津端俊尚": "Tsubata", "谷川原綾子": "Yagahara", "吉田泰裕": "Yoshida", "吉田翔稀": "Yoshida",
-		"結城政宗": "Yuki",
+		"結城政宗": "Yuki", "張月出": "Zhang",
 	};
 	// One person can have two readings. The paper of p0316 prints 劉真真 as
 	// "Shinshin Ryu", and the later papers print "Zhenzhen Liu". An entry that

@@ -61,6 +61,10 @@
         {
           "label": "Special Issue (Applied Sciences)",
           "url": "https://www.mdpi.com/journal/applsci/special_issues/NTMDOE41MY"
+        },
+        {
+          "label": "PDF",
+          "url": "https://mdpi-res.com/bookfiles/book/9649/Application_of_Artificial_Intelligence_Methods_in_Processing_of_Emotions_Decisions_and_Opinions.pdf?v=1798251178"
         }
       ],
       "id": "p0001"
@@ -425,6 +429,10 @@
         {
           "label": "Book (IntechOpen)",
           "url": "https://www.intechopen.com/books/6123"
+        },
+        {
+          "label": "PDF",
+          "url": "https://www.intechopen.com/citation-pdf-url/9601"
         }
       ],
       "id": "p0017",
@@ -449,7 +457,7 @@
         },
         {
           "label": "Slides",
-          "url": "data/polyglots_presentation_with_script.pdf"
+          "url": "slides/2026_MAKE_Eronen.pdf"
         },
         {
           "label": "GitHub",
@@ -462,6 +470,10 @@
         {
           "label": "ONLINE DEMO",
           "url": "https://qwals-app.streamlit.app"
+        },
+        {
+          "label": "PDF",
+          "url": "https://www.mdpi.com/2504-4990/8/3/65/pdf"
         }
       ],
       "id": "p0020"
@@ -482,6 +494,10 @@
         {
           "label": "MDPI",
           "url": "https://www.mdpi.com/2504-4990/8/2/50"
+        },
+        {
+          "label": "PDF",
+          "url": "https://www.mdpi.com/2504-4990/8/2/50/pdf"
         }
       ],
       "id": "p0021"
@@ -534,6 +550,10 @@
         {
           "label": "MDPI",
           "url": "https://www.mdpi.com/2673-2688/6/9/239"
+        },
+        {
+          "label": "PDF",
+          "url": "https://www.mdpi.com/2673-2688/6/9/239/pdf"
         }
       ],
       "id": "p0024"
@@ -554,6 +574,10 @@
         {
           "label": "MDPI",
           "url": "https://www.mdpi.com/2673-5768/6/3/133"
+        },
+        {
+          "label": "PDF",
+          "url": "https://www.mdpi.com/2673-5768/6/3/133/pdf"
         }
       ],
       "id": "p0025"
@@ -574,6 +598,10 @@
         {
           "label": "MDPI",
           "url": "https://www.mdpi.com/2078-2489/16/5/418"
+        },
+        {
+          "label": "PDF",
+          "url": "https://www.mdpi.com/2078-2489/16/5/418/pdf"
         }
       ],
       "id": "p0026"
@@ -614,6 +642,10 @@
         {
           "label": "MDPI",
           "url": "https://www.mdpi.com/2079-9292/13/24/4877"
+        },
+        {
+          "label": "PDF",
+          "url": "https://www.mdpi.com/2079-9292/13/24/4877/pdf"
         }
       ],
       "id": "p0028"
@@ -670,6 +702,10 @@
         {
           "label": "MDPI",
           "url": "https://www.mdpi.com/1999-5903/16/9/322"
+        },
+        {
+          "label": "PDF",
+          "url": "https://www.mdpi.com/1999-5903/16/9/322/pdf"
         }
       ],
       "id": "p0031"
@@ -690,6 +726,10 @@
         {
           "label": "MDPI",
           "url": "https://www.mdpi.com/2076-3417/14/13/5912"
+        },
+        {
+          "label": "PDF",
+          "url": "https://www.mdpi.com/2076-3417/14/13/5912/pdf"
         }
       ],
       "id": "p0032"
@@ -741,6 +781,10 @@
         {
           "label": "MDPI",
           "url": "https://www.mdpi.com/2079-9292/13/9/1677"
+        },
+        {
+          "label": "PDF",
+          "url": "https://www.mdpi.com/2079-9292/13/9/1677/pdf"
         }
       ],
       "id": "p0035"
@@ -773,6 +817,10 @@
         {
           "label": "Zenodo (DOI)",
           "url": "https://doi.org/10.5281/zenodo.7188178"
+        },
+        {
+          "label": "PDF",
+          "url": "https://www.mdpi.com/2306-5729/9/1/1/pdf"
         }
       ],
       "id": "p0036"
@@ -793,6 +841,10 @@
         {
           "label": "MDPI",
           "url": "https://www.mdpi.com/2076-3417/13/21/11875"
+        },
+        {
+          "label": "PDF",
+          "url": "https://www.mdpi.com/2076-3417/13/21/11875/pdf"
         }
       ],
       "id": "p0037"
@@ -814,6 +866,10 @@
         {
           "label": "J-STAGE (issue)",
           "url": "https://www.jstage.jst.go.jp/browse/jsoft/35/3/_contents/-char/ja"
+        },
+        {
+          "label": "PDF",
+          "url": "https://www.jstage.jst.go.jp/article/jsoft/35/3/35_38/_pdf"
         }
       ],
       "id": "p0038"
@@ -854,6 +910,10 @@
         {
           "label": "MDPI",
           "url": "https://www.mdpi.com/2071-1050/15/11/8748"
+        },
+        {
+          "label": "PDF",
+          "url": "https://www.mdpi.com/2071-1050/15/11/8748/pdf"
         }
       ],
       "id": "p0040"
@@ -994,6 +1054,10 @@
         {
           "label": "MDPI",
           "url": "https://www.mdpi.com/2076-3417/12/5/2321"
+        },
+        {
+          "label": "PDF",
+          "url": "https://www.mdpi.com/2076-3417/12/5/2321/pdf"
         }
       ],
       "id": "p0047"
@@ -1034,6 +1098,10 @@
         {
           "label": "MDPI",
           "url": "https://www.mdpi.com/1660-4601/18/22/11759"
+        },
+        {
+          "label": "PDF",
+          "url": "https://www.mdpi.com/1660-4601/18/22/11759/pdf"
         }
       ],
       "id": "p0049"
@@ -1252,6 +1320,10 @@
         {
           "label": "MDPI",
           "url": "https://www.mdpi.com/2078-2489/10/11/329"
+        },
+        {
+          "label": "PDF",
+          "url": "https://www.mdpi.com/2078-2489/10/11/329/pdf"
         }
       ],
       "id": "p0061"
@@ -1267,6 +1339,10 @@
         {
           "label": "MDPI",
           "url": "https://www.mdpi.com/2078-2489/10/10/317"
+        },
+        {
+          "label": "PDF",
+          "url": "https://www.mdpi.com/2078-2489/10/10/317/pdf"
         }
       ],
       "id": "p0062"
@@ -1283,6 +1359,10 @@
         {
           "label": "DOI",
           "url": "https://doi.org/10.2478/9783110680591-052"
+        },
+        {
+          "label": "PDF",
+          "url": "https://reference-global.com/download/article/10.2478/cqpi-2019-0052.pdf"
         }
       ],
       "id": "p0063"
@@ -1455,7 +1535,7 @@
       "year": 2017,
       "authors": "Michal Ptaszynski, Fumito Masui",
       "title": "Experiments with Language Combinatorics in Text Classification: Lessons Learned and Future Implications",
-      "venue": "Technical Transactions, Vol. 11, pp. 183-197, August, 2017",
+      "venue": "Technical Transactions, Issue 11, pp. 183-197, 2017",
       "doi": "10.4467/2353737xct.17.200.7429",
       "image": null,
       "links": [
@@ -1564,7 +1644,7 @@
     {
       "type": "journal",
       "year": 2016,
-      "authors": "Yoko Nakajima, Michal Ptaszynski, Fumito Masui, Hirotoshi Honma",
+      "authors": "Yoko Nakajima, Michal Ptaszynski, Hirotoshi Honma, Fumito Masui",
       "title": "A Method for Extraction of Future Reference Sentences Based on Semantic Role Labeling",
       "venue": "IEICE Transactions on Information and Systems, Vol.E99-D, No.2, pp.514-524, Feb. 2016. (Impact factor 0.695)",
       "doi": "10.1587/transinf.2015edp7115",
@@ -1577,6 +1657,10 @@
         {
           "label": "IEICE",
           "url": "https://search.ieice.org/bin/summary.php?id=e99-d_2_514"
+        },
+        {
+          "label": "PDF",
+          "url": "https://www.jstage.jst.go.jp/article/transinf/E99.D/2/E99.D_2015EDP7115/_pdf"
         }
       ],
       "id": "p0078"
@@ -1586,12 +1670,15 @@
       "year": 2015,
       "authors": "Michal Ptaszynski, Pawel Lempa, Fumito Masui",
       "title": "A Modular System for Support of Experiments in Text Classification",
-      "venue": "Technical Transactions, pp. 229-243, publ. by Cracow University of Technology, July, 2015",
+      "venue": "Technical Transactions, pp. 230-243, publ. by Cracow University of Technology, July, 2015",
       "image": null,
       "links": [
         {
           "label": "PDF",
-          "url": "data/PtaszynskiM_ModularSystem-final.pdf"
+          "url": "https://ejournals.eu/en/journal_article_files/full_text/018eced7-0838-7231-8dcb-9b0fcdc090bb/download",
+          "local": "data/PtaszynskiM_ModularSystem-final.pdf",
+          "pdf_source": "ejournals.eu",
+          "checked": "2026-12-26"
         }
       ],
       "id": "p0079"
@@ -1606,7 +1693,10 @@
       "links": [
         {
           "label": "PDF",
-          "url": "data/NobutaY_ModelingLearning-final.pdf"
+          "url": "https://ejournals.eu/en/journal_article_files/full_text/018ececa-051e-7084-b00d-e7a3ddf1af74/download",
+          "local": "data/NobutaY_ModelingLearning-final.pdf",
+          "pdf_source": "ejournals.eu",
+          "checked": "2026-12-26"
         }
       ],
       "id": "p0080"
@@ -1634,6 +1724,10 @@
         {
           "label": "DOI",
           "url": "https://doi.org/10.11185/imt.9.429"
+        },
+        {
+          "label": "PDF",
+          "url": "https://www.jstage.jst.go.jp/article/imt/9/4/9_429/_pdf"
         }
       ],
       "id": "p0082"
@@ -1650,6 +1744,10 @@
         {
           "label": "DOI",
           "url": "https://doi.org/10.11309/jssst.31.2_151"
+        },
+        {
+          "label": "PDF",
+          "url": "https://www.jstage.jst.go.jp/article/jssst/31/2/31_2_151/_pdf"
         }
       ],
       "id": "p0083"
@@ -1673,7 +1771,7 @@
     {
       "type": "journal",
       "year": 2013,
-      "authors": "Michal Ptaszynski, Michal Mazur, Pawel Dybala, Rafal Rzepka, Kenji Araki and Yoshio Momouchi",
+      "authors": "Michal Ptaszynski, Pawel Dybala, Michal Mazur, Rafal Rzepka, Kenji Araki and Yoshio Momouchi",
       "title": "Towards Computational Fronesis: Verifying Contextual Appropriateness of Emotions",
       "venue": "International Journal of Distance Education Technologies (IJDET), Special Issue on Emotional Intelligence for Online Learning, Vol. 11, No. 2, pp. 16-47, 2013. (Impact factor 0.4)",
       "doi": "10.4018/jdet.2013040102",
@@ -1794,7 +1892,7 @@
         },
         {
           "label": "Pre-edited version",
-          "url": "data/Ptaszynski_IJCLR2010-Cyberbullying_2011.02.23.pdf"
+          "url": "papers/2010_IJCLR_Ptaszynski.pdf"
         }
       ],
       "id": "p0091"
@@ -1810,6 +1908,10 @@
         {
           "label": "Journal issue (DLINE)",
           "url": "https://web.archive.org/web/20250216225530/https://www.dline.info/jcl/v1n3.php"
+        },
+        {
+          "label": "PDF",
+          "url": "https://www.dline.info/jcl/fulltext/v1n3/3.pdf"
         }
       ],
       "id": "p0092"
@@ -1825,6 +1927,10 @@
         {
           "label": "Journal issue (DLINE)",
           "url": "https://web.archive.org/web/20250216225530/https://www.dline.info/jcl/v1n3.php"
+        },
+        {
+          "label": "PDF",
+          "url": "https://www.dline.info/jcl/fulltext/v1n3/6.pdf"
         }
       ],
       "id": "p0093"
@@ -1946,7 +2052,11 @@
         },
         {
           "label": "PDF",
-          "url": "data/IJBM_2(2)_Paper_04.pdf"
+          "url": "papers/2010_IJBM_Ptaszynski.pdf"
+        },
+        {
+          "label": "PDF (HUSCAP)",
+          "url": "https://eprints.lib.hokudai.ac.jp/repo/huscap/all/47138/IJB2-2_134-154.pdf"
         }
       ],
       "id": "p0099"
@@ -2141,10 +2251,15 @@
       "type": "conference",
       "year": 2024,
       "authors": "Kairi Takano, Michal Ptaszynski, Fumito Masui",
-      "title": "Reading Estimation of “Kirakira-Names” Using Language Models",
+      "title": "Predicting Pronunciation of “Kirakira-Names” Using Language Models",
       "venue": "IEEE International Conference on Research, Innovation and Vision for the Future, International Conference on Computing and Communication Technologies (RIVF 2024), pp. 178-182, December 21-23, 2024, Da Nang, Vietnam",
+      "doi": "10.1109/rivf64335.2024.11009101",
       "image": null,
       "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1109/rivf64335.2024.11009101"
+        },
         {
           "label": "IEEE Xplore",
           "url": "https://ieeexplore.ieee.org/document/11009101"
@@ -2155,7 +2270,7 @@
     {
       "type": "conference",
       "year": 2024,
-      "authors": "Nicholas Overacker, Michal Ptaszynski, Fumito Masui",
+      "authors": "Nick Overacker, Michal Ptaszynski, Karol Nowakowski, Kenyu Yamamaru",
       "title": "Phonetic to morphemic text conversion of a Very Low Resource Language using the ByT5-small Transformer Model",
       "venue": "IEEE International Conference on Research, Innovation and Vision for the Future, International Conference on Computing and Communication Technologies (RIVF 2024), pp. 183-187, December 21-23, 2024, Da Nang, Vietnam",
       "doi": "10.1109/rivf64335.2024.11009038",
@@ -2195,7 +2310,7 @@
     {
       "type": "conference",
       "year": 2024,
-      "authors": "Maxime Kouassi, Michal Ptaszynski, Fumito Masui",
+      "authors": "Kouassi Kouakou Kan Maxime, Tsuyoshi Gotoda, Michal Ptaszynski, Tanjim Mahmud, Fumito Masui, Hirofumi Arai, Chao-Hui Feng, Jun Watanabe",
       "title": "Towards Optimizing Espresso Extraction: Which Perceived Espresso Features Correlate with Overall Subjective Satisfaction?",
       "venue": "IEEE International Conference on Research, Innovation and Vision for the Future, International Conference on Computing and Communication Technologies (RIVF 2024), pp. 232-236, December 21-23, 2024, Da Nang, Vietnam",
       "doi": "10.1109/rivf64335.2024.11009113",
@@ -2234,7 +2349,12 @@
       "title": "Towards Japanese Dialect-aware Chatbot: Adapting NLP Models for Japanese Dialect Variation",
       "venue": "The Pacific Rim International Conference on Artificial Intelligence (PRICAI 2024), The 9th Workshop on Linguistic and Cognitive Approaches to Dialog Agents, pp. 30-44, November 19, 2024, Kyoto",
       "image": null,
-      "links": [],
+      "links": [
+        {
+          "label": "PDF",
+          "url": "https://ceur-ws.org/Vol-3862/paper3.pdf"
+        }
+      ],
       "id": "p0117"
     },
     {
@@ -2283,6 +2403,10 @@
         {
           "label": "ACL Anthology",
           "url": "https://aclanthology.org/2024.semeval-1.21/"
+        },
+        {
+          "label": "PDF",
+          "url": "https://aclanthology.org/2024.semeval-1.21.pdf"
         }
       ],
       "id": "p0120"
@@ -2376,7 +2500,12 @@
       "title": "Improving Low-Resource Speech Recognition through Multilingual Fine-Tuning with Language Identifiers and Self-Training",
       "venue": "ROCLING 2023: The 35th Conference on Computational Linguistics and Speech Processing, Taipei, Taiwan, October 20-21, 2023",
       "image": null,
-      "links": [],
+      "links": [
+        {
+          "label": "PDF",
+          "url": "https://aclanthology.org/2023.rocling-1.8.pdf"
+        }
+      ],
       "id": "p0127"
     },
     {
@@ -2386,7 +2515,12 @@
       "title": "Improving Polish to English Neural Machine Translation with Transfer Learning: Effects of Data Volume and Language Similarity",
       "venue": "Workshop on Multilingual, Multimodal and Multitask Language Generation (Multi3Generation), June 15th, 2023, Tampere, Finland",
       "image": null,
-      "links": [],
+      "links": [
+        {
+          "label": "PDF",
+          "url": "https://aclanthology.org/2023.multi3generation-1.6.pdf"
+        }
+      ],
       "id": "p0128"
     },
     {
@@ -2396,7 +2530,12 @@
       "title": "Vulgar Remarks Detection in Chittagonian Dialect of Bangla",
       "venue": "The Fourth Workshop on Processing Emotions, Decisions and Opinions (EDO 2023), Proceedings of LTC 2023. pp. 171-175, held at LTC 2023, April 21-23, 2023, Poznan, Poland and ONLINE",
       "image": null,
-      "links": [],
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/pdf/2308.15448v1.pdf"
+        }
+      ],
       "id": "p0130"
     },
     {
@@ -2442,7 +2581,12 @@
       "title": "Zero-Shot Cross-Lingual Transfer Language Selection Using Linguistic Similarity",
       "venue": "Information Processing & Management Conference 2022 (IP&MC 2022), Online, Live and On-demand, 20-21 October 2022",
       "image": null,
-      "links": [],
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/pdf/2301.13720.pdf"
+        }
+      ],
       "id": "p0135"
     },
     {
@@ -2452,7 +2596,12 @@
       "title": "Adapting Multilingual Speech Representation Model for a New, Underresourced Language through Multilingual Fine-tuning and Continued Pretraining",
       "venue": "Information Processing & Management Conference 2022 (IP&MC 2022), Online, Live and On-demand, 20-21 October 2022",
       "image": null,
-      "links": [],
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/pdf/2301.07295"
+        }
+      ],
       "id": "p0136"
     },
     {
@@ -2506,7 +2655,12 @@
       "title": "Comparing Performance of Different Linguistically-Backed Word Embeddings for Cyberbullying Detection",
       "venue": "The International Workshop on Modern Science and Technology 2021 (IWMST 2021), August, 2021, Kitami, Japan",
       "image": null,
-      "links": [],
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/pdf/2206.01950v1.pdf"
+        }
+      ],
       "id": "p0141"
     },
     {
@@ -2566,13 +2720,18 @@
       "title": "Initial Study into Application of Feature Density and Linguistically-backed Embeddings to Improve Machine Learning-based Cyberbullying Detection",
       "venue": "The 6th Workshop on Linguistic and Cognitive Approaches to Dialog Agents (LaCATODA 2020) collocated with IJCAI 2020, January 8, 2021, Online, Japan",
       "image": null,
-      "links": [],
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/pdf/2206.01889"
+        }
+      ],
       "id": "p0147"
     },
     {
       "type": "conference",
       "year": 2020,
-      "authors": "Kenji Ryu, Michal Ptaszyński, Fumito Masui",
+      "authors": "Kenji Ryu, Michal Ptaszynski",
       "title": "Epistolary Education in 21st Century: A System to Support Composition of E-mails by Students to Superiors in Japanese",
       "venue": "COLING'2020 Demo Session, pp. 87-92, December 8-13, 2020, Online",
       "doi": "10.18653/v1/2020.coling-demos.16",
@@ -2581,6 +2740,10 @@
         {
           "label": "DOI",
           "url": "https://doi.org/10.18653/v1/2020.coling-demos.16"
+        },
+        {
+          "label": "PDF",
+          "url": "https://aclanthology.org/2020.coling-demos.16.pdf"
         }
       ],
       "id": "p0148"
@@ -2725,6 +2888,10 @@
         {
           "label": "DOI",
           "url": "https://doi.org/10.33011/computel.v2i.449"
+        },
+        {
+          "label": "PDF",
+          "url": "https://journals.colorado.edu/index.php/computel/article/download/449/429"
         }
       ],
       "id": "p0159"
@@ -2809,7 +2976,7 @@
         },
         {
           "label": "PDF",
-          "url": "data/EDO-1.pdf"
+          "url": "papers/2017.11.17_EDO2017_Ishii.pdf"
         }
       ],
       "id": "p0167"
@@ -2824,11 +2991,11 @@
       "links": [
         {
           "label": "Slides",
-          "url": "data/2017_LTC-EDO-ptaszynski-edit.pdf"
+          "url": "slides/2017.11.17_EDO2017_Ptaszynski.pdf"
         },
         {
           "label": "PDF",
-          "url": "data/EDO2017-3.pdf"
+          "url": "papers/2017.11.17_EDO2017_Ptaszynski.pdf"
         }
       ],
       "id": "p0168"
@@ -2847,7 +3014,7 @@
         },
         {
           "label": "PDF",
-          "url": "data/LRL1-2.pdf"
+          "url": "papers/2017.11.17_LT-LRL2017_Nowakowski.pdf"
         }
       ],
       "id": "p0169"
@@ -2866,7 +3033,7 @@
         },
         {
           "label": "Abstract",
-          "url": "data/Abstract.pdf"
+          "url": "papers/2017.10.27_IMETI2017_Bakdur.pdf"
         }
       ],
       "id": "p0170"
@@ -2874,7 +3041,7 @@
     {
       "type": "conference",
       "year": 2017,
-      "authors": "Hiromu Otani, Fumito Masui, Kosuke Hirata, Hitosi Yanagi, Michal Ptaszynski",
+      "authors": "Hiromu Otani, Fumito Masui, Hitoshi Yanagi, Michal Ptaszynski",
       "title": "Advances in Curling Game Information Analysis by Considering Starting Position",
       "venue": "Proceedings of 5th International Congress on Sport Sciences and Technology Support (icSPORTS 2017), pp. 89-95, October 30-31, 2017, Funchal, Madeira, Portugal",
       "doi": "10.5220/0006498800890095",
@@ -2901,7 +3068,7 @@
       "links": [
         {
           "label": "Slides",
-          "url": "data/IJCAI_LaCATODA_2017_Cyberbullying.pdf"
+          "url": "slides/2017.08.19_LaCATODA2017_Ptaszynski.pdf"
         }
       ],
       "id": "p0172"
@@ -2913,12 +3080,7 @@
       "title": "A Prototype Method for Future Event Prediction Based on Future Reference Sentence Extraction",
       "venue": "IJCAI 2017 3rd Workshop on Linguistic and Cognitive Approaches to Dialogue Agents (LaCATODA 2017), Melbourne, Australia, August 19-25, 2017",
       "image": null,
-      "links": [
-        {
-          "label": "Slides",
-          "url": "data/slide.pdf"
-        }
-      ],
+      "links": [],
       "id": "p0173"
     },
     {
@@ -2931,7 +3093,7 @@
       "links": [
         {
           "label": "Slides",
-          "url": "data/2017-05-26_CAME_presentation.pdf"
+          "url": "slides/2017.05.26_CAME2017_Ptaszynski.pdf"
         }
       ],
       "id": "p0174"
@@ -2946,7 +3108,7 @@
       "links": [
         {
           "label": "Slides",
-          "url": "data/CAME2017_PawelLempa.pdf"
+          "url": "slides/2017.05.25_CAME2017_Lempa.pdf"
         }
       ],
       "id": "p0175"
@@ -3042,7 +3204,7 @@
         },
         {
           "label": "Slides",
-          "url": "data/hirata_05_shortpresentation.pdf"
+          "url": "slides/2016.07.18_ISBS2016_Hirata.pdf"
         }
       ],
       "id": "p0180"
@@ -3057,11 +3219,15 @@
       "links": [
         {
           "label": "PDF",
-          "url": "data/Komuda-cameraready.pdf"
+          "url": "papers/2016.07.09_IJCAI2016-WS_Komuda.pdf"
         },
         {
           "label": "Slides",
-          "url": "data/IJCAI2016_PDF-komuda.pdf"
+          "url": "slides/2016.07.09_IJCAI2016-WS_Komuda.pdf"
+        },
+        {
+          "label": "PDF (HUSCAP)",
+          "url": "https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63953/Recognizing%20and%20Converting%20Cockney%20Rhyming%20Slang%20for%20Cyberbullying%20And%20Crime%20Detection.pdf"
         }
       ],
       "id": "p0181"
@@ -3076,11 +3242,11 @@
       "links": [
         {
           "label": "PDF",
-          "url": "data/ijcai16-workshop_final.pdf"
+          "url": "papers/2016.07.09_IJCAI2016-WS_Nakajima.pdf"
         },
         {
           "label": "Slides",
-          "url": "data/ijcai16-WS12_final_key.pdf"
+          "url": "slides/2016.07.09_IJCAI2016-WS_Nakajima.pdf"
         }
       ],
       "id": "p0182"
@@ -3095,11 +3261,11 @@
       "links": [
         {
           "label": "PDF",
-          "url": "data/Abstract_final.pdf"
+          "url": "papers/2016.06.30_ICATI2016_Hatakeyama.pdf"
         },
         {
           "label": "Slides",
-          "url": "data/ICATI2016_pdf_short.pdf"
+          "url": "slides/2016.06.30_ICATI2016_Hatakeyama.pdf"
         }
       ],
       "id": "p0183"
@@ -3114,11 +3280,11 @@
       "links": [
         {
           "label": "PDF",
-          "url": "data/EDO-10.pdf"
+          "url": "papers/2015.11.27_EDO2015_Lempa.pdf"
         },
         {
           "label": "Slides",
-          "url": "data/EDO2015-Lempa.pdf"
+          "url": "slides/2015.11.27_EDO2015_Lempa.pdf"
         }
       ],
       "id": "p0184"
@@ -3133,7 +3299,7 @@
       "links": [
         {
           "label": "PDF",
-          "url": "data/EDO-3.pdf"
+          "url": "papers/2015.11.27_EDO2015_Ptaszynski.pdf"
         },
         {
           "label": "Slides",
@@ -3162,7 +3328,7 @@
       "year": 2015,
       "authors": "Fumito Masui, Hiroki Ueno, Hitoshi Yanagi, Michal Ptaszynski",
       "title": "Toward Curling Informatics - Digital Scorebook Development and Game Information Analysis",
-      "venue": "In Proceedings of 2015 IEEE Conference on Computational Intelligence and Games (IEEE CIG 2015), Tainan, Taiwan, August 31-September 2, 2015",
+      "venue": "In Proceedings of 2015 IEEE Conference on Computational Intelligence and Games (IEEE CIG 2015), pp. 481-488, Tainan, Taiwan, August 31-September 2, 2015",
       "doi": "10.1109/CIG.2015.7317911",
       "image": null,
       "links": [
@@ -3205,11 +3371,11 @@
       "links": [
         {
           "label": "PDF",
-          "url": "data/ijcai15_future_Nakajima_cameraready.pdf"
+          "url": "papers/2015.07.25_IJCAI2015-WS_Nakajima.pdf"
         },
         {
           "label": "Slides",
-          "url": "data/IJCAI-WS%20_0725_2015_final.pdf"
+          "url": "slides/2015.07.25_IJCAI2015-WS_Nakajima.pdf"
         }
       ],
       "id": "p0189"
@@ -3231,11 +3397,11 @@
         },
         {
           "label": "Slides",
-          "url": "data/IJCAI-DC_final.pdf"
+          "url": "slides/2015.07.25_IJCAI2015-DC_Nakajima.pdf"
         },
         {
           "label": "Poster",
-          "url": "data/IJCAI-DC-poster_0723_final.pdf"
+          "url": "slides/2015.07.25_IJCAI2015-DC_Nakajima_poster.pdf"
         }
       ],
       "id": "p0190"
@@ -3265,7 +3431,7 @@
       "links": [
         {
           "label": "Slides",
-          "url": "data/CAME2015(nobuta)(PDF).pdf"
+          "url": "slides/2015.06.29_CAME2015_Nobuta.pdf"
         }
       ],
       "id": "p0192"
@@ -3299,11 +3465,11 @@
       "links": [
         {
           "label": "PDF",
-          "url": "data/IWMST2014_onomatopoeia.pdf"
+          "url": "papers/2014.10.30_IWMST2014_Luo.pdf"
         },
         {
           "label": "Poster",
-          "url": "data/IWMST-poster-final.pdf"
+          "url": "slides/2014.10.30_IWMST2014_Luo_poster.pdf"
         }
       ],
       "id": "p0194"
@@ -3322,7 +3488,7 @@
         },
         {
           "label": "PDF",
-          "url": "data/ICIEIS_2014_108.pdf"
+          "url": "papers/2014.09.22_ICIEIS2014_Ptaszynski.pdf"
         },
         {
           "label": "Slides",
@@ -3341,11 +3507,11 @@
       "links": [
         {
           "label": "PDF",
-          "url": "data/paper_ID_02.pdf"
+          "url": "papers/2014.09.18_PolTAL2014_Ptaszynski.pdf"
         },
         {
           "label": "Poster",
-          "url": "data/2014.09.18_PolTAL2014Samsung_poster_students.pdf"
+          "url": "slides/2014.09.18_PolTAL2014_Ptaszynski_poster.pdf"
         }
       ],
       "id": "p0196"
@@ -3369,7 +3535,7 @@
         },
         {
           "label": "Slides",
-          "url": "data/2014.09.17_KES_Ptaszynski_presentation_small.pdf"
+          "url": "slides/2014.09.17_KES2014_Ptaszynski.pdf"
         }
       ],
       "id": "p0197"
@@ -3396,7 +3562,7 @@
         },
         {
           "label": "Slides",
-          "url": "data/2014.06.28_WASSA_Ptaszynski_presentation_official.pdf"
+          "url": "slides/2014.06.28_WASSA2014_Ptaszynski.pdf"
         }
       ],
       "id": "p0198"
@@ -3434,11 +3600,11 @@
         },
         {
           "label": "Slides",
-          "url": "data/AAAIpresen-eng-final_Nakajima.pdf"
+          "url": "slides/2014.03.24_AAAI-SS2014_Nakajima.pdf"
         },
         {
           "label": "Cover slide",
-          "url": "data/Introduce_investigation_of_future_reference_expressions_in_trend_information.pdf"
+          "url": "slides/2014.03.24_AAAI-SS2014_Nakajima_cover.pdf"
         }
       ],
       "id": "p0200"
@@ -3464,7 +3630,7 @@
         },
         {
           "label": "Cover slide",
-          "url": "data/fukushima_one_slide.pdf"
+          "url": "slides/2014.03.24_AAAI-SS2014_Fukushima_cover.pdf"
         }
       ],
       "id": "p0201"
@@ -3494,11 +3660,11 @@
       "links": [
         {
           "label": "PDF",
-          "url": "data/templatev_Ptaszynski.pdf"
+          "url": "papers/2013.08.07_iHAI2013_Ptaszynski.pdf"
         },
         {
           "label": "Poster",
-          "url": "data/2013.08.7-9_iHAI2013_poster_ML-Ask.pdf"
+          "url": "slides/2013.08.07_iHAI2013_Ptaszynski_poster.pdf"
         }
       ],
       "id": "p0203"
@@ -3513,11 +3679,11 @@
       "links": [
         {
           "label": "PDF",
-          "url": "data/typeinst_ptaszynski_cyberbullying.pdf"
+          "url": "papers/2013.06.17_LPIIS2013_Nitta.pdf"
         },
         {
           "label": "Poster",
-          "url": "data/nitta_poster_eng.pdf"
+          "url": "slides/2013.06.17_LPIIS2013_Nitta_poster.pdf"
         }
       ],
       "id": "p0204"
@@ -3532,15 +3698,15 @@
       "links": [
         {
           "label": "PDF",
-          "url": "data/typeinst_ptaszynski_ainugo.pdf"
+          "url": "papers/2013.06.18_LPIIS2013_Ptaszynski.pdf"
         },
         {
           "label": "Poster",
-          "url": "data/2013.06.18_LP&IIS_poster_Ainugo.pdf"
+          "url": "slides/2013.06.18_LPIIS2013_Ptaszynski_poster.pdf"
         },
         {
           "label": "Slides",
-          "url": "data/2013.06.18_LP&IIS_slides_Ainugo.pdf"
+          "url": "slides/2013.06.18_LPIIS2013_Ptaszynski.pdf"
         }
       ],
       "id": "p0205"
@@ -3559,7 +3725,7 @@
         },
         {
           "label": "Slides",
-          "url": "data/2012.07.12_WASSA_corpus_annotation_presentation.pdf"
+          "url": "slides/2012.07.12_WASSA2012_Ptaszynski.pdf"
         }
       ],
       "id": "p0207"
@@ -3574,7 +3740,7 @@
       "links": [
         {
           "label": "PDF",
-          "url": "data/LaCATODA2012_yacis_paper.pdf"
+          "url": "papers/2012.07.03_LaCATODA2012_Ptaszynski.pdf"
         },
         {
           "label": "Slides",
@@ -3593,7 +3759,7 @@
       "links": [
         {
           "label": "PDF",
-          "url": "data/LaCATODA2012_humorous_paper.pdf"
+          "url": "papers/2012.07.03_LaCATODA2012_Dybala.pdf"
         },
         {
           "label": "Slides",
@@ -3637,7 +3803,7 @@
       "links": [
         {
           "label": "PDF",
-          "url": "data/paper-00071-8Y5B9Nwa5c-01.pdf"
+          "url": "papers/2010.09_IWMST2010_Maciejewski.pdf"
         }
       ],
       "id": "p0212"
@@ -3695,7 +3861,7 @@
       "links": [
         {
           "label": "PDF",
-          "url": "data/AISB2010_Cyberbullying_paper.pdf"
+          "url": "papers/2010.03.29_AISB2010_Ptaszynski_Cyberbullying.pdf"
         },
         {
           "label": "Slides",
@@ -3714,11 +3880,11 @@
       "links": [
         {
           "label": "PDF",
-          "url": "data/AISB2010_Forgetting_paper.pdf"
+          "url": "papers/2010.03.29_AISB2010_Ptaszynski_Forgetting.pdf"
         },
         {
           "label": "Slides",
-          "url": "data/AISB_Forgetting.pdf"
+          "url": "slides/2010.03.29_AISB2010_Ptaszynski_Forgetting.pdf"
         }
       ],
       "id": "p0216"
@@ -3753,11 +3919,11 @@
       "links": [
         {
           "label": "PDF",
-          "url": "data/GCOE-NGIT_2010.pdf"
+          "url": "papers/2010.01.18_GCOE-NGIT2010_Ptaszynski.pdf"
         },
         {
           "label": "Poster",
-          "url": "data/GCOE-NGIT_poster.pdf"
+          "url": "slides/2010.01.18_GCOE-NGIT2010_Ptaszynski_poster.pdf"
         }
       ],
       "id": "p0219"
@@ -3801,7 +3967,7 @@
       "links": [
         {
           "label": "Slides",
-          "url": "data/Pacling_2009_Ptaszynski_presentation.pdf"
+          "url": "slides/2009.09.01_PACLING2009_Ptaszynski.pdf"
         }
       ],
       "id": "p0222"
@@ -3851,11 +4017,11 @@
       "links": [
         {
           "label": "PDF",
-          "url": "data/ARCOE09-Ptaszynski.pdf"
+          "url": "papers/2009_ARCOE2009_Ptaszynski.pdf"
         },
         {
           "label": "Slides",
-          "url": "data/arcoe2009_Ptaszynski.pdf"
+          "url": "slides/2009_ARCOE2009_Ptaszynski.pdf"
         }
       ],
       "id": "p0226"
@@ -3865,7 +4031,7 @@
       "year": 2009,
       "authors": "Michal Ptaszynski, Pawel Dybala, Wenhan Shi, Rafal Rzepka and Kenji Araki",
       "title": "Towards Context Aware Emotional Intelligence in Machines: Computing Contextual Appropriateness of Affective States",
-      "venue": "In Proceedings of Twenty-first International Joint Conference on Artificial Intelligence (IJCAI-09), Pasadena, California, USA, 2009, pp. 1469-1474",
+      "venue": "In Proceedings of Twenty-first International Joint Conference on Artificial Intelligence (IJCAI-09), Pasadena, California, USA, 2009, pp. 1469-1473",
       "image": null,
       "links": [
         {
@@ -3930,7 +4096,7 @@
     {
       "type": "conference",
       "year": 2009,
-      "authors": "Rafal Rzepka, Pawel Dybala, Wenhan Shi, Shinsuke Higuchi, Michal Ptaszynski and Kenji Araki",
+      "authors": "Rafal Rzepka, Wenhan Shi, Michal Ptaszynski, Pawel Dybala, Shinsuke Higuchi and Kenji Araki",
       "title": "Serious Processing for Frivolous Purpose - A Chatbot Using Web-mining Supported Affect Analysis and Pun Generation",
       "venue": "Proceedings of IUI'09 - International Conference on Intelligent User Interfaces, pp. 487-488, Sanibel Island, FL, USA. (ACM Press)",
       "doi": "10.1145/1502650.1502728",
@@ -3953,11 +4119,11 @@
       "links": [
         {
           "label": "PDF",
-          "url": "data/2009_01_GCOE-NGIT_paper.pdf"
+          "url": "papers/2009.01.20_GCOE-NGIT2009_Ptaszynski.pdf"
         },
         {
           "label": "Poster",
-          "url": "data/2009_01_GCOE-NGIT_poster.pdf"
+          "url": "slides/2009.01.20_GCOE-NGIT2009_Ptaszynski_poster.pdf"
         }
       ],
       "id": "p0231"
@@ -3982,7 +4148,7 @@
       "links": [
         {
           "label": "Slides",
-          "url": "data/2008_12_EMALP_presentation.pdf"
+          "url": "slides/2008.12_EMALP2008_Ptaszynski.pdf"
         }
       ],
       "id": "p0233"
@@ -3992,7 +4158,7 @@
       "year": 2008,
       "authors": "Michal Ptaszynski, Pawel Dybala, Shinsuke Higuchi, Rafal Rzepka and Kenji Araki",
       "title": "Affect-as-Information Approach to a Sentiment Analysis Based Evaluation of Conversational Agents",
-      "venue": "Proceedings of the 2008 International Conference on Intelligent Agents, Web Technologies & Internet Commerce (IAWTIC'08), pp. 896-901, Vienna, Austria, December 2008",
+      "venue": "Proceedings of the 2008 International Conference on Computational Intelligence for Modelling, Control and Automation (CIMCA 2008), pp. 901-906, Vienna, Austria, December 2008",
       "doi": "10.1109/cimca.2008.122",
       "image": null,
       "links": [
@@ -4002,7 +4168,7 @@
         },
         {
           "label": "Slides",
-          "url": "data/2008_12_IAWTIC_presentation.pdf"
+          "url": "slides/2008.12_IAWTIC2008_Ptaszynski.pdf"
         }
       ],
       "id": "p0234"
@@ -4022,7 +4188,7 @@
         },
         {
           "label": "Slides",
-          "url": "data/2008_12_HAI_presentation.pdf"
+          "url": "slides/2008.12_HAI2008_Ptaszynski.pdf"
         }
       ],
       "id": "p0235"
@@ -4223,6 +4389,10 @@
         {
           "label": "DOI",
           "url": "https://doi.org/10.82713/sit.2025.0_A-3-1"
+        },
+        {
+          "label": "PDF",
+          "url": "https://www.jstage.jst.go.jp/article/sit/2025/0/2025_A-3-1/_pdf"
         }
       ],
       "id": "p0252"
@@ -4239,6 +4409,10 @@
         {
           "label": "DOI",
           "url": "https://doi.org/10.82713/sit.2025.0_A-3-3"
+        },
+        {
+          "label": "PDF",
+          "url": "https://www.jstage.jst.go.jp/article/sit/2025/0/2025_A-3-3/_pdf"
         }
       ],
       "id": "p0253"
@@ -4250,7 +4424,12 @@
       "title": "逆翻訳を用いたアイヌ語・日本語機械翻訳の改善における研究",
       "venue": "言語処理学会第31回年次大会(NLP2025), 2025.3.10-14, 長崎市",
       "image": null,
-      "links": [],
+      "links": [
+        {
+          "label": "PDF",
+          "url": "https://www.anlp.jp/proceedings/annual_meeting/2025/pdf_dir/A10-6.pdf"
+        }
+      ],
       "id": "p0254"
     },
     {
@@ -4260,7 +4439,12 @@
       "title": "介護支援システム:CPRASの開発",
       "venue": "言語処理学会第31回年次大会(NLP2025), 2025.3.10-14, 長崎市",
       "image": null,
-      "links": [],
+      "links": [
+        {
+          "label": "PDF",
+          "url": "https://www.anlp.jp/proceedings/annual_meeting/2025/pdf_dir/Q7-12.pdf"
+        }
+      ],
       "id": "p0255"
     },
     {
@@ -4586,6 +4770,22 @@
     {
       "type": "local",
       "year": 2024,
+      "authors": "吉田翔稀, 桝井文人, 相原伸平, 柳等, プタシンスキ・ミハウ",
+      "title": "ストーントラッキングシステムの精緻化手法の実装と応用可能性に関する考察",
+      "title_alt": "Implementation for Improving the Accuracy of Stone Tracking System and Discussion of Its Potential for Practical Application",
+      "venue": "情報処理学会研究報告スポーツ情報学（SI）, Vol. 2024-SI-1, No. 15, pp. 1-2, 2024.6.14",
+      "image": null,
+      "links": [
+        {
+          "label": "IPSJ",
+          "url": "https://ipsj.ixsq.nii.ac.jp/records/234998"
+        }
+      ],
+      "id": "p0406"
+    },
+    {
+      "type": "local",
+      "year": 2024,
       "authors": "河邉裕也, 柳等, プタシンスキ・ミハウ, 相原伸平, 桝井文人",
       "title": "実対戦データを用いたカーリングAIの開発",
       "venue": "カーリング科学シンポジウム2024, 2024.03.19-20, 調布市",
@@ -4730,6 +4930,10 @@
         {
           "label": "Dataset @ HuggingFace 🤗",
           "url": "https://huggingface.co/datasets/umisato/QADfT"
+        },
+        {
+          "label": "PDF",
+          "url": "https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/A12-3.pdf"
         }
       ],
       "id": "p0286"
@@ -4741,7 +4945,12 @@
       "title": "介護事例データベースを用いた介護支援提示モデルの構築",
       "venue": "言語処理学会 第29回年次大会 発表論文集, pp. 171-175, 2023.03.13-18, 沖縄 & ONLINE",
       "image": null,
-      "links": [],
+      "links": [
+        {
+          "label": "PDF",
+          "url": "https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/P1-8.pdf"
+        }
+      ],
       "id": "p0287"
     },
     {
@@ -4856,7 +5065,12 @@
       "title": "クラシファイドサイトにおけるユーザー投稿のクオリティーチェック自動化の検討",
       "venue": "言語処理学会第26回年次大会(NLP2020), 2020年 3月16日（月）- 3月19日（木）, 茨城大学 水戸キャンパス",
       "image": null,
-      "links": [],
+      "links": [
+        {
+          "label": "PDF",
+          "url": "https://www.anlp.jp/proceedings/annual_meeting/2020/pdf_dir/D1-3.pdf"
+        }
+      ],
       "id": "p0365"
     },
     {
@@ -4927,7 +5141,12 @@
       "title": "Exploring Machine Learning Techniques for Irony Detection",
       "venue": "人工知能学会第33回全国大会(JSAI 2019), 新潟県新潟市, 04-07.06.2019",
       "image": null,
-      "links": [],
+      "links": [
+        {
+          "label": "PDF",
+          "url": "https://www.jstage.jst.go.jp/article/pjsai/JSAI2019/0/JSAI2019_2A4E203/_pdf/-char/en"
+        }
+      ],
       "id": "p0297"
     },
     {
@@ -4974,6 +5193,10 @@
         {
           "label": "DOI",
           "url": "https://doi.org/10.11517/pjsai.JSAI2019.0_2E4OS904"
+        },
+        {
+          "label": "PDF",
+          "url": "https://www.jstage.jst.go.jp/article/pjsai/JSAI2019/0/JSAI2019_2E4OS904/_pdf"
         }
       ],
       "id": "p0300"
@@ -4985,7 +5208,12 @@
       "title": "Comparison of Machine Learning Techniques for Classification of Information Types on Twitter",
       "venue": "言語処理学会第25回年次大会(NLP2019), 愛知県名古屋市, 12-15.03.2019",
       "image": null,
-      "links": [],
+      "links": [
+        {
+          "label": "PDF",
+          "url": "https://www.anlp.jp/proceedings/annual_meeting/2019/pdf_dir/E5-3.pdf"
+        }
+      ],
       "id": "p0301"
     },
     {
@@ -5034,6 +5262,10 @@
         {
           "label": "Certificate (山下記念研究賞)",
           "url": "images/yamashitaprize.jpg"
+        },
+        {
+          "label": "PDF",
+          "url": "https://ipsj.ixsq.nii.ac.jp/record/191438/files/IPSJ-NL18237002.pdf"
         }
       ],
       "id": "p0305"
@@ -5078,7 +5310,12 @@
       "title_alt": "Improving Accuracy of Metaphor Detection System with Heuristics",
       "venue": "In Proceedings of The 24th Annual Meeting of The Association for Natural Language Processing (NLP-2018) 言語処理学会 第24回年次大会, Okayama, Japan, March 12-16, 2018",
       "image": null,
-      "links": [],
+      "links": [
+        {
+          "label": "PDF",
+          "url": "https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/D1-6.pdf"
+        }
+      ],
       "id": "p0309"
     },
     {
@@ -5095,7 +5332,7 @@
         },
         {
           "label": "Slides",
-          "url": "data/2017-05-23_Ainu_presentation.pdf"
+          "url": "slides/2017.05.23_JSAI2017_Ptaszynski.pdf"
         }
       ],
       "id": "p0311"
@@ -5148,7 +5385,7 @@
         },
         {
           "label": "Poster",
-          "url": "data/suzu_poster.pdf"
+          "url": "slides/2016.06.06_JSAI2016_Hatakeyama_poster.pdf"
         }
       ],
       "id": "p0314"
@@ -5171,7 +5408,7 @@
         },
         {
           "label": "Slides",
-          "url": "data/ishii_0602_slide.pdf"
+          "url": "slides/2016.06.06_JSAI2016_Ishii.pdf"
         }
       ],
       "id": "p0315"
@@ -5216,7 +5453,7 @@
         },
         {
           "label": "Poster",
-          "url": "data/2016.03.07-11_NLP2016_poster_ainugo.pdf"
+          "url": "slides/2016.03.07_NLP2016_Ptaszynski_poster.pdf"
         }
       ],
       "id": "p0317"
@@ -5238,7 +5475,7 @@
         },
         {
           "label": "Poster",
-          "url": "data/NLP2016_Poster_ver01.pdf"
+          "url": "slides/2016.03.07_NLP2016_Lempa_poster.pdf"
         }
       ],
       "id": "p0318"
@@ -5272,7 +5509,12 @@
       "venue": "In シンポジウム：スポーツ工学・ヒューマンダイナミクス2015 Symposium on Sports engineering and Human Dynamics 2015 (JSME 2015), Hakodate, Japan, 2015.10.30-11.01",
       "note": "In Japanese",
       "image": null,
-      "links": [],
+      "links": [
+        {
+          "label": "PDF",
+          "url": "https://www.jstage.jst.go.jp/article/jsmeshd/2015/0/2015__D-5-1_/_pdf/-char/ja"
+        }
+      ],
       "id": "p0320"
     },
     {
@@ -5320,7 +5562,12 @@
       "venue": "In Proceedings of Information Processing Hokkaido Symposium 情報処理北海道シンポジウム 2014 (INFO 2014), Hakodate, Japan, 04.10.2014",
       "note": "In Japanese",
       "image": null,
-      "links": [],
+      "links": [
+        {
+          "label": "PDF",
+          "url": "https://hokkaido.ipsj.or.jp/info2014/papers/42/Ha_Heon-myong.pdf"
+        }
+      ],
       "id": "p0324"
     },
     {
@@ -5372,11 +5619,11 @@
       "links": [
         {
           "label": "PDF",
-          "url": "data/LAU_Ptaszynski_language_modeling.pdf"
+          "url": "papers/2014.08.09_LAU_Ptaszynski.pdf"
         },
         {
           "label": "Slides",
-          "url": "data/2014.07.09_LAU_Ptaszynski_presentation_short.pdf"
+          "url": "slides/2014.08.09_LAU_Ptaszynski.pdf"
         }
       ],
       "id": "p0328"
@@ -5402,7 +5649,7 @@
       "type": "local",
       "year": 2014,
       "authors": "Yuuto Fukushima, Fumito Masui, Michal Ptaszynski, Yoko Nakajima, Keisuke Watanabe, Ryotaro Kawaishi, Taisei Nitta, Ryoya Sato",
-      "title": "表層的言語情報から読み取れる直接性に着目したツイートログの分類基準",
+      "title": "表層的言語情報から読みとれる直接性に着目したツイートログの分類",
       "title_alt": "Developing classification criteria for tweet logs with focus on information immediacy derived from lexical information",
       "venue": "In Proceedings of The 28th Annual Conference of the Japan Society for Artificial Intelligence, paper ID: 3O1-11in, pp. 1-4, Matsuyama, Japan, 12-15.05.2014",
       "note": "In Japanese",
@@ -5427,7 +5674,7 @@
         },
         {
           "label": "Poster",
-          "url": "data/2014.03.20_NLP2014_poster_emotive.pdf"
+          "url": "slides/2014.03.20_NLP2014_Ptaszynski_Emotive_poster.pdf"
         }
       ],
       "id": "p0331"
@@ -5449,7 +5696,7 @@
         },
         {
           "label": "Poster",
-          "url": "data/2014.03.18_NLP2014_poster_students_final.pdf"
+          "url": "slides/2014.03.18_NLP2014_Ptaszynski_Students_poster.pdf"
         }
       ],
       "id": "p0332"
@@ -5473,12 +5720,12 @@
       "title": "比喩的素描手法精緻化に向けたdescriptor分類手法の検討",
       "title_alt": "Study of Descriptor Classification Method for the Refinement of Metaphorical Description Method",
       "venue": "In Proceedings of Information Processing Hokkaido Symposium 情報処理北海道シンポジウム 2013 (INFO 2013), Paper ID: H-10, Muroran, Japan, October 05, 2013",
-      "note": "In Japanese",
+      "note": "In Japanese; Copyright: Information Processing Society of Japan (IPSJ), posted under the IPSJ copyright regulation",
       "image": null,
       "links": [
         {
           "label": "PDF",
-          "url": "data/Y_watanabe_sympo_20131004.pdf"
+          "url": "papers/2013.10.05_INFO2013_Watanabe.pdf"
         }
       ],
       "id": "p0334"
@@ -5490,12 +5737,12 @@
       "title": "SNSからの1次情報自動抽出に向けた表層的言語情報の分析",
       "title_alt": "Analysis of Linguistic Surface Structure for Automatic Extraction of Primary Information from SNS",
       "venue": "In Proceedings of Information Processing Hokkaido Symposium 情報処理北海道シンポジウム 2013 (INFO 2013), Muroran, Japan, October 05, 2013",
-      "note": "In Japanese",
+      "note": "In Japanese; Copyright: Information Processing Society of Japan (IPSJ), posted under the IPSJ copyright regulation",
       "image": null,
       "links": [
         {
           "label": "PDF",
-          "url": "data/fuku-gen.pdf"
+          "url": "papers/2013.10.05_INFO2013_Fukushima.pdf"
         }
       ],
       "id": "p0335"
@@ -5539,7 +5786,7 @@
         },
         {
           "label": "Poster",
-          "url": "data/2013.03.14_NLP2013_poster_Ainugo.pdf"
+          "url": "slides/2013.03.14_NLP2013_Ptaszynski_poster.pdf"
         }
       ],
       "id": "p0337"
@@ -5556,7 +5803,7 @@
       "links": [
         {
           "label": "PDF",
-          "url": "data/InvitedTalk_130130_Ptaszynski_header.pdf"
+          "url": "papers/2013.03.07_GCOE2013_Ptaszynski.pdf"
         },
         {
           "label": "Slides",
@@ -5582,7 +5829,7 @@
         },
         {
           "label": "Slides",
-          "url": "data/2012.03.14_NLP2012_Syntactic_presentation.pdf"
+          "url": "slides/2012.03.14_NLP2012_Ptaszynski_Syntactic.pdf"
         }
       ],
       "id": "p0339"
@@ -5604,7 +5851,7 @@
         },
         {
           "label": "Slides",
-          "url": "data/2012.03.14_NLP2012_Affective_presentation.pdf"
+          "url": "slides/2012.03.14_NLP2012_Ptaszynski_Affective.pdf"
         }
       ],
       "id": "p0340"
@@ -5626,7 +5873,7 @@
         },
         {
           "label": "Slides",
-          "url": "data/2012.03.14_NLP2012_Objects_presentation.pdf"
+          "url": "slides/2012.03.14_NLP2012_Ptaszynski_Objects.pdf"
         }
       ],
       "id": "p0341"
@@ -5648,7 +5895,7 @@
         },
         {
           "label": "Poster",
-          "url": "data/2012.03.15_NLP2012_poster_Ainugo.pdf"
+          "url": "slides/2012.03.15_NLP2012_Ptaszynski_Ainu_poster.pdf"
         }
       ],
       "id": "p0342"
@@ -5670,7 +5917,7 @@
         },
         {
           "label": "Slides",
-          "url": "data/2012.03.14_NLP2012_Survey_presentation.pdf"
+          "url": "slides/2012.03.14_NLP2012_Ptaszynski_Survey.pdf"
         }
       ],
       "id": "p0343"
@@ -5682,12 +5929,16 @@
       "title": "Webマイニングを用いた文章中の行為者及び被行為者の感情推定",
       "title_alt": "Emotion Estimation of Actors and Non-actors in Text Using Web Mining",
       "venue": "In Proceedings of the Hokkaido Symposium on Information Processing, Kitami, Japan, 2011",
-      "note": "In Japanese",
+      "note": "In Japanese; Copyright: Information Processing Society of Japan (IPSJ), posted under the IPSJ copyright regulation",
       "image": null,
       "links": [
         {
           "label": "PDF",
-          "url": "data/info2011_dokoshi.pdf"
+          "url": "papers/2011_INFO2011_Dokoshi.pdf"
+        },
+        {
+          "label": "PDF (HUSCAP)",
+          "url": "https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63790/2011-D-7.pdf"
         }
       ],
       "id": "p0344"
@@ -5709,7 +5960,7 @@
         },
         {
           "label": "Poster",
-          "url": "data/2011.03.09_NLP2011_poster.pdf"
+          "url": "slides/2011.03.09_NLP2011_Ptaszynski_poster.pdf"
         }
       ],
       "id": "p0345"
@@ -5731,7 +5982,7 @@
         },
         {
           "label": "Slides",
-          "url": "data/2011.03.10_NLP2011_emoticon_presentation.pdf"
+          "url": "slides/2011.03.10_NLP2011_Ptaszynski.pdf"
         }
       ],
       "id": "p0346"
@@ -5775,7 +6026,7 @@
         },
         {
           "label": "Poster",
-          "url": "data/NLP2010_poster.pdf"
+          "url": "slides/2010_NLP2010_Ptaszynski_poster.pdf"
         }
       ],
       "id": "p0349"
@@ -5787,7 +6038,12 @@
       "title": "PUNDA Numbears: Proposal of Goroawase Generating System for Japanese",
       "venue": "In Proceedings of The Sixteenth Annual Meeting of The Association for Natural Language Processing (NLP-2010), pp.345-348, 2010",
       "image": null,
-      "links": [],
+      "links": [
+        {
+          "label": "PDF",
+          "url": "https://www.anlp.jp/proceedings/annual_meeting/2010/pdf_dir/PA1-20.pdf"
+        }
+      ],
       "id": "p0350"
     },
     {
@@ -5800,11 +6056,11 @@
       "links": [
         {
           "label": "PDF",
-          "url": "data/sympo2009-template_Ptaszynski.pdf"
+          "url": "papers/2009.09.30_GCOE-Symposium_Ptaszynski.pdf"
         },
         {
           "label": "Poster",
-          "url": "data/GCOE_sympo_poster.pdf"
+          "url": "slides/2009.09.30_GCOE-Symposium_Ptaszynski_poster.pdf"
         }
       ],
       "id": "p0351"
@@ -5829,11 +6085,11 @@
       "links": [
         {
           "label": "PDF",
-          "url": "data/GCOE_seminar.pdf"
+          "url": "papers/2009.04.25_GCOE-Seminar_Ptaszynski.pdf"
         },
         {
           "label": "Poster",
-          "url": "data/GCOE_seminar_poster.pdf"
+          "url": "slides/2009.04.25_GCOE-Seminar_Ptaszynski_poster.pdf"
         }
       ],
       "id": "p0353"
@@ -5855,7 +6111,7 @@
         },
         {
           "label": "Poster",
-          "url": "data/NLP2009_Ptaszynski_poster.pdf"
+          "url": "slides/2009_NLP2009_Ptaszynski_poster.pdf"
         }
       ],
       "id": "p0354"
@@ -5867,7 +6123,12 @@
       "title": "When Should Computers Joke? - Concept of Emotiveness Analysis Based Timing Algorithm for Humor-Equipped Conversational Systems",
       "venue": "In Proceedings of The Fifteenth Annual Meeting of The Association for Natural Language Processing (NLP-2009), pp.542-545, 2009",
       "image": null,
-      "links": [],
+      "links": [
+        {
+          "label": "PDF",
+          "url": "https://www.anlp.jp/proceedings/annual_meeting/2009/pdf_dir/P2-18.pdf"
+        }
+      ],
       "id": "p0355"
     },
     {
@@ -5878,14 +6139,19 @@
       "title_alt": "感情表現要素認識とウェブマイニングを用いたユーザ発話感情の推測",
       "venue": "Technical report of IEICE, Thought and language (\"電子情報通信学会技術研究報告. TL, 思考と言語\"), 108(353), pp.31-34, 2008, The Institute of Electronics, Information and Communication Engineers",
       "image": null,
-      "links": [],
+      "links": [
+        {
+          "label": "PDF",
+          "url": "https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63664/110007114650.pdf"
+        }
+      ],
       "id": "p0356"
     },
     {
       "type": "local",
       "year": 2008,
       "authors": "Michal Ptaszynski, Pawel Dybala, Rafal Rzepka and Kenji Araki",
-      "title": "Double Standpoint Evaluation Method for Affect Analysis System",
+      "title": "Double Standpoint Evaluation Method for Affect Analysis Systems",
       "venue": "人工知能学会第22回全国大会(JSAI2008), CD-ROM Proceedings, Paper No. 2P2-07, 2008",
       "image": null,
       "links": [
@@ -5898,7 +6164,7 @@
         },
         {
           "label": "Poster",
-          "url": "data/2008_06_JSAI_poster.pdf"
+          "url": "slides/2008.06_JSAI2008_Ptaszynski_poster.pdf"
         }
       ],
       "id": "p0357"
@@ -5920,7 +6186,7 @@
         },
         {
           "label": "Poster",
-          "url": "data/2008_03_NLP_poster.pdf"
+          "url": "slides/2008.03_NLP2008_Ptaszynski_poster.pdf"
         }
       ],
       "id": "p0358"
@@ -5935,7 +6201,7 @@
       "links": [
         {
           "label": "PDF",
-          "url": "data/2007_11_SHIBU_Forget_recall.pdf"
+          "url": "papers/2007_SHIBU2007_Ptaszynski.pdf"
         },
         {
           "label": "Poster",
@@ -5950,15 +6216,16 @@
       "authors": "Michal Ptaszynski, Pawel Dybala, Wen Han Shi, Rafal Rzepka, Kenji Araki",
       "title": "Lexical Analysis of Emotiveness in Utterances for Automatic Joke Generation",
       "venue": "社団法人映像情報メディア学会技術報告 ITE Technical Report, Vol. 31, No.47, pp.39-42 ME2007-204, 2007",
+      "note": "Copyright: The Institute of Image Information and Television Engineers (ITE)",
       "image": null,
       "links": [
         {
           "label": "PDF",
-          "url": "data/2007_10_ITE_Emotiveness_for_puns.pdf"
+          "url": "papers/2007.10.18_ITE_Ptaszynski.pdf"
         },
         {
           "label": "Slides",
-          "url": "data/2007.10.18_ITE_presentation.pdf"
+          "url": "slides/2007.10.18_ITE_Ptaszynski.pdf"
         }
       ],
       "id": "p0360"
@@ -5973,11 +6240,11 @@
       "links": [
         {
           "label": "PDF",
-          "url": "data/2007_08_LAU_Emotive_forgetting.pdf"
+          "url": "papers/2007.08_LAU_Ptaszynski.pdf"
         },
         {
           "label": "Slides",
-          "url": "data/2007_08_LAU_Emotive_forgetting_presentation.pdf"
+          "url": "slides/2007.08_LAU_Ptaszynski.pdf"
         }
       ],
       "id": "p0361"
@@ -6391,11 +6658,11 @@
       "links": [
         {
           "label": "Dissertation",
-          "url": "data/2010_Doctoral_dissertation_Ptaszynski.pdf"
+          "url": "papers/2010.09_dissertation_Ptaszynski.pdf"
         },
         {
           "label": "Slides",
-          "url": "data/2010.07.23_phd_slides.pdf"
+          "url": "slides/2010.07.23_dissertation_Ptaszynski.pdf"
         }
       ],
       "id": "p0374"
@@ -6411,7 +6678,7 @@
       "links": [
         {
           "label": "Thesis",
-          "url": "data/2006_11_SHURON_Moeru_gengo.pdf"
+          "url": "papers/2006_master-thesis_Ptaszynski.pdf"
         }
       ],
       "id": "p0375"
@@ -6488,7 +6755,7 @@
       "year": 2023,
       "authors": "及川 佑人，プタシンスキ ミハウ，桝井 文人",
       "title": "情報トリアージと感情分析を用いた２段階フィルタリングによる状況認識ツイートの抽出",
-      "venue": "SAFER R&D Report, Vol. 2, 2023.3, 地域と歩む防災研究センター（SAFER）",
+      "venue": "SAFER R&D Report, Vol. 3, 2023.3, 地域と歩む防災研究センター（SAFER）",
       "image": null,
       "links": [],
       "id": "p0380"
@@ -6540,7 +6807,7 @@
       "year": 2021,
       "authors": "プタシンスキ ミハウ，及川 佑人，桝井 文人",
       "title": "災害の際にTwitterを用いて被災者の救助を支援するシステムの開発と実装",
-      "venue": "SAFER R&D Report, Vol. 1, 2021, 地域と歩む防災研究センター（SAFER）",
+      "venue": "SAFER R&D Report, Vol. 1, 2021.3, 地域と歩む防災研究センター（SAFER）",
       "image": null,
       "links": [],
       "id": "p0386"
@@ -6593,6 +6860,10 @@
         {
           "label": "JSAI repository (permanent link)",
           "url": "http://id.nii.ac.jp/1004/00008697/"
+        },
+        {
+          "label": "PDF",
+          "url": "https://www.jstage.jst.go.jp/article/jjsai/32/3/32_333/_pdf"
         }
       ],
       "id": "p0391"
@@ -6610,6 +6881,10 @@
         {
           "label": "DOI",
           "url": "https://doi.org/10.11517/jjsai.32.3_342"
+        },
+        {
+          "label": "PDF",
+          "url": "https://www.jstage.jst.go.jp/article/jjsai/32/3/32_342/_pdf"
         }
       ],
       "id": "p0392"
@@ -6627,6 +6902,10 @@
         {
           "label": "DOI",
           "url": "https://doi.org/10.11517/jjsai.32.3_350"
+        },
+        {
+          "label": "PDF",
+          "url": "https://www.jstage.jst.go.jp/article/jjsai/32/3/32_350/_pdf"
         }
       ],
       "id": "p0393"
@@ -6644,6 +6923,10 @@
         {
           "label": "DOI",
           "url": "https://doi.org/10.11517/jjsai.32.3_356"
+        },
+        {
+          "label": "PDF",
+          "url": "https://www.jstage.jst.go.jp/article/jjsai/32/3/32_356/_pdf"
         }
       ],
       "id": "p0394"
@@ -6695,6 +6978,10 @@
         {
           "label": "IPSJ Digital Library",
           "url": "https://ipsj.ixsq.nii.ac.jp/ej/?action=pages_view_main&active_action=repository_view_main_item_detail&item_id=80586&item_no=1&page_id=13&block_id=8"
+        },
+        {
+          "label": "PDF",
+          "url": "https://ipsj.ixsq.nii.ac.jp/record/80586/files/IPSJ-MGN530304.pdf"
         }
       ],
       "id": "p0398"
@@ -6740,7 +7027,7 @@
       "links": [
         {
           "label": "PDF",
-          "url": "data/2005_SHURYO_RONBUN_Moeru_gengo_and_stress_relief.pdf"
+          "url": "papers/2005.08_report_Ptaszynski.pdf"
         }
       ],
       "id": "p0402"
