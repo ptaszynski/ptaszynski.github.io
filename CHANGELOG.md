@@ -64,10 +64,13 @@ All notable changes to the personal homepage.
   2008. `profile.htm` in the three languages: the links of HUMAINE and of
   the Design & Emotion Society are removed, and the line of HUMAINE receives
   the note "now AAAC".
-- `scripts/check_site.py`: new tests for the keys of a link (`local`,
-  `local_label`, `pdf_source`, `checked`) and for the new workflow. The
-  counter `data_links` is split into `data_links_papers` (limit 42),
-  `data_links_slides` (limit 91) and `data_links_other` (limit 0).
+- `scripts/check_site.py`: three new hard tests. They check the keys of a
+  link (`local`, `local_label`, `pdf_source`, `checked`), the new workflow,
+  and that the repository tracks no file in the unpublished folders `data/`
+  and `photos/`. The counter `data_links` is split into `data_links_papers`
+  (limit 42), `data_links_slides` (limit 91) and `data_links_other` (limit
+  0). `scripts/protected_strings.txt` receives the 12 addresses that the
+  owner of the site named in his answers.
 - `scripts/check_links.py`: a link with the key `local` must still answer
   with a PDF, so the monthly check shows an official PDF that stopped being
   free. `link-check.json` reports the number of these links.
