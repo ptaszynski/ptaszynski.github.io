@@ -26,6 +26,9 @@ All notable changes to the personal homepage.
 - p0334, p0335, p0344 and p0360 state in a note who holds the copyright of
   the released paper.
 - New entry p0406 (IPSJ SIG Technical Report, 2024).
+- 29 new entries for the work of 2026 from the finished folders (p0407 to
+  p0435): 3 journal papers, 7 conference papers, 12 papers at meetings in
+  Japan, and 7 talks and lectures. The list has 436 entries.
 - `assets/bibtex.js`: the reading "Zhang" for 張月出, so the key of p0256 is
   `Zhang2025p0256`. The key of p0112 is now `Takano2024Predicting`.
 - Profile pages in three languages: the years of the memberships in HUMAINE

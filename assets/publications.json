@@ -441,6 +441,62 @@
     {
       "type": "journal",
       "year": 2026,
+      "authors": "Abu Nowhash Chowdhury, Michal Ptaszynski, Fumito Masui, Abu Nowshed Chy",
+      "title": "Retrieval-augmented attention focused multimodal learning for propaganda detection in memes",
+      "venue": "Natural Language Processing Journal, Vol. 17, Paper ID: 100246, pp. 1-25, 2026",
+      "doi": "10.1016/j.nlp.2026.100246",
+      "image": null,
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1016/j.nlp.2026.100246"
+        }
+      ],
+      "id": "p0407"
+    },
+    {
+      "type": "journal",
+      "year": 2026,
+      "authors": "Juuso Eronen, Zhenzhen Liu, Michal Ptaszynski, Karol Nowakowski, Fumito Masui",
+      "title": "Exploring the Effects of Data Volume and Transfer-Language Choice on Transfer Learning with Application to Polish",
+      "venue": "Electronics, Vol. 15, Issue 11, Paper ID: 2254, pp. 1-16, 2026",
+      "doi": "10.3390/electronics15112254",
+      "image": null,
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.3390/electronics15112254"
+        },
+        {
+          "label": "MDPI",
+          "url": "https://www.mdpi.com/2079-9292/15/11/2254"
+        }
+      ],
+      "id": "p0408"
+    },
+    {
+      "type": "journal",
+      "year": 2026,
+      "authors": "Kinga Lasek, Michal Ptaszynski, Fumito Masui, Mujahid Khalifah, Juuso Eronen",
+      "title": "Mapping Dialectal Landscape: A Sequence-to-Sequence Approach to Japanese Dialect-to-Standard Normalization",
+      "venue": "Machine Learning and Knowledge Extraction, Vol. 8, Issue 5, Paper ID: 115, pp. 1-22, 2026",
+      "doi": "10.3390/make8050115",
+      "image": null,
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.3390/make8050115"
+        },
+        {
+          "label": "MDPI",
+          "url": "https://www.mdpi.com/2504-4990/8/5/115"
+        }
+      ],
+      "id": "p0409"
+    },
+    {
+      "type": "journal",
+      "year": 2026,
       "authors": "Juuso Eronen, Michal Ptaszynski, Tomasz Wicherkiewicz, Robert Borges, Katarzyna Janic, Zhenzhen Liu, Tanjim Mahmud, Fumito Masui",
       "title": "Language Models are Polyglots: Language Similarity Predicts Cross-Lingual Transfer Learning Performance",
       "venue": "Machine Learning and Knowledge Extraction, Vol. 8, Issue 3, Paper ID: 65, pp. 1-51, 2026. (Impact factor 6.0)",
@@ -2120,6 +2176,131 @@
         }
       ],
       "id": "p0102"
+    },
+    {
+      "type": "conference",
+      "year": 2026,
+      "authors": "Zhenzhen Liu, Fumito Masui, Juuso Eronen, Michal Ptaszynski",
+      "title": "Persona and Few-Shot Prompting for Large Language Model-Based Cyber-Social Analysis of Tourism Motivation",
+      "venue": "2026 IEEE Cyber Science and Technology Congress (CyberSciTech 2026), pp. 274-281, November 9-13, 2026, Melbourne, Australia",
+      "doi": "10.1109/CyberSciTech71895.2026.00045",
+      "image": null,
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1109/CyberSciTech71895.2026.00045"
+        }
+      ],
+      "id": "p0410"
+    },
+    {
+      "type": "conference",
+      "year": 2026,
+      "authors": "Tanjim Mahmud, Michal Ptaszynski, Juuso Eronen, Fumito Masui",
+      "title": "Leveraging Linguistic Similarity for Cross-lingual Cyberbullying Detection in Low-resource Languages and Dialects",
+      "venue": "Information Processing & Management Conference 2026 (IP&MC 2026), Wuhan, China, 30 October - 1 November 2026",
+      "note": "Poster",
+      "image": null,
+      "links": [],
+      "id": "p0411"
+    },
+    {
+      "type": "conference",
+      "year": 2026,
+      "authors": "Nagito Hara, Karol Nowakowski, Michal Ptaszynski, Lloyd Overacker, Masahiro Toyoura",
+      "title": "Low-resource machine translation using a general-purpose LLM informed by a dedicated NMT model and lexical resources: A case study on Ainu–Japanese translation",
+      "venue": "The Eleventh Conference on Machine Translation (WMT26), pp. 220-238, Budapest, Hungary, 2026.10.28-29",
+      "doi": "10.18653/2026.wmt-main.13",
+      "image": null,
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.18653/2026.wmt-main.13"
+        },
+        {
+          "label": "ACL Anthology",
+          "url": "https://aclanthology.org/2026.wmt-main.13"
+        }
+      ],
+      "id": "p0412"
+    },
+    {
+      "type": "conference",
+      "year": 2026,
+      "authors": "Barathi Ganesh HB, Michal Ptaszynski, Meenakshi Sharma, Jairam R",
+      "title": "TIP-RBG-AI: Overcoming Orthographic Discrepancies via Algorithmic Translinear Pipelines and Phylogenetic Script Mapping",
+      "venue": "The Eleventh Conference on Machine Translation (WMT26), pp. 2135-2145, Budapest, Hungary, 2026.10.28-29",
+      "doi": "10.18653/2026.wmt-main.152",
+      "image": null,
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.18653/2026.wmt-main.152"
+        },
+        {
+          "label": "ACL Anthology",
+          "url": "https://aclanthology.org/2026.wmt-main.152"
+        }
+      ],
+      "id": "p0413"
+    },
+    {
+      "type": "conference",
+      "year": 2026,
+      "authors": "Barathi Ganesh HB, Michal Ptaszynski, Jairam R, Reshma Unnikrishnan",
+      "title": "AURA-ST: Acoustic-Unconstrained Residual Architecture for Speech Translation",
+      "venue": "Proceedings of the 23rd International Conference on Spoken Language Translation (IWSLT 2026), pp. 247-254, San Diego, California, US, July 3-4, 2026",
+      "doi": "10.18653/v1/2026.iwslt-1.28",
+      "image": null,
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.18653/v1/2026.iwslt-1.28"
+        },
+        {
+          "label": "ACL Anthology",
+          "url": "https://aclanthology.org/2026.iwslt-1.28"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/rbg-research/IWSLT-2026-AURA-ST"
+        }
+      ],
+      "id": "p0414"
+    },
+    {
+      "type": "conference",
+      "year": 2026,
+      "authors": "Barathi Ganesh HB, Michal Ptaszynski, Rene Melendez, Juuso Eronen",
+      "title": "KIT-TIP-NLP at MultiPride: Continual Learning with Multilingual Foundation Model",
+      "venue": "EVALITA 2026: 9th Evaluation Campaign of Natural Language Processing and Speech Tools for Italian, Bari, Italy, February 26-27, 2026",
+      "image": null,
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2605.13415"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/rbg-research/MultiPRIDE-Evalita-2026"
+        }
+      ],
+      "id": "p0415"
+    },
+    {
+      "type": "conference",
+      "year": 2026,
+      "authors": "Meenakshi, Jairam R, Reshma U, Barathi Ganesh HB, Michal Ptaszynski",
+      "title": "RBG-AI at FadeIT: Prompted LLMs with Label Abstraction for Logical Fallacy Detection",
+      "venue": "EVALITA 2026: 9th Evaluation Campaign of Natural Language Processing and Speech Tools for Italian, Bari, Italy, February 26-27, 2026",
+      "image": null,
+      "links": [
+        {
+          "label": "Code",
+          "url": "https://github.com/rbg-research/FadeIT-EVALITA-2026"
+        }
+      ],
+      "id": "p0416"
     },
     {
       "type": "conference",
@@ -4257,6 +4438,126 @@
     },
     {
       "type": "local",
+      "year": 2026,
+      "authors": "Abu Nowhash Chowdhury, Michal Ptaszynski",
+      "title": "Does Explicitly Providing Factual Context Influence a Vision-Language Model’s Interpretation of Propagandistic Memes?",
+      "venue": "北海道NLPミーティング／言語獲得と理解研究会報告 LAU Technical Reports (LAU Summer 2026), pp. 12-15, 2026/9/26-27, 札幌",
+      "image": null,
+      "links": [],
+      "id": "p0417"
+    },
+    {
+      "type": "local",
+      "year": 2026,
+      "authors": "三浦 凜, プタシンスキ ミハウ, 桝井 文人",
+      "title": "大規模言語モデルによる有害情報分類の性能分析",
+      "venue": "北海道NLPミーティング／言語獲得と理解研究会報告 LAU Technical Reports (LAU Summer 2026), pp. 29-35, 2026/9/26-27, 札幌",
+      "image": null,
+      "links": [],
+      "id": "p0418"
+    },
+    {
+      "type": "local",
+      "year": 2026,
+      "authors": "Lu Wang, ミハウ・プタシンスキ, 桝井文人",
+      "title": "多言語感情分類における言語類似性とクロスリンガル転移 ― XLM-R と qWALS を用いた日本語と他言語間の双方向分析 ―",
+      "venue": "北海道NLPミーティング／言語獲得と理解研究会報告 LAU Technical Reports (LAU Summer 2026), pp. 47-56, 2026/9/26-27, 札幌",
+      "image": null,
+      "links": [],
+      "id": "p0419"
+    },
+    {
+      "type": "local",
+      "year": 2026,
+      "authors": "今井 涼太, Michal Ptaszynski, 桝井 文人",
+      "title": "ラップ曲の押韻抽出に関する研究",
+      "venue": "北海道NLPミーティング／言語獲得と理解研究会報告 LAU Technical Reports (LAU Summer 2026), pp. 69-74, 2026/9/26-27, 札幌",
+      "image": null,
+      "links": [],
+      "id": "p0420"
+    },
+    {
+      "type": "local",
+      "year": 2026,
+      "authors": "森 慶文, プタシンスキ ミハウ",
+      "title": "LLM による不正会計の自動検知",
+      "venue": "北海道NLPミーティング／言語獲得と理解研究会報告 LAU Technical Reports (LAU Summer 2026), pp. 75-82, 2026/9/26-27, 札幌",
+      "image": null,
+      "links": [],
+      "id": "p0421"
+    },
+    {
+      "type": "local",
+      "year": 2026,
+      "authors": "Qingxuan Liang, Michal Ptaszynski",
+      "title": "Music Sentiment Analysis Fusing Lyrics and Comments",
+      "venue": "北海道NLPミーティング／言語獲得と理解研究会報告 LAU Technical Reports (LAU Summer 2026), pp. 101-104, 2026/9/26-27, 札幌",
+      "image": null,
+      "links": [],
+      "id": "p0422"
+    },
+    {
+      "type": "local",
+      "year": 2026,
+      "authors": "Dominika Krupczak, Paweł Dybała, Michał Ptaszyński",
+      "title": "Chatbot samurai – can yakuwarigo serve as a persona prompting tool for creating a more immersive experience for tourists?",
+      "venue": "北海道NLPミーティング／言語獲得と理解研究会報告 LAU Technical Reports (LAU Summer 2026), pp. 123-130, 2026/9/26-27, 札幌",
+      "image": null,
+      "links": [],
+      "id": "p0423"
+    },
+    {
+      "type": "local",
+      "year": 2026,
+      "authors": "Victor Alex Silaa, Hirotoshi Honma, Fumito Masui, Michal Ptaszynski, Tomoyoshi Akiba",
+      "title": "Geospatial Analysis of Electronic Word-of-Mouth Using Transformer-Based Satisfaction Classification and Place Name Extraction",
+      "venue": "北海道NLPミーティング／言語獲得と理解研究会報告 LAU Technical Reports (LAU Summer 2026), pp. 131-136, 2026/9/26-27, 札幌",
+      "image": null,
+      "links": [],
+      "id": "p0424"
+    },
+    {
+      "type": "local",
+      "year": 2026,
+      "authors": "劉 真真, 桝井文人, エロネン ユーソ, プタシンスキ ミハウ",
+      "title": "生成 AI を用いた北海道観光地における中国人観光客の観光動機分析",
+      "venue": "観光情報学会第22回全国大会講演予稿集, pp.19-20, 2026.07.11, 北見市",
+      "image": null,
+      "links": [],
+      "id": "p0425"
+    },
+    {
+      "type": "local",
+      "year": 2026,
+      "authors": "太田将太郎, 桝井文人, プタシンスキ ミハウ, エロネン ユーソ",
+      "title": "北見市の観光資源タイプ別にみた VR 観光体験の有効性検証",
+      "venue": "観光情報学会第22回全国大会講演予稿集, pp.17-18, 2026.07.11, 北見市",
+      "image": null,
+      "links": [],
+      "id": "p0426"
+    },
+    {
+      "type": "local",
+      "year": 2026,
+      "authors": "寺地海渡, 桝井文人, プタシンスキ ミハウ",
+      "title": "「地方における高付加価値なインバウンド観光地づくり事業」のモデル地域の情報発信に関する実証分析 ～ YouTube データを用いたアプローチ：説明変数の拡張による再分析 ～",
+      "venue": "観光情報学会第22回全国大会講演予稿集, pp.13-14, 2026.07.11, 北見市",
+      "image": null,
+      "links": [],
+      "id": "p0427"
+    },
+    {
+      "type": "local",
+      "year": 2026,
+      "authors": "三浦 凜, プタシンスキ・ミハウ, 桝井文人, レネ・メレンデス, 中嶋 悠太",
+      "title": "大規模言語モデルを用いた有害文章に対するアノテーション能力の検証",
+      "venue": "2026年度 人工知能学会全国大会（第40回）(JSAI 2026), 2Yin-B-09, 2026.06.09",
+      "image": null,
+      "links": [],
+      "id": "p0428"
+    },
+    {
+      "type": "local",
       "year": 2025,
       "authors": "Kouassi Kouakou Kan Maxime, Tsuyoshi Gotoda, Michal Ptaszynski, Hirofumi Arai, Chao-Hui Feng, Fumito Masui, Jun Watanabe, Satoko Kubota",
       "authors_alt": "クアシ クアク カン マクシム, 後藤田 剛, プタシンスキ ミハウ, 新井 博文, フォン チャオフイ, 桝井 文人, 渡辺 純, 窪田 さと子",
@@ -6248,6 +6549,93 @@
         }
       ],
       "id": "p0361"
+    },
+    {
+      "type": "talk",
+      "year": 2026,
+      "authors": "Michal Ptaszynski",
+      "title": "Measuring How Languages Resemble Each Other: From Linguistic Typology to Multilingual AI（言語の「似ている」を測る：言語類型論から多言語AIへ）",
+      "venue": "SALC Brown Bag Lecture Series, Kyushu University, 2026/12/14",
+      "note": "Invited lecture",
+      "image": null,
+      "links": [
+        {
+          "label": "Announcement",
+          "url": "https://www.artsci.kyushu-u.ac.jp/~salc/en/archives/6780"
+        }
+      ],
+      "id": "p0429"
+    },
+    {
+      "type": "talk",
+      "year": 2026,
+      "authors": "Michal Ptaszynski",
+      "title": "In Search for Universal Language Similarity Metric with Application in Multilingual AI",
+      "venue": "MOST 2026 mini-conference “AI without Borders”, Institute of Computer Science, Polish Academy of Sciences (IPI PAN), Warsaw, Poland, November 30, 2026",
+      "note": "Invited talk",
+      "image": null,
+      "links": [],
+      "id": "p0430"
+    },
+    {
+      "type": "talk",
+      "year": 2026,
+      "authors": "Michal Ptaszynski",
+      "title": "How Far Apart Are Two Languages? An Interpretable Measure of Language Distance and What It Predicts for Multilingual AI",
+      "venue": "XIV International Scientific and Practical Conference “Global and Regional Problems of Informatization in Society and Nature Management 2026” (GRPI 2026), National University of Life and Environmental Sciences of Ukraine (NUBiP of Ukraine), Kyiv, Ukraine (online), November 19, 2026",
+      "note": "Plenary talk",
+      "image": null,
+      "links": [],
+      "id": "p0431"
+    },
+    {
+      "type": "talk",
+      "year": 2026,
+      "authors": "プタシンスキ・ミハウ",
+      "title": "高校生も分かるChatGPT: その仕組みと使い方における注意点",
+      "venue": "北海道湧別高等学校 大学見学 模擬講義, 北見工業大学, 北海道北見市, 2026年10月15日",
+      "note": "Outreach lecture",
+      "image": null,
+      "links": [],
+      "id": "p0432"
+    },
+    {
+      "type": "talk",
+      "year": 2026,
+      "authors": "プタシンスキ・ミハウ",
+      "title": "高校生も分かるChatGPT: その仕組みと使い方における注意点",
+      "venue": "SSH最先端科学・海外研究セミナー, 北海道北見北斗高等学校, 北海道北見市, 2026年9月1日",
+      "note": "Outreach lecture",
+      "image": null,
+      "links": [],
+      "id": "p0433"
+    },
+    {
+      "type": "talk",
+      "year": 2026,
+      "authors": "プタシンスキ・ミハウ",
+      "title": "高校生も分かるChatGPT: その仕組みと使い方における注意点",
+      "venue": "北見工業大学 高校出張講義, 酪農学園大学附属とわの森三愛高等学校（通信制課程）, 北海道江別市, 2026年7月16日",
+      "note": "Outreach lecture",
+      "image": null,
+      "links": [],
+      "id": "p0434"
+    },
+    {
+      "type": "talk",
+      "year": 2026,
+      "authors": "Michal Ptaszynski",
+      "title": "Beyond English: How Language Similarity Predicts the Performance of Multilingual AI",
+      "venue": "Wykłady mistrzowskie, Wydział Neofilologii, Uniwersytet Wrocławski (Zakład Lingwistyki Korpusowej), online (MS Teams), 2026/05/07",
+      "note": "Invited lecture",
+      "image": null,
+      "links": [
+        {
+          "label": "Announcement",
+          "url": "https://neofilologia.uwr.edu.pl/doktoranci/wyklady-mistrzowskie/"
+        }
+      ],
+      "id": "p0435"
     },
     {
       "type": "talk",
