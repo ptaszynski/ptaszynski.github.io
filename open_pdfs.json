@@ -3,7 +3,7 @@
  "client": "Mozilla/5.0 (compatible; site-pdf-check/1.0)",
  "pause_seconds": 5.0,
  "poppler": true,
- "seconds": 797,
+ "seconds": 21,
  "papers": [
   {
    "id": "p0000",
@@ -5620,6 +5620,7 @@
      "redirects": 0,
      "status": null,
      "failure": "certificate",
+     "detail": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>",
      "content_type": "",
      "kind": "failure",
      "class": "official",
@@ -5633,6 +5634,7 @@
      "redirects": 0,
      "status": null,
      "failure": "certificate",
+     "detail": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>",
      "content_type": "",
      "kind": "failure",
      "class": "official",
@@ -5660,6 +5662,7 @@
      "redirects": 0,
      "status": null,
      "failure": "certificate",
+     "detail": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>",
      "content_type": "",
      "kind": "failure",
      "class": "official",
@@ -5673,6 +5676,7 @@
      "redirects": 0,
      "status": null,
      "failure": "certificate",
+     "detail": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>",
      "content_type": "",
      "kind": "failure",
      "class": "official",
@@ -12356,11 +12360,37 @@
    "title": "有害表現抽出に対する種単語の影響に関する一考察",
    "checked": "2026-12-26",
    "venue_rule": "",
-   "requests": [],
+   "requests": [
+    {
+     "address": "https://www.jstage.jst.go.jp/article/pjsai/JSAI2016/0/JSAI2016_3P16in2/_pdf/-char/ja",
+     "origin": "listed in scripts/pdf_sources.json",
+     "final_address": "https://www.jstage.jst.go.jp/article/pjsai/JSAI2016/0/JSAI2016_3P16in2/_pdf/-char/ja",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "login": false,
+     "pdf": {
+      "bytes": 380674,
+      "pages": 4,
+      "text_chars": 4054,
+      "title_found": "title",
+      "note": "",
+      "truncated": false,
+      "range_pages": null
+     }
+    }
+   ],
    "local": [
     "data/33.pdf"
    ],
-   "left_out": []
+   "left_out": [
+    "https://www.jstage.jst.go.jp/article/pjsai/JSAI2016/0/JSAI2016_3P16in2/_article/-char/ja"
+   ]
   },
   {
    "id": "p0315",
@@ -12369,11 +12399,37 @@
    "title": "顔文字と日本語オノマトペの関連性分析",
    "checked": "2026-12-26",
    "venue_rule": "",
-   "requests": [],
+   "requests": [
+    {
+     "address": "https://www.jstage.jst.go.jp/article/pjsai/JSAI2016/0/JSAI2016_3H4OS17b2/_pdf/-char/ja",
+     "origin": "listed in scripts/pdf_sources.json",
+     "final_address": "https://www.jstage.jst.go.jp/article/pjsai/JSAI2016/0/JSAI2016_3H4OS17b2/_pdf/-char/ja",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "login": false,
+     "pdf": {
+      "bytes": 542052,
+      "pages": 4,
+      "text_chars": 4209,
+      "title_found": "title",
+      "note": "",
+      "truncated": false,
+      "range_pages": null
+     }
+    }
+   ],
    "local": [
     "data/779.pdf"
    ],
-   "left_out": []
+   "left_out": [
+    "https://www.jstage.jst.go.jp/article/pjsai/JSAI2016/0/JSAI2016_3H4OS17b2/_article/-char/ja"
+   ]
   },
   {
    "id": "p0316",
@@ -12382,11 +12438,37 @@
    "title": "中文スパムレビュー検出のためのショッピングサイトレビュー分析",
    "checked": "2026-12-26",
    "venue_rule": "",
-   "requests": [],
+   "requests": [
+    {
+     "address": "https://www.jstage.jst.go.jp/article/pjsai/JSAI2016/0/JSAI2016_2P112in1/_pdf/-char/ja",
+     "origin": "listed in scripts/pdf_sources.json",
+     "final_address": "https://www.jstage.jst.go.jp/article/pjsai/JSAI2016/0/JSAI2016_2P112in1/_pdf/-char/ja",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "login": false,
+     "pdf": {
+      "bytes": 617347,
+      "pages": 4,
+      "text_chars": 4174,
+      "title_found": "title",
+      "note": "",
+      "truncated": false,
+      "range_pages": null
+     }
+    }
+   ],
    "local": [
     "data/297.pdf"
    ],
-   "left_out": []
+   "left_out": [
+    "https://www.jstage.jst.go.jp/article/pjsai/JSAI2016/0/JSAI2016_2P112in1/_article/-char/ja"
+   ]
   },
   {
    "id": "p0317",
@@ -13118,11 +13200,37 @@
    "title": "On the Need for Context Processing in Affective Computing",
    "checked": "2026-12-26",
    "venue_rule": "",
-   "requests": [],
+   "requests": [
+    {
+     "address": "https://www.jstage.jst.go.jp/article/fss/26/0/26_0_212/_pdf/-char/ja",
+     "origin": "listed in scripts/pdf_sources.json",
+     "final_address": "https://www.jstage.jst.go.jp/article/fss/26/0/26_0_212/_pdf/-char/ja",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "login": false,
+     "pdf": {
+      "bytes": 579747,
+      "pages": 5,
+      "text_chars": 9357,
+      "title_found": "title",
+      "note": "",
+      "truncated": false,
+      "range_pages": 5
+     }
+    }
+   ],
    "local": [
     "data/TG4-3_003.pdf"
    ],
-   "left_out": []
+   "left_out": [
+    "https://www.jstage.jst.go.jp/article/fss/26/0/26_0_212/_article/-char/ja"
+   ]
   },
   {
    "id": "p0349",
@@ -13421,11 +13529,37 @@
    "title": "Double Standpoint Evaluation Method for Affect Analysis System",
    "checked": "2026-12-26",
    "venue_rule": "",
-   "requests": [],
+   "requests": [
+    {
+     "address": "https://www.jstage.jst.go.jp/article/pjsai/JSAI08/0/JSAI08_0_206/_pdf/-char/ja",
+     "origin": "listed in scripts/pdf_sources.json",
+     "final_address": "https://www.jstage.jst.go.jp/article/pjsai/JSAI08/0/JSAI08_0_206/_pdf/-char/ja",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "login": false,
+     "pdf": {
+      "bytes": 246843,
+      "pages": 4,
+      "text_chars": 8315,
+      "title_found": "title",
+      "note": "",
+      "truncated": false,
+      "range_pages": null
+     }
+    }
+   ],
    "local": [
     "data/2008_06_JSAI_Double_Standpoint_Evaluation.pdf"
    ],
-   "left_out": []
+   "left_out": [
+    "https://www.jstage.jst.go.jp/article/pjsai/JSAI08/0/JSAI08_0_206/_article/-char/ja"
+   ]
   },
   {
    "id": "p0358",
@@ -14528,5 +14662,15 @@
    ],
    "left_out": []
   }
- ]
+ ],
+ "updated": [
+  "p0079",
+  "p0080",
+  "p0314",
+  "p0315",
+  "p0316",
+  "p0348",
+  "p0357"
+ ],
+ "first_scan": "2026-12-26"
 }
