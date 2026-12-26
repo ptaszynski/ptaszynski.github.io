@@ -19,8 +19,10 @@ scripts/protected_strings.txt is still present in its file, the repository
 tracks no file in the unpublished folders data/ and photos/, the workflow of
 the link check has its two triggers and reads no secret, a push starts a
 workflow only for the branches improvement and main, no file contains a string
-in the form of a GitHub token, and publications.htm contains the block of the
-link check.
+in the form of a GitHub token, publications.htm contains the block of the
+link check, the workflow of the impact factors starts only by hand and commits
+only in a run on main, and the table of impact factors is well formed (the
+tests of scripts/impact_factors.py check).
 
 Counters count the known classes of defect. scripts/check_limits.json stores
 the highest allowed value of each counter, and the script fails when a counter
@@ -35,6 +37,7 @@ scripts/README.md describes every test and counter.
 """
 
 import argparse
+import datetime
 import html
 import json
 import os
@@ -61,7 +64,7 @@ TRANSLATED_PAGES = ("index.html", "profile.htm", "research.htm", "demos.htm", "c
 PUB_TYPES = ("book", "journal", "conference", "local", "talk", "patent", "dissertation", "other")
 PUB_FIELDS = ("id", "type", "year", "authors", "title", "venue", "image", "links")
 # Fields that an entry may leave out. A field that is present contains text.
-PUB_OPTIONAL = ("authors_alt", "title_alt", "note", "doi", "bibtex")
+PUB_OPTIONAL = ("authors_alt", "title_alt", "journal", "note", "doi", "bibtex")
 # The keys of a link. 'label' and 'url' are printed by the page. The other keys are
 # written by scripts/open_pdfs.py for a link that it changed to an official free PDF.
 LINK_KEYS = ("label", "url")
@@ -1351,6 +1354,8 @@ def check_reserved(site, res):
 WORKFLOW_DIR = ".github/workflows"
 LINKS_WORKFLOW = WORKFLOW_DIR + "/links.yml"
 PDFS_WORKFLOW = WORKFLOW_DIR + "/open-pdfs.yml"
+IMPACT_WORKFLOW = WORKFLOW_DIR + "/impact-factors.yml"
+IMPACT_TABLE = "assets/impact_factors.json"
 # The branches whose pushes may start a workflow. A workflow is tested through a
 # temporary push trigger for one work branch, which is removed before the merge.
 PUSH_BRANCHES = {"improvement", "main"}
@@ -1544,6 +1549,38 @@ def check_workflows(site, res, test_run):
     res.hard_test("%s has the trigger workflow_dispatch only, the permission contents: write only, "
                   "and reads no secret" % PDFS_WORKFLOW, problems)
 
+    # The update of the impact factors. It starts only by hand, once a year. It
+    # commits the table to the live branch, so the step that commits must run
+    # only there, and no push of the file may name a fixed branch of the site.
+    problems = []
+    if IMPACT_WORKFLOW not in triggers:
+        problems.append("%s is missing" % IMPACT_WORKFLOW)
+    else:
+        found, text = triggers[IMPACT_WORKFLOW]
+        allowed = {"workflow_dispatch"} | ({"push"} if test_run else set())
+        if not ({"workflow_dispatch"} <= set(found) <= allowed):
+            problems.append("the triggers are %s, expected workflow_dispatch only"
+                            % (", ".join(sorted(found)) or "(not found)"))
+        if any(re.search(r"\bsecrets\b", line, re.I) for _, line in yaml_lines(text)):
+            problems.append("the file names the context 'secrets' outside a comment")
+        permissions = workflow_permissions(text)
+        if permissions != {"contents": "write", "issues": "write", "pages": "write"}:
+            problems.append("the permissions are %s, expected contents, issues and pages: write only"
+                            % (json.dumps(permissions, sort_keys=True)))
+        if workflow_inner_permissions(text):
+            problems.append("a job or a step sets permissions of its own, and only the top level may set them")
+        lines = [line for _, line in yaml_lines(text)]
+        if not any("git push" in line and '"HEAD:$GITHUB_REF"' in line for line in lines):
+            problems.append("the push of the table does not go to the branch of the run (HEAD:$GITHUB_REF)")
+        if any(re.search(r"git push.*(HEAD:(refs/heads/)?(main|improvement)\b|origin\s+(main|improvement)\b)", line)
+               for line in lines):
+            problems.append("a push names a fixed branch of the site")
+        if sum("github.ref == 'refs/heads/main'" in line for line in lines) < 3:
+            problems.append("the steps that commit, ask for a build and open an issue do not all have "
+                            "the condition github.ref == 'refs/heads/main'")
+    res.hard_test("%s has the trigger workflow_dispatch only, the permissions contents, issues and pages: "
+                  "write only, reads no secret, and commits only in a run on main" % IMPACT_WORKFLOW, problems)
+
     # A push trigger starts a workflow only for the work branch and the live branch.
     if test_run:
         res.notes.append("--test-run: the test of the push triggers was skipped, and %s and %s may have "
@@ -1563,6 +1600,24 @@ def check_workflows(site, res, test_run):
                 if branch not in PUSH_BRANCHES:
                     problems.append("%s: the push trigger names the branch %s" % (rel, branch))
         res.hard_test("no workflow has a push trigger for a branch other than improvement and main", problems)
+
+
+def check_impact_factors(site, res, entries):
+    """The tests of scripts/impact_factors.py check: the table and the journal entries."""
+    name = ("the table of impact factors is well formed, every value has its year, source and date, "
+            "and no venue contains impact factor text")
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import impact_factors
+        table = json.loads(site.read(IMPACT_TABLE).decode("utf-8"))
+        failures, warnings = impact_factors.table_problems(table, datetime.date.today())
+        more_failures, more_warnings = impact_factors.entry_problems(table, entries)
+    except Exception as error:
+        res.hard_test(name, ["%s or scripts/impact_factors.py cannot be read: %s" % (IMPACT_TABLE, error)])
+        return
+    res.hard_test(name, failures + more_failures)
+    for line in warnings + more_warnings:
+        res.notes.append("impact factors: " + line)
 
 
 def check_tokens(site, res):
@@ -1649,6 +1704,7 @@ def run(root, test_run=False):
     total = check_protected(site, res)
     check_reserved(site, res)
     check_workflows(site, res, test_run)
+    check_impact_factors(site, res, entries)
     check_tokens(site, res)
     check_link_check_block(site, res)
     summary = {"pages": len(site.pages()), "entries": len(entries),

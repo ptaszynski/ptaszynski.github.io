@@ -1,0 +1,92 @@
+{
+  "_comment": "Fragments of publishers' pages for the command selftest of scripts/impact_factors.py. expect is [value, year] of the Journal Impact Factor that the reader must find, or null. reader names the reader of the page (default: page).",
+  "samples": [
+    {
+      "name": "value and year in brackets",
+      "text": "<div>Impact Factor: <b>2.5</b> (2024); 5-Year Impact Factor: 2.7 (2024)</div>",
+      "expect": [
+        "2.5",
+        2024
+      ]
+    },
+    {
+      "name": "year before the label",
+      "text": "<p>2025 Journal Impact Factor: 6.9</p><p>CiteScore 14.2</p>",
+      "expect": [
+        "6.9",
+        2025
+      ]
+    },
+    {
+      "name": "only a CiteScore",
+      "text": "<p>CiteScore: 7.7</p>",
+      "expect": null
+    },
+    {
+      "name": "only a 5-year value",
+      "text": "<p>5-Year Impact Factor: 3.3 (2025)</p>",
+      "expect": null
+    },
+    {
+      "name": "shop.elsevier.com: a 5-year value before the value, no year",
+      "text": "<dl><dt>ISSN:</dt><dd>1389-0417</dd><dt>5 Year impact factor:</dt><dd>2.6</dd><dt>Impact factor:</dt><dd>2.9</dd></dl><h2>Journal metrics</h2>",
+      "expect": [
+        "2.9",
+        null
+      ],
+      "reader": "elsevier-shop"
+    },
+    {
+      "name": "inderscience.com: the year before JIF",
+      "text": "<p>Impact factor (Clarivate Analytics) 2025</p><p>JIF 0.8 (5 Year Impact Factor 0.7)</p><p>JCI 0.12</p><p>CiteScore 2.3 (2025)</p>",
+      "expect": [
+        "0.8",
+        2025
+      ]
+    },
+    {
+      "name": "jstage.jst.go.jp: value, year, label",
+      "text": "<div><span>0.7</span> <span>2025 Journal Impact Factor (JIF)</span></div>",
+      "expect": [
+        "0.7",
+        2025
+      ]
+    },
+    {
+      "name": "a news text with an old year",
+      "text": "<a>The response regarding IJETI 2023 Journal Impact Factor 1.3/Q3</a> <span>2024-06-22</span>",
+      "expect": [
+        "1.3",
+        2023
+      ]
+    },
+    {
+      "name": "a page that names many journals",
+      "text": "<li>Journal A, #1 in X (JIF: 50.6)</li><li>Journal B, #3 in Y (JIF: 11.3)</li>",
+      "expect": null
+    },
+    {
+      "name": "ieeeaccess.ieee.org: the year in the formula",
+      "reader": "ieee-access",
+      "text": "<p>In the 2025 Journal Citation Reports (JCR), IEEE Access received:</p><ul><li>Impact factor of 4.2</li></ul><p>Impact factor = citations in 2025 to articles published in 2023 and 2024/articles published in 2023 and 2024</p>",
+      "expect": [
+        "4.2",
+        2025
+      ]
+    },
+    {
+      "name": "shop.elsevier.com: a value without its last zero",
+      "reader": "elsevier-shop",
+      "text": "<dl><dt>ISSN:</dt><dd>0885-2308</dd><dt>5 Year impact factor:</dt><dd>4</dd><dt>Impact factor:</dt><dd>3</dd></dl>",
+      "expect": [
+        "3.0",
+        null
+      ]
+    },
+    {
+      "name": "fujipress.jp: label, year, value",
+      "text": "<p>Journal Impact Factor 2025</p><p>1.1</p>",
+      "expect": null
+    }
+  ]
+}

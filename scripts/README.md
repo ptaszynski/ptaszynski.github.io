@@ -1,6 +1,6 @@
 # Scripts
 
-This folder contains the two checks of the site, the check of the external addresses, the search for free PDFs and the two scripts of the migration of May 2026.
+This folder contains the two checks of the site, the check of the external addresses, the search for free PDFs, the program for the impact factors and the two scripts of the migration of May 2026.
 
 | File | Purpose |
 |---|---|
@@ -12,6 +12,8 @@ This folder contains the two checks of the site, the check of the external addre
 | `check_links.py` | Requests every external address of the site and writes a report. It also searches Crossref for missing DOIs. |
 | `open_pdfs.py` | Searches for the free PDF of every paper, tests each candidate against five conditions, and replaces a local link by the official free PDF. |
 | `pdf_sources.json` | The class of every host of the links, the venues with the form of their PDF addresses and their terms, the candidate addresses of single entries, and the hand checks. |
+| `impact_factors.py` | The table of journals with their Journal Impact Factors: checks, entry of a value by hand, and the yearly update from the publishers' pages. |
+| `impact_factor_samples.json` | Fragments of publishers' pages for the self-test of `impact_factors.py`. |
 | `parse_pubs.py`, `parse_profile.py` | The migration scripts, kept as a record. |
 
 Day to day:
@@ -34,6 +36,7 @@ Day to day:
 | `title` | Required. The title in its printed capitals, without quotation marks around it. |
 | `title_alt` | Optional. The parallel title in the other language. The page shows this title under the main title, and BibTeX receives it as `titleaddon`. |
 | `venue` | Required. Bibliographic text only: journal or event, volume, issue, pages, date, place, publisher, ISBN. Links, link words, shop sentences and `\|\|` are kept out of this field. The text ends without a full stop. |
+| `journal` | Optional, for the type `journal`. The name of the journal as `assets/impact_factors.json` writes it. The page shows the impact factor of that journal beside the entry (see "Yearly impact factor update" below). |
 | `note` | Optional. Award, invited talk or paper, reprint, language of the paper. Two or more notes are separated by a semicolon and a space. The page shows each note as a small label, and BibTeX receives the notes as `note`. |
 | `doi` | Optional. The DOI without the address part, for example `10.1109/T-AFFC.2010.3`. BibTeX reads the DOI from this field only. |
 | `image` | The cover of the book or of the journal issue, or a photograph, or `null`. A badge is never a cover. |
@@ -87,6 +90,8 @@ A hard test must always pass.
 - A push starts a workflow only for the branches `improvement` and `main`. A workflow may be tested through a temporary push trigger for one work branch. That trigger is removed before the merge, and this test fails while the trigger exists. The option `--test-run` skips this one test.
 - No file contains a string in the form of a GitHub token (`ghp_` and the related prefixes with 36 characters, or `github_pat_` with 22 or more characters). The test reads the files that git tracks and the files of `.github/workflows`. In a folder that is not a git clone, it reads only the workflow files.
 - `publications.htm` contains the block of the link check (`id="link-check"`, with the places for the date, the link to the report and the link to the history), and `assets/site.js` contains the four strings of the block once per language and calls `bindLinkCheck()`. A block inside an HTML comment does not count.
+- `.github/workflows/impact-factors.yml` has the trigger `workflow_dispatch` alone and exactly the permissions `contents: write`, `issues: write` and `pages: write` at the top level. A job or a step sets no permissions of its own, and the word `secrets` does not appear outside a comment. The push of the table goes to the branch of the run, no push names a fixed branch of the site, and the steps that commit, ask for a build and open an issue have the condition that the run is on `main`.
+- The table `assets/impact_factors.json` is well formed: every journal has the keys of the schema, every value has its year, its source address and the date of its check, and a value stands only on a journal with `in_jcr` `yes`. No venue contains impact factor text, an entry has no value of its own, and the field `journal` of an entry is written as the table writes the name. These are the tests of `impact_factors.py check`. Its warnings appear as notes.
 - `check_limits.json` is readable.
 
 A file that is not UTF-8 text, or an address that does not parse, stops the script with a message that states the file.
@@ -335,6 +340,72 @@ Some publishers answer a home network and refuse GitHub's network. Their papers 
 | `checked` | The date of the proof, in the form `2026-12-26`. |
 
 The keys `local`, `local_label`, `pdf_source` and `checked` do not appear on `publications.htm` or on the BibTeX cards. The admin page preserves the four keys when it saves the file. The form of the admin page for a new entry omits the four keys.
+
+## Yearly impact factor update
+
+`assets/impact_factors.json` is the table of the journals of the publication list. A journal entry of `assets/publications.json` names its journal in the field `journal`, and `publications.htm` shows the label "IF 6.9 (2025)" of that journal beside the entry. The label is a link to the page on which the value was read. Because the value is stored once per journal, a journal shows the same label on all its papers, and the yearly update changes the table alone.
+
+| Key of a journal | Content |
+|---|---|
+| `name`, `aliases` | The name as the field `journal` writes it, and other spellings. |
+| `issn_print`, `issn_online`, `publisher` | The ISSNs and the publisher. |
+| `in_jcr` | `yes`, `no` or `unknown`: whether the journal has a Journal Impact Factor in the Journal Citation Reports. The reason is written in `note`. Only a journal with `yes` shows a label. |
+| `jif`, `jif_year` | The value as the source prints it, and the year of its data, as in "2025 Journal Impact Factor". |
+| `source_url`, `checked` | The address of the official page that printed the value, and the date on which the page was read. |
+| `page_url`, `reader` | The page that the command `update` requests, and the reader for its form. Both are `null` for a journal whose publisher refuses requests of a program. |
+| `history` | The earlier values with their years. The program moves a replaced value here and deletes no value. |
+
+### The calendar
+
+Clarivate publishes the Journal Citation Reports in the second half of June, with the data of the year before. The publishers change their pages in the weeks after the release. The best time for the update is therefore between July and September. From 15 June on, the program expects the previous calendar year as the year of a new value.
+
+### The rule for a new value
+
+The function `judge()` of `impact_factors.py` contains the rule, and the commands `update` and `set` both call it.
+
+- The label of the value is "Impact Factor", "Journal Impact Factor" or "JIF". A 5-year value, a CiteScore and every other metric are refused.
+- The source prints the expected year beside the value. The program does not assume a year. A source without a year counts only when at least three of its journals changed in the same run. This case applies to the journal pages of `shop.elsevier.com`.
+- The new value lies between half and twice the stored value.
+- `update` does not accept the first value of a journal. A person reads the first value at its source and enters it with `set`.
+- When a reading fails the rule, the stored value stays with its own year, so that the label remains true. The run lists the journal under "Journals that need a look".
+
+### The commands
+
+| Command | Use |
+|---|---|
+| `list` | Prints the table: journal, number of papers, `in_jcr`, value with year, date of the check. |
+| `check` | The tests that `check_site.py` also runs. A venue with impact factor text and a value without year, source or date fail the check. A journal entry outside the table and a value that is two editions old produce a warning. |
+| `set NAME --jif VALUE --year YEAR --source ADDRESS` | Enters a value that a person read at its source. `--checked DATE` states the date of the reading. `--in-jcr`, `--note`, `--page-url` and `--reader` change the other keys. |
+| `add NAME` | Adds a journal without a value (`--issn-print`, `--issn-online`, `--publisher`, `--alias`, `--page-url`, `--note`). |
+| `update` | Requests the pages of the journals that have a reader and applies the rule. `--dry-run` changes no file, `--all` also reads the journals that are already on the expected year, `--report FOLDER` writes the report, and `--test` reads until one page confirms its stored value. |
+| `probe --out FOLDER` | Requests each page once and reports the status and what the page prints. `--addresses FILE` reads other addresses from a file with lines of the form journal, tab, address. |
+| `issns` | Prints the ISSNs of the journals, one per line. |
+| `strip-venues` | Removes a remark "(Impact factor X)" from the venues of `assets/publications.json`. |
+| `import FILE` | Reserved for an export of the Journal Citation Reports. The reading of the columns is built when a first export exists. |
+| `selftest` | Tests the rule, the readers against the fragments of `impact_factor_samples.json`, the lock and an update on a table in memory. |
+
+### The workflow
+
+`.github/workflows/impact-factors.yml` ("Update impact factors") runs `update` on GitHub's network. The workflow has no schedule. Once a year, open the tab "Actions", choose "Update impact factors" and press "Run workflow". GitHub shows this button only to an account with write access to the repository.
+
+A run on the branch `main` commits the changed table with a message that starts with `data:`, asks GitHub for a build of the pages, and opens an issue with the changed values and the journals that need a look. Before the commit, the workflow runs `selftest` and `check_site.py`. A run on another branch changes no file.
+
+| Field | Use |
+|---|---|
+| `run_anyway` | Starts an update although the lock is closed. |
+| `test` | A test: the run reads pages until one page confirms its stored value, writes the new date of the check for that journal, and opens an issue whose title starts with "Test". |
+
+The lock: the key `update` of the table stores the date of the last update (`last_run`). When `lock_on` is `true`, the program refuses a new update for `lock_months` months (10) after that date, unless the box `run_anyway` is ticked. A refused run ends without a request and without a change.
+
+### The journals that the program cannot read
+
+In the probe of 2026-12-26, most publishers refused the requests from GitHub's network: MDPI, ScienceDirect, Taylor & Francis, Springer, Sage, Wiley, World Scientific, IGI Global and IEICE. The program reads the pages of J-STAGE, Inderscience, IEEE Access, the journal pages of `shop.elsevier.com` and the page of one society. For every other journal with `in_jcr` `yes`, the issue of the run states "no page that the program can read". For such a journal:
+
+1. Open the home page of the journal at its publisher, and find the line with the Impact Factor and its year.
+2. Enter the value: `python3 scripts/impact_factors.py set "Applied Sciences" --jif 2.9 --year 2025 --source https://www.mdpi.com/journal/applsci`.
+3. Run `python3 scripts/check_site.py`, and commit `assets/impact_factors.json`.
+
+A value comes only from the page of the publisher, of the society or of the journal itself. A site that collects values from other sources is not a source.
 
 ## bibtex_check.js and assets/bibtex.js
 

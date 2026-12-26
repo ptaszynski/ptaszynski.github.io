@@ -262,6 +262,14 @@
 			</div>
 		</div>
 		<div class="admin-row">
+			<label for="f-journal">Journal</label>
+			<div>
+				<input id="f-journal" type="text" list="f-journal-list" placeholder="Information Processing &amp; Management (optional)">
+				<datalist id="f-journal-list"></datalist>
+				<p class="hint">Optional, for a journal article. The name of the journal as the table <code>assets/impact_factors.json</code> writes it. The page then shows the impact factor of the journal beside the entry. A journal that is new to the table is added with <code>python3 scripts/impact_factors.py add</code>, and shows no value until then.</p>
+			</div>
+		</div>
+		<div class="admin-row">
 			<label for="f-note">Notes</label>
 			<div>
 				<input id="f-note" type="text" placeholder="Best Paper Award; In Japanese (optional)">
@@ -479,6 +487,8 @@
 		e.title = text("#f-title");
 		if (text("#f-title-alt")) e.title_alt = text("#f-title-alt");
 		e.venue = text("#f-venue");
+		// The name of the journal joins the entry to the table of impact factors.
+		if (e.type === "journal" && text("#f-journal")) e.journal = text("#f-journal");
 		// Two or more notes are divided by "; ". An empty part is left out.
 		const note = text("#f-note").split(";").map((part) => part.replace(WS_ENDS, "")).filter(Boolean).join("; ");
 		if (note) e.note = note;
@@ -526,6 +536,19 @@
 	// The place of a new entry in the file: above the first entry of its type
 	// that is not newer. Every other entry keeps its place. The page shows the
 	// types in the order of TYPE_ORDER and sorts each type by year.
+	// The names of the journals in the table of impact factors, as suggestions for the field Journal.
+	fetch("../assets/impact_factors.json", { cache: "no-cache" })
+		.then((r) => (r.ok ? r.json() : { journals: [] }))
+		.then((table) => {
+			const list = document.getElementById("f-journal-list");
+			(table.journals || []).forEach((j) => {
+				const option = document.createElement("option");
+				option.value = j.name;
+				list.appendChild(option);
+			});
+		})
+		.catch(() => {});
+
 	const TYPE_ORDER = ["book", "journal", "conference", "local", "talk", "patent", "dissertation", "other"];
 	function insertEntry(pubs, entry) {
 		const list = pubs.slice();

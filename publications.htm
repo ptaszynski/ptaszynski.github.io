@@ -247,6 +247,23 @@
 			color: var(--accent);
 			border-color: var(--accent-soft);
 		}
+		/* The Journal Impact Factor of the journal, from assets/impact_factors.json. */
+		.pub__if {
+			font-size: .68rem;
+			padding: .05rem .45rem;
+			border: 1px solid var(--accent-soft);
+			border-radius: 999px;
+			color: var(--accent);
+			line-height: 1.4;
+			text-decoration: none;
+			white-space: nowrap;
+		}
+		a.pub__if:hover { background: var(--accent-bg); }
+		.pub-if-remark {
+			color: var(--muted);
+			font-size: .8rem;
+			margin: .6rem 0 0;
+		}
 		.pub__link {
 			color: var(--accent);
 			border: 0;
@@ -539,6 +556,33 @@
 			.map((n) => `<span class="${noteClass(n)}">${esc(n)}</span>`).join("");
 	}
 
+	// The label "IF 6.9 (2025)" of a journal entry. The value comes from the
+	// table of journals, so one journal shows one label on all its papers.
+	function renderImpact(p) {
+		const j = p.journal && state.journals ? state.journals[p.journal] : null;
+		if (!j || j.in_jcr !== "yes" || !j.jif || !j.jif_year) return "";
+		const year = Number(j.jif_year);
+		let tip = `${year} Journal Impact Factor, Journal Citation Reports ${year + 1}.`;
+		if (j.checked) tip += ` Read at the source on ${j.checked}.`;
+		const old = (j.history || []).filter((h) => h && h.jif && h.jif_year)
+			.map((h) => `${h.jif} (${h.jif_year})`);
+		if (old.length) tip += ` Earlier: ${old.join(", ")}.`;
+		const text = `IF ${esc(j.jif)} (${esc(year)})`;
+		const url = safeUrl(j.source_url);
+		return url
+			? `<a class="pub__if" href="${esc(url)}" rel="noopener" title="${esc(tip)}">${text}</a>`
+			: `<span class="pub__if" title="${esc(tip)}">${text}</span>`;
+	}
+
+	function impactRemark() {
+		if (!state.journals) return "";
+		const dates = Object.keys(state.journals).map((k) => state.journals[k])
+			.filter((j) => j.jif && j.checked).map((j) => j.checked).sort();
+		if (!dates.length) return "";
+		return `<p class="pub-if-remark">IF: the latest Journal Impact Factor of the journal with the year of its data, ` +
+			`as the publisher states it. Last checked on ${esc(dates[dates.length - 1])}.</p>`;
+	}
+
 	function renderPub(p) {
 		const type = typeOf(p);
 		const emoji = TYPE_META[type].emoji;
@@ -569,7 +613,7 @@
 					${p.authors ? `<p class="pub__authors">${markAuthors(p.authors)}</p>` : ""}
 					${p.authors_alt ? `<p class="pub__authors pub__authors--alt">${markAuthors(p.authors_alt)}</p>` : ""}
 					${p.venue ? `<p class="pub__venue">${esc(p.venue)}</p>` : ""}
-					<div class="pub__meta">${year}${renderNotes(p.note)}${links}${bibBtn}</div>
+					<div class="pub__meta">${year}${renderImpact(p)}${renderNotes(p.note)}${links}${bibBtn}</div>
 				</div>
 			</article>
 		`;
@@ -614,6 +658,7 @@
 				}
 				html += renderPub(p);
 			});
+			if (t === "journal") html += impactRemark();
 		});
 
 		list.innerHTML = html;
@@ -865,6 +910,16 @@
 			// The BibTeX records come from assets/bibtex.js. Without that file the list is shown without them.
 			try { state.bib = window.PubBibtex ? window.PubBibtex.build(state.all) : null; }
 			catch (e) { state.bib = null; console.error(e); }
+			// The table of journals with their impact factors. Without it the list is shown without the labels.
+			state.journals = null;
+			try {
+				const t = await fetch("assets/impact_factors.json", { cache: "no-cache" });
+				if (t.ok) {
+					const table = await t.json();
+					state.journals = Object.create(null);
+					(table.journals || []).forEach((j) => { if (j && j.name) state.journals[j.name] = j; });
+				}
+			} catch (e) { state.journals = null; }
 			el("#pubs-status").textContent = ` ${state.all.length} entries total.`;
 			buildFilters();
 			buildYears();
