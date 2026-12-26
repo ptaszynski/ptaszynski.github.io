@@ -115,20 +115,27 @@
 
 	// Family names in Latin letters for first authors whose name an entry
 	// prints in Japanese script. The left side is the name as printed, without
-	// spaces. Every reading comes from a source that prints the person in
-	// Latin letters: the paper, the record of the publisher, the same paper in
+	// spaces. A reading comes from a source that prints the person in Latin
+	// letters: the paper, the record of the publisher, the same paper in
 	// English in this list, or another entry of this list by the same group
-	// of authors. A name that is absent here has no confirmed reading yet,
+	// of authors. The owner of the site confirmed the readings of 14 further
+	// names himself on 2026-12-26: Aruga, Imai, Imazeki, Kudo, Nekomoto, Ota,
+	// Saito, Sato, Sekiguchi, Sugawara, Takeo, Tamori, Tsubata and Yoshida
+	// (吉田翔稀). A name that is absent here has no confirmed reading yet,
 	// and its entry keeps the id as key. Add a line when a new first author
 	// appears in Japanese script.
 	const KEY_FAMILY = {
 		"安彦智史": "Abiko", "阿部貴駿": "Abe", "荒木健治": "Araki", "荒田真輝": "Arata",
-		"藤本大地": "Fujimoto", "畠山鈴生": "Hatakeyama", "石井直人": "Ishii", "石戸谷公貴": "Ishitoya",
-		"河邉裕也": "Kawabe", "近藤大": "Kondo", "黒田英慈": "Kuroda", "栗達": "Li",
+		"有賀智貴": "Aruga", "藤本大地": "Fujimoto", "畠山鈴生": "Hatakeyama", "今井涼太": "Imai",
+		"今関理人": "Imazeki", "石井直人": "Ishii", "石戸谷公貴": "Ishitoya", "河邉裕也": "Kawabe",
+		"近藤大": "Kondo", "工藤玲己": "Kudo", "黒田英慈": "Kuroda", "栗達": "Li",
 		"劉真真": "Liu", "前田康成": "Maeda", "桝井文人": "Masui", "中島陽子": "Nakajima",
-		"中嶋悠太": "Nakajima", "及川佑人": "Oikawa", "酒井伴彰": "Sakai", "柴田祥伍": "Shibata",
-		"重延宙": "Shigenobu", "田所優一": "Tadokoro", "高野海里": "Takano", "寺下俊": "Terashita",
-		"谷川原綾子": "Yagahara", "吉田泰裕": "Yoshida", "結城政宗": "Yuki",
+		"中嶋悠太": "Nakajima", "猫本隆哲": "Nekomoto", "及川佑人": "Oikawa", "太田将太郎": "Ota",
+		"斎藤健斗": "Saito", "酒井伴彰": "Sakai", "佐藤兼示": "Sato", "関口育栄": "Sekiguchi",
+		"柴田祥伍": "Shibata", "重延宙": "Shigenobu", "菅原葵": "Sugawara", "田所優一": "Tadokoro",
+		"高野海里": "Takano", "武尾涼子": "Takeo", "田森湧斗": "Tamori", "寺下俊": "Terashita",
+		"津端俊尚": "Tsubata", "谷川原綾子": "Yagahara", "吉田泰裕": "Yoshida", "吉田翔稀": "Yoshida",
+		"結城政宗": "Yuki",
 	};
 	// One person can have two readings. The paper of p0316 prints 劉真真 as
 	// "Shinshin Ryu", and the later papers print "Zhenzhen Liu". An entry that
