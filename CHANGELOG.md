@@ -8,7 +8,7 @@ All notable changes to the personal homepage.
   publication list. A journal paper shows one label, for example
   "IF 2.9 (2025)", with the latest Journal Impact Factor of its journal and
   the year of its data. The label opens the page that prints the value.
-  12 journals have a value in the first table.
+  21 journals have a value in the first table.
 - The 87 journal entries have the new field `journal` with the name of the
   journal in the table. The remark "(Impact factor X)" is removed from 56
   venues, where one journal had appeared with different values.
