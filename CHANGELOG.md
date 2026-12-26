@@ -2,6 +2,22 @@
 
 All notable changes to the personal homepage.
 
+## 2026-12-26: Impact factors from one table
+
+- New table `assets/impact_factors.json` with the 47 journals of the
+  publication list. A journal paper shows one label, for example
+  "IF 2.9 (2025)", with the latest Journal Impact Factor of its journal and
+  the year of its data. The label opens the page that prints the value.
+  12 journals have a value in the first table.
+- The 87 journal entries have the new field `journal` with the name of the
+  journal in the table. The remark "(Impact factor X)" is removed from 56
+  venues, where one journal had appeared with different values.
+- New program `scripts/impact_factors.py` with the rule for a new value and
+  its tests, and new workflow "Update impact factors", which runs only when
+  it is started by hand. See `scripts/README.md`, part "Yearly impact
+  factor update".
+- The admin page has the field "Journal" for journal papers.
+
 ## 2026-12-26: Released papers and slides, and the answers after the search for free PDFs
 
 - New folders `papers/` (40 files) and `slides/` (91 files of slides and
