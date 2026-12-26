@@ -3160,8 +3160,14 @@
       "authors": "Fumito Masui, Hiroki Ueno, Hitoshi Yanagi, Michal Ptaszynski",
       "title": "Toward Curling Informatics - Digital Scorebook Development and Game Information Analysis",
       "venue": "In Proceedings of 2015 IEEE Conference on Computational Intelligence and Games (IEEE CIG 2015), Tainan, Taiwan, August 31-September 2, 2015",
+      "doi": "10.1109/CIG.2015.7317911",
       "image": null,
-      "links": [],
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1109/CIG.2015.7317911"
+        }
+      ],
       "id": "p0187"
     },
     {

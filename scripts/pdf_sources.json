@@ -843,6 +843,18 @@
    "site_of": "the publisher Sage, which now hosts the journals of IOS Press",
    "source": "answers to the scan: status 403 1",
    "date": "2026-12-26"
+  },
+  {
+   "host": "pub-files.atlas.jp",
+   "class": "official",
+   "label": "Confit",
+   "site_of": "the file server of the conference system Confit, on which Japanese societies publish the papers of their meetings"
+  },
+  {
+   "host": "ken.ieice.org",
+   "class": "official",
+   "label": "IEICE",
+   "site_of": "the site of the technical reports of the Institute of Electronics, Information and Communication Engineers"
   }
  ],
  "venues": [
@@ -1598,6 +1610,200 @@
     "url": "https://www.jstage.jst.go.jp/article/fss/26/0/26_0_212/_article/-char/ja",
     "kind": "page",
     "found": "contents page of the volume",
+    "date": "2026-12-26"
+   }
+  ],
+  "p0324": [
+   {
+    "url": "https://hokkaido.ipsj.or.jp/info2014/papers/42/Ha_Heon-myong.pdf",
+    "kind": "pdf",
+    "found": "web search for the title on 2026-12-26; the result showed no title, so the proof of the scan decides",
+    "date": "2026-12-26"
+   }
+  ],
+  "p0330": [
+   {
+    "url": "https://www.ai-gakkai.or.jp/jsai2014/webprogram/2014/pdf/848.pdf",
+    "kind": "pdf",
+    "found": "web search for the title on 2026-12-26; the result showed no title, so the proof of the scan decides",
+    "date": "2026-12-26"
+   }
+  ],
+  "p0296": [
+   {
+    "url": "https://pub-files.atlas.jp/fs/public/jami2019/ver_3/cover/ja/PO-16.pdf",
+    "kind": "pdf",
+    "found": "web search for the title on 2026-12-26; the result showed no title, so the proof of the scan decides",
+    "date": "2026-12-26"
+   }
+  ],
+  "p0320": [
+   {
+    "url": "https://www.jstage.jst.go.jp/article/jsmeshd/2015/0/2015__D-5-1_/_pdf/-char/ja",
+    "kind": "pdf",
+    "found": "page of the article",
+    "date": "2026-12-26"
+   },
+   {
+    "url": "https://www.jstage.jst.go.jp/article/jsmeshd/2015/0/2015__D-5-1_/_article/-char/ja",
+    "kind": "page",
+    "found": "web search for the title on 2026-12-26; the result showed no title, so the proof of the scan decides",
+    "date": "2026-12-26"
+   }
+  ],
+  "p0274": [
+   {
+    "url": "https://www.jstage.jst.go.jp/article/jsmeshd/2023/0/2023_B-8-4/_pdf/-char/ja",
+    "kind": "pdf",
+    "found": "page of the article",
+    "date": "2026-12-26"
+   },
+   {
+    "url": "https://www.jstage.jst.go.jp/article/jsmeshd/2023/0/2023_B-8-4/_article/-char/ja",
+    "kind": "page",
+    "found": "web search for the title on 2026-12-26; the result showed no title, so the proof of the scan decides",
+    "date": "2026-12-26"
+   }
+  ],
+  "p0297": [
+   {
+    "url": "https://www.jstage.jst.go.jp/article/pjsai/JSAI2019/0/JSAI2019_2A4E203/_pdf/-char/en",
+    "kind": "pdf",
+    "found": "page of the article",
+    "date": "2026-12-26"
+   },
+   {
+    "url": "https://www.jstage.jst.go.jp/article/pjsai/JSAI2019/0/JSAI2019_2A4E203/_article/-char/en",
+    "kind": "page",
+    "found": "web search for the title on 2026-12-26; the result showed no title, so the proof of the scan decides",
+    "date": "2026-12-26"
+   }
+  ],
+  "p0117": [
+   {
+    "url": "https://ceur-ws.org/Vol-3862/paper3.pdf",
+    "kind": "pdf",
+    "found": "web search for the title on 2026-12-26; the result showed no title, so the proof of the scan decides",
+    "date": "2026-12-26"
+   }
+  ],
+  "p0305": [
+   {
+    "url": "https://ipsj.ixsq.nii.ac.jp/record/191438/files/IPSJ-NL18237002.pdf",
+    "kind": "pdf",
+    "found": "web search for the title on 2026-12-26; the result showed no title, so the proof of the scan decides",
+    "date": "2026-12-26"
+   },
+   {
+    "url": "https://ipsj.ixsq.nii.ac.jp/records/191438",
+    "kind": "page",
+    "found": "web search for the title on 2026-12-26; the result showed no title, so the proof of the scan decides",
+    "date": "2026-12-26"
+   }
+  ],
+  "p0272": [
+   {
+    "url": "https://ipsj.ixsq.nii.ac.jp/records/234998",
+    "kind": "page",
+    "found": "web search for the title on 2026-12-26; the result showed no title, so the proof of the scan decides",
+    "date": "2026-12-26"
+   }
+  ],
+  "p0364": [
+   {
+    "url": "https://ken.ieice.org/ken/paper/20210218QCcc/",
+    "kind": "page",
+    "found": "web search for the title on 2026-12-26; the result showed no title, so the proof of the scan decides",
+    "date": "2026-12-26"
+   }
+  ],
+  "p0127": [
+   {
+    "url": "https://aclanthology.org/2023.rocling-1.8.pdf",
+    "kind": "pdf",
+    "found": "entry 2023.rocling-1.8 of the ACL Anthology, found by the web search for the title",
+    "date": "2026-12-26"
+   },
+   {
+    "url": "https://aclanthology.org/2023.rocling-1.8/",
+    "kind": "page",
+    "found": "entry 2023.rocling-1.8 of the ACL Anthology",
+    "date": "2026-12-26"
+   }
+  ],
+  "p0128": [
+   {
+    "url": "https://aclanthology.org/2023.multi3generation-1.6.pdf",
+    "kind": "pdf",
+    "found": "entry 2023.multi3generation-1.6 of the ACL Anthology, found by the web search for the title",
+    "date": "2026-12-26"
+   },
+   {
+    "url": "https://aclanthology.org/2023.multi3generation-1.6/",
+    "kind": "page",
+    "found": "entry 2023.multi3generation-1.6 of the ACL Anthology",
+    "date": "2026-12-26"
+   },
+   {
+    "url": "https://arxiv.org/pdf/2306.00660v1.pdf",
+    "kind": "pdf",
+    "found": "web search for the title on 2026-12-26 (copy on arXiv)",
+    "date": "2026-12-26"
+   }
+  ],
+  "p0356": [
+   {
+    "url": "https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63664/110007114650.pdf",
+    "kind": "pdf",
+    "found": "web search for the title on 2026-12-26 (copy in the repository HUSCAP)",
+    "date": "2026-12-26"
+   }
+  ],
+  "p0130": [
+   {
+    "url": "https://arxiv.org/pdf/2308.15448v1.pdf",
+    "kind": "pdf",
+    "found": "web search for the title on 2026-12-26 (copy on arXiv)",
+    "date": "2026-12-26"
+   }
+  ],
+  "p0135": [
+   {
+    "url": "https://arxiv.org/pdf/2301.13720.pdf",
+    "kind": "pdf",
+    "found": "web search for the title on 2026-12-26 (copy on arXiv)",
+    "date": "2026-12-26"
+   }
+  ],
+  "p0136": [
+   {
+    "url": "https://arxiv.org/abs/2301.07295",
+    "kind": "page",
+    "found": "web search for the title on 2026-12-26 (copy on arXiv)",
+    "date": "2026-12-26"
+   }
+  ],
+  "p0141": [
+   {
+    "url": "https://arxiv.org/pdf/2206.01950v1.pdf",
+    "kind": "pdf",
+    "found": "web search for the title on 2026-12-26 (copy on arXiv)",
+    "date": "2026-12-26"
+   }
+  ],
+  "p0145": [
+   {
+    "url": "https://arxiv.org/pdf/2111.01689v1",
+    "kind": "pdf",
+    "found": "web search for the title on 2026-12-26 (copy on arXiv)",
+    "date": "2026-12-26"
+   }
+  ],
+  "p0147": [
+   {
+    "url": "https://arxiv.org/abs/2206.01889v1",
+    "kind": "page",
+    "found": "web search for the title on 2026-12-26 (copy on arXiv)",
     "date": "2026-12-26"
    }
   ]
