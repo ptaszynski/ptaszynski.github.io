@@ -300,7 +300,7 @@ kofiwidget2.init('Support me on Ko-fi', '#72a4f2', 'X7L61ZU4Q9');kofiwidget2.dra
 "url": "https://arxiv.org/abs/2203.02116"
 "url": "https://ieeexplore.ieee.org/document/5520657"
 "url": "https://doi.org/10.1109/T-AFFC.2010.3"
-# Addresses that he gave in his answers of 2026-12-26 (p0214, p0090, p0091, p0086, p0072, p0264, p0396, p0387, p0384, p0397)
+# Addresses that he gave in his answers of 2026-12-26 (p0214, p0090, p0091, p0086, p0072, p0264, p0396, p0387, p0384, p0397, p0195)
 "url": "https://dl.acm.org/doi/10.5555/1838206.1838418"
 "url": "https://eprints.lib.hokudai.ac.jp/dspace/bitstream/2115/63988/1/Multi-humoroid-%20joking%20system%20that%20reacts%20with%20humor%20to%20humans%27%20bad%20moods.pdf"
 "url": "https://www.cscjournals.org/manuscript/Journals/IJCL/Volume2/Issue1/IJCL-17.pdf"
@@ -312,3 +312,4 @@ kofiwidget2.init('Support me on Ko-fi', '#72a4f2', 'X7L61ZU4Q9');kofiwidget2.dra
 "url": "https://researchmap.jp/pp_ny/published_papers/31344267"
 "url": "https://researchmap.jp/pp_ny/misc/45725061"
 "url": "https://wmi.amu.edu.pl/__data/assets/pdf_file/0021/218244/2013-lipiec.pdf"
+"url": "https://www.academia.edu/attachments/34819073/download_file"
