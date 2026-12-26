@@ -2,6 +2,60 @@
 
 All notable changes to the personal homepage.
 
+## 2026-12-26: Official free PDFs, and the answers after the link check
+
+- New `scripts/open_pdfs.py` with the commands `scan`, `probe`, `list`,
+  `apply` and `revert`: searches the free PDF of every paper of the list on
+  the site of its publisher, society or conference. A candidate counts as a
+  free PDF only when five conditions are met: status 200, a body that starts
+  with `%PDF-`, an address without a session token, a plausible number of
+  pages, and the title on the first two pages. Each paper receives one
+  verdict with its evidence: official free PDF, free copy elsewhere, no free
+  PDF, or not checked.
+- New `scripts/pdf_sources.json`: the class of 118 hosts, 34 venues with the
+  form of their PDF addresses and their terms for a copy on the author's
+  homepage, the candidate addresses of 40 entries, and 41 checks by hand
+  with their method and date.
+- New `.github/workflows/open-pdfs.yml` ("Search free PDFs"): runs the scan
+  on GitHub's network when it is started by hand in the tab "Actions", and
+  commits `open_pdfs.json` and `open_pdfs.md` to the branch `reports`.
+- The scan of 2026-12-26 covered the 386 entries of the types book, journal,
+  conference, local, dissertation and other. 108 have an official free PDF
+  (1 of them was confirmed by hand, because the PDF is a scanned paper), 15
+  have a free copy elsewhere, 6 have no free PDF, and 257 are not checked.
+  Of the 257, 125 have no address at all, 100 have an official address that
+  did not show the PDF to GitHub's network, and 32 are papers with a local
+  copy whose official source is closed, gone or not found.
+- `assets/publications.json`: 28 links to a paper in the unpublished folder
+  `data/` now open the official free PDF: 16 in the proceedings of the ANLP
+  meetings, 5 on J-STAGE, 2 on ijcai.org, 2 at AAAI, and 1 each in the ACL
+  Anthology, in the ISBS Proceedings Archive and on the site of an IJCAI
+  workshop. Each of these links keeps its old address in the new key
+  `local`, beside `pdf_source` and `checked`, and
+  `python3 scripts/open_pdfs.py revert <id>` restores the old link. 42 paper
+  links and 91 links to slides and posters still point into `data/`.
+- Answers of the owner of the site after the link check: p0121, p0133,
+  p0139, p0347 and p0382 are talks now and stand in "Talks & Lectures". The
+  links of p0010, p0072, p0086, p0090, p0091, p0195, p0214, p0229, p0264,
+  p0384, p0387, p0396 and p0397 follow the addresses that he named. 15
+  entries receive the pages of their official records, p0336 receives its
+  Japanese title and its DOI, and the names in p0050, p0163, p0319 and p0369
+  are corrected. p0187 receives its DOI, which Crossref confirms.
+- `assets/bibtex.js`: 14 more readings of first authors in Japanese script
+  are confirmed, so 16 entries receive a BibTeX key with the family name in
+  the place of their id.
+- `photos.htm`: the dead item of 2007 is removed, and the page starts with
+  2008. `profile.htm` in the three languages: the lines of HUMAINE and of
+  the Design & Emotion Society lose their dead links and keep their text.
+- `scripts/check_site.py`: new tests for the keys of a link (`local`,
+  `local_label`, `pdf_source`, `checked`) and for the new workflow. The
+  counter `data_links` is split into `data_links_papers` (limit 42),
+  `data_links_slides` (limit 91) and `data_links_other` (limit 0).
+- `scripts/check_links.py`: a link with the key `local` must still answer
+  with a PDF, and `link-check.json` reports the number of these links, so
+  the monthly check shows an official PDF that stopped being free.
+- `admin/index.html` keeps the four keys of a link when it saves the file.
+
 ## 2026-12-25: Links: monthly check, repaired addresses and DOIs
 
 - New `scripts/check_links.py`: requests every external address of the site
