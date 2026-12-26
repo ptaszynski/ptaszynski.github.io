@@ -1,9 +1,9 @@
 {
- "_comment": "Sources of free PDFs for scripts/open_pdfs.py. 'hosts' states the class of every host of the links of the publication list: official (the site of the publisher, the society or the conference), free copy elsewhere (arXiv, a university repository, another site), never (a shop, video, code, a network with a login), or to review. A host name that begins with a dot stands for every host that ends with it. A host that is absent has the class to review. 'venues' lists the venues of the papers that had a local copy on 2026-12-26, with the access to their PDFs, the form of the PDF address and the terms for a copy on the author's homepage, each with its source and the date of reading. 'candidates' lists addresses that were found by hand for single entries; the scan requests them first and accepts them only after its proof. 'hand_checks' records, for an entry that the scan could not check, the verdict of a check by hand with its method and its date. A link changes only after the proof of the scan. See scripts/README.md.",
+ "_comment": "Sources of free PDFs for scripts/open_pdfs.py. 'hosts' states the class of every host of the links of the publication list: official (the site of the publisher, the society or the conference), free copy elsewhere (arXiv, a university repository, another site), never (a shop, video, code, a network with a login), or to review. Every class was set by hand from the owner of the host (site_of), and 'source' says what the host answered to the scan and the probes of 'date'. A host name that begins with a dot stands for every host that ends with it. A host that is absent has the class to review. 'venues' lists the venues of the papers that had a local copy on 2026-12-26, with the access to their PDFs (access, and access_note where a sentence is needed), the form of the PDF address and the terms for a copy on the author's homepage, each with its source and the date of reading. 'candidates' lists addresses that were found by hand for single entries; the scan requests them first and accepts them only after its proof. 'hand_checks' records, for an entry that the scan could not check, the verdict of a check by hand with its method and its date. A link changes only after the proof of the scan. See scripts/README.md.",
  "classes": {
   "official": "the site of the publisher, the society or the conference. A PDF that this site offers free of charge and without a login is an official free PDF",
   "free copy elsewhere": "arXiv, a university repository or another site. Such a copy is recorded, and it replaces a local link only when the owner of the site says so",
-  "never": "never a source of the PDF of a paper: ResearchGate, Academia.edu, shops, video, code, short addresses, and every address with a login or a session token",
+  "never": "never a source of the PDF of a paper: ResearchGate, Academia.edu, shops, video, code, patent databases, short addresses, and every address with a login or a session token",
   "to review": "a host that nobody has classed yet. A PDF there leads to the verdict not checked"
  },
  "hosts": [
@@ -12,21 +12,23 @@
    "class": "official",
    "label": "ACL Anthology",
    "site_of": "the archive of the Association for Computational Linguistics",
-   "source": "answers to the scan: PDF 8, page 5",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: PDF 8, page 4",
    "date": "2026-12-26"
   },
   {
    "host": "www.aclweb.org",
    "class": "official",
    "label": "ACL Anthology",
-   "site_of": "the earlier address of the ACL Anthology"
+   "site_of": "the earlier address of the ACL Anthology",
+   "source": "class set by hand from the owner of the host; the scan sent no request to this host",
+   "date": "2026-12-26"
   },
   {
    "host": "www.mdpi.com",
    "class": "official",
    "label": "MDPI",
    "site_of": "the publisher MDPI",
-   "source": "answers to the scan: page 41",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: page 35; 19 request(s) to this host ended on another host",
    "date": "2026-12-26"
   },
   {
@@ -34,7 +36,7 @@
    "class": "official",
    "label": "MDPI",
    "site_of": "the file host of the publisher MDPI",
-   "source": "answers to the scan: PDF 24",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: PDF 22",
    "date": "2026-12-26"
   },
   {
@@ -42,7 +44,7 @@
    "class": "official",
    "label": "J-STAGE",
    "site_of": "the journal platform of the Japan Science and Technology Agency, on which the societies publish",
-   "source": "answers to the scan: PDF 31, page 35",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: PDF 33, page 30, status 500 2",
    "date": "2026-12-26"
   },
   {
@@ -50,7 +52,7 @@
    "class": "official",
    "label": "CEUR-WS",
    "site_of": "the workshop proceedings CEUR-WS",
-   "source": "answers to the scan: PDF 4",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: PDF 4",
    "date": "2026-12-26"
   },
   {
@@ -58,35 +60,39 @@
    "class": "official",
    "label": "ANLP proceedings",
    "site_of": "the Association for Natural Language Processing (言語処理学会)",
-   "source": "answers to the scan: PDF 39, page 27",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: PDF 34, page 10",
    "date": "2026-12-26"
   },
   {
    "host": "anlp.jp",
    "class": "official",
    "label": "ANLP proceedings",
-   "site_of": "the Association for Natural Language Processing (言語処理学会)"
+   "site_of": "the Association for Natural Language Processing (言語処理学会)",
+   "source": "class set by hand from the owner of the host; the scan sent no request to this host",
+   "date": "2026-12-26"
   },
   {
    "host": "www.ai-gakkai.or.jp",
    "class": "official",
    "label": "JSAI",
    "site_of": "the Japanese Society for Artificial Intelligence (人工知能学会)",
-   "source": "answers to the scan: PDF 5",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: PDF 6",
    "date": "2026-12-26"
   },
   {
    "host": "jsai.ixsq.nii.ac.jp",
    "class": "official",
    "label": "JSAI repository",
-   "site_of": "the repository of the Japanese Society for Artificial Intelligence"
+   "site_of": "the repository of the Japanese Society for Artificial Intelligence",
+   "source": "class set by hand from the owner of the host; the scan sent no request to this host",
+   "date": "2026-12-26"
   },
   {
    "host": "ojs.aaai.org",
    "class": "official",
    "label": "AAAI",
    "site_of": "the Association for the Advancement of Artificial Intelligence",
-   "source": "answers to the scan: status 200 6",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: status 200 3",
    "date": "2026-12-26"
   },
   {
@@ -94,47 +100,55 @@
    "class": "official",
    "label": "AAAI",
    "site_of": "the Association for the Advancement of Artificial Intelligence",
-   "source": "answers to the scan: PDF 4",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: PDF 3",
    "date": "2026-12-26"
   },
   {
    "host": "aaai.org",
    "class": "official",
    "label": "AAAI",
-   "site_of": "the Association for the Advancement of Artificial Intelligence"
+   "site_of": "the Association for the Advancement of Artificial Intelligence",
+   "source": "class set by hand from the owner of the host; the scan sent no request to this host",
+   "date": "2026-12-26"
   },
   {
    "host": "www.aaai.org",
    "class": "official",
    "label": "AAAI",
-   "site_of": "the Association for the Advancement of Artificial Intelligence"
+   "site_of": "the Association for the Advancement of Artificial Intelligence",
+   "source": "class set by hand from the owner of the host; the scan sent no request to this host",
+   "date": "2026-12-26"
   },
   {
    "host": "www.ijcai.org",
    "class": "official",
    "label": "IJCAI",
-   "site_of": "the International Joint Conferences on Artificial Intelligence Organization"
+   "site_of": "the International Joint Conferences on Artificial Intelligence Organization",
+   "source": "class set by hand from the owner of the host; the scan sent no request to this host",
+   "date": "2026-12-26"
   },
   {
    "host": "www.ifaamas.org",
    "class": "official",
    "label": "IFAAMAS",
    "site_of": "the International Foundation for Autonomous Agents and Multiagent Systems",
-   "source": "answers to the scan: time-out 2",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: time-out 1",
    "date": "2026-12-26"
   },
   {
    "host": "www.aamas-conference.org",
    "class": "official",
    "label": "IFAAMAS",
-   "site_of": "the AAMAS conference"
+   "site_of": "the AAMAS conference",
+   "source": "class set by hand from the owner of the host; the scan sent no request to this host",
+   "date": "2026-12-26"
   },
   {
    "host": "dl.acm.org",
    "class": "official",
    "label": "ACM Digital Library",
    "site_of": "the Association for Computing Machinery",
-   "source": "answers to the scan: status 403 10",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: status 403 5",
    "date": "2026-12-26"
   },
   {
@@ -142,21 +156,23 @@
    "class": "official",
    "label": "ACM SIGAI",
    "site_of": "the ACM Special Interest Group on Artificial Intelligence",
-   "source": "answers to the scan: PDF 1",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: PDF 1",
    "date": "2026-12-26"
   },
   {
    "host": "acmsocc.org",
    "class": "official",
    "label": "ACM SoCC",
-   "site_of": "the ACM Symposium on Cloud Computing"
+   "site_of": "the ACM Symposium on Cloud Computing",
+   "source": "class set by hand from the owner of the host; the scan sent no request to this host",
+   "date": "2026-12-26"
   },
   {
    "host": "www.dline.info",
    "class": "official",
    "label": "DLINE",
    "site_of": "the publisher DLINE (Digital Information Research Foundation)",
-   "source": "answers to the scan: PDF 9, status 404 1",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: PDF 6, status 404 1",
    "date": "2026-12-26"
   },
   {
@@ -164,7 +180,7 @@
    "class": "official",
    "label": "CSC Journals",
    "site_of": "the publisher Computer Science Journals",
-   "source": "answers to the scan: status 403 4",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: status 403 2",
    "date": "2026-12-26"
   },
   {
@@ -172,7 +188,7 @@
    "class": "official",
    "label": "MATEC Web of Conferences",
    "site_of": "the publisher EDP Sciences",
-   "source": "answers to the scan: status 403 6",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: status 403 3",
    "date": "2026-12-26"
   },
   {
@@ -180,7 +196,7 @@
    "class": "official",
    "label": "ejournals.eu",
    "site_of": "the journal portal of the Jagiellonian University Press",
-   "source": "answers to the scan: certificate 6",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: certificate 3",
    "date": "2026-12-26"
   },
   {
@@ -188,7 +204,7 @@
    "class": "official",
    "label": "Reference Global",
    "site_of": "the journal platform that hosts Technical Transactions",
-   "source": "answers to the scan: PDF 3, page 3",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: PDF 2, page 2",
    "date": "2026-12-26"
   },
   {
@@ -196,7 +212,7 @@
    "class": "official",
    "label": "ISSJ",
    "site_of": "the Information Systems Society of Japan (情報システム学会)",
-   "source": "answers to the scan: PDF 2",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: PDF 1",
    "date": "2026-12-26"
   },
   {
@@ -204,7 +220,7 @@
    "class": "official",
    "label": "Horizon Research Publishing",
    "site_of": "the publisher Horizon Research Publishing",
-   "source": "answers to the scan: certificate 4",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: certificate 2",
    "date": "2026-12-26"
   },
   {
@@ -212,7 +228,7 @@
    "class": "official",
    "label": "IJETI",
    "site_of": "the Taiwan Association of Engineering and Technology Innovation",
-   "source": "answers to the scan: PDF 2",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: PDF 1",
    "date": "2026-12-26"
   },
   {
@@ -220,7 +236,7 @@
    "class": "official",
    "label": "Hindawi",
    "site_of": "the publisher Hindawi (Wiley)",
-   "source": "answers to the scan: status 403 6",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: status 403 3",
    "date": "2026-12-26"
   },
   {
@@ -228,7 +244,7 @@
    "class": "official",
    "label": "Wiley Online Library",
    "site_of": "the publisher Wiley",
-   "source": "answers to the scan: status 403 2",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: status 403 1",
    "date": "2026-12-26"
   },
   {
@@ -236,7 +252,7 @@
    "class": "official",
    "label": "JCSS",
    "site_of": "the Japanese Cognitive Science Society (日本認知科学会)",
-   "source": "answers to the scan: PDF 2",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: PDF 1",
    "date": "2026-12-26"
   },
   {
@@ -244,7 +260,7 @@
    "class": "official",
    "label": "IPSJ Digital Library",
    "site_of": "the Information Processing Society of Japan (情報処理学会)",
-   "source": "answers to the scan: page 8",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: page 8; 4 request(s) to this host ended on another host",
    "date": "2026-12-26"
   },
   {
@@ -252,7 +268,7 @@
    "class": "official",
    "label": "SpringerLink",
    "site_of": "the publisher Springer",
-   "source": "answers to the scan: status 503 49",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: status 503 39",
    "date": "2026-12-26"
   },
   {
@@ -260,7 +276,7 @@
    "class": "official",
    "label": "Springer",
    "site_of": "the publisher Springer",
-   "source": "answers to the scan: status 503 1",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: status 503 1",
    "date": "2026-12-26"
   },
   {
@@ -268,7 +284,7 @@
    "class": "official",
    "label": "ScienceDirect",
    "site_of": "the publisher Elsevier",
-   "source": "answers to the scan: status 403 18",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: status 403 16",
    "date": "2026-12-26"
   },
   {
@@ -276,7 +292,7 @@
    "class": "official",
    "label": "IEEE Xplore",
    "site_of": "the Institute of Electrical and Electronics Engineers",
-   "source": "answers to the scan: page 1, status 202 26",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: page 1, status 202 25",
    "date": "2026-12-26"
   },
   {
@@ -284,21 +300,23 @@
    "class": "official",
    "label": "IEEE Xplore",
    "site_of": "the host of IEEE Xplore that the records of Crossref name",
-   "source": "answers to the scan: status 502 16",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: status 502 16",
    "date": "2026-12-26"
   },
   {
    "host": "standards.ieee.org",
    "class": "official",
    "label": "IEEE Standards",
-   "site_of": "the Institute of Electrical and Electronics Engineers"
+   "site_of": "the Institute of Electrical and Electronics Engineers",
+   "source": "class set by hand from the owner of the host; the scan sent no request to this host",
+   "date": "2026-12-26"
   },
   {
    "host": "www.tandfonline.com",
    "class": "official",
    "label": "Taylor & Francis",
    "site_of": "the publisher Taylor & Francis",
-   "source": "answers to the scan: status 403 6",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: status 403 3",
    "date": "2026-12-26"
   },
   {
@@ -306,7 +324,7 @@
    "class": "official",
    "label": "Routledge",
    "site_of": "the publisher Taylor & Francis",
-   "source": "answers to the scan: page 1",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: page 1",
    "date": "2026-12-26"
   },
   {
@@ -314,7 +332,7 @@
    "class": "official",
    "label": "IGI Global",
    "site_of": "the publisher IGI Global",
-   "source": "answers to the scan: status 429 5",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: status 429 3",
    "date": "2026-12-26"
   },
   {
@@ -322,7 +340,7 @@
    "class": "official",
    "label": "IOS Press",
    "site_of": "the publisher IOS Press",
-   "source": "answers to the scan: page 10",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: page 4",
    "date": "2026-12-26"
   },
   {
@@ -330,7 +348,7 @@
    "class": "official",
    "label": "IntechOpen",
    "site_of": "the publisher IntechOpen",
-   "source": "answers to the scan: page 10, status 404 1",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: page 4, status 404 1; 1 request(s) to this host ended on another host",
    "date": "2026-12-26"
   },
   {
@@ -338,7 +356,7 @@
    "class": "official",
    "label": "IntechOpen",
    "site_of": "the file host of the publisher IntechOpen",
-   "source": "answers to the scan: PDF 3",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: PDF 1",
    "date": "2026-12-26"
   },
   {
@@ -346,7 +364,7 @@
    "class": "official",
    "label": "IntechOpen",
    "site_of": "the file host of the publisher IntechOpen",
-   "source": "answers to the scan: PDF 1",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: PDF 1",
    "date": "2026-12-26"
   },
   {
@@ -354,7 +372,7 @@
    "class": "official",
    "label": "Fuji Press",
    "site_of": "the publisher Fuji Technology Press",
-   "source": "answers to the scan: page 6",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: page 3",
    "date": "2026-12-26"
   },
   {
@@ -362,7 +380,7 @@
    "class": "official",
    "label": "IEICE",
    "site_of": "the Institute of Electronics, Information and Communication Engineers (電子情報通信学会)",
-   "source": "answers to the scan: status 403 2",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: status 403 1",
    "date": "2026-12-26"
   },
   {
@@ -370,7 +388,7 @@
    "class": "official",
    "label": "AIS eLibrary",
    "site_of": "the Association for Information Systems",
-   "source": "answers to the scan: page 4, status 403 2",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: page 2, status 403 1",
    "date": "2026-12-26"
   },
   {
@@ -378,7 +396,7 @@
    "class": "official",
    "label": "NII (NTCIR)",
    "site_of": "the National Institute of Informatics, which runs the NTCIR workshops",
-   "source": "answers to the scan: PDF 2",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: PDF 1",
    "date": "2026-12-26"
   },
   {
@@ -386,7 +404,7 @@
    "class": "official",
    "label": "SciTePress",
    "site_of": "the publisher SciTePress",
-   "source": "answers to the scan: page 8",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: page 6",
    "date": "2026-12-26"
   },
   {
@@ -394,7 +412,7 @@
    "class": "official",
    "label": "ISBS Proceedings Archive",
    "site_of": "the proceedings archive of the International Society of Biomechanics in Sports",
-   "source": "answers to the scan: PDF 2",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: PDF 1",
    "date": "2026-12-26"
   },
   {
@@ -402,82 +420,98 @@
    "class": "official",
    "label": "森北出版",
    "site_of": "the publisher Morikita",
-   "source": "answers to the scan: status 503 1",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: status 503 1",
    "date": "2026-12-26"
   },
   {
    "host": "zil.ipipan.waw.pl",
    "class": "official",
    "label": "IPI PAN",
-   "site_of": "the Institute of Computer Science of the Polish Academy of Sciences (host of a seminar)"
+   "site_of": "the Institute of Computer Science of the Polish Academy of Sciences (host of a seminar)",
+   "source": "class set by hand from the owner of the host; the scan sent no request to this host",
+   "date": "2026-12-26"
   },
   {
    "host": "wmi.amu.edu.pl",
    "class": "official",
    "label": "Adam Mickiewicz University",
    "site_of": "the faculty that held the lecture",
-   "source": "answers to the scan: PDF 1",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: PDF 1",
    "date": "2026-12-26"
   },
   {
    "host": "www.artsci.kyushu-u.ac.jp",
    "class": "official",
    "label": "Kyushu University",
-   "site_of": "the school that held the lecture"
+   "site_of": "the school that held the lecture",
+   "source": "class set by hand from the owner of the host; the scan sent no request to this host",
+   "date": "2026-12-26"
   },
   {
    "host": "www.kitami-it.ac.jp",
    "class": "official",
    "label": "Kitami Institute of Technology",
    "site_of": "the university that held the event",
-   "source": "answers to the scan: PDF 2",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: PDF 1",
    "date": "2026-12-26"
   },
   {
    "host": "kitamicci.or.jp",
    "class": "official",
    "label": "Kitami Chamber of Commerce & Industry",
-   "site_of": "the organiser of the event"
+   "site_of": "the organiser of the event",
+   "source": "class set by hand from the owner of the host; the scan sent no request to this host",
+   "date": "2026-12-26"
   },
   {
    "host": "patents.google.com",
-   "class": "official",
+   "class": "never",
    "label": "Google Patents",
-   "site_of": "a public patent database (patents are outside the scan)"
+   "site_of": "a public patent database. The links of the two patents lead there, and patents are outside the scan",
+   "source": "class set by hand from the owner of the host; the scan sent no request to this host",
+   "date": "2026-12-26"
   },
   {
    "host": "jglobal.jst.go.jp",
-   "class": "official",
+   "class": "never",
    "label": "J-GLOBAL",
-   "site_of": "the database of the Japan Science and Technology Agency (patents are outside the scan)"
+   "site_of": "the database of the Japan Science and Technology Agency. The links of the two patents lead there, and patents are outside the scan",
+   "source": "class set by hand from the owner of the host; the scan sent no request to this host",
+   "date": "2026-12-26"
   },
   {
    "host": "doi.org",
    "class": "official",
    "label": "DOI",
    "site_of": "the resolver of the DOI system. It only redirects to the publisher",
-   "resolver": true
+   "resolver": true,
+   "source": "class set by hand from the owner of the host; 123 request(s) to this host ended on another host",
+   "date": "2026-12-26"
   },
   {
    "host": "dx.doi.org",
    "class": "official",
    "label": "DOI",
    "site_of": "the resolver of the DOI system. It only redirects to the publisher",
-   "resolver": true
+   "resolver": true,
+   "source": "class set by hand from the owner of the host; the scan sent no request to this host",
+   "date": "2026-12-26"
   },
   {
    "host": "id.nii.ac.jp",
    "class": "official",
    "label": "NII permanent link",
    "site_of": "the resolver of the repositories of the National Institute of Informatics",
-   "resolver": true
+   "resolver": true,
+   "source": "class set by hand from the owner of the host; 1 request(s) to this host ended on another host",
+   "date": "2026-12-26"
   },
   {
    "host": "arxiv.org",
    "class": "free copy elsewhere",
    "label": "arXiv",
    "site_of": "a preprint server",
-   "source": "answers to the scan: PDF 4, page 4",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: PDF 9, page 4",
    "date": "2026-12-26"
   },
   {
@@ -485,27 +519,31 @@
    "class": "free copy elsewhere",
    "label": "HUSCAP",
    "site_of": "the repository of Hokkaido University",
-   "source": "answers to the scan: PDF 16, page 1",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: PDF 10, page 1",
    "date": "2026-12-26"
   },
   {
    "host": "kitami-it.repo.nii.ac.jp",
    "class": "free copy elsewhere",
    "label": "KIT repository",
-   "site_of": "the repository of the Kitami Institute of Technology"
+   "site_of": "the repository of the Kitami Institute of Technology",
+   "source": "class set by hand from the owner of the host; the scan sent no request to this host",
+   "date": "2026-12-26"
   },
   {
    "host": "zenodo.org",
    "class": "free copy elsewhere",
    "label": "Zenodo",
-   "site_of": "a general repository"
+   "site_of": "a general repository",
+   "source": "class set by hand from the owner of the host; the scan sent no request to this host",
+   "date": "2026-12-26"
   },
   {
    "host": "web.archive.org",
    "class": "free copy elsewhere",
    "label": "Internet Archive",
    "site_of": "stored copies of pages and files",
-   "source": "answers to the scan: connection 2, page 5, status 404 2",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: connection 1, page 5, status 404 2",
    "date": "2026-12-26"
   },
   {
@@ -513,7 +551,7 @@
    "class": "free copy elsewhere",
    "label": "Semantic Scholar",
    "site_of": "an index of papers with links to copies",
-   "source": "answers to the scan: status 202 3",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: status 202 1",
    "date": "2026-12-26"
   },
   {
@@ -521,7 +559,7 @@
    "class": "free copy elsewhere",
    "label": "researchmap",
    "site_of": "the researcher database of the Japan Science and Technology Agency",
-   "source": "answers to the scan: page 5",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: page 2",
    "date": "2026-12-26"
   },
   {
@@ -529,7 +567,7 @@
    "class": "free copy elsewhere",
    "label": "CiNii",
    "site_of": "the index of the National Institute of Informatics",
-   "source": "answers to the scan: status 202 2",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: status 202 1",
    "date": "2026-12-26"
   },
   {
@@ -537,157 +575,199 @@
    "class": "free copy elsewhere",
    "label": "SciSpace",
    "site_of": "an aggregator that does not state where a file comes from",
-   "source": "answers to the scan: status 202 2",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: status 202 1",
    "date": "2026-12-26"
   },
   {
    "host": "www.researchgate.net",
    "class": "never",
    "label": "ResearchGate",
-   "site_of": "a network with a login (rule of the search)"
+   "site_of": "a network with a login (rule of the search)",
+   "source": "class set by hand from the owner of the host; the scan sent no request to this host",
+   "date": "2026-12-26"
   },
   {
    "host": ".researchgate.net",
    "class": "never",
    "label": "ResearchGate",
-   "site_of": "a network with a login (rule of the search)"
+   "site_of": "a network with a login (rule of the search)",
+   "source": "class set by hand from the owner of the host; the scan sent no request to this host",
+   "date": "2026-12-26"
   },
   {
    "host": "www.academia.edu",
    "class": "never",
    "label": "Academia.edu",
    "site_of": "a network with a login (rule of the search)",
-   "source": "answers to the scan: status 403 1",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: status 403 1",
    "date": "2026-12-26"
   },
   {
    "host": ".academia.edu",
    "class": "never",
    "label": "Academia.edu",
-   "site_of": "a network with a login (rule of the search)"
+   "site_of": "a network with a login (rule of the search)",
+   "source": "class set by hand from the owner of the host; the scan sent no request to this host",
+   "date": "2026-12-26"
   },
   {
    "host": "api.elsevier.com",
    "class": "never",
    "label": "Elsevier API",
-   "site_of": "an interface that needs a key"
+   "site_of": "an interface that needs a key",
+   "source": "class set by hand from the owner of the host; the scan sent no request to this host",
+   "date": "2026-12-26"
   },
   {
    "host": "api.wiley.com",
    "class": "never",
    "label": "Wiley API",
-   "site_of": "an interface that needs a key"
+   "site_of": "an interface that needs a key",
+   "source": "class set by hand from the owner of the host; the scan sent no request to this host",
+   "date": "2026-12-26"
   },
   {
    "host": "www.amazon.com",
    "class": "never",
    "label": "Amazon",
-   "site_of": "a shop"
+   "site_of": "a shop",
+   "source": "class set by hand from the owner of the host; the scan sent no request to this host",
+   "date": "2026-12-26"
   },
   {
    "host": "www.amazon.co.jp",
    "class": "never",
    "label": "Amazon",
-   "site_of": "a shop"
+   "site_of": "a shop",
+   "source": "class set by hand from the owner of the host; the scan sent no request to this host",
+   "date": "2026-12-26"
   },
   {
    "host": "www.amazon.co.uk",
    "class": "never",
    "label": "Amazon",
-   "site_of": "a shop"
+   "site_of": "a shop",
+   "source": "class set by hand from the owner of the host; the scan sent no request to this host",
+   "date": "2026-12-26"
   },
   {
    "host": "www.kinokuniya.co.jp",
    "class": "never",
    "label": "Kinokuniya",
-   "site_of": "a shop"
+   "site_of": "a shop",
+   "source": "class set by hand from the owner of the host; the scan sent no request to this host",
+   "date": "2026-12-26"
   },
   {
    "host": "books.rakuten.co.jp",
    "class": "never",
    "label": "Rakuten Books",
-   "site_of": "a shop"
+   "site_of": "a shop",
+   "source": "class set by hand from the owner of the host; the scan sent no request to this host",
+   "date": "2026-12-26"
   },
   {
    "host": "7net.omni7.jp",
    "class": "never",
    "label": "7net",
-   "site_of": "a shop"
+   "site_of": "a shop",
+   "source": "class set by hand from the owner of the host; the scan sent no request to this host",
+   "date": "2026-12-26"
   },
   {
    "host": "www.exlibris.ch",
    "class": "never",
    "label": "Ex Libris",
-   "site_of": "a shop"
+   "site_of": "a shop",
+   "source": "class set by hand from the owner of the host; the scan sent no request to this host",
+   "date": "2026-12-26"
   },
   {
    "host": "www.youtube.com",
    "class": "never",
    "label": "YouTube",
-   "site_of": "video"
+   "site_of": "video",
+   "source": "class set by hand from the owner of the host; the scan sent no request to this host",
+   "date": "2026-12-26"
   },
   {
    "host": "youtu.be",
    "class": "never",
    "label": "YouTube",
-   "site_of": "video"
+   "site_of": "video",
+   "source": "class set by hand from the owner of the host; the scan sent no request to this host",
+   "date": "2026-12-26"
   },
   {
    "host": "t.ly",
    "class": "never",
    "label": "t.ly",
-   "site_of": "a short address for slides"
+   "site_of": "a short address for slides",
+   "source": "class set by hand from the owner of the host; the scan sent no request to this host",
+   "date": "2026-12-26"
   },
   {
    "host": "tinyurl.com",
    "class": "never",
    "label": "TinyURL",
-   "site_of": "a short address"
+   "site_of": "a short address",
+   "source": "class set by hand from the owner of the host; the scan sent no request to this host",
+   "date": "2026-12-26"
   },
   {
    "host": "sdrv.ms",
    "class": "never",
    "label": "OneDrive",
-   "site_of": "a short address for slides"
+   "site_of": "a short address for slides",
+   "source": "class set by hand from the owner of the host; the scan sent no request to this host",
+   "date": "2026-12-26"
   },
   {
    "host": "www.dropbox.com",
    "class": "never",
    "label": "Dropbox",
-   "site_of": "a file share"
+   "site_of": "a file share",
+   "source": "class set by hand from the owner of the host; the scan sent no request to this host",
+   "date": "2026-12-26"
   },
   {
    "host": "huggingface.co",
    "class": "never",
    "label": "Hugging Face",
    "site_of": "models and datasets",
-   "source": "answers to the scan: page 1",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: page 1",
    "date": "2026-12-26"
   },
   {
    "host": "github.com",
    "class": "never",
    "label": "GitHub",
-   "site_of": "code"
+   "site_of": "code",
+   "source": "class set by hand from the owner of the host; the scan sent no request to this host",
+   "date": "2026-12-26"
   },
   {
    "host": "pypi.org",
    "class": "never",
    "label": "PyPI",
-   "site_of": "code"
+   "site_of": "code",
+   "source": "class set by hand from the owner of the host; the scan sent no request to this host",
+   "date": "2026-12-26"
   },
   {
    "host": "qwals-app.streamlit.app",
    "class": "never",
    "label": "Streamlit",
-   "site_of": "a demo"
+   "site_of": "a demo",
+   "source": "class set by hand from the owner of the host; the scan sent no request to this host",
+   "date": "2026-12-26"
   },
   {
    "host": "ejournals.eu",
    "class": "official",
    "label": "ejournals.eu",
    "site_of": "the journal portal of the Jagiellonian University Press",
-   "source": "answers to the scan: certificate 6",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: certificate 4",
    "date": "2026-12-26"
   },
   {
@@ -695,7 +775,7 @@
    "class": "official",
    "label": "IJCAI",
    "site_of": "the International Joint Conferences on Artificial Intelligence Organization",
-   "source": "answers to the scan: PDF 3",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: PDF 2, page 1",
    "date": "2026-12-26"
   },
   {
@@ -703,7 +783,7 @@
    "class": "official",
    "label": "HAI conference",
    "site_of": "the conference on Human-Agent Interaction",
-   "source": "answers to the scan: status 404 4",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: status 404 4",
    "date": "2026-12-26"
   },
   {
@@ -711,7 +791,7 @@
    "class": "official",
    "label": "IP 2015 workshop",
    "site_of": "the site of the workshop at TU Dortmund",
-   "source": "answers to the scan: PDF 2",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: PDF 1",
    "date": "2026-12-26"
   },
   {
@@ -719,58 +799,72 @@
    "class": "official",
    "label": "Inderscience",
    "site_of": "the publisher Inderscience",
-   "source": "answers to the scan: page 4",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: page 2",
    "date": "2026-12-26"
   },
   {
    "host": "sdiwc.net",
-   "class": "official",
+   "class": "to review",
    "label": "SDIWC",
-   "site_of": "the Society of Digital Information and Wireless Communications"
+   "site_of": "the Society of Digital Information and Wireless Communications. On 2026-12-26 the addresses of its digital library redirected the probe to an unrelated site, so the host has no class until a person has looked at it",
+   "source": "class set by hand from the owner of the host; 2 request(s) to this host ended on another host",
+   "date": "2026-12-26"
   },
   {
    "host": "imeti.org",
    "class": "official",
    "label": "TAETI",
-   "site_of": "the Taiwan Association of Engineering and Technology Innovation"
+   "site_of": "the Taiwan Association of Engineering and Technology Innovation",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: page 2",
+   "date": "2026-12-26"
   },
   {
    "host": "kit-safer.com",
    "class": "official",
    "label": "SAFER",
    "site_of": "the centre SAFER of the Kitami Institute of Technology, which publishes the report",
-   "source": "answers to the scan: PDF 5, page 1",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: PDF 3, page 1",
    "date": "2026-12-26"
   },
   {
    "host": "www.lib.hokudai.ac.jp",
    "class": "official",
    "label": "Hokkaido University Library",
-   "site_of": "the library of the university of the degree"
+   "site_of": "the library of the university of the degree",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: PDF 1",
+   "date": "2026-12-26"
   },
   {
    "host": "aisb.org.uk",
    "class": "official",
    "label": "AISB",
-   "site_of": "the Society for the Study of Artificial Intelligence and the Simulation of Behaviour"
+   "site_of": "the Society for the Study of Artificial Intelligence and the Simulation of Behaviour",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: PDF 3, page 1",
+   "date": "2026-12-26"
   },
   {
    "host": "ltc.amu.edu.pl",
    "class": "official",
    "label": "LTC",
-   "site_of": "the Language & Technology Conference at Adam Mickiewicz University"
+   "site_of": "the Language & Technology Conference at Adam Mickiewicz University",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: page 4",
+   "date": "2026-12-26"
   },
   {
    "host": "ai-gakkai.or.jp",
    "class": "official",
    "label": "JSAI",
-   "site_of": "the Japanese Society for Artificial Intelligence"
+   "site_of": "the Japanese Society for Artificial Intelligence",
+   "source": "class set by hand from the owner of the host; the scan sent no request to this host",
+   "date": "2026-12-26"
   },
   {
    "host": "hokkaido.ipsj.or.jp",
    "class": "official",
    "label": "IPSJ Hokkaido Chapter",
-   "site_of": "the Hokkaido chapter of the Information Processing Society of Japan"
+   "site_of": "the Hokkaido chapter of the Information Processing Society of Japan",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: PDF 5, page 3",
+   "date": "2026-12-26"
   },
   {
    "host": "linkinghub.elsevier.com",
@@ -778,7 +872,7 @@
    "label": "Elsevier",
    "site_of": "the redirect service of the publisher Elsevier. It only passes a request on to ScienceDirect",
    "resolver": true,
-   "source": "answers to the scan: page 27",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: page 25",
    "date": "2026-12-26"
   },
   {
@@ -787,7 +881,7 @@
    "label": "IGI Global",
    "site_of": "the DOI service of the publisher IGI Global. It only redirects to the page of the publisher",
    "resolver": true,
-   "source": "answers to the scan: status 429 3",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: status 429 2",
    "date": "2026-12-26"
   },
   {
@@ -795,7 +889,7 @@
    "class": "official",
    "label": "ComputEL proceedings",
    "site_of": "the journal site of the University of Colorado Boulder Libraries, which publishes the proceedings of the workshop ComputEL",
-   "source": "answers to the scan: PDF 2, page 2",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: PDF 2, page 2",
    "date": "2026-12-26"
   },
   {
@@ -803,7 +897,7 @@
    "class": "official",
    "label": "World Scientific",
    "site_of": "the publisher World Scientific",
-   "source": "answers to the scan: status 403 2",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: status 403 2",
    "date": "2026-12-26"
   },
   {
@@ -811,21 +905,23 @@
    "class": "official",
    "label": "Taylor & Francis",
    "site_of": "the book site of the publisher Taylor & Francis",
-   "source": "answers to the scan: page 2",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: page 2",
    "date": "2026-12-26"
   },
   {
    "host": "api.taylorfrancis.com",
    "class": "official",
    "label": "Taylor & Francis",
-   "site_of": "the download service of the publisher Taylor & Francis"
+   "site_of": "the download service of the publisher Taylor & Francis",
+   "source": "class set by hand from the owner of the host; 1 request(s) to this host ended on another host",
+   "date": "2026-12-26"
   },
   {
    "host": "www.hindawi.com",
    "class": "official",
    "label": "Hindawi",
    "site_of": "the publisher Hindawi (now part of Wiley)",
-   "source": "answers to the scan: status 403 4",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: status 403 2",
    "date": "2026-12-26"
   },
   {
@@ -833,7 +929,7 @@
    "class": "official",
    "label": "Journal of Open Research Software",
    "site_of": "the site of the journal at Ubiquity Press",
-   "source": "answers to the scan: time-out 1",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: time-out 1",
    "date": "2026-12-26"
   },
   {
@@ -841,20 +937,24 @@
    "class": "official",
    "label": "Sage Journals",
    "site_of": "the publisher Sage, which now hosts the journals of IOS Press",
-   "source": "answers to the scan: status 403 1",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: status 403 1",
    "date": "2026-12-26"
   },
   {
    "host": "pub-files.atlas.jp",
-   "class": "official",
+   "class": "to review",
    "label": "Confit",
-   "site_of": "the file server of the conference system Confit, on which Japanese societies publish the papers of their meetings"
+   "site_of": "the file server of the conference system Confit of a company, on which Japanese societies publish the papers of their meetings. The only request of the scan was refused (status 403), and no page of a society that links the file was read",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: status 403 1",
+   "date": "2026-12-26"
   },
   {
    "host": "ken.ieice.org",
    "class": "official",
    "label": "IEICE",
-   "site_of": "the site of the technical reports of the Institute of Electronics, Information and Communication Engineers"
+   "site_of": "the site of the technical reports of the Institute of Electronics, Information and Communication Engineers",
+   "source": "class set by hand from the owner of the host; answers to the scan and the probes: status 403 1",
+   "date": "2026-12-26"
   }
  ],
  "venues": [
@@ -928,7 +1028,8 @@
     "p0099"
    ],
    "site": "https://www.inderscience.com/",
-   "access": "unknown",
+   "access": "paid",
+   "access_note": "The scan read the page of the article on 2026-12-26. The page offers the PDF for purchase.",
    "source": "https://www.inderscience.com/info/inarticle.php?artid=31793",
    "terms": "allowed with conditions",
    "terms_note": "The terms depend on the version. The author may post the version before review on a personal page, with a full citation of the journal. The accepted manuscript may go only to a repository, 12 months after publication. The published PDF may be posted only when the article is Open Access. The copy in the repository HUSCAP is the published version.",
@@ -972,6 +1073,7 @@
    "access": "unknown",
    "source": "http://sdiwc.net/digital-library/all_publications.php",
    "terms": "unknown",
+   "access_note": "On 2026-12-26 the addresses of the digital library of the society redirected the probe to an unrelated site.",
    "terms_note": "No page of the paper was found in the digital library of the publisher, and its terms were not read.",
    "date": "2026-12-26"
   },
@@ -1005,7 +1107,8 @@
     "p0203"
    ],
    "site": "https://hai-conference.net/ihai2013/",
-   "access": "official free PDF",
+   "access": "unknown",
+   "access_note": "A reader saw the proceedings free of charge in a stored copy of the site. On 2026-12-26 the PDF of the paper, the page of the paper and the page of the proceedings answered the scan with status 404.",
    "pdf_form": "https://hai-conference.net/ihai2013/proceedings/pdf/{paper}.pdf, with a paper number such as II-2-p9 for the ninth poster.",
    "source": "https://hai-conference.net/ihai2013/program/schedule/",
    "terms": "unknown",
@@ -1037,8 +1140,9 @@
    "access": "official free PDF",
    "pdf_form": "https://cdn.aaai.org/ocs/{paper}/{paper}-{file}-1-PB.pdf. The number of the file cannot be built from the paper.",
    "source": "https://aaai.org/proceeding/01-spring-2014/",
-   "terms": "unknown",
-   "terms_note": "The two PDFs carry the line \"Copyright 2014, Association for the Advancement of Artificial Intelligence. All rights reserved.\" The terms of AAAI for authors were not read.",
+   "terms": "allowed with conditions",
+   "terms_note": "The two PDFs carry the line \"Copyright 2014, Association for the Advancement of Artificial Intelligence. All rights reserved.\" The page of AAAI on returned rights, read on 2026-12-26 in a stored copy, says: \"Authors may post the peer-reviewed camera-ready version (the Accepted Version).\" The use has to be noncommercial and has to state the source. The same page says that the published version is not available for posting outside the AAAI Digital Library. The page states today's terms and does not mention symposium reports. The form that the authors signed in 2014 was not found.",
+   "terms_source": "https://aaai.org/aaai-publications/request-to-reproduce-copyrighted-materials/",
    "date": "2026-12-26"
   },
   {
@@ -1047,10 +1151,12 @@
     "p0188"
    ],
    "site": "https://ls13-www.cs.tu-dortmund.de/homepage/ip2015/program.shtml",
-   "access": "unknown",
+   "access": "official free PDF",
+   "pdf_form": "The page of the accepted papers on the site of the workshop links one PDF per paper in the folder /homepage/ip2015/papers/. The same nine papers are in the volume CEUR-WS Vol-1440 as https://ceur-ws.org/Vol-1440/Paper{n}.pdf.",
    "source": "https://ls13-www.cs.tu-dortmund.de/homepage/ip2015/acceptedpapers.shtml",
-   "terms": "unknown",
-   "terms_note": "The site of the workshop at TU Dortmund lists the accepted papers. No terms of the workshop were found. The workshop papers are outside the IJCAI proceedings.",
+   "terms": "allowed",
+   "terms_note": "The page of the volume CEUR-WS Vol-1440 says: \"Copyright © 2015 for the individual papers by the papers' authors. Copying permitted for private and academic purposes.\" The authors therefore hold the copyright. The site of the workshop itself states no terms. The workshop papers are outside the IJCAI proceedings.",
+   "terms_source": "https://ceur-ws.org/Vol-1440/",
    "date": "2026-12-26"
   },
   {
@@ -1058,9 +1164,12 @@
    "papers": [
     "p0189"
    ],
+   "site": "http://ultimavi.arc.net.my/ave/IJCAI2015/",
    "access": "unknown",
+   "access_note": "The list of workshops of IJCAI-15 links the site of the workshop. A stored copy of that site says that the files of the accepted papers will be placed on it, and it shows no paper file. The site did not answer the probe on 2026-12-26.",
+   "source": "https://ijcai-15.org/list-of-workshops",
    "terms": "unknown",
-   "terms_note": "No official site of the workshop and no online proceedings were found.",
+   "terms_note": "The stored copy of the workshop site has no copyright statement.",
    "date": "2026-12-26"
   },
   {
@@ -1094,7 +1203,8 @@
    "access": "not online",
    "source": "https://www.kitami-it.ac.jp/research_cooperation/docs/Program",
    "terms": "no stated policy",
-   "terms_note": "The proceedings were printed. The programme of 2010 lists the papers without files, and the call of 2014 names no site and no terms.",
+   "access_note": "The call for papers of 2014 says that the proceedings are printed and distributed among the participants. For 2010 only the programme was found, and it has no links to files. The repository of the host university was searched only through a web search.",
+   "terms_note": "The programme of 2010 and the call of 2014 state no terms, and the call names no site of the workshop.",
    "date": "2026-12-26"
   },
   {
@@ -1147,10 +1257,11 @@
     "p0374"
    ],
    "site": "https://eprints.lib.hokudai.ac.jp/dspace/thesis/hotline_en_qa.jsp",
-   "access": "not online",
+   "access": "unknown",
+   "access_note": "The library offers the abstract and the summary of the examination (three pages), which is another document than the dissertation. The university must publish the full text only for degrees since April 2013. Web searches limited to the repository HUSCAP, to the National Diet Library and to CiNii found no record of the full text. The search form of HUSCAP itself was not used.",
    "source": "https://www.lib.hokudai.ac.jp/gakui/2010/9712_ptaszynski.pdf",
    "terms": "no stated policy",
-   "terms_note": "The library offers only the abstract and the summary of the examination (three pages), which is another document than the dissertation. The university must publish the full text only for degrees since April 2013. The rules of the repository leave the copyright with the author.",
+   "terms_note": "Article 5 of the rules of HUSCAP says that the copyright of items published there does not move to the university. The searches found no source that names the holder of the copyright of this dissertation.",
    "terms_source": "https://eprints.lib.hokudai.ac.jp/dspace/thesis/hotline_en_qa.jsp",
    "date": "2026-12-26"
   },
@@ -1215,8 +1326,9 @@
     "p0185"
    ],
    "site": "https://ltc.amu.edu.pl/content.en.html",
-   "access": "not online",
-   "pdf_form": "The proceedings were printed and issued on CD-ROM. The pages of the editions of 2015 and 2017 offer no paper for download.",
+   "access": "unknown",
+   "access_note": "The proceedings were printed and issued on CD-ROM. Stored copies of the site show the papers of 2015 as single files, and a reader opened one of them (EDO-2.pdf). The stored programme of 2017 shows the label PDF beside each paper, and the targets of these links were not read. On 2026-12-26 the site answered the probe with a notice that it opens only inside the network of the university.",
+   "pdf_form": "http://ltc.amu.edu.pl/a2015/book/papers/{name of the local file} for 2015 (probable, not tested on a paper of the list). No form is known for 2017.",
    "source": "http://ltc.amu.edu.pl/a2017/content.en.html",
    "terms": "no stated policy",
    "terms_note": "The pages of the conference name no publisher, no holder of the copyright and no rule for a copy on the author's homepage.",
@@ -1231,7 +1343,7 @@
    ],
    "site": "http://rd.samsung.pl/hlt/workshop",
    "access": "unknown",
-   "pdf_form": "The call of 2014-07-14 promised the abstracts on the site of the event. That address now leads to another site, which answered with an error.",
+   "access_note": "The call of 2014-07-14 promised the abstracts on the site of the event. A reader reported that the address of that site redirects to https://www.samsung.com/pl/hlt/workshop/. On 2026-12-26 that address answered the probe with status 404.",
    "source": "https://listserv.linguistlist.org/pipermail/corpora/2014-July/024972.html",
    "terms": "unknown",
    "terms_note": "The call says nothing about copyright.",
@@ -1246,7 +1358,7 @@
    ],
    "site": "http://lpiis.ipipan.waw.pl/",
    "access": "unknown",
-   "pdf_form": "The call of 2013-01-11 promised the demonstration abstracts on the site of the conference. The site did not answer.",
+   "access_note": "The call of 2013-01-11 promised the demonstration abstracts on the site of the conference. On 2026-12-26 the name of that site did not resolve.",
    "source": "https://listserv.linguistlist.org/pipermail/corpora/2013-January/021512.html",
    "terms": "unknown",
    "terms_note": "The call says nothing about copyright.",
@@ -1290,9 +1402,10 @@
    ],
    "site": "https://www.jstage.jst.go.jp/browse/itetr/-char/ja",
    "access": "not online",
+   "access_note": "The word concerns volume 31 (2007) only. Two readers read the list of volumes on J-STAGE. The list showed the volumes 21 to 27 and 32 to 42 and no volume 31. On 2026-12-26 the two addresses that follow from the address form for issue 31(47) answered the scan with status 500, one of them after a redirect to a login address of J-STAGE, so the hand check of p0360 stays at \"not checked\". The online service of the society offers the reports since 2015.",
    "source": "https://www.jstage.jst.go.jp/browse/itetr/list/-char/ja",
    "terms": "allowed with conditions",
-   "terms_note": "The list of volumes on J-STAGE was read without a volume 31 (2007), while other volumes are free there. The copyright belongs to the society. Its copyright page states that an author needs no permission for a use that is not commercial. The page does not mention web sites and states no version.",
+   "terms_note": "The copyright belongs to the society. Its copyright regulation (enacted on 2002-12-16, revised on 2008-07-30) says in Article 5(2) that an author needs no permission of the society for a use that is not commercial. Article 5(3) asks the author to state that the copyright belongs to the society. The regulation names no version and no web site. The copyright page of the society says that the society handles applications for a use on the web. The regulation was read through a tool that summarizes, so Article 5(3) should be read once by hand before a file is published under it.",
    "terms_source": "https://www.ite.or.jp/content/copyright/",
    "date": "2026-12-26"
   },
@@ -1319,7 +1432,7 @@
    "access": "not online",
    "source": "https://hokkaido.ipsj.or.jp/info2013/",
    "terms": "allowed with conditions",
-   "terms_note": "The pages of the symposia of 2011 and 2013 offer the programme and no papers, and the proceedings were printed. The copyright regulation of IPSJ lets an author place a paper on the author's own site or on the site of the author's organisation, with the source and the usage notice of the society. The regulation does not say whether it covers a symposium of a chapter.",
+   "terms_note": "The pages of the symposia of 2011 and 2013 offer the programme and no papers, and the proceedings were printed. The copyright regulation of IPSJ lets an author place a paper on the author's own site or on the site of the author's organisation, with the source and the usage notice of the society (Article 5(5)). The regulation does not mention the chapters. The copy of the paper of 2011 (p0344) in the repository HUSCAP carries the notice of IPSJ as the holder of the copyright, so the society applied its regulation to this symposium.",
    "terms_source": "https://www.ipsj.or.jp/copyright/ronbun/copyright.html",
    "date": "2026-12-26"
   }
@@ -1531,7 +1644,15 @@
    {
     "url": "https://www.kitami-it.ac.jp/research_cooperation/docs/Program",
     "kind": "page",
-    "found": "web search for the title",
+    "found": "web search for the title (the programme of the workshop, a PDF file)",
+    "date": "2026-12-26"
+   }
+  ],
+  "p0344": [
+   {
+    "url": "https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63790/2011-D-7.pdf",
+    "kind": "pdf",
+    "found": "web search for the title on 2026-12-26 (copy in the repository HUSCAP)",
     "date": "2026-12-26"
    }
   ],
@@ -1836,7 +1957,8 @@
   "p0182": {
    "verdict": "not checked",
    "date": "2026-12-26",
-   "method": "The probe read the page of the accepted workshops of IJCAI-16 on 2026-12-26. That page links no proceedings of the workshop. Two web searches for the title found no copy and no site of the workshop"
+   "method": "The probe read the page of the accepted workshops of IJCAI-16 on 2026-12-26. That page links no proceedings of the workshop. Two web searches for the title found no copy and no site of the workshop",
+   "address": "https://ijcai-16.org/index.php/welcome/view/accepted_workshops"
   },
   "p0189": {
    "verdict": "not checked",
@@ -1847,7 +1969,8 @@
   "p0226": {
    "verdict": "not checked",
    "date": "2026-12-26",
-   "method": "The probe read the workshop page of IJCAI-09 on 2026-12-26. That page has no link to the working notes of the workshop. Three web searches for the title found no copy on an official site"
+   "method": "The probe read the workshop page of IJCAI-09 on 2026-12-26. That page has no link to the working notes of the workshop. Three web searches for the title found no copy on an official site",
+   "address": "https://ijcai.org/past/ijcai-09/workshops_participation_program.html"
   },
   "p0194": {
    "verdict": "no free PDF",
@@ -1857,17 +1980,18 @@
   "p0212": {
    "verdict": "no free PDF",
    "date": "2026-12-26",
-   "method": "Two readers opened the programme of the workshop on the site of the host university (https://www.kitami-it.ac.jp/research_cooperation/docs/Program). The programme lists the paper as Paper ID 71, which is the number in the name of the local file, and it has no links to paper files"
+   "method": "Two readers opened the programme of the workshop on the site of the host university (https://www.kitami-it.ac.jp/research_cooperation/docs/Program). The programme lists the paper as Paper ID 71, which is the number in the name of the local file, and it has no links to paper files. The repository of the host university was searched only through a web search for the title, which found no copy"
   },
   "p0195": {
    "verdict": "not checked",
    "date": "2026-12-26",
-   "method": "On 2026-12-26 the addresses of the digital library of the society (sdiwc.net) redirected the probe to an unrelated site. Web searches for the title, also limited to sdiwc.net, found no page of the paper"
+   "method": "On 2026-12-26 the addresses of the digital library of the society (sdiwc.net) redirected the probe to an unrelated site, so this record has no address to open. Web searches for the title, also limited to sdiwc.net, found no page of the paper"
   },
   "p0196": {
    "verdict": "not checked",
    "date": "2026-12-26",
-   "method": "The call of the symposium promised the abstracts on the site of the event. On 2026-12-26 the address of that site answered the probe with status 404. A web search for the title found no copy"
+   "method": "The call of the symposium promised the abstracts on the site of the event, at the address given here. A reader reported that this address redirects to https://www.samsung.com/pl/hlt/workshop/. On 2026-12-26 that second address answered the probe with status 404. A web search for the title found no copy",
+   "address": "http://rd.samsung.pl/hlt/workshop"
   },
   "p0203": {
    "verdict": "not checked",
@@ -1878,12 +2002,14 @@
   "p0204": {
    "verdict": "not checked",
    "date": "2026-12-26",
-   "method": "The call for papers said that the abstracts of the demo session would appear on the site of the conference. On 2026-12-26 the name of that site did not resolve (lpiis.ipipan.waw.pl). A web search for the title found no copy of this abstract"
+   "method": "The call for papers said that the abstracts of the demo session would appear on the site of the conference. On 2026-12-26 the name of that site did not resolve (lpiis.ipipan.waw.pl). A web search for the title found no copy of this abstract",
+   "address": "http://lpiis.ipipan.waw.pl/"
   },
   "p0205": {
    "verdict": "not checked",
    "date": "2026-12-26",
-   "method": "The call for papers said that the abstracts of the demo session would appear on the site of the conference. On 2026-12-26 the name of that site did not resolve (lpiis.ipipan.waw.pl). A web search for the title found no copy of this abstract"
+   "method": "The call for papers said that the abstracts of the demo session would appear on the site of the conference. On 2026-12-26 the name of that site did not resolve (lpiis.ipipan.waw.pl). A web search for the title found no copy of this abstract",
+   "address": "http://lpiis.ipipan.waw.pl/"
   },
   "p0208": {
    "verdict": "not checked",
@@ -1912,32 +2038,32 @@
   "p0219": {
    "verdict": "not checked",
    "date": "2026-12-26",
-   "method": "Web searches for the name of the venue and for the title found no official page and no copy of the paper on an official site. A copy without a stated origin stands on the aggregator SciSpace (https://scispace.com/pdf/development-of-emoticon-database-for-affect-analysis-in-1giasqsgse.pdf), which answered the scan with status 202"
+   "method": "Web searches for the name of the venue and for the title found no official page and no copy of the paper on an official site, so this record has no address to open. A copy without a stated origin stands on the aggregator SciSpace (https://scispace.com/pdf/development-of-emoticon-database-for-affect-analysis-in-1giasqsgse.pdf), which answered the scan with status 202"
   },
   "p0231": {
    "verdict": "not checked",
    "date": "2026-12-26",
-   "method": "Web searches for the name of the venue and for the title found no official page and no copy of the paper"
+   "method": "Web searches for the name of the venue and for the title found no official page and no copy of the paper, so this record has no address to open"
   },
   "p0338": {
    "verdict": "not checked",
    "date": "2026-12-26",
-   "method": "Web searches for the name of the venue and for the title found no official page and no copy of the paper"
+   "method": "Web searches for the name of the venue and for the title found no official page and no copy of the paper, so this record has no address to open"
   },
   "p0351": {
    "verdict": "not checked",
    "date": "2026-12-26",
-   "method": "Web searches for the name of the venue and for the title found no official page and no copy of the paper"
+   "method": "Web searches for the name of the venue and for the title found no official page and no copy of the paper, so this record has no address to open"
   },
   "p0353": {
    "verdict": "not checked",
    "date": "2026-12-26",
-   "method": "Web searches for the name of the venue and for the title found no official page and no copy of the paper"
+   "method": "Web searches for the name of the venue and for the title found no official page and no copy of the paper, so this record has no address to open"
   },
   "p0359": {
    "verdict": "not checked",
    "date": "2026-12-26",
-   "method": "Web searches for the title and for the name of the convention found no site of the convention of 2007 and no proceedings of that year online"
+   "method": "Web searches for the title and for the name of the convention found no site of the convention of 2007 and no proceedings of that year online, so this record has no address to open"
   },
   "p0360": {
    "verdict": "not checked",
@@ -1970,22 +2096,29 @@
   "p0344": {
    "verdict": "no free PDF",
    "date": "2026-12-26",
-   "method": "The probe read the page of the symposium on 2026-12-26 (https://hokkaido.ipsj.or.jp/info2011/). The only file on that page is the programme, which lists the paper as H-8, and the page says that the proceedings are printed. A web search for the title found no copy"
+   "method": "The probe read the page of the symposium on 2026-12-26 (https://hokkaido.ipsj.or.jp/info2011/). The only file on that page is the programme, which lists the paper as H-8, and the page says that the proceedings are printed. A second reader found a copy of the paper in the repository HUSCAP of Hokkaido University (https://hdl.handle.net/2115/63790), which is a free copy elsewhere"
   },
   "p0374": {
    "verdict": "no free PDF",
    "date": "2026-12-26",
-   "method": "The probe opened the file of the Hokkaido University Library on 2026-12-26 (https://www.lib.hokudai.ac.jp/gakui/2010/9712_ptaszynski.pdf). The file has 3 pages with the abstract and the summary of the examination, and the local file of the dissertation has 213 pages. Web searches for the title found no full text in the repository HUSCAP, in the National Diet Library or in CiNii"
+   "method": "The probe opened the file of the Hokkaido University Library on 2026-12-26 (https://www.lib.hokudai.ac.jp/gakui/2010/9712_ptaszynski.pdf). The file has 3 pages with the abstract and the summary of the examination, and the local file of the dissertation has 213 pages. Web searches for the title, limited to the repository HUSCAP, to the National Diet Library and to CiNii, found no full text. The search form of HUSCAP itself was not used"
   },
   "p0375": {
    "verdict": "not checked",
    "date": "2026-12-26",
-   "method": "Web searches for the Japanese and the English title with the name of the university found no record of the thesis"
+   "method": "Web searches for the Japanese and the English title with the name of the university found no record of the thesis, so this record has no address to open. The probe read the first page of the repository of the university on 2026-12-26 (https://repozytorium.amu.edu.pl), and the search form of the repository was not used"
   },
   "p0402": {
    "verdict": "not checked",
    "date": "2026-12-26",
-   "method": "The probe read the page of publications of the centre on 2026-12-26 (https://isc.high.hokudai.ac.jp/seminar/). The files on that page are from 2016 and later. Web searches for the name of the report collection and for the title found no record"
+   "method": "The probe read the page of publications of the centre on 2026-12-26. The files on that page are from 2016 and later. Web searches for the name of the report collection and for the title found no record",
+   "address": "https://isc.high.hokudai.ac.jp/seminar/"
+  },
+  "p0272": {
+   "verdict": "not checked",
+   "date": "2026-12-26",
+   "method": "A web search for the title returned record 234998 of the IPSJ Digital Library. The scan opened its PDF on 2026-12-26 (status 200, without a login). The PDF is report No. 15 of the series of 2024-06-21, which agrees with the venue of the entry, and it prints another title (ストーントラッキングシステムの精緻化手法の実装と応用可能性に関する考察). The owner of the site has to say whether this record is the report of the entry",
+   "address": "https://ipsj.ixsq.nii.ac.jp/records/234998"
   },
   "p0320": {
    "verdict": "official free PDF",
