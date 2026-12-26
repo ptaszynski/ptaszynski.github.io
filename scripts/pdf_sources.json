@@ -1729,6 +1729,20 @@
     "date": "2026-12-26"
    }
   ],
+  "p0360": [
+   {
+    "url": "https://www.jstage.jst.go.jp/article/itetr/31.47/0/31.47_39/_pdf/-char/ja",
+    "kind": "pdf",
+    "found": "address form of the report series on J-STAGE (volume, number and first page of the entry)",
+    "date": "2026-12-26"
+   },
+   {
+    "url": "https://www.jstage.jst.go.jp/article/itetr/31.47/0/31.47_39/_article/-char/ja",
+    "kind": "page",
+    "found": "address form of the report series on J-STAGE",
+    "date": "2026-12-26"
+   }
+  ],
   "p0356": [
    {
     "url": "https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63664/110007114650.pdf",

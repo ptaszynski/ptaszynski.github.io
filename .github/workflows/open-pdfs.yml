@@ -42,9 +42,9 @@ jobs:
     timeout-minutes: 150
     env:
       REPORT_BRANCH: ${{ inputs.branch || 'reports' }}
-      IDS: ${{ inputs.ids || '' }}
-      ADDRESSES: ${{ inputs.addresses || 'p0344 https://hokkaido.ipsj.or.jp/info2011/ p0189 http://ultimavi.arc.net.my/ave/IJCAI2015/ p0195 http://sdiwc.net/digital-library/browse/129 p0184 http://ltc.amu.edu.pl/a2015/book/papers/EDO-10.pdf p0185 http://ltc.amu.edu.pl/a2015/book/papers/EDO-3.pdf p0324 https://hokkaido.ipsj.or.jp/info2014/' }}
-      UPDATE: ${{ inputs.update || 'no' }}
+      IDS: ${{ inputs.ids || 'p0360' }}
+      ADDRESSES: ${{ inputs.addresses || '' }}
+      UPDATE: ${{ inputs.update || 'yes' }}
     steps:
       - uses: actions/checkout@v7
 
