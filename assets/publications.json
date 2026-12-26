@@ -1465,7 +1465,7 @@
         },
         {
           "label": "PDF",
-          "url": "https://web.archive.org/web/20250410025538/https://suw.biblos.pk.edu.pl/downloadResource&mId=2287227"
+          "url": "https://reference-global.com/article/10.4467/2353737XCT.17.200.7429"
         }
       ],
       "id": "p0072"
@@ -3874,8 +3874,12 @@
       "image": null,
       "links": [
         {
+          "label": "ACM Digital Library",
+          "url": "https://dl.acm.org/doi/10.5555/1558109.1558196"
+        },
+        {
           "label": "PDF",
-          "url": "https://www.ifaamas.org/Proceedings/aamas09/pdf/02_Extended_Abstract/B_SP_0365.pdf"
+          "url": "https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63991/Humoroids%20-%20Coversational%20Agents%20That%20Induce%20Positive%20Emotions%20with%20Humor.pdf"
         }
       ],
       "id": "p0229"
