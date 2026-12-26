@@ -5,855 +5,1196 @@
  "poppler": true,
  "papers": [
   {
-   "id": "p0286",
+   "id": "p0328",
    "type": "local",
-   "year": 2023,
-   "title": "利用規約における QA データセットの作成及び検証",
+   "year": 2014,
+   "title": "First Glance on Pattern-based Language Modeling",
    "requests": [
     {
-     "address": "https://www.anlp.jp/proceedings/annual_meeting/2023/index.html",
+     "address": "http://arakilab.media.eng.hokudai.ac.jp/LAU/LAU/Home.html",
      "origin": "probe",
-     "final_address": "https://www.anlp.jp/proceedings/annual_meeting/2023/index.html",
-     "redirects": 0,
-     "status": 200,
-     "failure": "",
-     "content_type": "text/html",
-     "kind": "page",
-     "class": "official",
-     "token": false,
-     "login": false,
-     "page": {
-      "title": "言語処理学会第29回年次大会(NLP2023) プログラム",
-      "wall": false,
-      "paper_page": "title",
-      "pdf_addresses": [
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/A1-1.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/A1-2.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/A1-3.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/A1-4.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/A1-5.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/B1-1.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/B1-2.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/B1-3.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/B1-4.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/B1-5.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/C1-1.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/C1-2.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/C1-3.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/C1-4.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/C1-5.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/D1-1.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/D1-2.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/D1-3.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/D1-4.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/D1-5.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/H1-1.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/H1-2.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/H1-3.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/H1-4.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/H1-5.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/P1-1.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/P1-2.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/P1-3.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/P1-4.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/P1-5.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/P1-6.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/P1-7.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/P1-8.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/P1-9.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/P1-10.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/P1-11.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/P1-12.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/Q1-1.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/Q1-2.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/Q1-3.pdf",
-        "how": "link 'PDF'"
-       }
-      ],
-      "more_pdf_links": true,
-      "sells": "",
-      "offers": "本文",
-      "licence": "",
-      "text_head": "言語処理学会第29回年次大会(NLP2023) プログラム Top 会場 スケジュール 3月13日 3月14日 3月15日 3月16日 3月17日 発表一覧 チュートリアル 緊急パネル 招待講演 招待論文 一般発表 著者索引 ア行 カ行 サ行 タ行 ナ行 ハ行 マ行 ヤ行 ラ行 ワ行 A-Z 開催情報 スポンサー 委員一覧 書誌情報 リンク集 問い合わせ先 言語処理学会第29回年次大会(NLP2023) 会場 本会議，チュートリアル，ワークショップ 会場： 沖縄コンベンションセンター 所在地：〒 901-2224 沖縄県宜野湾市真志喜 4-3-1 現地参加の際の注意事項 スケジュール 3月13日（月） 13:00-14:30 T1:チュートリアル１：音声合成は次にどこに向かうのか H会場 T2:チュートリアル２：自然言語処理から見た古典語と現代語 A会場 14:45-16:15 T3:チュ",
-      "context": "A12-1.pdf\"><img src=\"img/pdf.png\"> </a></td> <td>○山下陽一郎, 原田宥都, 大関洋平 (東大)</td> </tr> <tr> <td class=\"pid\"><span id=\"A12-2\">A12-2</span></td> <td><span class=\"title\">早押しクイズ解答システムの構築と各時点における正答率推定</span></td> </tr><tr> <td><a href=\"/proceedings/annual_meeting/2023/pdf_dir/A12-2.pdf\"><img src=\"img/pdf.png\"> </a></td> <td>○杉浦尚弥, 山田康輔, 笹野遼平, 武田浩一 (名大)</td> </tr> <tr> <td class=\"pid\"><span id=\"A12-3\">A12-3</span></td> <td><span class=\"title\">利用規約における QA データセットの作成及び検証</span></td> </tr><tr> <td><a href=\"/proceedings/annual_meeting/2023/pdf_dir/A12-3.pdf\"><img src=\"img/pdf.png\"> </a></td> <td>○高野海里, プタシンスキ・ミハウ, 桝井文人 (北見工大)</td> </tr> <tr> <td class=\"pid\"><span id=\"A12-4\">A12-4</span></td> <td><span class=\"title\">JCommonsenseQA 2.0: 計算機と人の協働による常識推論データセットの改良</span></td> </tr><tr> <td><a href=\"/proceedings/annual_meeting/2023/pdf_dir/A12-4.pdf\"><img src=\"img/pdf.png\"> </a></td> <td>○栗原健太郎, 河原大輔 (早大), 柴田知秀 (ヤフー)</td> </tr> <tr> <td class=\"pid\"><span id=\"A12-5\">A12-5</span></td> <td><span class=\"title\">読解問題における論理推論の一貫性評価</span></td> </tr><tr> <td><a href=\"/proceedings/annual_meeting/2023/pdf_dir/A12-5.pdf\"><img src=\"img/pdf.png\"> </a></td> <td>○川畑輝 (NAIST), 菅原朔 (NII)</td> </tr> </table> <div class=\"session_footer\"><a href=\"#session_table\">(セッション一覧へ戻る)</a></div> </div> <div class=\"session1\"> <div class=\"session_header\"><span class=\"session_title\" id=\"B12\">B12:テーマセッション3：地理空間情報と自然言語処理(3)</span> 3月16日（木） 14:20-15:50 &nbsp; 座長: 久本空海(MIERUNE)<br></div> <table> <tr> <td class=\"pid\"><span id=\"B12-1\">B12-1</span></td> <td><span class=\"title\">地球の歩き方旅行記データセット</span></td> </tr><tr> <td><a href=\"/proceedings/",
-      "hints": [
-       "k-Translationを利用したコンパラブルコーパスの活用</span></td> </tr><tr> <td><a href=\"/proceedings/annual_meeting/2023/pdf_dir/A1-1.pdf\"><img src=\"img/pdf.png\"> </a></td> <td>○山本優紀, 秋葉友良, 塚田元 (豊橋技科大)</td> </tr> <tr>",
-       "alibration Analysis Perspective</span></td> </tr><tr> <td><a href=\"/proceedings/annual_meeting/2023/pdf_dir/A1-2.pdf\"><img src=\"img/pdf.png\"> </a></td> <td>○◊Yucong Wu, 宮尾祐介 (東大)</td> </tr> <tr>",
-       "itle\">日英翻訳を対象としたイディオム表現の評価指標の提案</span></td> </tr><tr> <td><a href=\"/proceedings/annual_meeting/2023/pdf_dir/A1-3.pdf\"><img src=\"img/pdf.png\"> </a></td> <td>○廣瀬惟歩, 渡辺太郎 (NAIST)</td> </tr> <tr> <",
-       "方向翻訳モデルの相互学習による対訳語彙の教師なし獲得過程の調査</span></td> </tr><tr> <td><a href=\"/proceedings/annual_meeting/2023/pdf_dir/A1-4.pdf\"><img src=\"img/pdf.png\"> </a></td> <td>谷川琢磨, ○秋葉友良, 塚田元 (豊橋技科大)</td> </tr> <tr>",
-       "\">ニューラル分類器の予測の解釈に基づく翻訳が難しい表現の検出</span></td> </tr><tr> <td><a href=\"/proceedings/annual_meeting/2023/pdf_dir/A1-5.pdf\"><img src=\"img/pdf.png\"> </a></td> <td>○坂口典三, 村脇有吾, Chenhui Chu, 黒橋禎夫 (京大)</td> </tr>",
-       "le\">計算資源が限られた複数組織での出力選択による協働の検討</span></td> </tr><tr> <td><a href=\"/proceedings/annual_meeting/2023/pdf_dir/B1-1.pdf\"><img src=\"img/pdf.png\"> </a></td> <td>○伊藤郁海 (東北大), 伊藤拓海 (東北大/Langsmith), 鈴木潤, 乾健太郎 (東北大/理",
-       "に基づく演繹コーパスによる言語モデルに対する演繹推論能力の付与</span></td> </tr><tr> <td><a href=\"/proceedings/annual_meeting/2023/pdf_dir/B1-2.pdf\"><img src=\"img/pdf.png\"> </a></td> <td>○森下皓文, 森尾学, 山口篤季, 十河泰弘 (日立)</td> </tr> <tr>",
-       "T：辞書拡張できるモデル蒸留によるドメインに特化した言語モデル</span></td> </tr><tr> <td><a href=\"/proceedings/annual_meeting/2023/pdf_dir/B1-3.pdf\"><img src=\"img/pdf.png\"> </a></td> <td>○高鵬挙, 山崎智弘, 伊藤雅弘 (東芝)</td> </tr> <tr>",
-       ">分散文章データ統合解析のためのデータコラボレーション文章解析</span></td> </tr><tr> <td><a href=\"/proceedings/annual_meeting/2023/pdf_dir/B1-4.pdf\"><img src=\"img/pdf.png\"> </a></td> <td>○関口拓海, 今倉暁, 櫻井鉄也 (筑波大)</td> </tr> <tr>",
-       "tle\">破滅的忘却を防ぐ最適化関数を用いた構文情報の事前学習</span></td> </tr><tr> <td><a href=\"/proceedings/annual_meeting/2023/pdf_dir/B1-5.pdf\"><img src=\"img/pdf.png\"> </a></td> <td>○岩本蘭, 吉田一星, 金山博, 大湖卓也 (IBM)</td> </tr> </tabl",
-       "=\"title\">木構造自己注意機構による教師あり統語構造解析</span></td> </tr><tr> <td><a href=\"/proceedings/annual_meeting/2023/pdf_dir/C1-1.pdf\"><img src=\"img/pdf.png\"> </a></td> <td>○成田百花 (お茶大), 持橋大地 (統数研), 小林一郎 (お茶大)</td> </tr>",
-       "rent Neural Network CCG構文解析器の実装</span></td> </tr><tr> <td><a href=\"/proceedings/annual_meeting/2023/pdf_dir/C1-2.pdf\"><img src=\"img/pdf.png\"> </a></td> <td>○田上青空, 戸次大介 (お茶大)</td> </tr> <tr> <td"
-      ]
-     }
-    },
-    {
-     "address": "https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/A1-1.pdf",
-     "origin": "link 'PDF' on https://www.anlp.jp/proceedings/annual_meeting/2023/index.html",
-     "final_address": "https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/A1-1.pdf",
-     "redirects": 0,
-     "status": 200,
-     "failure": "",
-     "content_type": "application/pdf",
-     "kind": "pdf",
-     "class": "official",
-     "token": false,
-     "login": false,
-     "pdf": {
-      "bytes": 297914,
-      "pages": 5,
-      "text_chars": 2556,
-      "title_found": "",
-      "note": "",
-      "text_head": "言語処理学会 第29回年次大会 発表論文集 (2023年3月) ニューラル機械翻訳における Iterative Back-Translation を利用した コンパラブルコーパスの活用 山本 優紀 秋葉 友良 塚田 元 豊橋技術科学大学 {yamamoto.yuki.pr, akiba.tomoyoshi.tk, (address) 概要 ニューラル機械翻訳 (NMT) の学習に用いる対訳 コーパ",
-      "truncated": false,
-      "range_pages": 6
-     }
-    },
-    {
-     "address": "https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/A1-2.pdf",
-     "origin": "link 'PDF' on https://www.anlp.jp/proceedings/annual_meeting/2023/index.html",
-     "final_address": "https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/A1-2.pdf",
-     "redirects": 0,
-     "status": 200,
-     "failure": "",
-     "content_type": "application/pdf",
-     "kind": "pdf",
-     "class": "official",
-     "token": false,
-     "login": false,
-     "pdf": {
-      "bytes": 837009,
-      "pages": 5,
-      "text_chars": 6099,
-      "title_found": "",
-      "note": "",
-      "text_head": "言語処理学会 第29回年次大会 発表論文集 (2023年3月) Understanding Why Polysemous Words Translate Poorly from a Calibration Analysis Perspective Yucong Wu1 Yusuke Miyao1 1 The University of Tokyo (address) (address) Abstr",
-      "truncated": false,
-      "range_pages": 6
-     }
-    },
-    {
-     "address": "https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/A1-3.pdf",
-     "origin": "link 'PDF' on https://www.anlp.jp/proceedings/annual_meeting/2023/index.html",
-     "final_address": "https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/A1-3.pdf",
-     "redirects": 0,
-     "status": 200,
-     "failure": "",
-     "content_type": "application/pdf",
-     "kind": "pdf",
-     "class": "official",
-     "token": false,
-     "login": false,
-     "pdf": {
-      "bytes": 240462,
-      "pages": 5,
-      "text_chars": 3360,
-      "title_found": "",
-      "note": "",
-      "text_head": "言語処理学会 第29回年次大会 発表論文集 (2023年3月) 日英翻訳を対象としたイディオム表現の評価指標の提案 廣瀬惟歩 1 渡辺太郎 1 1 奈良先端科学技術大学院大学 自然言語処理学研究室 (address) 概要 ニューラル機械翻訳（NMT）の課題の一つして， イディオムなどの非構成的な表現の翻訳が挙げられ る．NMT システムは原文を単語単位で解釈して翻 訳するため，非構成的な意味を有",
-      "truncated": false,
-      "range_pages": 6
-     }
-    }
-   ],
-   "local": [],
-   "left_out": []
-  },
-  {
-   "id": "p0309",
-   "type": "local",
-   "year": 2018,
-   "title": "ヒューリスティック手法による隠喩判定システムの精度改善",
-   "requests": [
-    {
-     "address": "https://www.anlp.jp/proceedings/annual_meeting/2018/index.html",
-     "origin": "probe",
-     "final_address": "https://www.anlp.jp/proceedings/annual_meeting/2018/index.html",
-     "redirects": 0,
-     "status": 200,
-     "failure": "",
-     "content_type": "text/html",
-     "kind": "page",
-     "class": "official",
-     "token": false,
-     "login": false,
-     "page": {
-      "title": "言語処理学会第24回年次大会(NLP2018) 発表論文集",
-      "wall": false,
-      "paper_page": "title",
-      "pdf_addresses": [
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2018/html/access_map.pdf",
-        "how": "link '総合地図 PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2018/workshop1/workshop1.pdf",
-        "how": "link '形態素解析の今とこれから'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/A1-1.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/A1-2.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/A1-3.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/A1-4.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/A1-5.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/B1-1.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/B1-2.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/B1-3.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/B1-4.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/B1-5.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/B1-6.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C1-1.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C1-2.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C1-3.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C1-4.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C1-5.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C1-6.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/D1-1.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/D1-2.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/D1-3.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/D1-4.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/D1-5.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/D1-6.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/E1-1.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/E1-2.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/E1-3.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/E1-4.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/E1-5.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/E1-6.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/P1-1.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/P1-2.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/P1-3.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/P1-4.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/P1-5.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/P1-6.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/P1-7.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/P1-8.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/P1-9.pdf",
-        "how": "link 'PDF'"
-       }
-      ],
-      "more_pdf_links": true,
-      "sells": "",
-      "offers": "PDF",
-      "licence": "",
-      "text_head": "言語処理学会第24回年次大会(NLP2018) 発表論文集 Top 会場 スケジュール 3月12日 3月13日 3月14日 3月15日 3月16日 発表一覧 若手チュートリアル チュートリアル 招待講演 招待論文 ミニシンポジウム スポンサーイブニング ワークショップ 一般発表 著者索引 ア行 カ行 サ行 タ行 ナ行 ハ行 マ行 ヤ行 ラ行 ワ行 A-Z 開催情報 スポンサー 委員一覧 書籍情報 リンク集 言語処理学会第24回年次大会(NLP2018) 発表論文集 会場 本会議，チュートリアル，ワークショップ 会場： 岡山コンベンションセンター（ママカリフォーラム） 所在地： 〒700-0024 岡山県岡山市北区駅元町 14 番 1 号 JR 岡山駅 中央改札口から徒歩約 3 分 http://www.mamakari.net/ 受付 岡山コンベンションセンター（ママカリフォーラム） 3F",
-      "context": "害化粧品成分の特定</span></td></tr> <tr><td><a href=\"./pdf_dir/D1-4.pdf\"><img src=\"html/img/pdf.png\"/></a></td> <td>○斎藤明子, 岩淵莉央, 中島陽子, 本間宏利 (釧路高専), 増山繁 (豊橋技科大)</td></tr> <tr><td class=\"pid\"><span id=\"D1-5\">D1-5</span></td> <td><span class=\"title\">画像検索エンジンを用いた概念知識の獲得</span></td></tr> <tr><td><a href=\"./pdf_dir/D1-5.pdf\"><img src=\"html/img/pdf.png\"/></a></td> <td>○村岡雅康, 那須川哲哉, 金山博 (日本IBM)</td></tr> <tr><td class=\"pid\"><span id=\"D1-6\">D1-6</span></td> <td><span class=\"title\">ヒューリスティック手法による隠喩判定システムの精度改善</span></td></tr> <tr><td><a href=\"./pdf_dir/D1-6.pdf\"><img src=\"html/img/pdf.png\"/></a></td> <td>○猫本隆哲, 澤山大陸, 中島陽子, 本間宏利 (釧路高専), Michal Ptaszynski, 桝井文人 (北見工大), 増山繁 (豊橋技科大)</td></tr> </table> <div class=\"session_footer\"><a href=\"#session_table\">(セッション一覧へ戻る)</a></div> </div> <div class=\"session1\"> <div class=\"session_header\"><span class=\"session_title\" id=\"E1\">E1:意味解析(1)</span> 3月13日(火) 10:40-12:40 &nbsp; 3F301 座長: 林良彦 (早大)<br></div> <table> <tr><td class=\"pid\"><span id=\"E1-1\">E1-1</span></td> <td><span class=\"title\">述語項構造に基づく言語情報の基本単位のデザインと可視化</span></td></tr> <tr><td><a href=\"./pdf_dir/E1-1.pdf\"><img src=\"html/img/pdf.png\"/></a></td> <td>○齋藤純, 坂口智洋 (京大), 柴田知秀 (京大/JST), 河原大輔 (京大), 黒橋禎夫 (京大/JST)</td></tr> <tr><td class=\"pid\"><span id=\"E1-2\">E1-2</span></td> <td><span class=\"title\">Entity-Centricな述語項構造解析・共参照解析の同時学習</span></td></tr> <tr><td><a href=\"./pdf_dir/E1-2.pdf\"><img src=\"html/img/pdf.png\"/></a></td> <td>○柴田知秀, 黒橋禎夫 (京大/CREST)</td></tr> <tr><td class=\"pid\"><span id=\"E1-3\">E1-3</span></td> <td><span class=\"title\">複数の述語間の関係を考慮した End-to-End 日本語述語項構造解析</span></td></tr> <tr><td><a href=\"./pdf_dir/E1-3.pdf\"><img src=\"html/img/pdf.png\"/></a></td> <td>○松林優一郎 (東北大), 乾健太郎 (東北大/理研AIP)</td></tr> <tr>",
-      "hints": [
-       "/www.mielparque.jp/okayama/</a></li> </ul> <h4>アクセス・マップ</h4> <ul> <li><a href=\"html/access_map.pdf\">総合地図 PDF</a></li> <li><a href=\"http://www.mamakari.net/access/\">岡山コンベンションセンター（ママカリフォーラム）</a></li>",
-       "F301）<br></div> <table> <tr><td class=\"pid\"></td> <td> <span class=\"title\"><a href=\"workshop1/workshop1.pdf\">形態素解析の今とこれから</a></span> &nbsp; [<a href=\"https://sites.google.com/view/nlp2018ws\">WS1-HP</a>]</td> <tr><td",
-       "1-1</span></td> <td><span class=\"title\">ニューラルヘッドライン生成における誤生成問題の改善</span></td></tr> <tr><td><a href=\"./pdf_dir/A1-1.pdf\"><img src=\"html/img/pdf.png\"/></a></td> <td>○清野舜 (東北大), 高瀬翔, 鈴木潤 (NTT), 岡崎直観 (東工大), 乾健太郎 (",
-       ">Experiment on Using Topic Sentence for Neural News Headline Generation</span></td></tr> <tr><td><a href=\"./pdf_dir/A1-2.pdf\"><img src=\"html/img/pdf.png\"/></a></td> <td>○◊Jan Wira Gotama Putra (東工大), Hayato Kobayash",
-       "-3</span></td> <td><span class=\"title\">複数エンコーダを用いたヤフートピックス見出し候補生成</span></td></tr> <tr><td><a href=\"./pdf_dir/A1-3.pdf\"><img src=\"html/img/pdf.png\"/></a></td> <td>○小林健 (ヤフー), 小林隼人 (ヤフー/理研AIP), 村尾一真, 増山毅司 (ヤフー)",
-       "1-4\">A1-4</span></td> <td><span class=\"title\">抽出型オラクルを利用した要約の自動評価</span></td></tr> <tr><td><a href=\"./pdf_dir/A1-4.pdf\"><img src=\"html/img/pdf.png\"/></a></td> <td>○平尾努, 上垣外英剛, 永田昌明 (NTT)</td></tr> <tr><td cl",
-       "</td> <td><span class=\"title\">冗長なNgram/Basic Elementsを除いた自動要約評価指標</span></td></tr> <tr><td><a href=\"./pdf_dir/A1-5.pdf\"><img src=\"html/img/pdf.png\"/></a></td> <td>○本多右京 (NAIST), 平尾努, 永田昌明 (NTT)</td></tr> </tab",
-       "1</span></td> <td><span class=\"title\">大規模単言語資源を用いた大語彙ニューラル機械翻訳の検討</span></td></tr> <tr><td><a href=\"./pdf_dir/B1-1.pdf\"><img src=\"html/img/pdf.png\"/></a></td> <td>○西村友樹, 秋葉友良, 塚田元 (豊橋技科大)</td></tr> <tr><td c",
-       "1-2\">B1-2</span></td> <td><span class=\"title\">固有表現情報を用いたニューラル機械翻訳</span></td></tr> <tr><td><a href=\"./pdf_dir/B1-2.pdf\"><img src=\"html/img/pdf.png\"/></a></td> <td>○鵜川新, 田村晃裕, 二宮崇 (愛媛大), 高村大也 (東工大/産総研), 奥村学 (東工",
-       "pan></td> <td><span class=\"title\">単言語コーパスと逆翻訳を用いたエンコーダー・デコーダーの訓練法</span></td></tr> <tr><td><a href=\"./pdf_dir/B1-3.pdf\"><img src=\"html/img/pdf.png\"/></a></td> <td>○今村賢治, 藤田篤, 隅田英一郎 (NICT)</td></tr> <tr><td c",
-       "<td><span class=\"title\">Recursive Neural Networkを用いた事前並び替えによる英日機械翻訳</span></td></tr> <tr><td><a href=\"./pdf_dir/B1-4.pdf\"><img src=\"html/img/pdf.png\"/></a></td> <td>○瓦祐希, Chenhui Chu, 荒瀬由紀 (阪大)</td></tr> <tr><",
-       "</td> <td><span class=\"title\">サブワード正則化: 複数のサブワード分割候補を用いたニューラル機械翻訳</span></td></tr> <tr><td><a href=\"./pdf_dir/B1-5.pdf\"><img src=\"html/img/pdf.png\"/></a></td> <td>○工藤拓 (グーグル)</td></tr> <tr><td class=\"pid\"><s"
-      ]
-     }
-    },
-    {
-     "address": "https://www.anlp.jp/proceedings/annual_meeting/2018/html/access_map.pdf",
-     "origin": "link '総合地図 PDF' on https://www.anlp.jp/proceedings/annual_meeting/2018/index.html",
-     "final_address": "https://www.anlp.jp/proceedings/annual_meeting/2018/html/access_map.pdf",
-     "redirects": 0,
-     "status": 200,
-     "failure": "",
-     "content_type": "application/pdf",
-     "kind": "pdf",
-     "class": "official",
-     "token": false,
-     "login": false,
-     "pdf": {
-      "bytes": 2482546,
-      "pages": 3,
-      "text_chars": 0,
-      "title_found": "",
-      "note": "",
-      "text_head": "",
-      "truncated": false,
-      "range_pages": null
-     }
-    },
-    {
-     "address": "https://www.anlp.jp/proceedings/annual_meeting/2018/workshop1/workshop1.pdf",
-     "origin": "link '形態素解析の今とこれから' on https://www.anlp.jp/proceedings/annual_meeting/2018/index.html",
-     "final_address": "https://www.anlp.jp/proceedings/annual_meeting/2018/workshop1/workshop1.pdf",
-     "redirects": 0,
-     "status": 200,
-     "failure": "",
-     "content_type": "application/pdf",
-     "kind": "pdf",
-     "class": "official",
-     "token": false,
-     "login": false,
-     "pdf": {
-      "bytes": 488346,
-      "pages": 2,
-      "text_chars": 1352,
-      "title_found": "",
-      "note": "",
-      "text_head": "言語処理学会第24回年次大会ワークショップ 形態素解析の今とこれから 開催趣旨 単語分割・形態素解析技術は、日本語を対象にした自然言語処理研究・開発において避けて通れない 処理として認識されており、これまで、数多くの辞書・システムが開発されてきました。ユーザの選 択肢が増えた利点はあるものの、既存の形態素解析器・辞書・品詞体系から、応用に則したシステム を選択することは、言語処理研究者でも難しく、",
-      "truncated": false,
-      "range_pages": null
-     }
-    },
-    {
-     "address": "https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/A1-1.pdf",
-     "origin": "link 'PDF' on https://www.anlp.jp/proceedings/annual_meeting/2018/index.html",
-     "final_address": "https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/A1-1.pdf",
-     "redirects": 0,
-     "status": 200,
-     "failure": "",
-     "content_type": "application/pdf",
-     "kind": "pdf",
-     "class": "official",
-     "token": false,
-     "login": false,
-     "pdf": {
-      "bytes": 431964,
-      "pages": 4,
-      "text_chars": 4030,
-      "title_found": "",
-      "note": "",
-      "text_head": "言語処理学会 第24回年次大会 発表論文集 (2018年3月) ニューラルヘッドライン生成における誤生成問題の改善 清野 舜 1 1 高瀬 翔 2 鈴木 潤 2 岡崎 直観 3 乾 健太郎 1,4 永田 昌明 2 NTT コミュニケーション科学基礎研究所 3 東京工業大学 4 理研 AIP 1 {kiyono, (address) 3 (address) 2 {takase.sho, suzuki",
-      "truncated": false,
-      "range_pages": null
-     }
-    }
-   ],
-   "local": [],
-   "left_out": []
-  },
-  {
-   "id": "p0254",
-   "type": "local",
-   "year": 2025,
-   "title": "逆翻訳を用いたアイヌ語・日本語機械翻訳の改善における研究",
-   "requests": [
-    {
-     "address": "https://www.anlp.jp/proceedings/annual_meeting/2025/index.html",
-     "origin": "probe",
-     "final_address": "https://www.anlp.jp/proceedings/annual_meeting/2025/index.html",
-     "redirects": 0,
-     "status": 200,
-     "failure": "",
-     "content_type": "text/html",
-     "kind": "page",
-     "class": "official",
-     "token": false,
-     "login": false,
-     "page": {
-      "title": "言語処理学会第31回年次大会(NLP2025) プログラム",
-      "wall": false,
-      "paper_page": "title",
-      "pdf_addresses": [
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2025/pdf_dir/A1-1.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2025/pdf_dir/A1-2.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2025/pdf_dir/A1-3.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2025/pdf_dir/A1-4.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2025/pdf_dir/A1-5.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2025/pdf_dir/A1-6.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2025/pdf_dir/B1-1.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2025/pdf_dir/B1-2.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2025/pdf_dir/B1-3.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2025/pdf_dir/B1-4.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2025/pdf_dir/B1-5.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2025/pdf_dir/B1-6.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2025/pdf_dir/C1-1.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2025/pdf_dir/C1-2.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2025/pdf_dir/C1-3.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2025/pdf_dir/C1-4.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2025/pdf_dir/C1-5.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2025/pdf_dir/C1-6.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2025/pdf_dir/D1-1.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2025/pdf_dir/D1-2.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2025/pdf_dir/D1-3.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2025/pdf_dir/D1-4.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2025/pdf_dir/D1-5.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2025/pdf_dir/D1-6.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2025/pdf_dir/E1-1.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2025/pdf_dir/E1-2.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2025/pdf_dir/E1-3.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2025/pdf_dir/E1-4.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2025/pdf_dir/E1-5.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2025/pdf_dir/E1-6.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2025/pdf_dir/P1-1.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2025/pdf_dir/P1-2.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2025/pdf_dir/P1-3.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2025/pdf_dir/P1-4.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2025/pdf_dir/P1-5.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2025/pdf_dir/P1-6.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2025/pdf_dir/P1-7.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2025/pdf_dir/P1-8.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2025/pdf_dir/P1-9.pdf",
-        "how": "link 'PDF'"
-       },
-       {
-        "address": "https://www.anlp.jp/proceedings/annual_meeting/2025/pdf_dir/P1-10.pdf",
-        "how": "link 'PDF'"
-       }
-      ],
-      "more_pdf_links": true,
-      "sells": "",
-      "offers": "ダウンロード",
-      "licence": "",
-      "text_head": "言語処理学会第31回年次大会(NLP2025) プログラム 【大会メインページ】 Top 会場 スケジュール 3月10日 3月11日 3月12日 3月13日 3月14日 発表一覧 チュートリアル 招待講演 招待論文 一般発表 著者索引 ア行 カ行 サ行 タ行 ナ行 ハ行 マ行 ヤ行 ラ行 ワ行 A-Z 書誌情報 リンク集（含・開催情報） 問い合わせ先 言語処理学会第31回年次大会(NLP2025) お知らせ 今回投稿数が777件と，前回以上に件数が多いため，口頭発表につきましては，一発表あたりの時間を15分に短縮させていただくこととなりました．詳しくは 大会発表要項 をご覧ください． 大会への参加方法，発表形態，質疑応答，発表者マニュアル等は 大会参加マニュアル をご覧ください． 現地参加者とオンライン参加者を繋ぐ参加者限定Slackについては こちら をご覧ください． 予稿集（zipファ",
-      "context": ".png\"></a></td> <td>○Xiaotian Wang, Takehito Utsuro (筑波大), Masaaki Nagata (NTT)</td> </tr> <tr> <td class=\"pid\"><span id=\"A10-5\">A10-5</span></td> <td><span class=\"title\">小説会話文の翻訳へ向けた逆翻訳を用いた話者埋め込みの作成</span></td> </tr><tr> <td><a href=\"/proceedings/annual_meeting/2025/pdf_dir/A10-5.pdf\"><img src=\"img/pdf.png\"></a></td> <td>○長門 亜優奈, 松崎 拓也 (東京理科大)</td> </tr> <tr> <td class=\"pid\"><span id=\"A10-6\">A10-6</span></td> <td><span class=\"title\">逆翻訳を用いたアイヌ語・日本語機械翻訳の改善における研究</span></td> </tr><tr> <td><a href=\"/proceedings/annual_meeting/2025/pdf_dir/A10-6.pdf\"><img src=\"img/pdf.png\"></a></td> <td>○菅原 葵, Karol Nowakowski (公益大), Michal Ptaszynski, Nick Overacker (北見工大)</td> </tr> </table> <div class=\"session_footer\"><a href=\"#session_table\">(セッション一覧へ戻る)</a></div> </div> <div class=\"session1\"> <div class=\"session_header\"><span class=\"session_title\" id=\"B10\">B10:形態素・構文・意味解析</span> 3月13日（木） 13:00-14:30 &nbsp; B会場(1F会議室102) 座長: 小原京子(慶應大)<br></div> <table> <tr> <td class=\"pid\"><span id=\"B10-1\">B10-1</span></td> <td><span class=\"title\">不均衡最適輸送を用いた意味変化検出</span></td> </tr><tr> <td><a href=\"/proceedings/annual_meeting/2025/pdf_dir/B10-1.pdf\"><img src=\"img/pdf.png\"></a></td> <td>○岸野 稜, 山際 宏明 (京大), 永田 亮 (甲南大/理研), 横井 祥 (国語研/東北大/理研), 下平 英寿 (京大/理研)</td> </tr> <tr> <td class=\"pid\"><span id=\"B10-2\">B10-2</span></td> <td><span class=\"title\">ドメインモデルに基づいて技術文書中の矛盾を検出する方法</span></td> </tr><tr> <td><a href=\"/proceedings/annual_meeting/2025/pdf_dir/B10-2.pdf\"><img src=\"img/pdf.png\"></a></td> <td>○山田 隆弘 (CMT)</td> </tr> <tr> <td class=\"pid\"><span id=\"B10-3\">B10-3</span></td> <td><span class=\"title\">反語文の情報格納―英語、中国語、日本語の比較から</span>",
-      "hints": [
-       "ョンヘッドに着目したジェイルブレイク攻撃の分析と防御手法の提案</span></td> </tr><tr> <td><a href=\"/proceedings/annual_meeting/2025/pdf_dir/A1-1.pdf\"><img src=\"img/pdf.png\"></a></td> <td>○新井 雅稀 (早大), 芝原 俊樹, 千葉 大紀, 秋山 満昭 (NTT), 内田 真人 (早大)</",
-       "of Thought Processes and Biases</span></td> </tr><tr> <td><a href=\"/proceedings/annual_meeting/2025/pdf_dir/A1-2.pdf\"><img src=\"img/pdf.png\"></a></td> <td>○◊廣瀬 万響, 内田 真人 (早大)</td> </tr> <tr> <t",
-       ">有害性評価と巻き戻しによる LLM の有害コンテンツ生成回避</span></td> </tr><tr> <td><a href=\"/proceedings/annual_meeting/2025/pdf_dir/A1-3.pdf\"><img src=\"img/pdf.png\"></a></td> <td>○山下 智也, 岡 佑依, 山中 友貴, 山田 真徳 (NTT)</td> </tr>",
-       "tle\">大規模言語モデルによる自己説明の忠実性は改善するか？</span></td> </tr><tr> <td><a href=\"/proceedings/annual_meeting/2025/pdf_dir/A1-4.pdf\"><img src=\"img/pdf.png\"></a></td> <td>○土井 智暉 (東大), 磯沼 大 (東大/エディンバラ大/NII), 谷中 瞳 (東大)</td>",
-       "le\">検索拡張生成が信頼度に及ぼす影響：医療分野における分析</span></td> </tr><tr> <td><a href=\"/proceedings/annual_meeting/2025/pdf_dir/A1-5.pdf\"><img src=\"img/pdf.png\"></a></td> <td>○尾崎 慎太郎 (NAIST), 加藤 優汰, 馮 思遠, 富田 雅代 (東大), 林 和樹 (NAIS",
-       "\"title\">手動設計の敵対的プロンプト手法の体系的分類</span></td> </tr><tr> <td><a href=\"/proceedings/annual_meeting/2025/pdf_dir/A1-6.pdf\"><img src=\"img/pdf.png\"></a></td> <td>○佐々木 佑, 関谷 勇司 (東大)</td> </tr> </table> <div",
-       "s=\"title\">自然言語における冪則と統語構造の関係の再考</span></td> </tr><tr> <td><a href=\"/proceedings/annual_meeting/2025/pdf_dir/B1-1.pdf\"><img src=\"img/pdf.png\"></a></td> <td>○中石 海, 吉田 遼, 梶川 康平, 福島 孝治, 大関 洋平 (東大)</td> </tr>",
-       "然言語推論への応用を志向したセマンティックパージングの性能評価</span></td> </tr><tr> <td><a href=\"/proceedings/annual_meeting/2025/pdf_dir/B1-2.pdf\"><img src=\"img/pdf.png\"></a></td> <td>○船蔵 颯 (慶應大/京大/キカガク), 峯島 宏次 (慶應大)</td> </tr>",
-       "wani によるJSeM Verbs データセットの自動推論</span></td> </tr><tr> <td><a href=\"/proceedings/annual_meeting/2025/pdf_dir/B1-3.pdf\"><img src=\"img/pdf.png\"></a></td> <td>○松原 舞, 富田 朝, 戸次 大介 (お茶大)</td> </tr> <tr>",
-       "ss=\"title\">一般化交差効果に対する型理論的アプローチ</span></td> </tr><tr> <td><a href=\"/proceedings/annual_meeting/2025/pdf_dir/B1-4.pdf\"><img src=\"img/pdf.png\"></a></td> <td>○松岡 大樹 (東大), 戸次 大介 (お茶大), 谷中 瞳 (東大)</td> </tr>",
-       "日本語話し言葉における形態素の出現数に対する統計的不定性の評価</span></td> </tr><tr> <td><a href=\"/proceedings/annual_meeting/2025/pdf_dir/B1-5.pdf\"><img src=\"img/pdf.png\"></a></td> <td>○田窪 洋介 (新居浜高専/KEK), 浅原 正幸 (国語研/総研大), 山崎 誠 (国語研)</td>",
-       "の逆形式化とステップ間の構造解析を通じた形式証明の自然言語翻訳</span></td> </tr><tr> <td><a href=\"/proceedings/annual_meeting/2025/pdf_dir/B1-6.pdf\"><img src=\"img/pdf.png\"></a></td> <td>○服部 清志, 松崎 拓也, 藤原 誠 (東京理科大)</td> </tr> </table"
-      ]
-     }
-    },
-    {
-     "address": "https://www.anlp.jp/proceedings/annual_meeting/2025/pdf_dir/A1-1.pdf",
-     "origin": "link 'PDF' on https://www.anlp.jp/proceedings/annual_meeting/2025/index.html",
-     "final_address": "https://www.anlp.jp/proceedings/annual_meeting/2025/pdf_dir/A1-1.pdf",
-     "redirects": 0,
-     "status": 200,
-     "failure": "",
-     "content_type": "application/pdf",
-     "kind": "pdf",
-     "class": "official",
-     "token": false,
-     "login": false,
-     "pdf": {
-      "bytes": 529579,
-      "pages": 6,
-      "text_chars": 3341,
-      "title_found": "",
-      "note": "",
-      "text_head": "言語処理学会 第31回年次大会 発表論文集（2025年3月） LLM のアテンションヘッドに着目したジェイルブレイク攻撃の 分析と防御手法の提案 新井雅稀 1 芝原俊樹 2 千葉大紀 3 秋山満昭 2 内田真人 1 2 NTT 社会情報研究所 3 NTT セキュリティホールディングス株式会社 (address) (address) {daiki.chiba, (address) (address)",
-      "truncated": false,
-      "range_pages": null
-     }
-    },
-    {
-     "address": "https://www.anlp.jp/proceedings/annual_meeting/2025/pdf_dir/A1-2.pdf",
-     "origin": "link 'PDF' on https://www.anlp.jp/proceedings/annual_meeting/2025/index.html",
-     "final_address": "https://www.anlp.jp/proceedings/annual_meeting/2025/pdf_dir/A1-2.pdf",
-     "redirects": 0,
-     "status": 200,
-     "failure": "",
-     "content_type": "application/pdf",
-     "kind": "pdf",
-     "class": "official",
-     "token": false,
-     "login": false,
-     "pdf": {
-      "bytes": 407937,
-      "pages": 6,
-      "text_chars": 7205,
-      "title_found": "",
-      "note": "",
-      "text_head": "言語処理学会 第31回年次大会 発表論文集（2025年3月） Decoding the Mind of Large Language Models: A Quantitative Analysis of Thought Processes and Biases Manari Hirose Masato Uchida Waseda University (address) (address) Abs",
-      "truncated": false,
-      "range_pages": null
-     }
-    },
-    {
-     "address": "https://www.anlp.jp/proceedings/annual_meeting/2025/pdf_dir/A1-3.pdf",
-     "origin": "link 'PDF' on https://www.anlp.jp/proceedings/annual_meeting/2025/index.html",
-     "final_address": "https://www.anlp.jp/proceedings/annual_meeting/2025/pdf_dir/A1-3.pdf",
-     "redirects": 0,
-     "status": 200,
-     "failure": "",
-     "content_type": "application/pdf",
-     "kind": "pdf",
-     "class": "official",
-     "token": false,
-     "login": false,
-     "pdf": {
-      "bytes": 551620,
-      "pages": 6,
-      "text_chars": 3270,
-      "title_found": "",
-      "note": "",
-      "text_head": "言語処理学会 第31回年次大会 発表論文集（2025年3月） 有害性評価と巻き戻しによる LLM の有害コンテンツ生成回避 山下 智也 1 岡 佑依 2 山中 友貴 1 山田 真徳 1 1 日本電信電話株式会社 NTT 社会情報研究所 2 日本電信電話株式会社 NTT 人間情報研究所 {tomoya.yamashita, yui.oka, yuuki.yamanaka, (address) 概要 ",
-      "truncated": false,
-      "range_pages": null
-     }
-    }
-   ],
-   "local": [],
-   "left_out": []
-  },
-  {
-   "id": "p0229",
-   "type": "conference",
-   "year": 2009,
-   "title": "Humoroids - Conversational Agents That Induce Positive Emotions with Humor",
-   "requests": [
-    {
-     "address": "https://www.ifaamas.org/Proceedings/aamas09/pdf/02_Extended_Abstract/B_SP_0365.pdf",
-     "origin": "probe",
-     "final_address": "https://www.ifaamas.org/Proceedings/aamas09/pdf/02_Extended_Abstract/B_SP_0365.pdf",
+     "final_address": "http://arakilab.media.eng.hokudai.ac.jp/LAU/LAU/Home.html",
      "redirects": 0,
      "status": null,
      "failure": "time-out",
+     "detail": "URLError: <urlopen error timed out>",
+     "content_type": "",
+     "kind": "failure",
+     "class": "to review",
+     "token": false,
+     "login": false
+    }
+   ],
+   "local": [],
+   "left_out": []
+  },
+  {
+   "id": "p0361",
+   "type": "local",
+   "year": 2007,
+   "title": "The idea of dynamic memory management system based on a forgetting-recalling algorithm with emotive analysis",
+   "requests": [
+    {
+     "address": "http://arakilab.media.eng.hokudai.ac.jp/LAU/LAU/Next.html",
+     "origin": "probe",
+     "final_address": "http://arakilab.media.eng.hokudai.ac.jp/LAU/LAU/Next.html",
+     "redirects": 0,
+     "status": null,
+     "failure": "time-out",
+     "detail": "URLError: <urlopen error timed out>",
+     "content_type": "",
+     "kind": "failure",
+     "class": "to review",
+     "token": false,
+     "login": false
+    }
+   ],
+   "local": [],
+   "left_out": []
+  },
+  {
+   "id": "p0170",
+   "type": "conference",
+   "year": 2017,
+   "title": "Big Data Analytics for Enrichment of Rural Area Content Tourism in Okhotsk Sub-Prefecture of Japan",
+   "requests": [
+    {
+     "address": "http://imeti.org/IMETI2017/",
+     "origin": "probe",
+     "final_address": "https://imeti.org/IMETI2017/",
+     "redirects": 1,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "official",
+     "token": false,
+     "login": false,
+     "page": {
+      "title": "IMETI2017-Welcome",
+      "wall": false,
+      "paper_page": "",
+      "pdf_addresses": [],
+      "more_pdf_links": false,
+      "sells": "",
+      "offers": "",
+      "licence": "",
+      "text_head": "IMETI2017-Welcome - × Notice The website has been updated. ( Photo Gallery ) History IMETI Related Links IJETI Journal TAETI Association ICATI2017 For Participants Venue Photo Gallery Transportation Information FAQ Organization Sponsors Committees Conference Keynote Speakers Program Tour General Information What's New Welcome Call for Papers Submission Registration Important Dates Contact Us HOME ",
+      "context": "",
+      "hints": []
+     }
+    }
+   ],
+   "local": [],
+   "left_out": []
+  },
+  {
+   "id": "p0183",
+   "type": "conference",
+   "year": 2016,
+   "title": "Statistical analysis of automatic seed word acquisition to improve harmful expression extraction for cyberbullying detection",
+   "requests": [
+    {
+     "address": "https://imeti.org/ICATI2016/",
+     "origin": "probe",
+     "final_address": "https://imeti.org/ICATI2016/",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "official",
+     "token": false,
+     "login": false,
+     "page": {
+      "title": "ICATI2016-Welcome",
+      "wall": false,
+      "paper_page": "",
+      "pdf_addresses": [],
+      "more_pdf_links": false,
+      "sells": "",
+      "offers": "",
+      "licence": "",
+      "text_head": "ICATI2016-Welcome History ASPEC 2013 ICETI 2014 IMETI 2015 Related Links IJETI Journal TAETI Association SCESCM2016 IMETI 2016 For Participants Venue Photo Gallery Transportation Information FAQ Organization Sponsors Committees Conference Keynote Speakers Program Tour General Information What's New Welcome Call for Papers Submission Registration Important Dates Contact Us HOME Call for Papers Subm",
+      "context": "",
+      "hints": []
+     }
+    }
+   ],
+   "local": [],
+   "left_out": []
+  },
+  {
+   "id": "p0374",
+   "type": "dissertation",
+   "year": 2010,
+   "title": "Affect Analysis of Textual Input Utterance in Japanese and its Application in Human-Computer Interaction",
+   "requests": [
+    {
+     "address": "https://www.lib.hokudai.ac.jp/gakui/2010/9712_ptaszynski.pdf",
+     "origin": "probe",
+     "final_address": "https://www.lib.hokudai.ac.jp/gakui/2010/9712_ptaszynski.pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "login": false,
+     "pdf": {
+      "bytes": 238763,
+      "pages": 3,
+      "text_chars": 4260,
+      "title_found": "title",
+      "note": "",
+      "text_head": "博 士 （情 報科 学 ） ミハ ウ エド ム ンド プ タシ ンス キ 学 位 論文題名 AffectAnaly sisofTextu alIn putUt ter anceinJa pan ese and itsApplication inHuman‑Computer Interaction （ 日本 語 の テキ ス ト入 力文の感 情解析及 び ヒ ュ ーマ ン コン ピ ュ ータ インタ",
+      "truncated": false,
+      "range_pages": null
+     }
+    }
+   ],
+   "local": [],
+   "left_out": []
+  },
+  {
+   "id": "p0226",
+   "type": "conference",
+   "year": 2009,
+   "title": "Shifting Valence Helps Verify Contextual Appropriateness of Emotions",
+   "requests": [
+    {
+     "address": "https://ijcai.org/past/ijcai-09/workshops_participation_program.html",
+     "origin": "probe",
+     "final_address": "https://ijcai.org/past/ijcai-09/workshops_participation_program.html",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "official",
+     "token": false,
+     "login": false,
+     "page": {
+      "title": "Twenty-First International Joint Conference on Artificial Intelligence",
+      "wall": false,
+      "paper_page": "",
+      "pdf_addresses": [
+       {
+        "address": "http://www.ijcai-09.org/docs/IJCAI_Accepted_Papers.pdf",
+        "how": "link 'Accepted Technical Papers'"
+       }
+      ],
+      "more_pdf_links": false,
+      "sells": "",
+      "offers": "",
+      "licence": "",
+      "text_head": "Twenty-First International Joint Conference on Artificial Intelligence Home About the Conference Conference at a Glance Online Proceedings Videos Conference Program Conference Program - Conference Schedule - Accepted Technical Papers - Conference at a Glance - Technical Program - Invited Speaker Program - Invited Panel - Exhibit Program - Industry Day - Robotics Exhibition and Workshop - Video Com",
+      "context": "",
+      "hints": [
+       "ass=\"submenu\" id=\"sub1\"><font color=\"white\"> - <a href=\"http://www.ijcai-09.org/docs/IJCAI_Accepted_Papers.pdf\"style='text-decoration: none;'><font color=\"white\">Accepted Technical Papers</a><br> - <a href=\"confatagla",
+       "tion: none;'><font color=\"white\">Registration Information</a><br> - <a href=\"docs/ijcai09_regist_brochure.pdf\"style='text-decoration: none;'><font color=\"white\">Registration Brochure</a><br> </span> <div class=\""
+      ]
+     }
+    },
+    {
+     "address": "http://www.ijcai-09.org/docs/IJCAI_Accepted_Papers.pdf",
+     "origin": "link 'Accepted Technical Papers' on https://ijcai.org/past/ijcai-09/workshops_participation_program.html",
+     "final_address": "https://www.ijcai-09.org/",
+     "redirects": 2,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "to review",
+     "token": false,
+     "login": false,
+     "page": {
+      "title": "What Are the Key Differences in Criminal Record Checks Across Australia? | IJ Cai",
+      "wall": false,
+      "paper_page": "",
+      "pdf_addresses": [],
+      "more_pdf_links": false,
+      "sells": "",
+      "offers": "",
+      "licence": "",
+      "text_head": "What Are the Key Differences in Criminal Record Checks Across Australia? | IJ Cai What Are the Key Differences in Criminal Record Checks Across Australia? | IJ Cai What Are the Key Differences in Criminal Record Checks Across Australia? IJ Cai Home (current) About Us Terms and Conditions Privacy Policy What Are the Key Differences in Criminal Record Checks Across Australia? 2026-12-26 Basics of Cr",
+      "context": "",
+      "hints": []
+     }
+    }
+   ],
+   "local": [],
+   "left_out": []
+  },
+  {
+   "id": "p0189",
+   "type": "conference",
+   "year": 2015,
+   "title": "Extracting References to the Future from News using Morphosemantic Patterns",
+   "requests": [
+    {
+     "address": "https://ijcai-15.org/list-of-workshops",
+     "origin": "probe",
+     "final_address": "https://ijcai-15.org/list-of-workshops/",
+     "redirects": 1,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "to review",
+     "token": false,
+     "login": false,
+     "page": {
+      "title": "List of Workshops",
+      "wall": false,
+      "paper_page": "",
+      "pdf_addresses": [
+       {
+        "address": "https://ijcai-15.org/downloads/IJCAI-15-PaperSchedule.pdf",
+        "how": "link 'Paper Schedule'"
+       },
+       {
+        "address": "https://ijcai-15.org/downloads/IJCAI2015SponsorhipOpportunities.pdf",
+        "how": "link 'Sponsorship Opportunities'"
+       }
+      ],
+      "more_pdf_links": false,
+      "sells": "",
+      "offers": "",
+      "licence": "",
+      "text_head": "List of Workshops Buenos Aires - National Congress Buenos Aires - Roque Saenz Peña Avenue (aka Diagonal Norte) Puerto Madero The Obelisk, the most popular symbol of Buenos Aires Plaza Congreso Plaza Libertad Palacio de Aguas Corrientes IJCAI-15 will be held in Buenos Aires, Argentina from July 25th to July 31st, 2015. We look forward to seeing you there. Prof. Michael Wooldridge , Professor at the",
+      "context": "",
+      "hints": [
+       ",'previous':'Previous','cancel':'Cancel','numbers':'{$current} of {$total}'},cookie_expiry:\"\",google_viewer:0,pdfjs:0},tooltip:{className:\"tooltip\",opacity:0.8,speed:150,position:\"br\",offsets:{x: 16, y: 16}},base:\"/\",imgpat",
+       "\"Poster Instructions\"><span class=\"menu-title\">Poster Instructions</span></a></li><li class=\"mega\"><a href=\"/downloads/Brochure-IJCAI15.pdf\" class=\"mega\" id=\"menu574\" title=\"Brochure - IJCAI15\"><span class=\"has-image\" style=\"b",
+       "ss=\"mega\" id=\"menu574\" title=\"Brochure - IJCAI15\"><span class=\"has-image\" style=\"background-image:url(/images/pdfwhite.png);\"><span class=\"menu-title\">Brochure - IJCAI15</span></span></a></li><li class=\"mega\"><a href=\"/pro",
+       "Brochure Addendum)\"><span class=\"menu-title\">» (Brochure Addendum)</span></a></li><li class=\"mega\"><a href=\"/downloads/IJCAI-15-PaperSchedule.pdf\" class=\"mega\" id=\"menu557\" title=\"Paper Schedule\"><span class=\"has-image\" style=",
+       "class=\"mega\" id=\"menu557\" title=\"Paper Schedule\"><span class=\"has-image\" style=\"background-image:url(/images/pdfwhite.png);\"><span class=\"menu-title\">Paper Schedule</span></span></a></li><li class=\"mega\"><a href=\"/worksho",
+       "em-481 parent\"><a href=\"/committees/conference-committee2\" >Committees</a></li><li class=\"item-524\"><a href=\"/downloads/IJCAI2015SponsorhipOpportunities.pdf\" ><img src=\"/images/thumbup.png\" alt=\"Sponsorship Opportunities\" /><spa"
+      ]
+     }
+    },
+    {
+     "address": "https://ijcai-15.org/downloads/IJCAI-15-PaperSchedule.pdf",
+     "origin": "link 'Paper Schedule' on https://ijcai-15.org/list-of-workshops/",
+     "final_address": "https://ijcai-15.org/downloads/IJCAI-15-PaperSchedule.pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "to review",
+     "token": false,
+     "login": false,
+     "pdf": {
+      "bytes": 1985752,
+      "pages": 35,
+      "text_chars": 6130,
+      "title_found": "",
+      "note": "",
+      "text_head": "International Joint Conference on Artificial Intelligence - JCAI-15 Paper Schedule Date Start End Session ID 7/27/2015 19:00 21:30 Openning 7/28/2015 08:30 09:30 Invited9 7/28/2015 09:30 09:40 Transit",
+      "truncated": false,
+      "range_pages": 8
+     }
+    },
+    {
+     "address": "https://ijcai-15.org/downloads/IJCAI2015SponsorhipOpportunities.pdf",
+     "origin": "link 'Sponsorship Opportunities' on https://ijcai-15.org/list-of-workshops/",
+     "final_address": "https://ijcai-15.org/downloads/IJCAI2015SponsorhipOpportunities.pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "to review",
+     "token": false,
+     "login": false,
+     "pdf": {
+      "bytes": 109021,
+      "pages": 4,
+      "text_chars": 3798,
+      "title_found": "",
+      "note": "",
+      "text_head": "IJCAI 2015 Call for Sponsorship On behalf of the Conference Committee of the Twenty-Fourth International Joint Conference on Artificial Intelligence, we invite you to participate in the sponsor progra",
+      "truncated": false,
+      "range_pages": 8
+     }
+    }
+   ],
+   "local": [],
+   "left_out": []
+  },
+  {
+   "id": "p0182",
+   "type": "conference",
+   "year": 2016,
+   "title": "Application of Future Sentence Reference Extraction in Support of Future Event Prediction",
+   "requests": [
+    {
+     "address": "https://ijcai-16.org/index.php/welcome/view/accepted_workshops",
+     "origin": "probe",
+     "final_address": "https://ijcai-16.org/index.php/welcome/view/accepted_workshops/",
+     "redirects": 1,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "to review",
+     "token": false,
+     "login": false,
+     "page": {
+      "title": "IJCAI-16",
+      "wall": false,
+      "paper_page": "",
+      "pdf_addresses": [],
+      "more_pdf_links": false,
+      "sells": "",
+      "offers": "",
+      "licence": "",
+      "text_head": "IJCAI-16 Toggle navigation Program Program Brochure Online Schedule Proceedings Conference At-a-glance Human-Aware AI Theme Early Career Spotlights Invited Panels Invited Talks Workshops Tutorials Demos Doctoral Consortium Accepted Papers Sister Conference Best Papers Special Events Competitions DSW at IJCAI Lunch with a Fellow Social Events and Press Conference Attending Registration Media Adviso",
+      "context": "",
+      "hints": [
+       "caret\"></span></a> <ul class=\"dropdown-menu\"> <li><a href=\"http://ijcai-16.org/downloads/ijcai-16-program.pdf\">Program Brochure</a></li> <li><a href=\"http://confer.csail.mit.edu/ijcai2"
+      ]
+     }
+    }
+   ],
+   "local": [],
+   "left_out": []
+  },
+  {
+   "id": "p0203",
+   "type": "conference",
+   "year": 2013,
+   "title": "Open Source Affect Analysis System with Extensions",
+   "requests": [
+    {
+     "address": "http://hai-conference.net/ihai2013/proceedings/pdf/II-2-p9.pdf",
+     "origin": "probe",
+     "final_address": "https://hai-conference.net/ihai2013/proceedings/pdf/II-2-p9.pdf",
+     "redirects": 1,
+     "status": 404,
+     "failure": "",
+     "detail": "",
+     "content_type": "",
+     "kind": "status",
+     "class": "official",
+     "token": false,
+     "login": false
+    }
+   ],
+   "local": [],
+   "left_out": []
+  },
+  {
+   "id": "p0203",
+   "type": "conference",
+   "year": 2013,
+   "title": "Open Source Affect Analysis System with Extensions",
+   "requests": [
+    {
+     "address": "https://hai-conference.net/ihai2013/proceedings/",
+     "origin": "probe",
+     "final_address": "https://hai-conference.net/ihai2013/proceedings/",
+     "redirects": 0,
+     "status": 404,
+     "failure": "",
+     "detail": "",
+     "content_type": "",
+     "kind": "status",
+     "class": "official",
+     "token": false,
+     "login": false
+    }
+   ],
+   "local": [],
+   "left_out": []
+  },
+  {
+   "id": "p0360",
+   "type": "local",
+   "year": 2007,
+   "title": "Lexical Analysis of Emotiveness in Utterances for Automatic Joke Generation",
+   "requests": [
+    {
+     "address": "https://www.jstage.jst.go.jp/browse/itetr/list/-char/ja",
+     "origin": "probe",
+     "final_address": "https://www.jstage.jst.go.jp/browse/itetr/list/-char/ja",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "official",
+     "token": false,
+     "login": false,
+     "page": {
+      "title": "映像情報メディア学会技術報告",
+      "wall": false,
+      "paper_page": "",
+      "pdf_addresses": [
+       {
+        "address": "https://www.jstage.jst.go.jp/article/itetr/42.01/0/42.01_Cover1/_pdf/-char/ja",
+        "how": "link 'PDF形式でダウンロード'"
+       },
+       {
+        "address": "https://www.jstage.jst.go.jp/article/itetr/42.01/0/42.01_Cover2/_pdf/-char/ja",
+        "how": "link 'PDF形式でダウンロード'"
+       },
+       {
+        "address": "https://www.jstage.jst.go.jp/article/itetr/42.01/0/42.01_1/_pdf/-char/ja",
+        "how": "link 'PDF形式でダウンロード'"
+       },
+       {
+        "address": "https://www.jstage.jst.go.jp/article/itetr/42.01/0/42.01_5/_pdf/-char/ja",
+        "how": "link 'PDF形式でダウンロード'"
+       },
+       {
+        "address": "https://www.jstage.jst.go.jp/article/itetr/42.01/0/42.01_9/_pdf/-char/ja",
+        "how": "link 'PDF形式でダウンロード'"
+       },
+       {
+        "address": "https://www.jstage.jst.go.jp/article/itetr/42.01/0/42.01_13/_pdf/-char/ja",
+        "how": "link 'PDF形式でダウンロード'"
+       },
+       {
+        "address": "https://www.jstage.jst.go.jp/article/itetr/42.01/0/42.01_17/_pdf/-char/ja",
+        "how": "link 'PDF形式でダウンロード'"
+       },
+       {
+        "address": "https://www.jstage.jst.go.jp/article/itetr/42.01/0/42.01_21/_pdf/-char/ja",
+        "how": "link 'PDF形式でダウンロード'"
+       },
+       {
+        "address": "https://www.jstage.jst.go.jp/article/itetr/42.01/0/42.01_25/_pdf/-char/ja",
+        "how": "link 'PDF形式でダウンロード'"
+       },
+       {
+        "address": "https://www.jstage.jst.go.jp/article/itetr/42.01/0/42.01_29/_pdf/-char/ja",
+        "how": "link 'PDF形式でダウンロード'"
+       },
+       {
+        "address": "https://www.jstage.jst.go.jp/article/itetr/42.01/0/42.01_33/_pdf/-char/ja",
+        "how": "link 'PDF形式でダウンロード'"
+       },
+       {
+        "address": "https://www.jstage.jst.go.jp/article/itetr/42.01/0/42.01_45/_pdf/-char/ja",
+        "how": "link 'PDF形式でダウンロード'"
+       },
+       {
+        "address": "https://www.jstage.jst.go.jp/article/itetr/42.01/0/42.01_49/_pdf/-char/ja",
+        "how": "link 'PDF形式でダウンロード'"
+       },
+       {
+        "address": "https://www.jstage.jst.go.jp/article/itetr/42.01/0/42.01_53/_pdf/-char/ja",
+        "how": "link 'PDF形式でダウンロード'"
+       },
+       {
+        "address": "https://www.jstage.jst.go.jp/article/itetr/42.01/0/42.01_57/_pdf/-char/ja",
+        "how": "link 'PDF形式でダウンロード'"
+       },
+       {
+        "address": "https://www.jstage.jst.go.jp/article/itetr/42.01/0/42.01_61/_pdf/-char/ja",
+        "how": "link 'PDF形式でダウンロード'"
+       },
+       {
+        "address": "https://www.jstage.jst.go.jp/article/itetr/42.01/0/42.01_65/_pdf/-char/ja",
+        "how": "link 'PDF形式でダウンロード'"
+       },
+       {
+        "address": "https://www.jstage.jst.go.jp/article/itetr/42.01/0/42.01_69/_pdf/-char/ja",
+        "how": "link 'PDF形式でダウンロード'"
+       },
+       {
+        "address": "https://www.jstage.jst.go.jp/article/itetr/42.01/0/42.01_73/_pdf/-char/ja",
+        "how": "link 'PDF形式でダウンロード'"
+       },
+       {
+        "address": "https://www.jstage.jst.go.jp/article/itetr/42.01/0/42.01_77/_pdf/-char/ja",
+        "how": "link 'PDF形式でダウンロード'"
+       },
+       {
+        "address": "https://www.jstage.jst.go.jp/article/itetr/42.01/0/42.01_81/_pdf/-char/ja",
+        "how": "link 'PDF形式でダウンロード'"
+       },
+       {
+        "address": "https://www.jstage.jst.go.jp/article/itetr/42.01/0/42.01_85/_pdf/-char/ja",
+        "how": "link 'PDF形式でダウンロード'"
+       },
+       {
+        "address": "https://www.jstage.jst.go.jp/article/itetr/42.01/0/42.01_89/_pdf/-char/ja",
+        "how": "link 'PDF形式でダウンロード'"
+       },
+       {
+        "address": "https://www.jstage.jst.go.jp/article/itetr/42.01/0/42.01_93/_pdf/-char/ja",
+        "how": "link 'PDF形式でダウンロード'"
+       }
+      ],
+      "more_pdf_links": false,
+      "sells": "",
+      "offers": "ダウンロード",
+      "licence": "",
+      "text_head": "映像情報メディア学会技術報告 Toggle navigation J-STAGE home 資料・記事を探す 資料を探す：資料タイトルから 資料を探す：分野から 資料を探す：発行機関から 記事を探す データを探す(J-STAGE Data) J-STAGEについて J-STAGEの概要 各種サービス・機能 公開データ 利用規約・ポリシー 新規登載の申し込み ニュース&PR お知らせ一覧 リリースノート メンテナンス情報 イベント情報 J-STAGEニュース 特集コンテンツ 各種広報媒体 サポート J-STAGE登載機関用コンテンツ 登載ガイドライン・マニュアル 閲覧者向けヘルプ 動作確認済みブラウザ FAQ お問い合わせ サイトマップ サインイン カート JA English 日本語 資料・記事を探す 資料を探す：資料タイトルから 資料を探す：分野から 資料を探す：発行機関から 記事を探す",
+      "context": "",
+      "hints": [
+       "の24件中1～24を表示しています</div> <div class=\"search-resultsinfo-rightsection print-non-disp\"> <div class=\"search-download-btnwrap\"> <a href=\"javascript:;\" class=\"downloadall collapsed\" data-toggle=\"collapse\" data-target=\"#dl-o",
+       "3\"><label for=\"dlmtradio_3\">テキスト</label> </div> <input type=\"button\" value=\"すべてダウンロード\" onclick=\"downloadAll()\"> </div> </div> </div> <div class=\"search-abtract-btnwrap\"> <a href=\"javascript:",
+       "div> <div class=\"lft\"> <span><a href=\"https://www.jstage.jst.go.jp/article/itetr/42.01/0/42.01_Cover1/_pdf/-char/ja\" class=\"bluelink-style\">PDF形式でダウンロード</a> (111K)</span> </div> </div> </li>",
+       "div> <div class=\"lft\"> <span><a href=\"https://www.jstage.jst.go.jp/article/itetr/42.01/0/42.01_Cover2/_pdf/-char/ja\" class=\"bluelink-style\">PDF形式でダウンロード</a> (162K)</span> </div> </div> </li>",
+       "</div> <div class=\"lft\"> <span><a href=\"https://www.jstage.jst.go.jp/article/itetr/42.01/0/42.01_1/_pdf/-char/ja\" class=\"bluelink-style\">PDF形式でダウンロード</a> (925K)</span> </div> </div> </li>",
+       "</div> <div class=\"lft\"> <span><a href=\"https://www.jstage.jst.go.jp/article/itetr/42.01/0/42.01_5/_pdf/-char/ja\" class=\"bluelink-style\">PDF形式でダウンロード</a> (755K)</span> </div> </div> </li>",
+       "</div> <div class=\"lft\"> <span><a href=\"https://www.jstage.jst.go.jp/article/itetr/42.01/0/42.01_9/_pdf/-char/ja\" class=\"bluelink-style\">PDF形式でダウンロード</a> (554K)</span> </div> </div> </li>",
+       "</div> <div class=\"lft\"> <span><a href=\"https://www.jstage.jst.go.jp/article/itetr/42.01/0/42.01_13/_pdf/-char/ja\" class=\"bluelink-style\">PDF形式でダウンロード</a> (509K)</span> </div> </div> </li>",
+       "</div> <div class=\"lft\"> <span><a href=\"https://www.jstage.jst.go.jp/article/itetr/42.01/0/42.01_17/_pdf/-char/ja\" class=\"bluelink-style\">PDF形式でダウンロード</a> (843K)</span> </div> </div> </li>",
+       "</div> <div class=\"lft\"> <span><a href=\"https://www.jstage.jst.go.jp/article/itetr/42.01/0/42.01_21/_pdf/-char/ja\" class=\"bluelink-style\">PDF形式でダウンロード</a> (942K)</span> </div> </div> </li>",
+       "</div> <div class=\"lft\"> <span><a href=\"https://www.jstage.jst.go.jp/article/itetr/42.01/0/42.01_25/_pdf/-char/ja\" class=\"bluelink-style\">PDF形式でダウンロード</a> (547K)</span> </div> </div> </li>",
+       "</div> <div class=\"lft\"> <span><a href=\"https://www.jstage.jst.go.jp/article/itetr/42.01/0/42.01_29/_pdf/-char/ja\" class=\"bluelink-style\">PDF形式でダウンロード</a> (645K)</span> </div> </div> </li>"
+      ]
+     }
+    },
+    {
+     "address": "https://www.jstage.jst.go.jp/article/itetr/42.01/0/42.01_Cover1/_pdf/-char/ja",
+     "origin": "link 'PDF形式でダウンロード' on https://www.jstage.jst.go.jp/browse/itetr/list/-char/ja",
+     "final_address": "https://www.jstage.jst.go.jp/article/itetr/42.01/0/42.01_Cover1/_pdf/-char/ja",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "login": false,
+     "pdf": {
+      "bytes": 112713,
+      "pages": 1,
+      "text_chars": 88,
+      "title_found": "",
+      "note": "",
+      "text_head": "映情学技報 VOL.42，NO.1 ISSN 1342－6893 映像情報メディア学会技術報告 映像情報メディア学会技術報告 放 送 技 術 ＶＯＬ．42，ＮＯ．1 2018 年 1 月 一般社団法人 映像情報メディア学会",
+      "truncated": false,
+      "range_pages": 4
+     }
+    },
+    {
+     "address": "https://www.jstage.jst.go.jp/article/itetr/42.01/0/42.01_Cover2/_pdf/-char/ja",
+     "origin": "link 'PDF形式でダウンロード' on https://www.jstage.jst.go.jp/browse/itetr/list/-char/ja",
+     "final_address": "https://www.jstage.jst.go.jp/article/itetr/42.01/0/42.01_Cover2/_pdf/-char/ja",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "login": false,
+     "pdf": {
+      "bytes": 165836,
+      "pages": 1,
+      "text_chars": 1467,
+      "title_found": "",
+      "note": "",
+      "text_head": "映像情報メディア学会技術報告目次 放 送 技 術 アンテナ伝搬、マイクロ波における学生・若手発表および一般 １月１８日(木) ＜学生及び若手発表＞ BCT2018- 1 時間応答からのアンテナの動作原理の検討 ～ 第2報 ～ -------------------------------------------------------- 田口光雄・宮成優輝(長崎大)--- 1 BCT2018- 2",
+      "truncated": false,
+      "range_pages": 4
+     }
+    },
+    {
+     "address": "https://www.jstage.jst.go.jp/article/itetr/42.01/0/42.01_1/_pdf/-char/ja",
+     "origin": "link 'PDF形式でダウンロード' on https://www.jstage.jst.go.jp/browse/itetr/list/-char/ja",
+     "final_address": "https://www.jstage.jst.go.jp/article/itetr/42.01/0/42.01_1/_pdf/-char/ja",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "login": false,
+     "pdf": {
+      "bytes": 946511,
+      "pages": 4,
+      "text_chars": 2957,
+      "title_found": "",
+      "note": "",
+      "text_head": "2018年1月18日(木) 映像情報メディア学会技術報告 ITE Technical Report Vol.42,No.1 BCT2018-1(Jan.2018) 時間応答からのアンテナの動作原理の検討 ～ 第2報 ～ 田口 光雄† 宮成 優輝‡ †長崎大学工学院工学研究科 ‡長崎大学工学部工学科電気電子工学コース 〒852-8521 長崎市文教町 1-14 E-mail: (address) (",
+      "truncated": false,
+      "range_pages": 4
+     }
+    }
+   ],
+   "local": [],
+   "left_out": []
+  },
+  {
+   "id": "p0215",
+   "type": "conference",
+   "year": 2010,
+   "title": "Machine Learning and Affect Analysis Against Cyber-Bullying",
+   "requests": [
+    {
+     "address": "https://aisb.org.uk/convention-proceedings/",
+     "origin": "probe",
+     "final_address": "https://aisb.org.uk/convention-proceedings/",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "official",
+     "token": false,
+     "login": false,
+     "page": {
+      "title": "Convention Proceedings - AISB - The Society for the Study of Artificial Intelligence and Simulation of Behaviour",
+      "wall": false,
+      "paper_page": "",
+      "pdf_addresses": [
+       {
+        "address": "https://aisb.org.uk/wp-content/uploads/2025/06/AISB-IACAP-Convention2025.pdf",
+        "how": "link 'Proceedings of IACAP/AISB-25'"
+       },
+       {
+        "address": "https://aisb.org.uk/wp-content/uploads/2025/08/AISB25-proceedings.pdf",
+        "how": "link 'Proceedings of AISB 2025'"
+       },
+       {
+        "address": "https://aisb.org.uk/wp-content/uploads/2023/05/aisb2023.pdf",
+        "how": "link 'Proceedings of AISB 2023'"
+       },
+       {
+        "address": "https://aisb.org.uk/wp-content/uploads/2025/06/AISB-Convention2019.pdf",
+        "how": "link 'Proceedings of AISB 2019'"
+       },
+       {
+        "address": "https://aisb.org.uk/wp-content/uploads/2019/12/Final-vol-01.pdf",
+        "how": "link 'The Reign of Catz & Dogz; The Second AIS'"
+       },
+       {
+        "address": "https://aisb.org.uk/wp-content/uploads/2019/12/Final-vol-02.pdf",
+        "how": "link 'Affective Language in Human and Machine'"
+       },
+       {
+        "address": "https://aisb.org.uk/wp-content/uploads/2019/12/Final-vol-03.pdf",
+        "how": "link 'Persuasive Technology'"
+       },
+       {
+        "address": "https://aisb.org.uk/wp-content/uploads/2019/12/Final-vol-04.pdf",
+        "how": "link 'Behaviour Regulation in Multi-agent Syst'"
+       },
+       {
+        "address": "https://aisb.org.uk/wp-content/uploads/2019/12/Final-vol-05.pdf",
+        "how": "link 'Brain Computer Interfaces and Human Comp'"
+       },
+       {
+        "address": "https://aisb.org.uk/wp-content/uploads/2019/12/Final-vol-06.pdf",
+        "how": "link 'Agent cognitive ability and orders of em'"
+       },
+       {
+        "address": "https://aisb.org.uk/wp-content/uploads/2019/12/Final-vol-07.pdf",
+        "how": "link 'Style in text: creative generation and i'"
+       },
+       {
+        "address": "https://aisb.org.uk/wp-content/uploads/2019/12/Final-vol-08.pdf",
+        "how": "link 'Intelligent Agents and Services for Smar'"
+       },
+       {
+        "address": "https://aisb.org.uk/wp-content/uploads/2019/12/Final-vol-09.pdf",
+        "how": "link 'Logic and the Simulation of Interaction '"
+       },
+       {
+        "address": "https://aisb.org.uk/wp-content/uploads/2019/12/Final-vol-10.pdf",
+        "how": "link 'Multimodal Output Generation (MOG 2008)'"
+       },
+       {
+        "address": "https://aisb.org.uk/wp-content/uploads/2019/12/Final-vol-11.pdf",
+        "how": "link 'Swarm Intelligence Algorithms and Applic'"
+       },
+       {
+        "address": "https://aisb.org.uk/wp-content/uploads/2019/12/Final-vol-12.pdf",
+        "how": "link 'Computing and Philosophy'"
+       },
+       {
+        "address": "https://aisb.org.uk/wp-content/uploads/2019/12/aisb07-body.pdf",
+        "how": "link 'Proceedings of AISB’07 (57 MB)'"
+       },
+       {
+        "address": "https://aisb.org.uk/wp-content/uploads/2019/12/AISB06_vol1.pdf",
+        "how": "link 'Proceedings of AISB’06: Adaptation in Ar'"
+       },
+       {
+        "address": "https://aisb.org.uk/wp-content/uploads/2019/12/AISB06_vol2.pdf",
+        "how": "link 'Proceedings of AISB’06: Adaptation in Ar'"
+       },
+       {
+        "address": "https://aisb.org.uk/wp-content/uploads/2019/12/AISB06_vol3.pdf",
+        "how": "link 'Proceedings of AISB’06: Adaptation in Ar'"
+       },
+       {
+        "address": "https://aisb.org.uk/wp-content/uploads/2019/12/1_EELC_Final.pdf",
+        "how": "link 'Second International Symposium on the Em'"
+       },
+       {
+        "address": "https://aisb.org.uk/wp-content/uploads/2019/12/2_Agents_Final.pdf",
+        "how": "link 'Agents that Want and Like: Motivational '"
+       },
+       {
+        "address": "https://aisb.org.uk/wp-content/uploads/2019/12/3_Imitation_Final.pdf",
+        "how": "link 'Third Interanional Symposium on Imitatio'"
+       },
+       {
+        "address": "https://aisb.org.uk/wp-content/uploads/2019/12/4_CreatRob_Final.pdf",
+        "how": "link 'Robotics, Mechatronics and Animatronics '"
+       },
+       {
+        "address": "https://wp-content/uploads/2019/12/5_RoboComp_final.pdf",
+        "how": "link 'Robot Companions: Hard Problems and Open'"
+       },
+       {
+        "address": "https://aisb.org.uk/wp-content/uploads/2019/12/6_Conversation_Final.pdf",
+        "how": "link 'Conversational Informatics for Supportin'"
+       },
+       {
+        "address": "https://aisb.org.uk/wp-content/uploads/2019/12/7_MachConsc_Final.pdf",
+        "how": "link 'Next Generation approaches to Machine Co'"
+       },
+       {
+        "address": "https://aisb.org.uk/wp-content/uploads/2019/12/8_Normas_Final.pdf",
+        "how": "link 'Normative Multi-Agent Systems'"
+       },
+       {
+        "address": "https://aisb.org.uk/wp-content/uploads/2019/12/9_Soc_Final.pdf",
+        "how": "link 'Socially Inspired Computing Joint Sympos'"
+       },
+       {
+        "address": "https://aisb.org.uk/wp-content/uploads/2019/12/10_Virt_Final.pdf",
+        "how": "link 'Joint Symposium on Virtual Social Agents'"
+       },
+       {
+        "address": "https://aisb.org.uk/wp-content/uploads/2019/12/AISB2004-AAMAS-proceedings-v3.pdf",
+        "how": "link 'Fourth Symposium on Adaptive Agents and '"
+       },
+       {
+        "address": "https://aisb.org.uk/wp-content/uploads/2019/12/AISB2004-Affective-proceedings.pdf",
+        "how": "link 'Symposium on Emotion, Cognition, and Aff'"
+       },
+       {
+        "address": "https://aisb.org.uk/wp-content/uploads/2019/12/AISB2004-GIMS-proceedings.pdf",
+        "how": "link 'Symposium on Gesture Interfaces for Mult'"
+       },
+       {
+        "address": "https://aisb.org.uk/wp-content/uploads/2019/12/AISB2004-ImmCog-proceedings.pdf",
+        "how": "link 'Symposium on Immune System and Cognition'"
+       },
+       {
+        "address": "https://aisb.org.uk/wp-content/uploads/2019/12/AISB2004-ExpChar-proceedings.pdf",
+        "how": "link 'Symposium on Language, Speech and Gestur'"
+       },
+       {
+        "address": "https://aisb.org.uk/wp-content/uploads/2019/12/AISB02_AdaptiveAgents.pdf",
+        "how": "link 'Second Symposium on Adaptive Agents and '"
+       },
+       {
+        "address": "https://aisb.org.uk/wp-content/uploads/2019/12/AISB02_ARW.pdf",
+        "how": "link 'The 9th Workshop on Automated Reasoning'"
+       },
+       {
+        "address": "https://aisb.org.uk/wp-content/uploads/2019/12/AISB02_Creativity.pdf",
+        "how": "link 'AI and Creativity in Arts and Science'"
+       },
+       {
+        "address": "https://aisb.org.uk/wp-content/uploads/2019/12/AISB02_Grid.pdf",
+        "how": "link 'AI and GRID Computing'"
+       },
+       {
+        "address": "https://aisb.org.uk/wp-content/uploads/2019/12/AISB02_ExpressiveCharacters.pdf",
+        "how": "link 'Animating Expressive Characters for Soci'"
+       }
+      ],
+      "more_pdf_links": true,
+      "sells": "",
+      "offers": "",
+      "licence": "",
+      "text_head": "Convention Proceedings - AISB - The Society for the Study of Artificial Intelligence and Simulation of Behaviour The Society for the study of Artificial Intelligence and Simulation of Behaviour AISB – The Society for the Study of Artificial Intelligence and Simulation of Behaviour The Society for the Study of Artificial Intelligence and Simulation of Behaviour Home About AISB Who are we? Fellows C",
+      "context": "",
+      "hints": [
+       "ection-end\"></span></h2> <p><a href=\"https://aisb.org.uk/wp-content/uploads/2025/06/AISB-IACAP-Convention2025.pdf\" target=\"_blank\" rel=\"noopener\">Proceedings of IACAP/AISB-25</a> (Twente, 4MB)</p> <h2><span class=\"ez-toc-se",
+       "z-toc-section-end\"></span></h2> <p><a href=\"https://aisb.org.uk/wp-content/uploads/2025/08/AISB25-proceedings.pdf\" target=\"_blank\" rel=\"noopener\">Proceedings of AISB 2025</a> (Bristol, 5.5MB)</p> <h2><span class=\"ez-toc-sec",
+       "n class=\"ez-toc-section-end\"></span></h2> <p><a href=\"https://aisb.org.uk/wp-content/uploads/2023/05/aisb2023.pdf\" target=\"_blank\" rel=\"noopener\">Proceedings of AISB 2023</a> (Swansea)</p> <h2><span class=\"ez-toc-section\" i",
+       "-toc-section-end\"></span></h2> <p><a href=\"https://aisb.org.uk/wp-content/uploads/2025/06/AISB-Convention2019.pdf\" target=\"_blank\" rel=\"noopener\">Proceedings of AISB 2019</a> (Falmouth, 13MB)</p> <h2><span class=\"ez-toc-sec",
+       "SB&#8217;08<span class=\"ez-toc-section-end\"></span></h2> <p><a href=\"/wp-content/uploads/2019/12/Final-vol-01.pdf\">The Reign of Catz &amp; Dogz; The Second AISB symposium on the role of virtual creatures in a computerised s",
+       "e of virtual creatures in a computerised society</a></p> <p><a href=\"/wp-content/uploads/2019/12/Final-vol-02.pdf\">Affective Language in Human and Machine</a></p> <p><a href=\"/wp-content/uploads/2019/12/Final-vol-03.pdf\">Pe",
+       "/2019/12/Final-vol-03.pdf\">Persuasive Technology</a></p> <p><a href=\"/wp-content/uploads/2019/12/Final-vol-04.pdf\">Behaviour Regulation in Multi-agent Systems</a></p> <p><a href=\"/wp-content/uploads/2019/12/Final-vol-05.pdf",
+       "pdf\">Behaviour Regulation in Multi-agent Systems</a></p> <p><a href=\"/wp-content/uploads/2019/12/Final-vol-05.pdf\">Brain Computer Interfaces and Human Computer Interaction</a></p> <p><a href=\"/wp-content/uploads/2019/12/Fin",
+       "mputer Interfaces and Human Computer Interaction</a></p> <p><a href=\"/wp-content/uploads/2019/12/Final-vol-06.pdf\">Agent cognitive ability and orders of emergence</a></p> <p><a href=\"/wp-content/uploads/2019/12/Final-vol-07",
+       ">Agent cognitive ability and orders of emergence</a></p> <p><a href=\"/wp-content/uploads/2019/12/Final-vol-07.pdf\">Style in text: creative generation and identification of authorship</a> (Half day)</p> <p><a href=\"/wp-conte",
+       "tion and identification of authorship</a> (Half day)</p> <p><a href=\"/wp-content/uploads/2019/12/Final-vol-08.pdf\">Intelligent Agents and Services for Smart Environments</a></p> <p><a href=\"/wp-content/uploads/2019/12/Final",
+       "igent Agents and Services for Smart Environments</a></p> <p><a href=\"/wp-content/uploads/2019/12/Final-vol-09.pdf\">Logic and the Simulation of Interaction and Reasoning</a></p> <p><a href=\"/wp-content/uploads/2019/12/Final-"
+      ]
+     }
+    },
+    {
+     "address": "https://aisb.org.uk/wp-content/uploads/2025/06/AISB-IACAP-Convention2025.pdf",
+     "origin": "link 'Proceedings of IACAP/AISB-25' on https://aisb.org.uk/convention-proceedings/",
+     "final_address": "https://aisb.org.uk/wp-content/uploads/2025/06/AISB-IACAP-Convention2025.pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "login": false,
+     "pdf": {
+      "bytes": 4190912,
+      "pages": 151,
+      "text_chars": 578,
+      "title_found": "",
+      "note": "",
+      "text_head": "Joint Conference on Philosophy of Computing and AI 2025 IACAP/AISB 1-3 July 2025, University of Twente, NL Swen Gaudl, Mark Ryan, Bernice Bovenkerk, and Leonie Bossert, Giorgia Pozzi, Filippo Santoni ",
+      "truncated": false,
+      "range_pages": 10
+     }
+    },
+    {
+     "address": "https://aisb.org.uk/wp-content/uploads/2025/08/AISB25-proceedings.pdf",
+     "origin": "link 'Proceedings of AISB 2025' on https://aisb.org.uk/convention-proceedings/",
+     "final_address": "https://aisb.org.uk/wp-content/uploads/2025/08/AISB25-proceedings.pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "login": false,
+     "pdf": {
+      "bytes": 5488259,
+      "pages": 81,
+      "text_chars": 1689,
+      "title_found": "",
+      "note": "",
+      "text_head": "Priya Gopal, Solaimurugan Vellaipandiyan, Nazi Mohammed Navi KEYNOTES 3 The information content of real-world helpdesk interactions 27 Models of Life: robots as scientific instruments 3 Ryan Fellows P",
+      "truncated": false,
+      "range_pages": 10
+     }
+    },
+    {
+     "address": "https://aisb.org.uk/wp-content/uploads/2023/05/aisb2023.pdf",
+     "origin": "link 'Proceedings of AISB 2023' on https://aisb.org.uk/convention-proceedings/",
+     "final_address": "https://aisb.org.uk/wp-content/uploads/2023/05/aisb2023.pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "login": false,
+     "pdf": {
+      "bytes": 14299599,
+      "pages": 138,
+      "text_chars": 95,
+      "title_found": "",
+      "note": "",
+      "text_head": "Proceedings of the AISB Convention 2023 Swansea University 13/14 April 2023 Berndt Müller (Ed.) ISBN 978-1-908187-85-7",
+      "truncated": false,
+      "range_pages": 10
+     }
+    }
+   ],
+   "local": [],
+   "left_out": []
+  },
+  {
+   "id": "p0167",
+   "type": "conference",
+   "year": 2017,
+   "title": "Can one emoticon say a thousand words?: Automatic estimation of meaning ambiguity of emoticons based on linguistic expressibility",
+   "requests": [
+    {
+     "address": "http://ltc.amu.edu.pl/a2017/content.en.html",
+     "origin": "probe",
+     "final_address": "http://ltc.amu.edu.pl/a2017/content.en.html",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "official",
+     "token": false,
+     "login": false,
+     "page": {
+      "title": "UAM",
+      "wall": false,
+      "paper_page": "",
+      "pdf_addresses": [],
+      "more_pdf_links": false,
+      "sells": "",
+      "offers": "",
+      "licence": "",
+      "text_head": "UAM Ten system informatyczny dostępny jest wyłącznie z sieci wewnętrznej UAM. Dostęp spoza sieci UAM oraz z sieci Eduroam możliwy jest wyłącznie poprzez VPN. (Jeśli VPN jest już połączony, to proszę teraz odświeżyć stronę w przeglądarce.)",
+      "context": "",
+      "hints": []
+     }
+    }
+   ],
+   "local": [],
+   "left_out": []
+  },
+  {
+   "id": "p0184",
+   "type": "conference",
+   "year": 2015,
+   "title": "Cyberbullying Blocker Application for Android",
+   "requests": [
+    {
+     "address": "http://ltc.amu.edu.pl/a2015/content.en.html",
+     "origin": "probe",
+     "final_address": "http://ltc.amu.edu.pl/a2015/content.en.html",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "official",
+     "token": false,
+     "login": false,
+     "page": {
+      "title": "UAM",
+      "wall": false,
+      "paper_page": "",
+      "pdf_addresses": [],
+      "more_pdf_links": false,
+      "sells": "",
+      "offers": "",
+      "licence": "",
+      "text_head": "UAM Ten system informatyczny dostępny jest wyłącznie z sieci wewnętrznej UAM. Dostęp spoza sieci UAM oraz z sieci Eduroam możliwy jest wyłącznie poprzez VPN. (Jeśli VPN jest już połączony, to proszę teraz odświeżyć stronę w przeglądarce.)",
+      "context": "",
+      "hints": []
+     }
+    }
+   ],
+   "local": [],
+   "left_out": []
+  },
+  {
+   "id": "p0204",
+   "type": "conference",
+   "year": 2013,
+   "title": "Cyberbullying Detection Based on Category Relevance Maximization",
+   "requests": [
+    {
+     "address": "http://lpiis.ipipan.waw.pl/",
+     "origin": "probe",
+     "final_address": "http://lpiis.ipipan.waw.pl/",
+     "redirects": 0,
+     "status": null,
+     "failure": "unknown host",
+     "detail": "URLError: <urlopen error [Errno -2] Name or service not known>",
+     "content_type": "",
+     "kind": "failure",
+     "class": "to review",
+     "token": false,
+     "login": false
+    }
+   ],
+   "local": [],
+   "left_out": []
+  },
+  {
+   "id": "p0334",
+   "type": "local",
+   "year": 2013,
+   "title": "比喩的素描手法精緻化に向けたdescriptor分類手法の検討",
+   "requests": [
+    {
+     "address": "https://hokkaido.ipsj.or.jp/info2013/abstract.pdf",
+     "origin": "probe",
+     "final_address": "https://hokkaido.ipsj.or.jp/info2013/abstract.pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "login": false,
+     "pdf": {
+      "bytes": 8615,
+      "pages": 3,
+      "text_chars": 2789,
+      "title_found": "",
+      "note": "",
+      "text_head": "A-01 水陸環境に対応可能な人工生物モデルの自律行動獲得 ○泉 仁斗, 竹沢 恵, 木下正博, 三田村保, 川上 敬(北海道工業大学) 1 A-02 モデル作成過程の記録・再生・分析用ツールEventLineの検討 ○劉 飛龍, 植田 孝夫(北見工業大学) 1 A-03 複数ロボットによる協調行動獲得-進化ロボティクスを用いた3次元バランシング問題に関する研究○松本 泰明, 竹沢 恵, 木下 正",
+      "truncated": false,
+      "range_pages": null
+     }
+    }
+   ],
+   "local": [],
+   "left_out": []
+  },
+  {
+   "id": "p0335",
+   "type": "local",
+   "year": 2013,
+   "title": "SNSからの1次情報自動抽出に向けた表層的言語情報の分析",
+   "requests": [
+    {
+     "address": "https://hokkaido.ipsj.or.jp/info2013/",
+     "origin": "probe",
+     "final_address": "https://hokkaido.ipsj.or.jp/info2013/",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "official",
+     "token": false,
+     "login": false,
+     "page": {
+      "title": "- 情報処理北海道シンポジウム2013",
+      "wall": false,
+      "paper_page": "",
+      "pdf_addresses": [
+       {
+        "address": "https://hokkaido.ipsj.or.jp/info2013/abstract.pdf",
+        "how": "link 'こちら'"
+       }
+      ],
+      "more_pdf_links": false,
+      "sells": "",
+      "offers": "",
+      "licence": "",
+      "text_head": "- 情報処理北海道シンポジウム2013 お知らせ 懇親会の会費 が確定しました。(2013.09.26) ポスターサイズはA0以下 で決定しました。(2013.09.26) 会場をY101室からY103,Y104室に変更しました。(2013.09.26) セッション割り を公開しました。(2013.09.19) 講演申込・原稿受付を締切りました。(2013.09.02) 講演申込・原稿受付の締切りを8月26日から9月2日に延長しました。(2013.08.26) 情報処理北海道シンポジウム2013の講演申込・原稿受付を開始しました。(2013.08.05) 発表の申し込みについて 【申し込み方法と申し込み方法】 専用申し込みページにて申し込みをお願いします。 申し込みの締め切りは平成25年 8月26日 9月2日 (月) 17:00 (期限厳守)です。 印刷原稿持込による申し込みは受け付けられ",
+      "context": "",
+      "hints": [
+       "形態はポスター発表のみです。 <li><a name=\"n2\">ポスターは A0(縦1189mm×横841mm)サイズ以下とします。</li><br /> 【必要なファイルと情報】 <li>講演予稿集用原稿PDFファイル(8ページ以内、偶数ページ、フォーマット指定あり)</li> <li>その他講演および参加費支払いに関する情報</li><br /> 【予稿原稿のスタイルファイルおよびサンプルソースファイル】 <li",
+       "=\"section cat3\"> <a name=\"n4\"> <h2>講演発表について<a name=\"presen\"></a></h2> <ul> <li>セッション割りを<a href=\"abstract.pdf\">こちら</a>に公開しました。</li> <ul> <li>ポスターセッション1 (36件) <br>A: モデリング・シミュレーション 7件 <br>B: 最適化・ソフト"
+      ]
+     }
+    },
+    {
+     "address": "https://hokkaido.ipsj.or.jp/info2013/abstract.pdf",
+     "origin": "link 'こちら' on https://hokkaido.ipsj.or.jp/info2013/",
+     "final_address": "https://hokkaido.ipsj.or.jp/info2013/abstract.pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "login": false,
+     "pdf": {
+      "bytes": 8615,
+      "pages": 3,
+      "text_chars": 2789,
+      "title_found": "",
+      "note": "",
+      "text_head": "A-01 水陸環境に対応可能な人工生物モデルの自律行動獲得 ○泉 仁斗, 竹沢 恵, 木下正博, 三田村保, 川上 敬(北海道工業大学) 1 A-02 モデル作成過程の記録・再生・分析用ツールEventLineの検討 ○劉 飛龍, 植田 孝夫(北見工業大学) 1 A-03 複数ロボットによる協調行動獲得-進化ロボティクスを用いた3次元バランシング問題に関する研究○松本 泰明, 竹沢 恵, 木下 正",
+      "truncated": false,
+      "range_pages": null
+     }
+    }
+   ],
+   "local": [],
+   "left_out": []
+  },
+  {
+   "id": "p0344",
+   "type": "local",
+   "year": 2011,
+   "title": "Webマイニングを用いた文章中の行為者及び被行為者の感情推定",
+   "requests": [
+    {
+     "address": "https://hokkaido.ipsj.or.jp/info2011/program20110916.pdf",
+     "origin": "probe",
+     "final_address": "https://hokkaido.ipsj.or.jp/info2011/program20110916.pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "login": false,
+     "pdf": {
+      "bytes": 1439812,
+      "pages": 8,
+      "text_chars": 605,
+      "title_found": "",
+      "note": "",
+      "text_head": "情報処理北海道シンポジウム 2011 プログラム 日 会 時 / 平成 23 年 10 月 1 日（土曜日） 場 / 北見工業大学（アトリウム，A101） （〒090-8507 北海道北見市公園町 165 番地） ● 特別講演 「地産地消によるオホーツクビール」 講 師 / 渡辺 克良 氏 (オホーツクビール株式会社代表取締役専務) 時 / 平成 23 年 10 月 1 日（土曜日） 15:00～",
+      "truncated": false,
+      "range_pages": null
+     }
+    }
+   ],
+   "local": [],
+   "left_out": []
+  },
+  {
+   "id": "p0196",
+   "type": "conference",
+   "year": 2014,
+   "title": "Women Like Backchannel, But Men Finish Earlier: Pattern Based Language Modeling of Conversations Reveals Gender and Social Distance Differences",
+   "requests": [
+    {
+     "address": "https://www.samsung.com/pl/hlt/workshop/",
+     "origin": "probe",
+     "final_address": "https://www.samsung.com/pl/hlt/workshop/",
+     "redirects": 0,
+     "status": 404,
+     "failure": "",
+     "detail": "",
+     "content_type": "",
+     "kind": "status",
+     "class": "to review",
+     "token": false,
+     "login": false
+    }
+   ],
+   "local": [],
+   "left_out": []
+  },
+  {
+   "id": "p0195",
+   "type": "conference",
+   "year": 2014,
+   "title": "SPASS: A Scientific Paper Writing Support System",
+   "requests": [
+    {
+     "address": "http://sdiwc.net/digital-library/all_publications.php",
+     "origin": "probe",
+     "final_address": "https://www.ugchristiannews.com/",
+     "redirects": 5,
+     "status": null,
+     "failure": "more than 5 redirects",
+     "detail": "",
      "content_type": "",
      "kind": "failure",
      "class": "official",
@@ -865,38 +1206,48 @@
    "left_out": []
   },
   {
-   "id": "p0071",
-   "type": "journal",
-   "year": 2017,
-   "title": "A Method for Detection of Harmful Entries on Informal School Websites with Morphosemantic Patterns",
+   "id": "p0375",
+   "type": "dissertation",
+   "year": 2006,
+   "title": "萌える言語 ― インターネット掲示板の上の日本語会話における感情表現の構造と記号論的機能の分析・「２ちゃんねる」電子掲示板を例として・",
    "requests": [
     {
-     "address": "https://www.fujipress.jp/jaciii/jc/jacii002100071189/",
+     "address": "https://repozytorium.amu.edu.pl",
      "origin": "probe",
-     "final_address": "https://www.fujipress.jp/jaciii/jc/jacii002100071189/",
+     "final_address": "https://repozytorium.amu.edu.pl/",
      "redirects": 0,
      "status": 200,
      "failure": "",
+     "detail": "",
      "content_type": "text/html",
      "kind": "page",
-     "class": "official",
+     "class": "to review",
      "token": false,
      "login": false,
      "page": {
-      "title": "JACIII Vol.21 p.1189 (2017) | Fuji Technology Press: academic journal publisher",
+      "title": "AMUR Repository :: Home",
       "wall": false,
-      "paper_page": "words",
+      "paper_page": "",
       "pdf_addresses": [],
       "more_pdf_links": false,
       "sells": "",
-      "offers": "PDF",
+      "offers": "",
       "licence": "",
-      "text_head": "JACIII Vol.21 p.1189 (2017) | Fuji Technology Press: academic journal publisher English Japanese Top Submission Subscription Contact Top > JACIII > A Method for Detecting Harmful Entries on Informal School Webs ... single-jc.php « previous next » JACIII Vol.21 No.7 pp. 1189-1201 (2017) doi: 10.20965/jaciii.2017.p1189 Paper: Views over last 60 days: 7,668 A Method for Detecting Harmful Entries on I",
-      "context": "n/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.6.0\"></script> <script id=\"accordion.js-js\" src=\"https://www.fujipress.jp/main/wp-content/themes/Fujipress/js/accordion.js?ver=1712174\"></script> <link rel=\"EditURI\" type=\"application/rsd+xml\" title=\"RSD\" href=\"https://www.fujipress.jp/main/xmlrpc.php?rsd\" /> <link rel=\"canonical\" href=\"https://www.fujipress.jp/jaciii/jc/jacii002100071189/\" /> <link rel='shortlink' href='https://www.fujipress.jp/?p=6129' /> <meta name=\"citation_title\" content=\"A Method for Detecting Harmful Entries on Informal School Websites Using Morphosemantic Patterns\"> <meta name=\"citation_author\" content=\"Michal Ptaszynski\"> <meta name=\"citation_author\" content=\"Fumito Masui\"> <meta name=\"citation_author\" content=\"Yoko Nakajima\"> <meta name=\"citation_author\" content=\"Yasutomo Kimura\"> <meta name=\"citation_author\" content=\"Rafal Rzepka\"> <meta name=\"citation_author\" content=\"Kenji Araki\"> <meta name=\"citation_organization\" content=\"Department of Computer Science, Kitami Institute of Technology, 165 Kouen-cho, Kitami, Hokkaido 090-8507, Japan,\"> <meta name=\"citation_organization\" content=\"Department of Information Engineering, National Institute of Technology, Kushiro College, 2-32-1 Otanoshike-Nishi, Kushiro-shi, Hokkaido 084-0916, Japan,\"> <meta name=\"citation_organization\" content=\"Department of Information and Management Science, Otaru University of Commerce, 3-5-21 Midori, Otaru 047-8501, Japan,\"> <meta name=\"citation_organization\" content=\"Graduate School of Information Science and Technology, Hokkaido University, Kita 14, Nishi 9, Kita-ku, Sapporo, Hokkaido 060-0814, Japan,\"> <meta name=\"citation_organization\" content=\",\"> <meta name=\"citation_publication_date\" content=\"2017/11/20\"> <meta name=\"citation_journal_title\" content=\"Journal of",
+      "text_head": "AMUR Repository :: Home Skip to main content A A A Text size 100% 125% 150% 200% en pl Communities & Collections All of AMUR Log In Log in Register Help Add to Repository 26,395 Items 1,697 Collections 114 Communities Communities & Collections Expand Biblioteki/Libraries Biblioteki/Libraries Expand Centrum Zaawansowanych Technologii (CZT) Centrum Zaawansowanych Technologii (CZT) Expand CentrumNano",
+      "context": "",
       "hints": [
-       "sights-frontend-script-js-extra'>/* <![CDATA[ */ var monsterinsights_frontend = {\"js_events_tracking\":\"true\",\"download_extensions\":\"doc,pdf,ppt,zip,xls,docx,pptx,xlsx\",\"inbound_paths\":\"[{\\\"path\\\":\\\"\\\\\\/go\\\\\\/\\\",\\\"label\\\":\\\"affil",
-       "ss=\"box_dl_right\"> <div class='link link-full link-full-subscrb'><div class=\"full_dl\"><form class=\"pdfdl_class\" action=\"https://www.fujipress.jp/main/wp-content/themes/Fujipress/pdf_subscribed.php\" method=\"post\">",
-       "70008\" /><input type=\"hidden\" name=\"doi\" value=\"10.20965/jaciii.2017.p1189\" /> <button type=\"submit\" value=\"PDF\" onClick=\"__gaTracker('send', 'event', 'Full_pdf_DL', 'JACIII', 'JACII002100070008');\">PDF <span class=\"sml80"
+       "tityType\":\"PROJECT\",\"entityStyle\":{\"default\":{\"icon\":\"fas fa-project-diagram\",\"style\":\"text-success\"}}}],\"showDownloadLinkAsAttachment\":true,\"advancedAttachmentRendering\":{\"metadata\":[{\"name\":\"dc.title\",\"type\":\"metadata\",\"trunca",
+       "IME Type\",\"admin.reports.commons.filters.bitstream_mime.has_doc_original\":\"Item has a Doc Original Bitstream (PDF, Office, Text, HTML, XML, etc)\",\"admin.reports.commons.filters.bitstream_mime.has_image_original\":\"Item has a",
+       "multiple types of Original Bitstreams (Doc, Image, Other)\",\"admin.reports.commons.filters.bitstream_mime.has_pdf_original\":\"Item has a PDF Original Bitstream\",\"admin.reports.commons.filters.bitstream_mime.has_jpg_original\"",
+       "e.has_jpg_original\":\"Item has JPG Original Bitstream\",\"admin.reports.commons.filters.bitstream_mime.has_small_pdf\":\"Has unusually small PDF\",\"admin.reports.commons.filters.bitstream_mime.has_large_pdf\":\"Has unusually large",
+       "\":\"Has unusually small PDF\",\"admin.reports.commons.filters.bitstream_mime.has_large_pdf\":\"Has unusually large PDF\",\"admin.reports.commons.filters.bitstream_mime.has_doc_without_text\":\"Has document bitstream without TEXT ite",
+       ",\"auth.messages.token-refresh-failed\":\"Refreshing your session token failed. Please log in again.\",\"bitstream.download.page\":\"Now downloading {{bitstream}}...\",\"bitstream.download.page.back\":\"Back\",\"bitstream.edit.authorizations",
+       "ons.saved.title\":\"Bitstream saved\",\"bitstream.edit.title\":\"Edit bitstream\",\"bitstream-request-a-copy.alert.canDownload1\":\"You already have access to this file. If you want to download the file, click \",\"bitstream-request-a-copy.",
+       "lready have access to this file. If you want to download the file, click \",\"bitstream-request-a-copy.alert.canDownload2\":\"here\",\"bitstream-request-a-copy.header\":\"Request a copy of the file\",\"bitstream-request-a-copy.intro\":\"Ent",
+       "been granted, or has been revoked.\",\"bitstream-request-a-copy.access-by-token.re-request\":\"Follow restricted download links to submit a new request for access.\",\"bitstream-request-a-copy.access-by-token.alt-text\":\"Access to thi",
+       ".max-length\":\"This field may not contain more than 64 characters\",\"feed.description\":\"Syndication feed\",\"file-download-link.restricted\":\"Restricted bitstream\",\"file-download-link.secure-access\":\"Restricted bitstream available vi",
+       "ng it on the page number.\",\"item.edit.bitstreams.discard-button\":\"Discard\",\"item.edit.bitstreams.edit.buttons.download\":\"Download\",\"item.edit.bitstreams.edit.buttons.drag\":\"Drag\",\"item.edit.bitstreams.edit.buttons.edit\":\"Edit\",\"",
+       "minister\",\"item.page.files\":\"Files\",\"item.page.filesection.description\":\"Description:\",\"item.page.filesection.download\":\"Download\",\"item.page.filesection.format\":\"Format:\",\"item.page.filesection.name\":\"Name:\",\"item.page.filesect"
       ]
      }
     }
@@ -905,48 +1256,174 @@
    "left_out": []
   },
   {
-   "id": "p0110",
+   "id": "p0402",
+   "type": "other",
+   "year": 2005,
+   "title": "萌える言語 ― 文字システムに基づくインターネット感情表現がどのようにストレス解消になりえるかについての一つの提案 ―",
+   "requests": [
+    {
+     "address": "https://isc.high.hokudai.ac.jp/seminar/",
+     "origin": "probe",
+     "final_address": "https://isc.high.hokudai.ac.jp/seminar/",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "to review",
+     "token": false,
+     "login": false,
+     "page": {
+      "title": "研修事業 実践報告 刊行物 | 北海道大学 教育イノベーション機構国際教育センター",
+      "wall": false,
+      "paper_page": "",
+      "pdf_addresses": [
+       {
+        "address": "https://isc.high.hokudai.ac.jp/pdf/gjpcguide2019.pdf",
+        "how": "link '北海道大学一般日本語コース授業ガイド 2019年度版'"
+       },
+       {
+        "address": "https://isc.high.hokudai.ac.jp/pdf/jpstandards2019.pdf",
+        "how": "link '北海道大学日本語スタンダーズ 2019年度版'"
+       },
+       {
+        "address": "https://isc.high.hokudai.ac.jp/wp25/wp-content/uploads/2019/07/204030795c65201500b48566e14e2bfe.pdf",
+        "how": "link '北海道大学日本語スタンダーズ 2016年度版'"
+       },
+       {
+        "address": "https://isc.high.hokudai.ac.jp/wp25/wp-content/uploads/2026/05/929ff90e2a1843eaf633b6c4613d37e9.pdf",
+        "how": "link '2025年度2学期 多文化交流科目 授業報告（「オンライン協働学習」成果物）'"
+       },
+       {
+        "address": "https://isc.high.hokudai.ac.jp/wp25/wp-content/uploads/2025/11/da3e6d40f484f4200606685ddb957669.pdf",
+        "how": "link '2024年度2学期 多文化交流科目 授業報告（「オンライン協働学習」成果物）'"
+       },
+       {
+        "address": "https://isc.high.hokudai.ac.jp/wp25/wp-content/uploads/2024/11/002b5056e63fd60fd4399b6fc338a995.pdf",
+        "how": "link '2023年度2学期 多文化交流科目 授業報告（「オンライン協働学習」成果物）'"
+       }
+      ],
+      "more_pdf_links": false,
+      "sells": "",
+      "offers": "ダウンロード",
+      "licence": "",
+      "text_head": "研修事業 実践報告 刊行物 | 北海道大学 教育イノベーション機構国際教育センター 国際教育センターについて About Us 沿革 History 教員紹介 Member 日本語科目 Japanese Language Subjects 一般日本語コース General Japanese Course 日本語研修コース Intensive Japanese Course 基礎日本語能力開発プログラム Basic Japanese Development Program 多文化交流科目 Co-learning in Multicultural Classrooms (CMC) 多文化交流科目とは About CMC 多文化交流科目の制度設計 Course Structure 多文化交流科目で育成を目指すスキル Skills we aim to develop 実施要領 Course Inf",
+      "context": "",
+      "hints": [
+       "v class=\"bx_post\"> <p class=\"title\"><a href=\"https://isc.high.hokudai.ac.jp/pdf/gjpcguide2019.pdf\" target=\"_blank\" class=\"txt_link\">北海道大学一般日本語コース授業ガイド 2019年度版</a></p>",
+       "v class=\"bx_post\"> <p class=\"title\"><a href=\"https://isc.high.hokudai.ac.jp/pdf/jpstandards2019.pdf\" target=\"_blank\" class=\"txt_link\">北海道大学日本語スタンダーズ 2019年度版</a></p>",
+       "tle\"><a href=\"https://isc.high.hokudai.ac.jp/wp25/wp-content/uploads/2019/07/204030795c65201500b48566e14e2bfe.pdf\" target=\"_blank\" class=\"txt_link\">北海道大学日本語スタンダーズ 2016年度版</a></p> <div class=\"",
+       "tle\"><a href=\"https://isc.high.hokudai.ac.jp/wp25/wp-content/uploads/2026/05/929ff90e2a1843eaf633b6c4613d37e9.pdf\" target=\"_blank\" class=\"txt_link\">2025年度2学期 多文化交流科目 授業報告（「オンライン協働学習」成果物）</a></p>",
+       "tle\"><a href=\"https://isc.high.hokudai.ac.jp/wp25/wp-content/uploads/2025/11/da3e6d40f484f4200606685ddb957669.pdf\" target=\"_blank\" class=\"txt_link\">2024年度2学期 多文化交流科目 授業報告（「オンライン協働学習」成果物）</a></p>",
+       "tle\"><a href=\"https://isc.high.hokudai.ac.jp/wp25/wp-content/uploads/2024/11/002b5056e63fd60fd4399b6fc338a995.pdf\" target=\"_blank\" class=\"txt_link\">2023年度2学期 多文化交流科目 授業報告（「オンライン協働学習」成果物）</a></p>"
+      ]
+     }
+    },
+    {
+     "address": "https://isc.high.hokudai.ac.jp/pdf/gjpcguide2019.pdf",
+     "origin": "link '北海道大学一般日本語コース授業ガイド 2019年度版' on https://isc.high.hokudai.ac.jp/seminar/",
+     "final_address": "https://isc.high.hokudai.ac.jp/pdf/gjpcguide2019.pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "to review",
+     "token": false,
+     "login": false,
+     "pdf": {
+      "bytes": 1781599,
+      "pages": 8,
+      "text_chars": 1046,
+      "title_found": "",
+      "note": "",
+      "text_head": "ほっ かい どう だい がく いっ ぱん に ほん ご じゅ ぎょう 北海道大学 一 般日本 語 コー ス 授 業 ガ イド Hokkaido University General Japanese Course guide ほ っ か い ど う だ い が く い っ ぱ ん に ほ ん ご 北 海 道 大 学 の一 般 日 本 語 コースとは？ ほっかいどうだいがく りゅう が く せ い ",
+      "truncated": false,
+      "range_pages": null
+     }
+    },
+    {
+     "address": "https://isc.high.hokudai.ac.jp/pdf/jpstandards2019.pdf",
+     "origin": "link '北海道大学日本語スタンダーズ 2019年度版' on https://isc.high.hokudai.ac.jp/seminar/",
+     "final_address": "https://isc.high.hokudai.ac.jp/pdf/jpstandards2019.pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "to review",
+     "token": false,
+     "login": false,
+     "pdf": {
+      "bytes": 1869810,
+      "pages": 8,
+      "text_chars": 4446,
+      "title_found": "",
+      "note": "",
+      "text_head": "〈モード設定〉 〈北海道大学日本語スタンダーズとは〉 コミュニケーション能力の記 述は、21 世紀のグローバル社会を生き抜く資質・能力を獲 得し、言 語を使ってつながりを作 り、 他 者と協 働して 社会を創造していくことを言 語 教 育の目標としている「 外 国 語 学 習のめやす」（http://www.tjf.or.jp/ 本機関は、留学生と日本人学生がともに学び、様々な社会的問題の解決に向",
+      "truncated": false,
+      "range_pages": null
+     }
+    },
+    {
+     "address": "https://isc.high.hokudai.ac.jp/wp25/wp-content/uploads/2019/07/204030795c65201500b48566e14e2bfe.pdf",
+     "origin": "link '北海道大学日本語スタンダーズ 2016年度版' on https://isc.high.hokudai.ac.jp/seminar/",
+     "final_address": "https://isc.high.hokudai.ac.jp/wp25/wp-content/uploads/2019/07/204030795c65201500b48566e14e2bfe.pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "to review",
+     "token": false,
+     "login": false,
+     "pdf": {
+      "bytes": 948124,
+      "pages": 8,
+      "text_chars": 5064,
+      "title_found": "",
+      "note": "",
+      "text_head": "わ マ ハ ん や ナ 校 か あ ワ 花 ラ 鳥 や ナ 校 ら ハ わ マ ヤ 花 ワ 産 札 木 山 か キ さ シ 課題を 認識する ●ファシリテーション ●説得力 ●論理的思考力 ●ディスカッション ●コミュニケーション力 ●分析力 ●情報収集力 ●多様性への気づき 認識する ●異文化理解 ●課題発見 ・自分の意見をわかりやすく簡潔にまとめ、それをグループやチームで企 画・運営につなげる",
+      "truncated": false,
+      "range_pages": null
+     }
+    }
+   ],
+   "local": [],
+   "left_out": []
+  },
+  {
+   "id": "p0194",
    "type": "conference",
-   "year": 2025,
-   "title": "Language-Aware and Language-Agnostic Multilingual Speech Recognition with a Single Model",
+   "year": 2014,
+   "title": "Explaining Japanese Onomatopoeia in Chinese Using Translated Paraphrases",
    "requests": [
     {
-     "address": "https://www.scitepress.org/Link.aspx?doi=10.5220/0013319500003905",
+     "address": "https://www.fedu.uec.ac.jp/en/exchanges_programs/2014/04/30/announcement-and-call-for-papers-IWMST2014.pdf",
      "origin": "probe",
-     "final_address": "https://www.scitepress.org/Link.aspx?doi=10.5220/0013319500003905",
+     "final_address": "https://www.fedu.uec.ac.jp/en/exchanges_programs/2014/04/30/announcement-and-call-for-papers-IWMST2014.pdf",
      "redirects": 0,
      "status": 200,
      "failure": "",
-     "content_type": "text/html",
-     "kind": "page",
-     "class": "official",
+     "detail": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "to review",
      "token": false,
      "login": false,
-     "page": {
-      "title": "SciTePress - Publication Details",
-      "wall": false,
-      "paper_page": "title",
-      "pdf_addresses": [],
-      "more_pdf_links": false,
-      "sells": "",
-      "offers": "Full Text",
-      "licence": "",
-      "text_head": "SciTePress - Publication Details Home About Us Ethics of Publication Ethics of Review Contacts Sitemap Papers Papers/2022 Papers Papers/2022 Login Sign-Up The Search is performed on all of the following fields: Note: Please use complete words only. Publication Title Abstract Publication Keywords DOI Proceeding Title Proceeding Foreword ISBN (Completed) Insticc Ontology Author Affiliation Author Na",
-      "context": ": window.event; var bt = document.getElementById(buttonid); if (bt) { if (evt.keyCode == 13) { bt.click(); return false; } } } </script> <link rel=\"shortcut icon\" href=\"App_Themes/BookStore/images/favicon_sciteoress_32x32_2015.png\" type=\"image/x-icon\" /> <title>SciTePress - Publication Details</title> <meta name='citation_title' content='Language-Aware and Language-Agnostic Multilingual Speech Recognition with a Single Model' /> <meta name='citation_publication_date' content='2026-12-26' /> <meta name='citation_online_date' content='2025-02-28' /> <meta name='citation_author' content='Karol Nowakowski' /><meta name='citation_author' content='Michal Ptaszynski' /> <meta name='citation_conference_title' content='14th International Conference on Pattern Recognition Applications and Methods' /> <meta name='citation_isbn' content='978-989-758-730-6' /> <meta name='citation_firstpage' content='808' /> <meta name='citation_lastpage' content='813' /> <link href=\"App_Themes/BookStore/bs.css\" type=\"text/css\" rel=\"stylesheet\" /><link href=\"App_Themes/BookStore/bxslider.css\" type=\"text/css\" rel=\"stylesheet\" /><link href=\"App_Themes/BookStore/customIE.css\" type=\"text/css\" rel=\"stylesheet\" /><link href=\"App_Themes/BookStore/CustomStyleSheet.css\" type=\"text/css\" rel=\"stylesheet\" /><link href=\"App_Themes/BookStore/default.css\" type=\"text/css\" rel=\"stylesheet\" /><link href=\"App_Themes/BookStore/flip.css\" type=\"text/css\" rel=\"stylesheet\" /><link href=\"App_Themes/BookStore/flip-demo.css\" type=\"text/css\" rel=\"stylesheet\" /><link href=\"App_Themes/BookStore/font-a",
-      "hints": [
-       "ntent$RadWindow1$C$RadCaptcha1$ctl01','','tctl00$ContentPlaceHolder1$LinkPaperPage$LinkPaperContent$RadCaptchaDownload$ctl01','','tctl00$MasterPageHeader$ctl00$MasterPageHeader$RadAjaxPanel1Panel','','tctl00$ContentPlaceHolder1$",
-       "ndow1$C$RadCaptcha1$CaptchaLinkButton','','ctl00$ContentPlaceHolder1$LinkPaperPage$LinkPaperContent$RadCaptchaDownload$CaptchaLinkButton',''], [], 216000, 'ctl00'); //]]> </script> <div id=\"prepage\">",
-       "lass=\"raDiv\"> </div><div class=\"raColor raTransp\"> </div> </div> <div class=\"row-fluid paperDownloadArea\"> <div id=\"ContentPlaceHolder1_LinkPaperPage_LinkPaperContent_DownloadAreaDiv\">",
-       "<a id=\"ctl00_ContentPlaceHolder1_LinkPaperPage_LinkPaperContent_RadWindow1_C_LinkButtonRadwindow\" class=\"DownloadButton\" href=\"javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;ctl00$ContentPlaceHol",
-       "PlaceHolder1$LinkPaperPage$LinkPaperContent$RadWindow1$C$LinkButtonRadwindow&quot;, &quot;&quot;, true, &quot;Download&quot;, &quot;&quot;, false, true))\" style=\"display:inline-block;width:145px;\"><img id=\"ctl00_ContentPlaceHold",
-       "h:145px;\"><img id=\"ctl00_ContentPlaceHolder1_LinkPaperPage_LinkPaperContent_RadWindow1_C_Image15\" class=\"ImageDownloadButton\" src=\"App_Themes/BookStore/images/pdf_download.png\" /><span id=\"ctl00_ContentPlaceHolder1_LinkPaperPage",
-       "wnload.png\" /><span id=\"ctl00_ContentPlaceHolder1_LinkPaperPage_LinkPaperContent_RadWindow1_C_Label16\" class=\"DownloadButtonFirstText\">Full Text</span> <p></p>",
-       "<span id=\"ctl00_ContentPlaceHolder1_LinkPaperPage_LinkPaperContent_RadWindow1_C_Label17\" class=\"DownloadButtonSecondText\">Download</span></a> <div style=\"width: 257px; margin-top: -",
-       "adWindow1_C_RadCaptcha1_CaptchaTextBoxLabel\" class=\"captchaTextboxlabel\">Enter text above before pressing <b>[Download]</b> (case sensitive)</label></p> </div><input id=\"ctl00_ContentPlaceHolder1_LinkPaperPage_LinkPaperCo",
-       "an use SciTePress Digital Library without having a SciTePress account. However, guests have limited access to downloading full text versions of papers and no access to special options. </div>",
-       "an use SciTePress Digital Library without having a SciTePress account. However, guests have limited access to downloading full text versions of papers and no access to special options. <input id=\"ctl00_C",
-       "/> <p></p> <div style=\"padding-left: 6px\"> Download limit per month - 500 recent papers or 4000 papers more than 2 years old. </div>"
-      ]
+     "pdf": {
+      "bytes": 287220,
+      "pages": 8,
+      "text_chars": 3151,
+      "title_found": "",
+      "note": "",
+      "text_head": "Announcement and Call for Papers – IWMST 2014 The International Workshop on Modern Science and Technology 2014 October 30 - 31, 2014 Wuhan, China 1. SCOPE We are pleased to announce that the Internati",
+      "truncated": false,
+      "range_pages": 9
      }
     }
    ],
@@ -954,35 +1431,33 @@
    "left_out": []
   },
   {
-   "id": "p0014",
-   "type": "book",
-   "year": 2012,
-   "title": "A Step Towards Emotion Aware Joking AI: Multiagent Humor-Equipped Conversational System",
+   "id": "p0314",
+   "type": "local",
+   "year": 2016,
+   "title": "有害表現抽出に対する種単語の影響に関する一考察",
    "requests": [
     {
-     "address": "https://ebooks.iospress.nl/publication/28197",
+     "address": "https://www.ai-gakkai.or.jp/jsai2016/webprogram/2016/pdf/33.pdf",
      "origin": "probe",
-     "final_address": "https://ebooks.iospress.nl/publication/28197",
+     "final_address": "https://www.ai-gakkai.or.jp/jsai2016/webprogram/2016/pdf/33.pdf",
      "redirects": 0,
      "status": 200,
      "failure": "",
-     "content_type": "text/html",
-     "kind": "page",
+     "detail": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
      "class": "official",
      "token": false,
      "login": false,
-     "page": {
-      "title": "IOS Press Ebooks - A Step Towards Emotion Aware Joking AI: Multiagent Humor-Equipped Conversational System",
-      "wall": false,
-      "paper_page": "title",
-      "pdf_addresses": [],
-      "more_pdf_links": false,
-      "sells": "",
-      "offers": "Open Access",
-      "licence": "",
-      "text_head": "IOS Press Ebooks - A Step Towards Emotion Aware Joking AI: Multiagent Humor-Equipped Conversational System IOS Press Ebooks Guest Access ? Log in As a guest user you are not logged in or recognized by your IP address. You have access to the Front Matter, Abstracts, Author Index, Subject Index and the full text of Open Access publications. Home Ebooks Open Access About IOS Press Contact FAQ Search ",
-      "context": "etElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src= 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f); })(window,document,'script','dataLayer','GTM-W7N3WL5P');</script> <!-- End Google Tag Manager --> <link href=\"/favicon.ico\" rel=\"shortcut icon\" type=\"image/x-icon\" /> <meta charset=\"utf-8\" /> <meta name=\"viewport\" content=\"width=device-width\" /> <title>IOS Press Ebooks - A Step Towards Emotion Aware Joking AI: Multiagent Humor-Equipped Conversational System</title> <meta name=\"DC.type\" content=\"Text\" /> <!--Publisher--> <meta name=\"citation_publisher\" content=\"IOS Press\" /> <!--Volume--> <meta name=\"citation_inbook_title\" content=\"Agents and Ambient Intelligence\" /> <!--Article--> <meta name=\"citation_firstpage\" content=\"289\" /> <meta name=\"citation_lastpage\" content=\"326\" /> <meta name=\"citation_title\" content=\"A Step Towards Emotion Aware Joking AI: Multiagent Humor-Equipped Conversational System\" /> <meta name=\"citation_author\" content=\"Dybala, Pawel\" /> <meta name=\"citation_author\" content=\"Ptaszynski, Michal\" /> <meta name=\"citation_author\" content=\"Sayama, Kohichi\" /> <meta name=\"citation_publication_date\" content=\"2012\" /><!-- year only is allowed, full date possible--> <meta name=\"citation_online_date\" content=\"2012/05/08\" /> <meta name=\"citation_doi\" content=\"10.3233/978-1-61499-050-5-289\" /> <meta name=\"citation_abstract_html_url\" content=\"https://ebooks.iospress.nl/doi/10.3233/978-1-61499-050-5-289\" /> <meta name=\"citation_fulltext_html_url\" co",
-      "hints": []
+     "pdf": {
+      "bytes": 380674,
+      "pages": 4,
+      "text_chars": 4054,
+      "title_found": "title",
+      "note": "",
+      "text_head": "The 30th Annual Conference of the Japanese Society for Artificial Intelligence, 2016 3P1-6in2 有害表現抽出に対する種単語の影響に関する一考察 A study on the eﬀect of seed word selection on harmful expression extraction 畠山 鈴生",
+      "truncated": false,
+      "range_pages": null
      }
     }
    ],
