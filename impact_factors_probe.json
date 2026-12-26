@@ -1,32 +1,14 @@
 {
  "date": "2026-12-26",
  "hosts": {
-  "www.mdpi.com": {
-   "pages": 32,
-   "answered": 0,
-   "value": 0,
-   "year": 0
+  "www.jstage.jst.go.jp": {
+   "pages": 4,
+   "answered": 4,
+   "value": 3,
+   "year": 3
   },
-  "www.sciencedirect.com": {
-   "pages": 16,
-   "answered": 0,
-   "value": 0,
-   "year": 0
-  },
-  "shop.elsevier.com": {
-   "pages": 8,
-   "answered": 6,
-   "value": 4,
-   "year": 0
-  },
-  "journalinsights.elsevier.com": {
-   "pages": 8,
-   "answered": 0,
-   "value": 0,
-   "year": 0
-  },
-  "www.elsevier.com": {
-   "pages": 8,
+  "www.ieice.org": {
+   "pages": 1,
    "answered": 0,
    "value": 0,
    "year": 0
@@ -37,127 +19,43 @@
    "value": 0,
    "year": 0
   },
-  "www.springer.com": {
-   "pages": 1,
-   "answered": 0,
-   "value": 0,
-   "year": 0
-  },
-  "www.tandfonline.com": {
-   "pages": 3,
-   "answered": 0,
-   "value": 0,
-   "year": 0
-  },
-  "ieeeaccess.ieee.org": {
-   "pages": 2,
-   "answered": 2,
-   "value": 1,
-   "year": 0
-  },
-  "www.computer.org": {
-   "pages": 2,
-   "answered": 2,
-   "value": 0,
-   "year": 0
-  },
-  "ieeexplore.ieee.org": {
-   "pages": 2,
-   "answered": 2,
-   "value": 0,
-   "year": 0
-  },
-  "innovate.ieee.org": {
-   "pages": 1,
-   "answered": 1,
-   "value": 0,
-   "year": 0
-  },
-  "globals.ieice.org": {
-   "pages": 1,
-   "answered": 0,
-   "value": 0,
-   "year": 0
-  },
-  "www.jstage.jst.go.jp": {
-   "pages": 6,
-   "answered": 6,
-   "value": 0,
-   "year": 0
-  },
-  "www.fujipress.jp": {
-   "pages": 2,
-   "answered": 2,
-   "value": 0,
-   "year": 0
-  },
-  "www.inderscience.com": {
-   "pages": 1,
-   "answered": 1,
-   "value": 1,
-   "year": 1
-  },
   "www.igi-global.com": {
    "pages": 1,
    "answered": 0,
    "value": 0,
    "year": 0
   },
-  "ojs.imeti.org": {
+  "shop.elsevier.com": {
    "pages": 2,
    "answered": 2,
-   "value": 1,
+   "value": 0,
+   "year": 0
+  },
+  "www.computer.org": {
+   "pages": 1,
+   "answered": 1,
+   "value": 0,
+   "year": 0
+  },
+  "ieeexplore.ieee.org": {
+   "pages": 1,
+   "answered": 1,
+   "value": 0,
+   "year": 0
+  },
+  "ieeeaccess.ieee.org": {
+   "pages": 2,
+   "answered": 2,
+   "value": 2,
    "year": 1
   },
-  "www.worldscientific.com": {
-   "pages": 2,
-   "answered": 0,
-   "value": 0,
-   "year": 0
-  },
-  "journals.sagepub.com": {
-   "pages": 2,
-   "answered": 0,
-   "value": 0,
-   "year": 0
-  },
-  "us.sagepub.com": {
-   "pages": 1,
-   "answered": 0,
-   "value": 0,
-   "year": 0
-  },
   "aisel.aisnet.org": {
-   "pages": 2,
-   "answered": 2,
-   "value": 0,
-   "year": 0
-  },
-  "onlinelibrary.wiley.com": {
-   "pages": 2,
-   "answered": 0,
-   "value": 0,
-   "year": 0
-  },
-  "www.hindawi.com": {
-   "pages": 2,
-   "answered": 0,
-   "value": 0,
-   "year": 0
-  },
-  "openresearchsoftware.metajnl.com": {
    "pages": 1,
-   "answered": 0,
+   "answered": 1,
    "value": 0,
    "year": 0
   },
-  "www.cscjournals.org": {
-   "pages": 1,
-   "answered": 0,
-   "value": 0,
-   "year": 0
-  },
-  "www.dline.info": {
+  "www.fujipress.jp": {
    "pages": 1,
    "answered": 1,
    "value": 0,
@@ -166,883 +64,98 @@
  },
  "pages": [
   {
-   "journal": "AI",
-   "address": "https://www.mdpi.com/journal/ai",
-   "host": "www.mdpi.com",
-   "status": 403,
-   "final": "https://www.mdpi.com/journal/ai",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "AI",
-   "address": "https://www.mdpi.com/journal/ai/stats",
-   "host": "www.mdpi.com",
-   "status": 403,
-   "final": "https://www.mdpi.com/journal/ai/stats",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "AI",
-   "address": "https://www.mdpi.com/journal/ai/indexing",
-   "host": "www.mdpi.com",
-   "status": 403,
-   "final": "https://www.mdpi.com/journal/ai/indexing",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Applied Sciences",
-   "address": "https://www.mdpi.com/journal/applsci",
-   "host": "www.mdpi.com",
-   "status": 403,
-   "final": "https://www.mdpi.com/journal/applsci",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Applied Sciences",
-   "address": "https://www.mdpi.com/journal/applsci/stats",
-   "host": "www.mdpi.com",
-   "status": 403,
-   "final": "https://www.mdpi.com/journal/applsci/stats",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Applied Sciences",
-   "address": "https://www.mdpi.com/journal/applsci/indexing",
-   "host": "www.mdpi.com",
-   "status": 403,
-   "final": "https://www.mdpi.com/journal/applsci/indexing",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Data",
-   "address": "https://www.mdpi.com/journal/data",
-   "host": "www.mdpi.com",
-   "status": 403,
-   "final": "https://www.mdpi.com/journal/data",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Data",
-   "address": "https://www.mdpi.com/journal/data/stats",
-   "host": "www.mdpi.com",
-   "status": 403,
-   "final": "https://www.mdpi.com/journal/data/stats",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Data",
-   "address": "https://www.mdpi.com/journal/data/indexing",
-   "host": "www.mdpi.com",
-   "status": 403,
-   "final": "https://www.mdpi.com/journal/data/indexing",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Electronics",
-   "address": "https://www.mdpi.com/journal/electronics",
-   "host": "www.mdpi.com",
-   "status": 403,
-   "final": "https://www.mdpi.com/journal/electronics",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Electronics",
-   "address": "https://www.mdpi.com/journal/electronics/stats",
-   "host": "www.mdpi.com",
-   "status": 403,
-   "final": "https://www.mdpi.com/journal/electronics/stats",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Electronics",
-   "address": "https://www.mdpi.com/journal/electronics/indexing",
-   "host": "www.mdpi.com",
-   "status": 403,
-   "final": "https://www.mdpi.com/journal/electronics/indexing",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Future Internet",
-   "address": "https://www.mdpi.com/journal/futureinternet",
-   "host": "www.mdpi.com",
-   "status": 403,
-   "final": "https://www.mdpi.com/journal/futureinternet",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Future Internet",
-   "address": "https://www.mdpi.com/journal/futureinternet/stats",
-   "host": "www.mdpi.com",
-   "status": 403,
-   "final": "https://www.mdpi.com/journal/futureinternet/stats",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Future Internet",
-   "address": "https://www.mdpi.com/journal/futureinternet/indexing",
-   "host": "www.mdpi.com",
-   "status": 403,
-   "final": "https://www.mdpi.com/journal/futureinternet/indexing",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Information",
-   "address": "https://www.mdpi.com/journal/information",
-   "host": "www.mdpi.com",
-   "status": 403,
-   "final": "https://www.mdpi.com/journal/information",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Information",
-   "address": "https://www.mdpi.com/journal/information/stats",
-   "host": "www.mdpi.com",
-   "status": 403,
-   "final": "https://www.mdpi.com/journal/information/stats",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Information",
-   "address": "https://www.mdpi.com/journal/information/indexing",
-   "host": "www.mdpi.com",
-   "status": 403,
-   "final": "https://www.mdpi.com/journal/information/indexing",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Machine Learning and Knowledge Extraction",
-   "address": "https://www.mdpi.com/journal/make",
-   "host": "www.mdpi.com",
-   "status": 403,
-   "final": "https://www.mdpi.com/journal/make",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Machine Learning and Knowledge Extraction",
-   "address": "https://www.mdpi.com/journal/make/stats",
-   "host": "www.mdpi.com",
-   "status": 403,
-   "final": "https://www.mdpi.com/journal/make/stats",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Machine Learning and Knowledge Extraction",
-   "address": "https://www.mdpi.com/journal/make/indexing",
-   "host": "www.mdpi.com",
-   "status": 403,
-   "final": "https://www.mdpi.com/journal/make/indexing",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Sustainability",
-   "address": "https://www.mdpi.com/journal/sustainability",
-   "host": "www.mdpi.com",
-   "status": 403,
-   "final": "https://www.mdpi.com/journal/sustainability",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Sustainability",
-   "address": "https://www.mdpi.com/journal/sustainability/stats",
-   "host": "www.mdpi.com",
-   "status": 403,
-   "final": "https://www.mdpi.com/journal/sustainability/stats",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Sustainability",
-   "address": "https://www.mdpi.com/journal/sustainability/indexing",
-   "host": "www.mdpi.com",
-   "status": 403,
-   "final": "https://www.mdpi.com/journal/sustainability/indexing",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "International Journal of Environmental Research and Public Health",
-   "address": "https://www.mdpi.com/journal/ijerph",
-   "host": "www.mdpi.com",
-   "status": 403,
-   "final": "https://www.mdpi.com/journal/ijerph",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "International Journal of Environmental Research and Public Health",
-   "address": "https://www.mdpi.com/journal/ijerph/stats",
-   "host": "www.mdpi.com",
-   "status": 403,
-   "final": "https://www.mdpi.com/journal/ijerph/stats",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "International Journal of Environmental Research and Public Health",
-   "address": "https://www.mdpi.com/journal/ijerph/indexing",
-   "host": "www.mdpi.com",
-   "status": 403,
-   "final": "https://www.mdpi.com/journal/ijerph/indexing",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Tourism and Hospitality",
-   "address": "https://www.mdpi.com/journal/tourismhosp",
-   "host": "www.mdpi.com",
-   "status": 403,
-   "final": "https://www.mdpi.com/journal/tourismhosp",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Tourism and Hospitality",
-   "address": "https://www.mdpi.com/journal/tourismhosp/stats",
-   "host": "www.mdpi.com",
-   "status": 403,
-   "final": "https://www.mdpi.com/journal/tourismhosp/stats",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Tourism and Hospitality",
-   "address": "https://www.mdpi.com/journal/tourismhosp/indexing",
-   "host": "www.mdpi.com",
-   "status": 403,
-   "final": "https://www.mdpi.com/journal/tourismhosp/indexing",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "MDPI",
-   "address": "https://www.mdpi.com/about/journals/wos",
-   "host": "www.mdpi.com",
-   "status": 403,
-   "final": "https://www.mdpi.com/about/journals/wos",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "MDPI",
-   "address": "https://www.mdpi.com/about/journals",
-   "host": "www.mdpi.com",
-   "status": 403,
-   "final": "https://www.mdpi.com/about/journals",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Cognitive Systems Research",
-   "address": "https://www.sciencedirect.com/journal/cognitive-systems-research",
-   "host": "www.sciencedirect.com",
-   "status": 403,
-   "final": "https://www.sciencedirect.com/journal/cognitive-systems-research",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Cognitive Systems Research",
-   "address": "https://www.sciencedirect.com/journal/cognitive-systems-research/about/insights",
-   "host": "www.sciencedirect.com",
-   "status": 403,
-   "final": "https://www.sciencedirect.com/journal/cognitive-systems-research/about/insights",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Cognitive Systems Research",
-   "address": "https://shop.elsevier.com/journals/cognitive-systems-research/1389-0417",
-   "host": "shop.elsevier.com",
+   "journal": "Journal of Advanced Computational Intelligence and Intelligent Informatics",
+   "address": "https://www.jstage.jst.go.jp/browse/jaciii/_pubinfo/-char/en",
+   "host": "www.jstage.jst.go.jp",
    "status": 200,
-   "final": "https://shop.elsevier.com/journals/cognitive-systems-research/1389-0417",
-   "value": "2.9",
-   "year": null,
+   "final": "https://www.jstage.jst.go.jp/browse/jaciii/_pubinfo/-char/en",
+   "value": "0.7",
+   "year": 2025,
    "problem": null,
+   "reader": "page",
+   "mentions": [
+    " 2026) Online ISSN : 1883-8014 Print ISSN : 1343-0130 ISSN-L : 1883-8014 0.7 2025 Journal Impact Factor (JIF) JOURNAL PEER REVIEWED RESTRICTED ACCESS FULL-TEXT HTML DOAJ Scopus Journal home All",
+    "SSN : 1883-8014 Print ISSN : 1343-0130 ISSN-L : 1883-8014 0.7 2025 Journal Impact Factor (JIF) JOURNAL PEER REVIEWED RESTRICTED ACCESS FULL-TEXT HTML DOAJ Scopus Journal home All issu"
+   ],
    "readings": [
     {
-     "label": "9-0417 5 Year impact factor",
-     "value": "2.6",
-     "year": null,
-     "near": " Annual issues: 6 volumes , 6 issues ISSN: 1389-0417 5 Year impact factor: 2.6 Impact factor: 2.9 Journal metrics Cognitive Systems Resear"
-    },
-    {
-     "label": "t factor: 2.6 Impact factor",
-     "value": "2.9",
-     "year": null,
-     "near": "olumes , 6 issues ISSN: 1389-0417 5 Year impact factor: 2.6 Impact factor: 2.9 Journal metrics Cognitive Systems Research is dedicated to "
-    },
-    {
-     "label": "ssue 6 5 Year impact factor",
-     "value": "2.6",
-     "year": null,
-     "near": "ar. Product details ISSN: 1389-0417 Volume 6 Issue 6 5 Year impact factor: 2.6 Impact factor: 2.9 Find out more Read the Cognitive Systems"
-    },
-    {
-     "label": "t factor: 2.6 Impact factor",
-     "value": "2.9",
-     "year": null,
-     "near": " ISSN: 1389-0417 Volume 6 Issue 6 5 Year impact factor: 2.6 Impact factor: 2.9 Find out more Read the Cognitive Systems Research Guide for"
+     "label": "8014 0.7 2025 Journal Impact Factor",
+     "value": "0.7",
+     "year": 2025,
+     "near": " ISSN : 1883-8014 Print ISSN : 1343-0130 ISSN-L : 1883-8014 0.7 2025 Journal Impact Factor (JIF) JOURNAL PEER REVIEWED RESTRICTED ACCESS FULL-TEXT HTM"
     }
    ]
   },
   {
-   "journal": "Cognitive Systems Research",
-   "address": "https://journalinsights.elsevier.com/journals/1389-0417",
-   "host": "journalinsights.elsevier.com",
-   "status": 403,
-   "final": "https://journalinsights.elsevier.com/journals/1389-0417",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Cognitive Systems Research",
-   "address": "https://www.elsevier.com/journals/cognitive-systems-research/1389-0417",
-   "host": "www.elsevier.com",
-   "status": 403,
-   "final": "https://www.elsevier.com/journals/cognitive-systems-research/1389-0417",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Computer Speech and Language",
-   "address": "https://www.sciencedirect.com/journal/computer-speech-and-language",
-   "host": "www.sciencedirect.com",
-   "status": 403,
-   "final": "https://www.sciencedirect.com/journal/computer-speech-and-language",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Computer Speech and Language",
-   "address": "https://www.sciencedirect.com/journal/computer-speech-and-language/about/insights",
-   "host": "www.sciencedirect.com",
-   "status": 403,
-   "final": "https://www.sciencedirect.com/journal/computer-speech-and-language/about/insights",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Computer Speech and Language",
-   "address": "https://shop.elsevier.com/journals/computer-speech-and-language/0885-2308",
-   "host": "shop.elsevier.com",
+   "journal": "Journal of Advanced Computational Intelligence and Intelligent Informatics",
+   "address": "https://www.jstage.jst.go.jp/browse/jaciii/-char/en",
+   "host": "www.jstage.jst.go.jp",
    "status": 200,
-   "final": "https://shop.elsevier.com/journals/computer-speech-and-language/0885-2308",
+   "final": "https://www.jstage.jst.go.jp/browse/jaciii/-char/en",
+   "value": "0.7",
+   "year": 2025,
+   "problem": null,
+   "reader": "page",
+   "mentions": [
+    " 2026) Online ISSN : 1883-8014 Print ISSN : 1343-0130 ISSN-L : 1883-8014 0.7 2025 Journal Impact Factor (JIF) JOURNAL PEER REVIEWED RESTRICTED ACCESS FULL-TEXT HTML DOAJ Scopus Journal home All",
+    "SSN : 1883-8014 Print ISSN : 1343-0130 ISSN-L : 1883-8014 0.7 2025 Journal Impact Factor (JIF) JOURNAL PEER REVIEWED RESTRICTED ACCESS FULL-TEXT HTML DOAJ Scopus Journal home All issu"
+   ],
+   "readings": [
+    {
+     "label": "8014 0.7 2025 Journal Impact Factor",
+     "value": "0.7",
+     "year": 2025,
+     "near": " ISSN : 1883-8014 Print ISSN : 1343-0130 ISSN-L : 1883-8014 0.7 2025 Journal Impact Factor (JIF) JOURNAL PEER REVIEWED RESTRICTED ACCESS FULL-TEXT HTM"
+    }
+   ]
+  },
+  {
+   "journal": "International Journal of Automation Technology",
+   "address": "https://www.jstage.jst.go.jp/browse/ijat/_pubinfo/-char/en",
+   "host": "www.jstage.jst.go.jp",
+   "status": 200,
+   "final": "https://www.jstage.jst.go.jp/browse/ijat/_pubinfo/-char/en",
+   "value": "1.1",
+   "year": 2025,
+   "problem": null,
+   "reader": "page",
+   "mentions": [
+    " 2026) Online ISSN : 1883-8022 Print ISSN : 1881-7629 ISSN-L : 1881-7629 1.1 2025 Journal Impact Factor (JIF) JOURNAL PEER REVIEWED OPEN ACCESS FULL-TEXT HTML DOAJ Scopus Journal home All issue",
+    "SSN : 1883-8022 Print ISSN : 1881-7629 ISSN-L : 1881-7629 1.1 2025 Journal Impact Factor (JIF) JOURNAL PEER REVIEWED OPEN ACCESS FULL-TEXT HTML DOAJ Scopus Journal home All issues Abo"
+   ],
+   "readings": [
+    {
+     "label": "7629 1.1 2025 Journal Impact Factor",
+     "value": "1.1",
+     "year": 2025,
+     "near": " ISSN : 1883-8022 Print ISSN : 1881-7629 ISSN-L : 1881-7629 1.1 2025 Journal Impact Factor (JIF) JOURNAL PEER REVIEWED OPEN ACCESS FULL-TEXT HTML DOAJ"
+    }
+   ]
+  },
+  {
+   "journal": "IEICE Transactions on Information and Systems",
+   "address": "https://www.jstage.jst.go.jp/browse/transinf/_pubinfo/-char/en",
+   "host": "www.jstage.jst.go.jp",
+   "status": 200,
+   "final": "https://www.jstage.jst.go.jp/browse/transinf/_pubinfo/-char/en",
    "value": null,
    "year": null,
    "problem": "the page prints no value with the label 'Impact Factor'",
+   "reader": "page",
+   "mentions": [],
    "readings": []
   },
   {
-   "journal": "Computer Speech and Language",
-   "address": "https://journalinsights.elsevier.com/journals/0885-2308",
-   "host": "journalinsights.elsevier.com",
-   "status": 403,
-   "final": "https://journalinsights.elsevier.com/journals/0885-2308",
+   "journal": "IEICE Transactions on Information and Systems",
+   "address": "https://www.ieice.org/eng_r/transactions/transactions_including_elex_comex_and_nolta.html",
+   "host": "www.ieice.org",
+   "status": 405,
+   "final": "https://www.ieice.org/eng_r/transactions/transactions_including_elex_comex_and_nolta.html",
    "value": null,
    "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Computer Speech and Language",
-   "address": "https://www.elsevier.com/journals/computer-speech-and-language/0885-2308",
-   "host": "www.elsevier.com",
-   "status": 403,
-   "final": "https://www.elsevier.com/journals/computer-speech-and-language/0885-2308",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Computers in Human Behavior",
-   "address": "https://www.sciencedirect.com/journal/computers-in-human-behavior",
-   "host": "www.sciencedirect.com",
-   "status": 403,
-   "final": "https://www.sciencedirect.com/journal/computers-in-human-behavior",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Computers in Human Behavior",
-   "address": "https://www.sciencedirect.com/journal/computers-in-human-behavior/about/insights",
-   "host": "www.sciencedirect.com",
-   "status": 403,
-   "final": "https://www.sciencedirect.com/journal/computers-in-human-behavior/about/insights",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Computers in Human Behavior",
-   "address": "https://shop.elsevier.com/journals/computers-in-human-behavior/0747-5632",
-   "host": "shop.elsevier.com",
-   "status": 200,
-   "final": "https://shop.elsevier.com/journals/computers-in-human-behavior/0747-5632",
-   "value": "12.2",
-   "year": null,
-   "problem": null,
-   "readings": [
-    {
-     "label": "7-5632 5 Year impact factor",
-     "value": "13.2",
-     "year": null,
-     "near": "nnual issues: 12 volumes , 12 issues ISSN: 0747-5632 5 Year impact factor: 13.2 Impact factor: 12.2 Journal metrics Computers in Human Beha"
-    },
-    {
-     "label": "factor: 13.2 Impact factor",
-     "value": "12.2",
-     "year": null,
-     "near": "umes , 12 issues ISSN: 0747-5632 5 Year impact factor: 13.2 Impact factor: 12.2 Journal metrics Computers in Human Behavior is a scholarly "
-    },
-    {
-     "label": "sue 12 5 Year impact factor",
-     "value": "13.2",
-     "year": null,
-     "near": ". Product details ISSN: 0747-5632 Volume 12 Issue 12 5 Year impact factor: 13.2 Impact factor: 12.2 Find out more Read the Computers in Hum"
-    },
-    {
-     "label": "factor: 13.2 Impact factor",
-     "value": "12.2",
-     "year": null,
-     "near": "SN: 0747-5632 Volume 12 Issue 12 5 Year impact factor: 13.2 Impact factor: 12.2 Find out more Read the Computers in Human Behavior Guide fo"
-    }
-   ]
-  },
-  {
-   "journal": "Computers in Human Behavior",
-   "address": "https://journalinsights.elsevier.com/journals/0747-5632",
-   "host": "journalinsights.elsevier.com",
-   "status": 403,
-   "final": "https://journalinsights.elsevier.com/journals/0747-5632",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Computers in Human Behavior",
-   "address": "https://www.elsevier.com/journals/computers-in-human-behavior/0747-5632",
-   "host": "www.elsevier.com",
-   "status": 403,
-   "final": "https://www.elsevier.com/journals/computers-in-human-behavior/0747-5632",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Expert Systems With Applications",
-   "address": "https://www.sciencedirect.com/journal/expert-systems-with-applications",
-   "host": "www.sciencedirect.com",
-   "status": 403,
-   "final": "https://www.sciencedirect.com/journal/expert-systems-with-applications",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Expert Systems With Applications",
-   "address": "https://www.sciencedirect.com/journal/expert-systems-with-applications/about/insights",
-   "host": "www.sciencedirect.com",
-   "status": 403,
-   "final": "https://www.sciencedirect.com/journal/expert-systems-with-applications/about/insights",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Expert Systems With Applications",
-   "address": "https://shop.elsevier.com/journals/expert-systems-with-applications/0957-4174",
-   "host": "shop.elsevier.com",
-   "status": 200,
-   "final": "https://shop.elsevier.com/journals/expert-systems-with-applications/0957-4174",
-   "value": "9.4",
-   "year": null,
-   "problem": null,
-   "readings": [
-    {
-     "label": "act factor: 9 Impact factor",
-     "value": "9.4",
-     "year": null,
-     "near": "volumes , 36 issues ISSN: 0957-4174 5 Year impact factor: 9 Impact factor: 9.4 Journal metrics Expert Systems With Applications is a refer"
-    },
-    {
-     "label": "act factor: 9 Impact factor",
-     "value": "9.4",
-     "year": null,
-     "near": " ISSN: 0957-4174 Volume 36 Issue 36 5 Year impact factor: 9 Impact factor: 9.4 Find out more Read the Expert Systems with Applications Gui"
-    }
-   ]
-  },
-  {
-   "journal": "Expert Systems With Applications",
-   "address": "https://journalinsights.elsevier.com/journals/0957-4174",
-   "host": "journalinsights.elsevier.com",
-   "status": 403,
-   "final": "https://journalinsights.elsevier.com/journals/0957-4174",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Expert Systems With Applications",
-   "address": "https://www.elsevier.com/journals/expert-systems-with-applications/0957-4174",
-   "host": "www.elsevier.com",
-   "status": 403,
-   "final": "https://www.elsevier.com/journals/expert-systems-with-applications/0957-4174",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Information Processing & Management",
-   "address": "https://www.sciencedirect.com/journal/information-processing-and-management",
-   "host": "www.sciencedirect.com",
-   "status": 403,
-   "final": "https://www.sciencedirect.com/journal/information-processing-and-management",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Information Processing & Management",
-   "address": "https://www.sciencedirect.com/journal/information-processing-and-management/about/insights",
-   "host": "www.sciencedirect.com",
-   "status": 403,
-   "final": "https://www.sciencedirect.com/journal/information-processing-and-management/about/insights",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Information Processing & Management",
-   "address": "https://shop.elsevier.com/journals/information-processing-and-management/0306-4573",
-   "host": "shop.elsevier.com",
-   "status": 200,
-   "final": "https://shop.elsevier.com/journals/information-processing-and-management/0306-4573",
-   "value": "8.1",
-   "year": null,
-   "problem": null,
-   "readings": [
-    {
-     "label": "6-4573 5 Year impact factor",
-     "value": "8.3",
-     "year": null,
-     "near": "t Annual issues: 1 volume , 8 issues ISSN: 0306-4573 5 Year impact factor: 8.3 Impact factor: 8.1 Journal metrics This journal is ranked b"
-    },
-    {
-     "label": "t factor: 8.3 Impact factor",
-     "value": "8.1",
-     "year": null,
-     "near": "volume , 8 issues ISSN: 0306-4573 5 Year impact factor: 8.3 Impact factor: 8.1 Journal metrics This journal is ranked by The Chartered Ass"
-    },
-    {
-     "label": "ssue 8 5 Year impact factor",
-     "value": "8.3",
-     "year": null,
-     "near": "ce. Product details ISSN: 0306-4573 Volume 1 Issue 8 5 Year impact factor: 8.3 Impact factor: 8.1 Find out more Read the Information Proce"
-    },
-    {
-     "label": "t factor: 8.3 Impact factor",
-     "value": "8.1",
-     "year": null,
-     "near": " ISSN: 0306-4573 Volume 1 Issue 8 5 Year impact factor: 8.3 Impact factor: 8.1 Find out more Read the Information Processing & Management "
-    }
-   ]
-  },
-  {
-   "journal": "Information Processing & Management",
-   "address": "https://journalinsights.elsevier.com/journals/0306-4573",
-   "host": "journalinsights.elsevier.com",
-   "status": 403,
-   "final": "https://journalinsights.elsevier.com/journals/0306-4573",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Information Processing & Management",
-   "address": "https://www.elsevier.com/journals/information-processing-and-management/0306-4573",
-   "host": "www.elsevier.com",
-   "status": 403,
-   "final": "https://www.elsevier.com/journals/information-processing-and-management/0306-4573",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "International Journal of Child-Computer Interaction",
-   "address": "https://www.sciencedirect.com/journal/international-journal-of-child-computer-interaction",
-   "host": "www.sciencedirect.com",
-   "status": 403,
-   "final": "https://www.sciencedirect.com/journal/international-journal-of-child-computer-interaction",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "International Journal of Child-Computer Interaction",
-   "address": "https://www.sciencedirect.com/journal/international-journal-of-child-computer-interaction/about/insights",
-   "host": "www.sciencedirect.com",
-   "status": 403,
-   "final": "https://www.sciencedirect.com/journal/international-journal-of-child-computer-interaction/about/insights",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "International Journal of Child-Computer Interaction",
-   "address": "https://shop.elsevier.com/journals/international-journal-of-child-computer-interaction/2212-8689",
-   "host": "shop.elsevier.com",
-   "status": 200,
-   "final": "https://shop.elsevier.com/journals/international-journal-of-child-computer-interaction/2212-8689",
-   "value": null,
-   "year": null,
-   "problem": "the page prints no value with the label 'Impact Factor'",
-   "readings": []
-  },
-  {
-   "journal": "International Journal of Child-Computer Interaction",
-   "address": "https://journalinsights.elsevier.com/journals/2212-8689",
-   "host": "journalinsights.elsevier.com",
-   "status": 403,
-   "final": "https://journalinsights.elsevier.com/journals/2212-8689",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "International Journal of Child-Computer Interaction",
-   "address": "https://www.elsevier.com/journals/international-journal-of-child-computer-interaction/2212-8689",
-   "host": "www.elsevier.com",
-   "status": 403,
-   "final": "https://www.elsevier.com/journals/international-journal-of-child-computer-interaction/2212-8689",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Natural Language Processing Journal",
-   "address": "https://www.sciencedirect.com/journal/natural-language-processing-journal",
-   "host": "www.sciencedirect.com",
-   "status": 403,
-   "final": "https://www.sciencedirect.com/journal/natural-language-processing-journal",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Natural Language Processing Journal",
-   "address": "https://www.sciencedirect.com/journal/natural-language-processing-journal/about/insights",
-   "host": "www.sciencedirect.com",
-   "status": 403,
-   "final": "https://www.sciencedirect.com/journal/natural-language-processing-journal/about/insights",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Natural Language Processing Journal",
-   "address": "https://shop.elsevier.com/journals/natural-language-processing-journal/2949-7191",
-   "host": "shop.elsevier.com",
-   "status": 404,
-   "final": "https://shop.elsevier.com/journals/natural-language-processing-journal/2949-7191",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 404)",
-   "readings": []
-  },
-  {
-   "journal": "Natural Language Processing Journal",
-   "address": "https://journalinsights.elsevier.com/journals/2949-7191",
-   "host": "journalinsights.elsevier.com",
-   "status": 403,
-   "final": "https://journalinsights.elsevier.com/journals/2949-7191",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Natural Language Processing Journal",
-   "address": "https://www.elsevier.com/journals/natural-language-processing-journal/2949-7191",
-   "host": "www.elsevier.com",
-   "status": 403,
-   "final": "https://www.elsevier.com/journals/natural-language-processing-journal/2949-7191",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Science Talks",
-   "address": "https://www.sciencedirect.com/journal/science-talks",
-   "host": "www.sciencedirect.com",
-   "status": 403,
-   "final": "https://www.sciencedirect.com/journal/science-talks",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Science Talks",
-   "address": "https://www.sciencedirect.com/journal/science-talks/about/insights",
-   "host": "www.sciencedirect.com",
-   "status": 403,
-   "final": "https://www.sciencedirect.com/journal/science-talks/about/insights",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Science Talks",
-   "address": "https://shop.elsevier.com/journals/science-talks/2772-5693",
-   "host": "shop.elsevier.com",
-   "status": 404,
-   "final": "https://shop.elsevier.com/journals/science-talks/2772-5693",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 404)",
-   "readings": []
-  },
-  {
-   "journal": "Science Talks",
-   "address": "https://journalinsights.elsevier.com/journals/2772-5693",
-   "host": "journalinsights.elsevier.com",
-   "status": 403,
-   "final": "https://journalinsights.elsevier.com/journals/2772-5693",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Science Talks",
-   "address": "https://www.elsevier.com/journals/science-talks/2772-5693",
-   "host": "www.elsevier.com",
-   "status": 403,
-   "final": "https://www.elsevier.com/journals/science-talks/2772-5693",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
+   "problem": "the host did not answer with the page (HTTP 405)",
+   "reader": "page",
+   "mentions": [],
    "readings": []
   },
   {
@@ -1054,79 +167,52 @@
    "value": null,
    "year": null,
    "problem": "the host did not answer with the page (HTTP 503)",
+   "reader": "page",
+   "mentions": [],
    "readings": []
   },
   {
-   "journal": "International Journal of Machine Learning and Cybernetics",
-   "address": "https://www.springer.com/journal/13042",
-   "host": "www.springer.com",
-   "status": 503,
-   "final": "https://www.springer.com/journal/13042",
+   "journal": "International Journal of Distance Education Technologies",
+   "address": "https://www.igi-global.com/journal/international-journal-distance-education-technologies/1078",
+   "host": "www.igi-global.com",
+   "status": 429,
+   "final": "https://www.igi-global.com/journal/international-journal-distance-education-technologies/1078",
    "value": null,
    "year": null,
-   "problem": "the host did not answer with the page (HTTP 503)",
+   "problem": "the host did not answer with the page (HTTP 429)",
+   "reader": "page",
+   "mentions": [],
    "readings": []
   },
   {
-   "journal": "Current Issues in Tourism",
-   "address": "https://www.tandfonline.com/journals/rcit20/about-this-journal",
-   "host": "www.tandfonline.com",
-   "status": 403,
-   "final": "https://www.tandfonline.com/journals/rcit20/about-this-journal",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Current Issues in Tourism",
-   "address": "https://www.tandfonline.com/action/journalInformation?show=journalMetrics&journalCode=rcit20",
-   "host": "www.tandfonline.com",
-   "status": 403,
-   "final": "https://www.tandfonline.com/action/journalInformation?show=journalMetrics&journalCode=rcit20",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Current Issues in Tourism",
-   "address": "https://www.tandfonline.com/journals/rcit20",
-   "host": "www.tandfonline.com",
-   "status": 403,
-   "final": "https://www.tandfonline.com/journals/rcit20",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "IEEE Access",
-   "address": "https://ieeeaccess.ieee.org/about/bibliometrics/",
-   "host": "ieeeaccess.ieee.org",
+   "journal": "Computer Speech and Language",
+   "address": "https://shop.elsevier.com/journals/computer-speech-and-language/0885-2308",
+   "host": "shop.elsevier.com",
    "status": 200,
-   "final": "https://ieeeaccess.ieee.org/about/bibliometrics/",
-   "value": "4.2",
-   "year": null,
-   "problem": null,
-   "readings": [
-    {
-     "label": "factor of 4.2 Impact factor",
-     "value": "4.2",
-     "year": null,
-     "near": "ation Reports (JCR), IEEE Access received: Impact factor of 4.2 Impact factor = citations in 2025 to articles published in 2023 and 2024/"
-    }
-   ]
-  },
-  {
-   "journal": "IEEE Access",
-   "address": "https://ieeeaccess.ieee.org/",
-   "host": "ieeeaccess.ieee.org",
-   "status": 200,
-   "final": "https://ieeeaccess.ieee.org/",
+   "final": "https://shop.elsevier.com/journals/computer-speech-and-language/0885-2308",
    "value": null,
    "year": null,
    "problem": "the page prints no value with the label 'Impact Factor'",
+   "reader": "page",
+   "mentions": [
+    "e Computer Speech and Language Annual issues: 6 volumes , 6 issues ISSN: 0885-2308 5 Year impact factor: 4 Impact factor: 3 Journal metrics An official publication of the International Speech C",
+    " and Language Annual issues: 6 volumes , 6 issues ISSN: 0885-2308 5 Year impact factor: 4 Impact factor: 3 Journal metrics An official publication of the International Speech Communication Asso",
+    "t of spoken language processing). Product details ISSN: 0885-2308 Volume 6 Issue 6 5 Year impact factor: 4 Impact factor: 3 Find out more Read the Computer Speech and Language Guide for Authors",
+    "age processing). Product details ISSN: 0885-2308 Volume 6 Issue 6 5 Year impact factor: 4 Impact factor: 3 Find out more Read the Computer Speech and Language Guide for Authors, Open Access pol"
+   ],
+   "readings": []
+  },
+  {
+   "journal": "International Journal of Child-Computer Interaction",
+   "address": "https://shop.elsevier.com/journals/international-journal-of-child-computer-interaction/2212-8689",
+   "host": "shop.elsevier.com",
+   "status": 200,
+   "final": "https://shop.elsevier.com/journals/international-journal-of-child-computer-interaction/2212-8689",
+   "value": null,
+   "year": null,
+   "problem": "the page prints no value with the label 'Impact Factor'",
+   "reader": "page",
+   "mentions": [],
    "readings": []
   },
   {
@@ -1138,6 +224,8 @@
    "value": null,
    "year": null,
    "problem": "the page prints no value with the label 'Impact Factor'",
+   "reader": "page",
+   "mentions": [],
    "readings": []
   },
   {
@@ -1149,286 +237,55 @@
    "value": null,
    "year": null,
    "problem": "the page prints no value with the label 'Impact Factor'",
+   "reader": "page",
+   "mentions": [],
    "readings": []
   },
   {
-   "journal": "IEEE Transactions on Affective Computing",
-   "address": "https://www.computer.org/publications/journal-impact-factors",
-   "host": "www.computer.org",
+   "journal": "IEEE Access",
+   "address": "https://ieeeaccess.ieee.org/about/bibliometrics/",
+   "host": "ieeeaccess.ieee.org",
    "status": 200,
-   "final": "https://www.computer.org/publications/journal-impact-factors",
-   "value": null,
+   "final": "https://ieeeaccess.ieee.org/about/bibliometrics/",
+   "value": "4.2",
    "year": null,
-   "problem": "the page prints no value with the label 'Impact Factor'",
-   "readings": []
-  },
-  {
-   "journal": "IEEE Transactions on Affective Computing",
-   "address": "https://innovate.ieee.org/ieee-journals-continue-to-excel-in-citation-rankings-2025/",
-   "host": "innovate.ieee.org",
-   "status": 200,
-   "final": "https://innovate.ieee.org/ieee-journals-continue-to-excel-in-citation-rankings/",
-   "value": null,
-   "year": null,
-   "problem": "the page prints more than one value: 11.3, 13.4, 13.7, 16.8, 18.3, 20.4, 30.9, 50.6, 9.7",
+   "problem": null,
+   "reader": "page",
+   "mentions": [
+    " Citation Reports (JCR) In the 2025 Journal Citation Reports (JCR), IEEE Access received: Impact factor of 4.2 Impact factor = citations in 2025 to articles published in 2023 and 2024/articles ",
+    "R) In the 2025 Journal Citation Reports (JCR), IEEE Access received: Impact factor of 4.2 Impact factor = citations in 2025 to articles published in 2023 and 2024/articles published in 2023 and"
+   ],
    "readings": [
     {
-     "label": "tion Systems (JIF",
-     "value": "50.6",
+     "label": "factor of 4.2 Impact factor",
+     "value": "4.2",
      "year": null,
-     "near": "ommunications, #1 in Computer Science, Information Systems (JIF: 50.6) IEEE Geoscience and Remote Sensing Magazine —#1 in Imaging"
-    },
-    {
-     "label": "mote Sensing (JIF",
-     "value": "13.7",
-     "year": null,
-     "near": "sing Magazine —#1 in Imaging Science, #1 in Remote Sensing (JIF: 13.7) IEEE/CAA Journal of Automatica Sinica —#1 in Automation an"
-    },
-    {
-     "label": "and Control (JIF",
-     "value": "18.3",
-     "year": null,
-     "near": "Journal of Automatica Sinica —#1 in Automation and Control (JIF: 18.3) IEEE Transactions on Cybernetics —#2 in Computer Science, "
-    },
-    {
-     "label": "on & Control (JIF",
-     "value": "11.3",
-     "year": null,
-     "near": " Computer Science, Cybernetics, #3 in Automation & Control (JIF: 11.3) Proceedings of the IEEE —#3 in Electrical Engineering (JIF"
-    },
-    {
-     "label": "Engineering (JIF",
-     "value": "30.9",
-     "year": null,
-     "near": "1.3) Proceedings of the IEEE —#3 in Electrical Engineering (JIF: 30.9) IEEE Transactions on Pattern Analysis and Machine Intellig"
-    },
-    {
-     "label": "Engineering (JIF",
-     "value": "20.4",
-     "year": null,
-     "near": "nce, Artificial Intelligence; #4 in Electrical Engineering (JIF: 20.4) IEEE Journal on Selected Areas in Communication —#2 in Tel"
-    },
-    {
-     "label": "mmunications (JIF",
-     "value": "16.8",
-     "year": null,
-     "near": " Selected Areas in Communication —#2 in Telecommunications (JIF: 16.8) IEEE Wireless Communications —#1 in Computer Science, Hard"
-    },
-    {
-     "label": "mmunications (JIF",
-     "value": "13.4",
-     "year": null,
-     "near": "ience, Hardware and Architecture; #3 in Telecommunications (JIF: 13.4) IEEE Transactions on Affective Computing —#1 in Computer S"
-    },
-    {
-     "label": "Cybernetics (JIF",
-     "value": "11.3",
-     "year": null,
-     "near": "n Affective Computing —#1 in Computer Science, Cybernetics (JIF: 11.3) IEEE Transactions on Neural Networks and Learning Systems "
-    },
-    {
-     "label": "Architecture (JIF",
-     "value": "9.7",
-     "year": null,
-     "near": "Systems —#2 in Computer Science, Hardware and Architecture (JIF: 9.7) Details of current journal rankings in a few sample catego"
+     "near": "ation Reports (JCR), IEEE Access received: Impact factor of 4.2 Impact factor = citations in 2025 to articles published in 2023 and 2024/"
     }
    ]
   },
   {
-   "journal": "IEEE Transactions on Affective Computing",
-   "address": "https://ieeexplore.ieee.org/rest/publication/home/metadata?pubid=5165369",
-   "host": "ieeexplore.ieee.org",
+   "journal": "IEEE Access",
+   "address": "https://ieeeaccess.ieee.org/about/bibliometrics/",
+   "host": "ieeeaccess.ieee.org",
    "status": 200,
-   "final": "https://ieeexplore.ieee.org/rest/publication/home/metadata?pubid=5165369",
-   "value": null,
-   "year": null,
-   "problem": "the page prints no value with the label 'Impact Factor'",
-   "readings": []
-  },
-  {
-   "journal": "IEICE Transactions on Information and Systems",
-   "address": "https://globals.ieice.org/en_transactions/information",
-   "host": "globals.ieice.org",
-   "status": 403,
-   "final": "https://globals.ieice.org/en_transactions/information",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "IEICE Transactions on Information and Systems",
-   "address": "https://www.jstage.jst.go.jp/browse/transinf/_pubinfo/-char/en",
-   "host": "www.jstage.jst.go.jp",
-   "status": 200,
-   "final": "https://www.jstage.jst.go.jp/browse/transinf/_pubinfo/-char/en",
-   "value": null,
-   "year": null,
-   "problem": "the page prints no value with the label 'Impact Factor'",
-   "readings": []
-  },
-  {
-   "journal": "International Journal of Automation Technology",
-   "address": "https://www.fujipress.jp/ijat/",
-   "host": "www.fujipress.jp",
-   "status": 200,
-   "final": "https://www.fujipress.jp/ijat/",
-   "value": null,
-   "year": null,
-   "problem": "the page prints no value with the label 'Impact Factor'",
-   "readings": []
-  },
-  {
-   "journal": "International Journal of Automation Technology",
-   "address": "https://www.jstage.jst.go.jp/browse/ijat/_pubinfo/-char/en",
-   "host": "www.jstage.jst.go.jp",
-   "status": 200,
-   "final": "https://www.jstage.jst.go.jp/browse/ijat/_pubinfo/-char/en",
-   "value": null,
-   "year": null,
-   "problem": "the page prints no value with the label 'Impact Factor'",
-   "readings": []
-  },
-  {
-   "journal": "Journal of Advanced Computational Intelligence and Intelligent Informatics",
-   "address": "https://www.jstage.jst.go.jp/browse/jaciii/_pubinfo/-char/en",
-   "host": "www.jstage.jst.go.jp",
-   "status": 200,
-   "final": "https://www.jstage.jst.go.jp/browse/jaciii/_pubinfo/-char/en",
-   "value": null,
-   "year": null,
-   "problem": "the page prints no value with the label 'Impact Factor'",
-   "readings": []
-  },
-  {
-   "journal": "Journal of Advanced Computational Intelligence and Intelligent Informatics",
-   "address": "https://www.fujipress.jp/jaciii/jc/",
-   "host": "www.fujipress.jp",
-   "status": 200,
-   "final": "https://www.fujipress.jp/jaciii/jc/",
-   "value": null,
-   "year": null,
-   "problem": "the page prints no value with the label 'Impact Factor'",
-   "readings": []
-  },
-  {
-   "journal": "International Journal of Biometrics",
-   "address": "https://www.inderscience.com/jhome.php?jcode=ijbm",
-   "host": "www.inderscience.com",
-   "status": 200,
-   "final": "https://www.inderscience.com/jhome.php?jcode=ijbm",
-   "value": "0.8",
+   "final": "https://ieeeaccess.ieee.org/about/bibliometrics/",
+   "value": "4.2",
    "year": 2025,
    "problem": null,
+   "reader": "ieee-access",
+   "mentions": [
+    " Citation Reports (JCR) In the 2025 Journal Citation Reports (JCR), IEEE Access received: Impact factor of 4.2 Impact factor = citations in 2025 to articles published in 2023 and 2024/articles ",
+    "R) In the 2025 Journal Citation Reports (JCR), IEEE Access received: Impact factor of 4.2 Impact factor = citations in 2025 to articles published in 2023 and 2024/articles published in 2023 and"
+   ],
    "readings": [
     {
-     "label": "alytics) 2025 JIF",
-     "value": "0.8",
+     "label": "Impact factor",
+     "value": "4.2",
      "year": 2025,
-     "near": "year Subscription price Impact factor (Clarivate Analytics) 2025 JIF 0.8 (5 Year Impact Factor 0.7) JCI 0.12 CiteScore 2.3 (2025) Bi"
-    },
-    {
-     "label": "F 0.8 (5 Year Impact Factor",
-     "value": "0.7",
-     "year": null,
-     "near": "ce Impact factor (Clarivate Analytics) 2025 JIF 0.8 (5 Year Impact Factor 0.7) JCI 0.12 CiteScore 2.3 (2025) Biometrics and human biometr"
+     "near": " 2025 Journal Citation Reports (JCR), IEEE Access received: Impact factor of 4.2 Impact factor = citations in 2025 to articles published in "
     }
    ]
-  },
-  {
-   "journal": "International Journal of Distance Education Technologies",
-   "address": "https://www.igi-global.com/journal/international-journal-distance-education-technologies/1078",
-   "host": "www.igi-global.com",
-   "status": 429,
-   "final": "https://www.igi-global.com/journal/international-journal-distance-education-technologies/1078",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 429)",
-   "readings": []
-  },
-  {
-   "journal": "International Journal of Engineering and Technology Innovation",
-   "address": "https://ojs.imeti.org/index.php/IJETI",
-   "host": "ojs.imeti.org",
-   "status": 200,
-   "final": "https://ojs.imeti.org/index.php/IJETI",
-   "value": "1.3",
-   "year": 2023,
-   "problem": null,
-   "readings": [
-    {
-     "label": "ng IJETI 2023 Journal Impact Factor",
-     "value": "1.3",
-     "year": 2023,
-     "near": "e Read more about The response from ChatGPT regarding IJETI 2023 Journal Impact Factor 1.3/Q3 2024-06-22 Pubished papers(since vol. 13, no.2) can be f"
-    }
-   ]
-  },
-  {
-   "journal": "International Journal of Engineering and Technology Innovation",
-   "address": "https://ojs.imeti.org/index.php/IJETI/about",
-   "host": "ojs.imeti.org",
-   "status": 200,
-   "final": "https://ojs.imeti.org/index.php/IJETI/about",
-   "value": null,
-   "year": null,
-   "problem": "the page prints no value with the label 'Impact Factor'",
-   "readings": []
-  },
-  {
-   "journal": "International Journal on Artificial Intelligence Tools",
-   "address": "https://www.worldscientific.com/worldscinet/ijait",
-   "host": "www.worldscientific.com",
-   "status": 403,
-   "final": "https://www.worldscientific.com/worldscinet/ijait",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "International Journal on Artificial Intelligence Tools",
-   "address": "https://www.worldscientific.com/page/ijait/aims-scope",
-   "host": "www.worldscientific.com",
-   "status": 403,
-   "final": "https://www.worldscientific.com/page/ijait/aims-scope",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Journal of Ambient Intelligence and Smart Environments",
-   "address": "https://journals.sagepub.com/home/aisa",
-   "host": "journals.sagepub.com",
-   "status": 403,
-   "final": "https://journals.sagepub.com/home/aisa",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Journal of Ambient Intelligence and Smart Environments",
-   "address": "https://journals.sagepub.com/metrics/aisa",
-   "host": "journals.sagepub.com",
-   "status": 403,
-   "final": "https://journals.sagepub.com/metrics/aisa",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Journal of Ambient Intelligence and Smart Environments",
-   "address": "https://us.sagepub.com/en-us/nam/journal-of-ambient-intelligence-and-smart-environments/journal203825",
-   "host": "us.sagepub.com",
-   "status": 403,
-   "final": "https://us.sagepub.com/en-us/nam/journal-of-ambient-intelligence-and-smart-environments/journal203825",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
   },
   {
    "journal": "Journal of the Association for Information Systems",
@@ -1439,127 +296,26 @@
    "value": null,
    "year": null,
    "problem": "the page prints no value with the label 'Impact Factor'",
+   "reader": "page",
+   "mentions": [
+    "ntributions and encourages theory based multi- or inter-disciplinary research. The 3-year impact factor of JAIS for 2025 is 7.5. The 5-year impact factor of JAIS for 2025 is 9.3. For Authors A ",
+    "inter-disciplinary research. The 3-year impact factor of JAIS for 2025 is 7.5. The 5-year impact factor of JAIS for 2025 is 9.3. For Authors A wide readership, as the journal is freely accessib"
+   ],
    "readings": []
   },
   {
-   "journal": "Journal of the Association for Information Systems",
-   "address": "https://aisel.aisnet.org/jais/",
-   "host": "aisel.aisnet.org",
+   "journal": "International Journal of Automation Technology",
+   "address": "https://www.fujipress.jp/ijat/au/",
+   "host": "www.fujipress.jp",
    "status": 200,
-   "final": "https://aisel.aisnet.org/jais/",
+   "final": "https://www.fujipress.jp/ijat/au/",
    "value": null,
    "year": null,
    "problem": "the page prints no value with the label 'Impact Factor'",
-   "readings": []
-  },
-  {
-   "journal": "Advances in Human-Computer Interaction",
-   "address": "https://onlinelibrary.wiley.com/journal/3637",
-   "host": "onlinelibrary.wiley.com",
-   "status": 403,
-   "final": "https://onlinelibrary.wiley.com/journal/3637",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Advances in Human-Computer Interaction",
-   "address": "https://www.hindawi.com/journals/ahci/",
-   "host": "www.hindawi.com",
-   "status": 403,
-   "final": "https://www.hindawi.com/journals/ahci/",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Advances in Artificial Intelligence",
-   "address": "https://www.hindawi.com/journals/aai/",
-   "host": "www.hindawi.com",
-   "status": 403,
-   "final": "https://www.hindawi.com/journals/aai/",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Advances in Artificial Intelligence",
-   "address": "https://onlinelibrary.wiley.com/journal/3524",
-   "host": "onlinelibrary.wiley.com",
-   "status": 403,
-   "final": "https://onlinelibrary.wiley.com/journal/3524",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "Journal of Open Research Software",
-   "address": "https://openresearchsoftware.metajnl.com/about",
-   "host": "openresearchsoftware.metajnl.com",
-   "status": 0,
-   "final": "https://openresearchsoftware.metajnl.com/about",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (URLError: <urlopen error timed out>)",
-   "readings": []
-  },
-  {
-   "journal": "Transactions of the Japanese Society for Artificial Intelligence",
-   "address": "https://www.jstage.jst.go.jp/browse/tjsai/_pubinfo/-char/en",
-   "host": "www.jstage.jst.go.jp",
-   "status": 200,
-   "final": "https://www.jstage.jst.go.jp/browse/tjsai/_pubinfo/-char/en",
-   "value": null,
-   "year": null,
-   "problem": "the page prints no value with the label 'Impact Factor'",
-   "readings": []
-  },
-  {
-   "journal": "Computer Software",
-   "address": "https://www.jstage.jst.go.jp/browse/jssst/_pubinfo/-char/en",
-   "host": "www.jstage.jst.go.jp",
-   "status": 200,
-   "final": "https://www.jstage.jst.go.jp/browse/jssst/_pubinfo/-char/en",
-   "value": null,
-   "year": null,
-   "problem": "the page prints no value with the label 'Impact Factor'",
-   "readings": []
-  },
-  {
-   "journal": "Journal of Japan Society for Fuzzy Theory and Intelligent Informatics",
-   "address": "https://www.jstage.jst.go.jp/browse/jsoft/_pubinfo/-char/en",
-   "host": "www.jstage.jst.go.jp",
-   "status": 200,
-   "final": "https://www.jstage.jst.go.jp/browse/jsoft/_pubinfo/-char/en",
-   "value": null,
-   "year": null,
-   "problem": "the page prints no value with the label 'Impact Factor'",
-   "readings": []
-  },
-  {
-   "journal": "International Journal of Computational Linguistics",
-   "address": "https://www.cscjournals.org/journals/IJCL/description.php",
-   "host": "www.cscjournals.org",
-   "status": 403,
-   "final": "https://www.cscjournals.org/journals/IJCL/description.php",
-   "value": null,
-   "year": null,
-   "problem": "the host did not answer with the page (HTTP 403)",
-   "readings": []
-  },
-  {
-   "journal": "International Journal of Computational Linguistics Research",
-   "address": "https://www.dline.info/jcl/",
-   "host": "www.dline.info",
-   "status": 200,
-   "final": "https://www.dline.info/jcl/",
-   "value": null,
-   "year": null,
-   "problem": "the page prints no value with the label 'Impact Factor'",
+   "reader": "page",
+   "mentions": [
+    "al matching. Most Viewed Abstracts are now shown on “ Most Viewed Abstracts” page Journal Impact Factor 2025 1.1 *This site is desgined based on HTML5 and CSS3 for modern browsers, e.g. Chrome,"
+   ],
    "readings": []
   }
  ]
