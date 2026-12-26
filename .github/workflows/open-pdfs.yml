@@ -4,6 +4,9 @@
 name: Search free PDFs
 
 on:
+  # TEMPORARY, for the test of the session. Removed before the pull request.
+  push:
+    branches: [claude/project-thread-u94aly]
   workflow_dispatch:
     inputs:
       ids:
@@ -39,9 +42,9 @@ jobs:
     timeout-minutes: 150
     env:
       REPORT_BRANCH: ${{ inputs.branch || 'reports' }}
-      IDS: ${{ inputs.ids || '' }}
+      IDS: ${{ inputs.ids || 'p0344,p0195,p0145,p0272,p0274,p0275' }}
       ADDRESSES: ${{ inputs.addresses || '' }}
-      UPDATE: ${{ inputs.update || 'no' }}
+      UPDATE: ${{ inputs.update || 'yes' }}
     steps:
       - uses: actions/checkout@v7
 
