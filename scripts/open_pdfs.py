@@ -33,7 +33,11 @@ as a free PDF only when five conditions are met:
        address keeps its class, because every visitor receives such an address
     4. the PDF has at least as many pages as the page range of the entry covers,
        and at most EXTRA_PAGES more
-    5. the first two pages contain the title of the entry
+    5. the first two pages contain the title of the entry. The title counts as
+       found when its letters and digits stand there in one run, or, for a title
+       of four or more words, when every word of the title stands somewhere on
+       the two pages (the layout of a PDF often splits a title). The evidence
+       then says "title found (words)"
 
 The number of pages and the text come from the programs pdfinfo and pdftotext
 (package poppler-utils). Each paper receives one verdict with its evidence:
@@ -44,7 +48,8 @@ The number of pages and the text come from the programs pdfinfo and pdftotext
                           the paper, or it shows no PDF and no download, or the
                           PDF address that it names leads to a login or to a
                           page that sells the paper. This verdict is never given
-                          after a refused request
+                          after a refused request: a check by hand can then set
+                          it only when it names the official page that was read
     not checked           every other case: a refused request, no address, a PDF
                           whose text cannot be read, a PDF without the title on
                           its first two pages, a page that offers a download
@@ -116,7 +121,7 @@ TOKEN_RE = re.compile(
     r"(?:[?&;](?:token|access_token|authtoken|auth|session|sessionid|session_id|sid|phpsessid|jsessionid|"
     r"expires|expiry|signature|sig|hmac|key-pair-id|policy|casa_token|ticket|wpnonce|download_token|"
     r"x-amz-[a-z0-9-]+|__cf_chl[a-z_]*)=|;jsessionid=)", re.I)
-LOGIN_RE = re.compile(r"/(?:login|signin|sign-in|sso|idp|authorize|shibboleth|wayf)(?:[/?.]|$)", re.I)
+LOGIN_RE = re.compile(r"/(?:login|sblogin|signin|sign-in|sso|idp|authorize|shibboleth|wayf)(?:[/?.]|$)", re.I)
 # Titles of the waiting pages that some sites send to a robot with the status 200 or 202.
 WALL_RE = re.compile(r"^\s*(?:one moment, please|just a moment|checking your browser|"
                      r"making sure you.re not a bot|attention required|access denied|"
@@ -357,6 +362,9 @@ def fetch(address, pause=PAUSE, timeout=TIMEOUT):
                 except ValueError:
                     out["failure"] = "a redirect to an address that does not parse"
                     return out
+                if not re.match(r"^https?://", uri, re.I):
+                    out["failure"] = "a redirect to an address that is not http or https"
+                    return out
                 continue
             out["status"] = status
             return out
@@ -407,10 +415,13 @@ def title_in(entry, text):
 
 def page_range(entry):
     """The number of pages that the page range of the venue covers, or None."""
-    m = re.search(r"pp?\.?\s*(\d{1,5})\s*[-–—~〜]\s*(\d{1,5})", entry.get("venue") or "")
-    if not m:
+    found = list(re.finditer(r"(?<![A-Za-z])(pp?)\.?\s*(\d{1,5})\s*[-–—~〜]\s*(\d{1,5})",
+                             entry.get("venue") or ""))
+    if not found:
         return None
-    first, last = int(m.group(1)), int(m.group(2))
+    # "Sep. 12-14" is no page range: a letter before the p rules a match out, and "pp" comes first.
+    m = next((x for x in found if x.group(1).lower() == "pp"), found[0])
+    first, last = int(m.group(2)), int(m.group(3))
     return last - first + 1 if 0 < last - first + 1 <= 400 else None
 
 
@@ -527,10 +538,16 @@ def read_page(answer, entry, probe=False):
            "offers": " ".join(offers.group(0).split())[:40] if offers else "",
            "licence": (parser.meta.get("dc.rights") or parser.meta.get("citation_license") or [""])[0][:120]}
     if probe:
-        out["text_head"] = " ".join(visible.split())[:400]
-        out["context"] = context_of(text, entry)
-        out["hints"] = hints_of(text)
+        # For the hand check. Addresses of people are left out of the report.
+        out["text_head"] = without_addresses(" ".join(visible.split()))[:400]
+        out["context"] = without_addresses(context_of(text, entry))
+        out["hints"] = [without_addresses(h) for h in hints_of(text)]
     return out
+
+
+def without_addresses(text):
+    """A text without e-mail addresses. A value that is no string comes back unchanged."""
+    return re.sub(r"\S+@\S+", "(address)", text) if isinstance(text, str) else text
 
 
 def hints_of(text, limit=12, width=110):
@@ -654,8 +671,7 @@ def read_pdf(body, entry, keep_text=False):
         out["title_found"] = title_in(entry, plain)
         if keep_text or not out["title_found"]:
             # For the hand check. Addresses of people are left out of the report.
-            head = re.sub(r"\S+@\S+", "(address)", " ".join(plain.split()))
-            out["text_head"] = head[:200]
+            out["text_head"] = without_addresses(" ".join(plain.split()))[:200]
     except (OSError, subprocess.SubprocessError) as exc:
         out["note"] = "pdfinfo or pdftotext failed: %s" % type(exc).__name__
     finally:
@@ -711,8 +727,11 @@ def pdf_state(row):
         return "unreadable: the file is larger than the limit of the scan"
     if pdf.get("pages") is None or pdf.get("text_chars") is None:
         return "unreadable: " + (pdf.get("note") or "the PDF could not be read")
-    if pdf["text_chars"] < 200:
+    if pdf["text_chars"] == 0:
         return "unreadable: the first two pages contain no text (a scanned paper)"
+    if pdf["text_chars"] < 200:
+        return "unreadable: the first two pages contain too little text for the title check (%d characters)" \
+            % pdf["text_chars"]
     if not pdf.get("title_found"):
         return "the first two pages do not contain the title"
     need = pdf.get("range_pages")
@@ -721,6 +740,17 @@ def pdf_state(row):
     if need and pdf["pages"] > need + EXTRA_PAGES:
         return "the PDF has %d pages, while the entry covers %d (perhaps a whole volume)" % (pdf["pages"], need)
     return "ok"
+
+
+def in_place_of_file(row):
+    """True for the page that a site shows in place of a file: a redirect ended on a page that
+    sells the paper or asks for a login, and the page does not show the title of the paper.
+
+    Such a page is the form for subscribers of the platform. Its links lead to
+    help files of the platform and not to the paper."""
+    page = row.get("page") or {}
+    return bool(row.get("kind") == "page" and not page.get("paper_page") and row.get("redirects", 0) > 0
+                and (page.get("sells") or row.get("login") or is_login(row.get("final_address") or "")))
 
 
 # --------------------------------------------------------------------------
@@ -830,7 +860,7 @@ def scan_entry(entry, sources, pause):
         rows.append(row)
         if index and row["kind"] == "page" and row["page"]["paper_page"]:
             queue = [q for q in queue if not q[2]]      # the title is listed here: the other index pages are not needed
-        if row["kind"] == "page":
+        if row["kind"] == "page" and not in_place_of_file(row):
             for item in row["page"]["pdf_addresses"]:
                 push(item["address"], "%s on %s" % (item["how"], row["final_address"]))
         if row["kind"] == "pdf" and pdf_state(row) == "ok" and row["class"] == "official":
@@ -860,6 +890,12 @@ def verdict_of(result, sources):
     rows = result.get("requests", [])
     for row in rows:
         row["class"] = sources.class_of_answer(row.get("address") or "", row.get("final_address") or "")
+    # An answer to a link of the page that a site shows in place of a file does
+    # not count (a report of an earlier scan can hold such answers), unless the
+    # answer met the five conditions.
+    forms = [r["final_address"] for r in rows if in_place_of_file(r)]
+    rows = [r for r in rows if pdf_state(r) == "ok"
+            or not any(r.get("origin", "").endswith(" on " + f) for f in forms)]
     good = [r for r in rows if pdf_state(r) == "ok"]
 
     def describe(r):
@@ -872,7 +908,7 @@ def verdict_of(result, sources):
     elsewhere = [r for r in good if r["class"] == "free copy elsewhere"]
     review = [r for r in good if r["class"] == "to review"]
     refused = [r for r in rows if r.get("kind") in ("refused", "failure")
-               or (r.get("kind") == "status" and r.get("status", 0) >= 500)]
+               or (r.get("kind") == "status" and (r.get("status") or 0) >= 500)]
     unreadable = [r for r in rows if r.get("kind") == "pdf" and pdf_state(r).startswith("unreadable")]
     pages = [r for r in rows if r.get("kind") == "page" and r["class"] == "official"
              and r["page"].get("paper_page") and not r["page"].get("index")]
@@ -977,17 +1013,19 @@ def verdict_of(result, sources):
         out["evidence"] = ". ".join(reasons)[:900]
     elif reasons:
         out["evidence"] += ". Official source not checked: " + ". ".join(reasons)[:500]
-    return with_hand_check(out, sources)
+    return with_hand_check(out, sources, refused=bool(refused))
 
 
-def with_hand_check(out, sources):
+def with_hand_check(out, sources, refused=False):
     """The verdict after the hand check of scripts/pdf_sources.json, where the scan left the official source open.
 
     A hand check never replaces a verdict that the scan proved. It is recorded
     with its method and its date, and `apply` does not use it: a link changes
     only after the proof of the scan. A hand check with the verdict "not
     checked" records a search that found no official source, or an address
-    that a person still has to open."""
+    that a person still has to open. After a refused request of the scan, a
+    hand check sets "no free PDF" only when its key `page` names the official
+    page that was read by hand. The evidence then shows that page."""
     hand = sources.hand_checks.get(out.get("id"))
     if not isinstance(hand, dict) or hand.get("verdict") not in VERDICTS or out["official_state"] != "not checked":
         return out
@@ -999,9 +1037,17 @@ def with_hand_check(out, sources):
         out.update(verdict="official free PDF", address=hand.get("address", ""), official_state="free",
                    source=sources.label_of(hand.get("address", "")) if hand.get("address") else "")
     elif hand["verdict"] == "no free PDF":
-        out["official_state"] = "no free PDF"
-        if out["verdict"] == "not checked":
-            out["verdict"] = "no free PDF"
+        if refused and not hand.get("page"):
+            out["open"] = hand.get("address", "")
+            note += (" (not used for the verdict: a request of the scan was refused, and this check names no "
+                     "official page that was read by hand)")
+        else:
+            out["official_state"] = "no free PDF"
+            if out["verdict"] == "not checked":
+                out["verdict"] = "no free PDF"
+            if refused:
+                note += ". Official page read by hand: %s" % hand["page"]
+                scan = ""
     elif hand["verdict"] == "free copy elsewhere":
         if out["verdict"] == "not checked":
             out.update(verdict="free copy elsewhere", address=hand.get("address", ""),
@@ -1254,6 +1300,8 @@ def cmd_revert(args):
         return 1
     write_data(os.path.join(args.root, DATA), data)
     print("%s: %d link(s) restored." % (args.id, done))
+    print("The restored link points into data/ again. Raise the limit data_links_papers in "
+          "scripts/check_limits.json by %d in the same commit, so that scripts/check_site.py passes." % done)
     return 0
 
 

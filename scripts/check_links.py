@@ -437,11 +437,15 @@ def official_pdf_links(root):
 
 def check_official_pdfs(rows, official, timeout=TIMEOUT, pause=PAUSE):
     """A link with a local copy must still answer with a PDF. Sets the key official_pdf of its row."""
+    asked = False
     for address in sorted(a for a in official if a in rows):
         row = rows[address]
         if row["class"] != "ok":
             row["official_pdf"] = "no answer of the class ok"
         else:
+            if asked:
+                time.sleep(pause)       # the sorted addresses of one host follow each other
+            asked = True
             try:
                 answer = request_once(to_uri(row.get("final_address") or address), "GET", timeout)
             except ValueError:
@@ -454,7 +458,6 @@ def check_official_pdfs(rows, official, timeout=TIMEOUT, pause=PAUSE):
                      or "").split(";")[0].strip().lower()
             row["official_pdf"] = "no PDF (status %s%s)" % (answer.get("status") or answer.get("failure", "none"),
                                                             ", " + ctype if ctype else "")
-            time.sleep(pause)
         row["note"] = join_notes(row.get("note", ""), "official PDF of a link with a local copy: "
                                  + row["official_pdf"])
 
