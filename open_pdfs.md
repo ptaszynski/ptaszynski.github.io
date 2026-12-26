@@ -1,0 +1,413 @@
+# Search for free PDFs of 2026-12-26
+
+386 paper(s) were checked. The file `open_pdfs.json` contains every request with its answer.
+
+| Verdict | Papers |
+|---|---|
+| official free PDF | 95 |
+| free copy elsewhere | 9 |
+| no free PDF | 0 |
+| not checked | 282 |
+
+Papers with a paper link into `data/`: 69. Of these: official free PDF 24, free copy elsewhere 2, no free PDF 0, not checked 43.
+
+## Official free PDF (95)
+
+| Id | Address | Evidence |
+|---|---|---|
+| p0001 | https://mdpi-res.com/bookfiles/book/9649/Application_of_Artificial_Intelligence_Methods_in_Processing_of_Emotions_Decisions_and_Opinions.pdf?v=1798251178 | https://mdpi-res.com/bookfiles/book/9649/Application_of_Artificial_Intelligence_Methods_in_Processing_of_Emotions_Decisions_and_Opinions.pdf?v=1798251178: status 200, %PDF-, 240 page(s), title found (title) |
+| p0017 | https://www.intechopen.com/citation-pdf-url/9601 | https://www.intechopen.com/citation-pdf-url/9601: status 200, %PDF-, 36 page(s), title found (title) |
+| p0020 | https://www.mdpi.com/2504-4990/8/3/65/pdf | https://www.mdpi.com/2504-4990/8/3/65/pdf: status 200, %PDF-, 51 page(s) for 51 of the entry, title found (title) |
+| p0021 | https://www.mdpi.com/2504-4990/8/2/50/pdf | https://www.mdpi.com/2504-4990/8/2/50/pdf: status 200, %PDF-, 40 page(s) for 40 of the entry, title found (title) |
+| p0024 | https://www.mdpi.com/2673-2688/6/9/239/pdf | https://www.mdpi.com/2673-2688/6/9/239/pdf: status 200, %PDF-, 16 page(s) for 16 of the entry, title found (title) |
+| p0025 | https://www.mdpi.com/2673-5768/6/3/133/pdf | https://www.mdpi.com/2673-5768/6/3/133/pdf: status 200, %PDF-, 23 page(s) for 23 of the entry, title found (title) |
+| p0026 | https://www.mdpi.com/2078-2489/16/5/418/pdf | https://www.mdpi.com/2078-2489/16/5/418/pdf: status 200, %PDF-, 19 page(s) for 19 of the entry, title found (title) |
+| p0028 | https://www.mdpi.com/2079-9292/13/24/4877/pdf | https://www.mdpi.com/2079-9292/13/24/4877/pdf: status 200, %PDF-, 18 page(s) for 18 of the entry, title found (title) |
+| p0031 | https://www.mdpi.com/1999-5903/16/9/322/pdf | https://www.mdpi.com/1999-5903/16/9/322/pdf: status 200, %PDF-, 32 page(s), title found (title) |
+| p0032 | https://www.mdpi.com/2076-3417/14/13/5912/pdf | https://www.mdpi.com/2076-3417/14/13/5912/pdf: status 200, %PDF-, 3 page(s), title found (title) |
+| p0035 | https://www.mdpi.com/2079-9292/13/9/1677/pdf | https://www.mdpi.com/2079-9292/13/9/1677/pdf: status 200, %PDF-, 36 page(s) for 36 of the entry, title found (title) |
+| p0036 | https://www.mdpi.com/2306-5729/9/1/1/pdf | https://www.mdpi.com/2306-5729/9/1/1/pdf: status 200, %PDF-, 26 page(s) for 26 of the entry, title found (title) |
+| p0037 | https://www.mdpi.com/2076-3417/13/21/11875/pdf | https://www.mdpi.com/2076-3417/13/21/11875/pdf: status 200, %PDF-, 32 page(s), title found (title) |
+| p0038 | https://www.jstage.jst.go.jp/article/jsoft/35/3/35_38/_pdf | https://www.jstage.jst.go.jp/article/jsoft/35/3/35_38/_pdf: status 200, %PDF-, 10 page(s) for 10 of the entry, title found (title) |
+| p0040 | https://www.mdpi.com/2071-1050/15/11/8748/pdf | https://www.mdpi.com/2071-1050/15/11/8748/pdf: status 200, %PDF-, 24 page(s), title found (title) |
+| p0047 | https://www.mdpi.com/2076-3417/12/5/2321/pdf | https://www.mdpi.com/2076-3417/12/5/2321/pdf: status 200, %PDF-, 24 page(s), title found (title) |
+| p0049 | https://www.mdpi.com/1660-4601/18/22/11759/pdf | https://www.mdpi.com/1660-4601/18/22/11759/pdf: status 200, %PDF-, 49 page(s), title found (title) |
+| p0050 | https://www.mdpi.com/2076-3417/11/14/6340/pdf | https://www.mdpi.com/2076-3417/11/14/6340/pdf: status 200, %PDF-, 28 page(s), title found (title) |
+| p0053 | https://www.mdpi.com/2071-1050/13/9/5137/pdf | https://www.mdpi.com/2071-1050/13/9/5137/pdf: status 200, %PDF-, 28 page(s), title found (words) |
+| p0061 | https://www.mdpi.com/2078-2489/10/11/329/pdf | https://www.mdpi.com/2078-2489/10/11/329/pdf: status 200, %PDF-, 21 page(s) for 21 of the entry, title found (words) |
+| p0062 | https://www.mdpi.com/2078-2489/10/10/317/pdf | https://www.mdpi.com/2078-2489/10/10/317/pdf: status 200, %PDF-, 19 page(s) for 19 of the entry, title found (words) |
+| p0063 | https://reference-global.com/download/article/10.2478/cqpi-2019-0052.pdf | https://reference-global.com/download/article/10.2478/cqpi-2019-0052.pdf: status 200, %PDF-, 8 page(s) for 8 of the entry, title found (title) |
+| p0069 | https://www.dline.info/jcl/fulltext/v9n1/jclv9n1_2.pdf | https://www.dline.info/jcl/fulltext/v9n1/jclv9n1_2.pdf: status 200, %PDF-, 17 page(s) for 17 of the entry, title found (title) |
+| p0070 | https://www.dline.info/jcl/fulltext/v9n1/jclv9n1_3.pdf | https://www.dline.info/jcl/fulltext/v9n1/jclv9n1_3.pdf: status 200, %PDF-, 15 page(s) for 15 of the entry, title found (title) |
+| p0103 | https://www.issj.net/journal/jissj/Vol13_No2/P3V13N2.pdf | https://www.issj.net/journal/jissj/Vol13_No2/P3V13N2.pdf: status 200, %PDF-, 18 page(s) for 18 of the entry, title found (title) |
+| p0072 | https://reference-global.com/download/article/10.4467/2353737XCT.17.200.7429.pdf | https://reference-global.com/download/article/10.4467/2353737XCT.17.200.7429.pdf: status 200, %PDF-, 15 page(s) for 15 of the entry, title found (title) |
+| p0076 | https://ojs.imeti.org/index.php/IJETI/article/view/124/152 | https://ojs.imeti.org/index.php/IJETI/article/view/124/152: status 200, %PDF-, 8 page(s) for 8 of the entry, title found (title) |
+| p0078 | https://www.jstage.jst.go.jp/article/transinf/E99.D/2/E99.D_2015EDP7115/_pdf | https://www.jstage.jst.go.jp/article/transinf/E99.D/2/E99.D_2015EDP7115/_pdf: status 200, %PDF-, 11 page(s) for 11 of the entry, title found (title) |
+| p0082 | https://www.jstage.jst.go.jp/article/imt/9/4/9_429/_pdf | https://www.jstage.jst.go.jp/article/imt/9/4/9_429/_pdf: status 200, %PDF-, 17 page(s) for 17 of the entry, title found (title) |
+| p0083 | https://www.jstage.jst.go.jp/article/jssst/31/2/31_2_151/_pdf | https://www.jstage.jst.go.jp/article/jssst/31/2/31_2_151/_pdf: status 200, %PDF-, 17 page(s) for 17 of the entry, title found (title) |
+| p0086 | https://www.dline.info/jcl/fulltext/v4n1/1.pdf | https://www.dline.info/jcl/fulltext/v4n1/1.pdf: status 200, %PDF-, 13 page(s) for 13 of the entry, title found (title) |
+| p0091 | https://www.dline.info/jcl/fulltext/v1n3/5.pdf | https://www.dline.info/jcl/fulltext/v1n3/5.pdf: status 200, %PDF-, 20 page(s) for 20 of the entry, title found (title) |
+| p0092 | https://www.dline.info/jcl/fulltext/v1n3/3.pdf | https://www.dline.info/jcl/fulltext/v1n3/3.pdf: status 200, %PDF-, 13 page(s) for 10 of the entry, title found (title) |
+| p0093 | https://www.dline.info/jcl/fulltext/v1n3/6.pdf | https://www.dline.info/jcl/fulltext/v1n3/6.pdf: status 200, %PDF-, 9 page(s) for 9 of the entry, title found (title) |
+| p0096 | https://www.jstage.jst.go.jp/article/jsoft/22/1/22_1_73/_pdf | https://www.jstage.jst.go.jp/article/jsoft/22/1/22_1_73/_pdf: status 200, %PDF-, 17 page(s) for 17 of the entry, title found (title) |
+| p0097 | https://www.jstage.jst.go.jp/article/imt/5/1/5_1_216/_pdf | https://www.jstage.jst.go.jp/article/imt/5/1/5_1_216/_pdf: status 200, %PDF-, 8 page(s) for 8 of the entry, title found (title) |
+| p0098 | https://www.jstage.jst.go.jp/article/tjsai/25/1/25_1_114/_pdf | https://www.jstage.jst.go.jp/article/tjsai/25/1/25_1_114/_pdf: status 200, %PDF-, 8 page(s) for 8 of the entry, title found (title) |
+| p0101 | https://www.jstage.jst.go.jp/article/transinf/E92.D/12/E92.D_12_2394/_pdf | https://www.jstage.jst.go.jp/article/transinf/E92.D/12/E92.D_12_2394/_pdf: status 200, %PDF-, 8 page(s) for 8 of the entry, title found (title) |
+| p0102 | https://www.jstage.jst.go.jp/article/jsoft/21/2/21_2_194/_pdf | https://www.jstage.jst.go.jp/article/jsoft/21/2/21_2_194/_pdf: status 200, %PDF-, 20 page(s) for 20 of the entry, title found (title) |
+| p0104 | https://ceur-ws.org/Vol-4178/paper4.pdf | https://ceur-ws.org/Vol-4178/paper4.pdf: status 200, %PDF-, 11 page(s) for 11 of the entry, title found (title) |
+| p0105 | https://ceur-ws.org/Vol-4178/paper5.pdf | https://ceur-ws.org/Vol-4178/paper5.pdf: status 200, %PDF-, 12 page(s) for 12 of the entry, title found (title) |
+| p0106 | https://ceur-ws.org/Vol-4178/paper12.pdf | https://ceur-ws.org/Vol-4178/paper12.pdf: status 200, %PDF-, 12 page(s) for 12 of the entry, title found (title) |
+| p0107 | https://aclanthology.org/2025.wmt-1.100.pdf | https://aclanthology.org/2025.wmt-1.100.pdf: status 200, %PDF-, 7 page(s) for 7 of the entry, title found (title) |
+| p0120 | https://aclanthology.org/2024.semeval-1.21.pdf | https://aclanthology.org/2024.semeval-1.21.pdf: status 200, %PDF-, 6 page(s) for 6 of the entry, title found (title) |
+| p0148 | https://aclanthology.org/2020.coling-demos.16.pdf | https://aclanthology.org/2020.coling-demos.16.pdf: status 200, %PDF-, 6 page(s) for 6 of the entry, title found (title) |
+| p0180 | https://ojs.ub.uni-konstanz.de/cpa/article/view/6894/6190 | https://ojs.ub.uni-konstanz.de/cpa/article/view/6894/6190: status 200, %PDF-, 4 page(s) for 4 of the entry, title found (title) |
+| p0188 | https://ls13-www.cs.tu-dortmund.de/homepage/ip2015/papers/Brute%20Force%20Works%20Best.pdf | https://ls13-www.cs.tu-dortmund.de/homepage/ip2015/papers/Brute%20Force%20Works%20Best.pdf: status 200, %PDF-, 2 page(s), title found (title) |
+| p0190 | https://ijcai.org/proceedings/2015/0640.pdf | https://ijcai.org/proceedings/2015/0640.pdf: status 200, %PDF-, 2 page(s), title found (title) |
+| p0193 | https://research.nii.ac.jp/ntcir/workshop/OnlineProceedings11/pdf/NTCIR/QALab/06-NTCIR11-QALAB-KimuraY.pdf | https://research.nii.ac.jp/ntcir/workshop/OnlineProceedings11/pdf/NTCIR/QALab/06-NTCIR11-QALAB-KimuraY.pdf: status 200, %PDF-, 6 page(s) for 6 of the entry, title found (title) |
+| p0198 | https://aclanthology.org/W14-2610.pdf | https://aclanthology.org/W14-2610.pdf: status 200, %PDF-, 7 page(s) for 7 of the entry, title found (title) |
+| p0200 | https://cdn.aaai.org/ocs/7691/7691-34405-1-PB.pdf | https://cdn.aaai.org/ocs/7691/7691-34405-1-PB.pdf: status 200, %PDF-, 8 page(s) for 8 of the entry, title found (title) |
+| p0201 | https://cdn.aaai.org/ocs/7707/7707-34397-1-PB.pdf | https://cdn.aaai.org/ocs/7707/7707-34397-1-PB.pdf: status 200, %PDF-, 8 page(s) for 8 of the entry, title found (title) |
+| p0202 | https://aclanthology.org/I13-1066.pdf | https://aclanthology.org/I13-1066.pdf: status 200, %PDF-, 8 page(s) for 8 of the entry, title found (title) |
+| p0207 | https://aclanthology.org/W12-3714.pdf | https://aclanthology.org/W12-3714.pdf: status 200, %PDF-, 10 page(s) for 10 of the entry, title found (title) |
+| p0210 | https://www.ai-gakkai.or.jp/jsai2012/webprogram/2012/pdf/722.pdf | https://www.ai-gakkai.or.jp/jsai2012/webprogram/2012/pdf/722.pdf: status 200, %PDF-, 10 page(s), title found (title) |
+| p0221 | https://cdn.aaai.org/ocs/968/968-4260-1-PB.pdf | https://cdn.aaai.org/ocs/968/968-4260-1-PB.pdf: status 200, %PDF-, 2 page(s), title found (title) |
+| p0227 | https://ijcai.org/proceedings/2009/0246.pdf | https://ijcai.org/proceedings/2009/0246.pdf: status 200, %PDF-, 6 page(s) for 6 of the entry, title found (title) |
+| p0252 | https://www.jstage.jst.go.jp/article/sit/2025/0/2025_A-3-1/_pdf | https://www.jstage.jst.go.jp/article/sit/2025/0/2025_A-3-1/_pdf: status 200, %PDF-, 4 page(s), title found (title) |
+| p0253 | https://www.jstage.jst.go.jp/article/sit/2025/0/2025_A-3-3/_pdf | https://www.jstage.jst.go.jp/article/sit/2025/0/2025_A-3-3/_pdf: status 200, %PDF-, 4 page(s), title found (title) |
+| p0254 | https://www.anlp.jp/proceedings/annual_meeting/2025/pdf_dir/A10-6.pdf | https://www.anlp.jp/proceedings/annual_meeting/2025/pdf_dir/A10-6.pdf: status 200, %PDF-, 6 page(s), title found (title) |
+| p0255 | https://www.anlp.jp/proceedings/annual_meeting/2025/pdf_dir/Q7-12.pdf | https://www.anlp.jp/proceedings/annual_meeting/2025/pdf_dir/Q7-12.pdf: status 200, %PDF-, 5 page(s), title found (title) |
+| p0286 | https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/A12-3.pdf | https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/A12-3.pdf: status 200, %PDF-, 6 page(s) for 6 of the entry, title found (title) |
+| p0287 | https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/P1-8.pdf | https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/P1-8.pdf: status 200, %PDF-, 5 page(s) for 5 of the entry, title found (title) |
+| p0365 | https://www.anlp.jp/proceedings/annual_meeting/2020/pdf_dir/D1-3.pdf | https://www.anlp.jp/proceedings/annual_meeting/2020/pdf_dir/D1-3.pdf: status 200, %PDF-, 4 page(s), title found (title) |
+| p0300 | https://www.jstage.jst.go.jp/article/pjsai/JSAI2019/0/JSAI2019_2E4OS904/_pdf | https://www.jstage.jst.go.jp/article/pjsai/JSAI2019/0/JSAI2019_2E4OS904/_pdf: status 200, %PDF-, 4 page(s), title found (title) |
+| p0301 | https://www.anlp.jp/proceedings/annual_meeting/2019/pdf_dir/E5-3.pdf | https://www.anlp.jp/proceedings/annual_meeting/2019/pdf_dir/E5-3.pdf: status 200, %PDF-, 4 page(s), title found (title) |
+| p0309 | https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/D1-6.pdf | https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/D1-6.pdf: status 200, %PDF-, 4 page(s), title found (title) |
+| p0311 | https://www.ai-gakkai.or.jp/jsai2017/webprogram/2017/pdf/474.pdf | https://www.ai-gakkai.or.jp/jsai2017/webprogram/2017/pdf/474.pdf: status 200, %PDF-, 4 page(s) for 4 of the entry, title found (title) |
+| p0312 | https://www.ai-gakkai.or.jp/jsai2017/webprogram/2017/pdf/510.pdf | https://www.ai-gakkai.or.jp/jsai2017/webprogram/2017/pdf/510.pdf: status 200, %PDF-, 4 page(s) for 4 of the entry, title found (title) |
+| p0313 | https://www.jcss.gr.jp/meetings/jcss2016/proceedings/pdf/JCSS2016_P1-12.pdf | https://www.jcss.gr.jp/meetings/jcss2016/proceedings/pdf/JCSS2016_P1-12.pdf: status 200, %PDF-, 6 page(s) for 6 of the entry, title found (title) |
+| p0317 | https://www.anlp.jp/proceedings/annual_meeting/2016/pdf_dir/P16-2.pdf | https://www.anlp.jp/proceedings/annual_meeting/2016/pdf_dir/P16-2.pdf: status 200, %PDF-, 4 page(s) for 4 of the entry, title found (title) |
+| p0318 | https://www.anlp.jp/proceedings/annual_meeting/2016/pdf_dir/P2-3.pdf | https://www.anlp.jp/proceedings/annual_meeting/2016/pdf_dir/P2-3.pdf: status 200, %PDF-, 2 page(s) for 2 of the entry, title found (title) |
+| p0319 | https://www.anlp.jp/proceedings/annual_meeting/2016/pdf_dir/P2-6.pdf | https://www.anlp.jp/proceedings/annual_meeting/2016/pdf_dir/P2-6.pdf: status 200, %PDF-, 2 page(s) for 2 of the entry, title found (title) |
+| p0331 | https://www.anlp.jp/proceedings/annual_meeting/2014/pdf_dir/P7-17.pdf | https://www.anlp.jp/proceedings/annual_meeting/2014/pdf_dir/P7-17.pdf: status 200, %PDF-, 4 page(s) for 4 of the entry, title found (title) |
+| p0332 | https://www.anlp.jp/proceedings/annual_meeting/2014/pdf_dir/P1-1.pdf | https://www.anlp.jp/proceedings/annual_meeting/2014/pdf_dir/P1-1.pdf: status 200, %PDF-, 4 page(s) for 4 of the entry, title found (title) |
+| p0336 | https://www.ai-gakkai.or.jp/jsai2013/webprogram/2013/pdf/462.pdf | https://www.ai-gakkai.or.jp/jsai2013/webprogram/2013/pdf/462.pdf: status 200, %PDF-, 4 page(s), title found (title) |
+| p0337 | https://www.anlp.jp/proceedings/annual_meeting/2013/pdf_dir/P2-5.pdf | https://www.anlp.jp/proceedings/annual_meeting/2013/pdf_dir/P2-5.pdf: status 200, %PDF-, 4 page(s) for 4 of the entry, title found (title) |
+| p0339 | https://www.anlp.jp/proceedings/annual_meeting/2012/pdf_dir/B2-4.pdf | https://www.anlp.jp/proceedings/annual_meeting/2012/pdf_dir/B2-4.pdf: status 200, %PDF-, 4 page(s) for 4 of the entry, title found (title) |
+| p0340 | https://www.anlp.jp/proceedings/annual_meeting/2012/pdf_dir/B2-9.pdf | https://www.anlp.jp/proceedings/annual_meeting/2012/pdf_dir/B2-9.pdf: status 200, %PDF-, 4 page(s) for 4 of the entry, title found (title) |
+| p0341 | https://www.anlp.jp/proceedings/annual_meeting/2012/pdf_dir/F3-6.pdf | https://www.anlp.jp/proceedings/annual_meeting/2012/pdf_dir/F3-6.pdf: status 200, %PDF-, 4 page(s) for 4 of the entry, title found (title) |
+| p0342 | https://www.anlp.jp/proceedings/annual_meeting/2012/pdf_dir/P2-8.pdf | https://www.anlp.jp/proceedings/annual_meeting/2012/pdf_dir/P2-8.pdf: status 200, %PDF-, 4 page(s) for 4 of the entry, title found (title) |
+| p0343 | https://www.anlp.jp/proceedings/annual_meeting/2012/pdf_dir/B5-1.pdf | https://www.anlp.jp/proceedings/annual_meeting/2012/pdf_dir/B5-1.pdf: status 200, %PDF-, 4 page(s) for 4 of the entry, title found (title) |
+| p0345 | https://www.anlp.jp/proceedings/annual_meeting/2011/pdf_dir/P3-22.pdf | https://www.anlp.jp/proceedings/annual_meeting/2011/pdf_dir/P3-22.pdf: status 200, %PDF-, 4 page(s) for 4 of the entry, title found (title) |
+| p0346 | https://www.anlp.jp/proceedings/annual_meeting/2011/pdf_dir/E5-6.pdf | https://www.anlp.jp/proceedings/annual_meeting/2011/pdf_dir/E5-6.pdf: status 200, %PDF-, 4 page(s) for 4 of the entry, title found (title) |
+| p0349 | https://www.anlp.jp/proceedings/annual_meeting/2010/pdf_dir/PA2-28.pdf | https://www.anlp.jp/proceedings/annual_meeting/2010/pdf_dir/PA2-28.pdf: status 200, %PDF-, 4 page(s) for 4 of the entry, title found (title) |
+| p0350 | https://www.anlp.jp/proceedings/annual_meeting/2010/pdf_dir/PA1-20.pdf | https://www.anlp.jp/proceedings/annual_meeting/2010/pdf_dir/PA1-20.pdf: status 200, %PDF-, 4 page(s) for 4 of the entry, title found (words) |
+| p0354 | https://www.anlp.jp/proceedings/annual_meeting/2009/pdf_dir/P3-31.pdf | https://www.anlp.jp/proceedings/annual_meeting/2009/pdf_dir/P3-31.pdf: status 200, %PDF-, 4 page(s) for 4 of the entry, title found (title) |
+| p0355 | https://www.anlp.jp/proceedings/annual_meeting/2009/pdf_dir/P2-18.pdf | https://www.anlp.jp/proceedings/annual_meeting/2009/pdf_dir/P2-18.pdf: status 200, %PDF-, 4 page(s) for 4 of the entry, title found (title) |
+| p0358 | https://www.anlp.jp/proceedings/annual_meeting/2008/pdf_dir/PA1-6.pdf | https://www.anlp.jp/proceedings/annual_meeting/2008/pdf_dir/PA1-6.pdf: status 200, %PDF-, 4 page(s) for 4 of the entry, title found (title) |
+| p0391 | https://www.jstage.jst.go.jp/article/jjsai/32/3/32_333/_pdf | https://www.jstage.jst.go.jp/article/jjsai/32/3/32_333/_pdf: status 200, %PDF-, 9 page(s) for 9 of the entry, title found (title) |
+| p0392 | https://www.jstage.jst.go.jp/article/jjsai/32/3/32_342/_pdf | https://www.jstage.jst.go.jp/article/jjsai/32/3/32_342/_pdf: status 200, %PDF-, 8 page(s) for 8 of the entry, title found (title) |
+| p0393 | https://www.jstage.jst.go.jp/article/jjsai/32/3/32_350/_pdf | https://www.jstage.jst.go.jp/article/jjsai/32/3/32_350/_pdf: status 200, %PDF-, 6 page(s) for 6 of the entry, title found (title) |
+| p0394 | https://www.jstage.jst.go.jp/article/jjsai/32/3/32_356/_pdf | https://www.jstage.jst.go.jp/article/jjsai/32/3/32_356/_pdf: status 200, %PDF-, 8 page(s) for 8 of the entry, title found (title) |
+| p0395 | https://sigai.acm.org/static/aimatters/2-4/AIMatters-2-4-06-Nakajima.pdf | https://sigai.acm.org/static/aimatters/2-4/AIMatters-2-4-06-Nakajima.pdf: status 200, %PDF-, 3 page(s) for 3 of the entry, title found (title) |
+| p0398 | https://ipsj.ixsq.nii.ac.jp/record/80586/files/IPSJ-MGN530304.pdf | https://ipsj.ixsq.nii.ac.jp/record/80586/files/IPSJ-MGN530304.pdf: status 200, %PDF-, 7 page(s) for 7 of the entry, title found (words) |
+
+## Free copy elsewhere (9)
+
+| Id | Address | Evidence |
+|---|---|---|
+| p0044 | https://arxiv.org/pdf/2301.07295 | https://arxiv.org/pdf/2301.07295: status 200, %PDF-, 14 page(s), title found (title); official source not checked: https://www.sciencedirect.com/science/article/pii/S0306457322002497: status 403 |
+| p0052 | https://arxiv.org/pdf/2111.01689 | https://arxiv.org/pdf/2111.01689: status 200, %PDF-, 73 page(s), title found (title); official source not checked: https://www.sciencedirect.com/science/article/pii/S0306457321001126: status 403 |
+| p0090 | https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63623/IJCL-17.pdf | https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63623/IJCL-17.pdf: status 200, %PDF-, 14 page(s) for 13 of the entry, title found (title); official source not checked: https://www.cscjournals.org/manuscript/Journals/IJCL/Volume2/Issue1/IJCL-17.pdf: status 403 |
+| p0099 | https://eprints.lib.hokudai.ac.jp/repo/huscap/all/47138/IJB2-2_134-154.pdf | https://eprints.lib.hokudai.ac.jp/repo/huscap/all/47138/IJB2-2_134-154.pdf: status 200, %PDF-, 22 page(s) for 21 of the entry, title found (title); the official page https://www.inderscience.com/info/inarticle.php?artid=31793 was read (title "Article: Contextual affect analysis: a system for verification of emotion approp"), and the page shows "Purchase this article" |
+| p0100 | https://eprints.lib.hokudai.ac.jp/repo/huscap/all/45018/JAISE2-1_31-48.pdf | https://eprints.lib.hokudai.ac.jp/repo/huscap/all/45018/JAISE2-1_31-48.pdf: status 200, %PDF-, 19 page(s) for 18 of the entry, title found (title); official source not checked: https://doi.org/10.3233/ais-2010-0053: status 403 |
+| p0181 | https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63953/Recognizing%20and%20Converting%20Cockney%20Rhyming%20Slang%20for%20Cyberbullying%20And%20Crime%20Detection.pdf | https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63953/Recognizing%20and%20Converting%20Cockney%20Rhyming%20Slang%20for%20Cyberbullying%20And%20Crime%20Detection.pdf: status 200, %PDF-, 7 page(s), title found (title); official source not checked: no request reached the official page of the paper (https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63953/Recognizing%20and%20Converting%20Cockney%20Rhyming%20Slang%20for%20Cyberbullying%20And%20Crime%20Detection.pdf: ok) |
+| p0214 | https://eprints.lib.hokudai.ac.jp/dspace/bitstream/2115/63988/1/Multi-humoroid-%20joking%20system%20that%20reacts%20with%20humor%20to%20humans%27%20bad%20moods.pdf | https://eprints.lib.hokudai.ac.jp/dspace/bitstream/2115/63988/1/Multi-humoroid-%20joking%20system%20that%20reacts%20with%20humor%20to%20humans%27%20bad%20moods.pdf: status 200, %PDF-, 3 page(s) for 2 of the entry, title found (title); official source not checked: https://dl.acm.org/doi/10.5555/1838206.1838418: status 403 |
+| p0229 | https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63991/Humoroids%20-%20Coversational%20Agents%20That%20Induce%20Positive%20Emotions%20with%20Humor.pdf | https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63991/Humoroids%20-%20Coversational%20Agents%20That%20Induce%20Positive%20Emotions%20with%20Humor.pdf: status 200, %PDF-, 3 page(s) for 2 of the entry, title found (title); official source not checked: https://dl.acm.org/doi/10.5555/1558109.1558196: status 403 |
+| p0389 | https://arxiv.org/pdf/1808.00926 | https://arxiv.org/pdf/1808.00926: status 200, %PDF-, 10 page(s), title found (title); official source not checked: no request reached the official page of the paper (https://arxiv.org/abs/1808.00926: a page that does not show the title; https://arxiv.org/pdf/1808.00926: ok) |
+
+## Not checked (282)
+
+| Id | Address | Evidence |
+|---|---|---|
+| p0000 |  | https://doi.org/10.1007/978-3-032-21184-2_4: status 503; https://link.springer.com/book/9783032211835: status 503; https://link.springer.com/content/pdf/10.1007/978-3-032-21184-2_4: status 503 |
+| p0002 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0003 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0004 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0006 |  | https://link.springer.com/chapter/10.1007/978-3-031-05328-3_20: status 503; https://doi.org/10.1007/978-3-031-05328-3_20: status 503; https://link.springer.com/content/pdf/10.1007/978-3-031-05328-3_20: status 503 |
+| p0005 |  | https://link.springer.com/chapter/10.1007/978-3-030-66527-2_10: status 503; https://doi.org/10.1007/978-3-030-66527-2_10: status 503; http://link.springer.com/content/pdf/10.1007/978-3-030-66527-2_10: status 503 |
+| p0007 |  | https://link.springer.com/chapter/10.1007/978-3-030-25719-4_54: status 503; https://doi.org/10.1007/978-3-030-25719-4_54: status 503; http://link.springer.com/content/pdf/10.1007/978-3-030-25719-4_54: status 503 |
+| p0008 |  | https://link.springer.com/chapter/10.1007/978-3-030-25719-4_50: status 503; https://doi.org/10.1007/978-3-030-25719-4_50: status 503; http://link.springer.com/content/pdf/10.1007/978-3-030-25719-4_50: status 503 |
+| p0018 |  | https://link.springer.com/chapter/10.1007/978-3-030-14526-2_9: status 503; https://www.springer.com/gp/book/9783030145255: status 503; https://doi.org/10.1007/978-3-030-14526-2_9: status 503; http://link.springer.com/content/pdf/10.1007/978-3-030-14526-2_9: status 503 |
+| p0009 |  | https://www.igi-global.com/book/automatic-cyberbullying-detection/187225: status 429 |
+| p0010 |  | https://www.morikita.co.jp/books/book/3026: status 503 |
+| p0019 |  | https://link.springer.com/chapter/10.1007/978-3-319-41661-8_64: status 503; https://link.springer.com/book/10.1007/978-3-319-41661-8: status 503; https://doi.org/10.1007/978-3-319-41661-8_64: status 503; http://link.springer.com/content/pdf/10.1007/978-3-319-41661-8_64: status 503 |
+| p0011 |  | https://doi.org/10.1007/978-3-662-47227-9_8: status 503; https://link.springer.com/book/10.1007/978-3-662-47227-9: status 503; https://link.springer.com/content/pdf/10.1007/978-3-662-47227-9_8: status 503 |
+| p0012 |  | the official page https://www.routledge.com/Mining-User-Generated-Content/Moens-Li-Chua/p/book/9781466557406 shows "Open Access", and the scan found no PDF address on it |
+| p0013 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0014 |  | the official page https://ebooks.iospress.nl/publication/28197 shows "Open Access", and the scan found no PDF address on it |
+| p0015 |  | https://doi.org/10.4018/978-1-4666-0954-9.ch012: status 429; https://www.igi-global.com/chapter/science-emoticons-research-framework-state/65062: status 429 |
+| p0016 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0022 |  | no request reached the official page of the paper (https://doi.org/10.1016/j.ipm.2025.104316: a page that does not show the title) |
+| p0023 |  | https://www.tandfonline.com/doi/full/10.1080/13683500.2025.2531456: status 403; https://doi.org/10.1080/13683500.2025.2531456: status 403; https://www.tandfonline.com/doi/pdf/10.1080/13683500.2025.2531456: status 403 |
+| p0027 |  | https://www.sciencedirect.com/science/article/pii/S2949719125000081: status 403 |
+| p0029 |  | https://doi.org/10.1109/ACCESS.2024.3495694: status 202; http://xplorestaging.ieee.org/ielx8/6287639/10380310/10750170.pdf?arnumber=10750170: status 502 |
+| p0030 |  | https://www.sciencedirect.com/science/article/pii/S2949719124000542: status 403 |
+| p0033 |  | https://link.springer.com/article/10.1007/s13042-024-02247-8: status 503; https://doi.org/10.1007/s13042-024-02247-8: status 503; https://link.springer.com/content/pdf/10.1007/s13042-024-02247-8.pdf: status 503 |
+| p0034 |  | https://www.mdpi.com/2076-3417/14/11/4439/pdf: the PDF has 33 pages, and the entry covers 34 |
+| p0039 |  | https://www.sciencedirect.com/science/article/pii/S0306457323001917: status 403 |
+| p0041 |  | https://www.sciencedirect.com/science/article/pii/S277256932300124X: status 403 |
+| p0042 |  | https://www.sciencedirect.com/science/article/pii/S2772569323001019: status 403 |
+| p0043 |  | https://www.sciencedirect.com/science/article/pii/S030645732200351X: status 403 |
+| p0045 |  | no request reached the official page of the paper (https://doi.org/10.1016/j.chb.2022.107371: a page that does not show the title) |
+| p0046 |  | https://www.sciencedirect.com/science/article/pii/S0306457322000978: status 403 |
+| p0048 |  | https://www.sciencedirect.com/science/article/pii/S0747563221002958: status 403 |
+| p0051 |  | https://www.sciencedirect.com/science/article/pii/S0306457321001345: status 403 |
+| p0054 |  | https://www.sciencedirect.com/science/article/abs/pii/S0306457321000984: status 403 |
+| p0055 |  | https://www.sciencedirect.com/science/article/abs/pii/S0306457321000492: status 403 |
+| p0056 |  | no request reached the official page of the paper (https://doi.org/10.1016/j.cogsys.2020.10.011: a page that does not show the title) |
+| p0057 |  | https://www.sciencedirect.com/science/article/pii/S0306457320307858: status 403 |
+| p0058 |  | no request reached the official page of the paper (https://doi.org/10.1016/j.cogsys.2019.09.026: a page that does not show the title) |
+| p0059 |  | no request reached the official page of the paper (https://doi.org/10.1016/j.cogsys.2019.09.022: a page that does not show the title) |
+| p0060 |  | no request reached the official page of the paper (https://doi.org/10.1016/j.cogsys.2019.09.004: a page that does not show the title) |
+| p0064 |  | https://aisel.aisnet.org/cgi/viewcontent.cgi?article=1892&context=jais: status 403 |
+| p0065 |  | https://doi.org/10.1155/2019/3081602: status 403; https://onlinelibrary.wiley.com/doi/epdf/10.1155/2019/3081602: status 403; http://downloads.hindawi.com/journals/ahci/2019/3081602.pdf: status 403 |
+| p0066 |  | https://link.springer.com/chapter/10.1007/978-3-319-93782-3_25: status 503; https://doi.org/10.1007/978-3-319-93782-3_25: status 503; https://link.springer.com/content/pdf/10.1007/978-3-319-93782-3_25: status 503 |
+| p0067 |  | https://doi.org/10.1051/matecconf/201816901008: status 403; https://www.matec-conferences.org/articles/matecconf/pdf/2018/28/matecconf_imeti2018_01008.pdf: status 403; https://www.matec-conferences.org/10.1051/matecconf/201816901008/pdf: status 403 |
+| p0068 |  | https://doi.org/10.4467/2353737xct.18.066.8378: certificate; https://www.ejournals.eu/pliki/art/11535/: certificate |
+| p0071 |  | the official page https://www.fujipress.jp/jaciii/jc/jacii002100071189/ shows "PDF", and the scan found no PDF address on it |
+| p0073 |  | https://doi.org/10.5334/jors.149: time-out |
+| p0074 |  | https://doi.org/10.13189/lls.2017.050103: certificate; https://www.hrpub.org/download/20161130/LLS3-19307934.pdf: certificate |
+| p0075 |  | https://www.sciencedirect.com/science/article/pii/S221286891630054X: status 403 |
+| p0077 |  | the official page https://www.fujipress.jp/ijat/au/ijate001000020244/ shows "PDF", and the scan found no PDF address on it |
+| p0079 |  | https://ejournals.eu/en/journal_article_files/full_text/018eced7-0838-7231-8dcb-9b0fcdc090bb/download: certificate; https://ejournals.eu/en/journal/czasopismo-techniczne/article/a-modular-system-for-support-of-experiments-in-text-classification: certificate |
+| p0080 |  | https://ejournals.eu/en/journal_article_files/full_text/018ececa-051e-7084-b00d-e7a3ddf1af74/download: certificate; https://ejournals.eu/en/journal/czasopismo-techniczne/article/modeling-learning-motivation-of-students-based-on-analysis-of-class-evaluation-questionnaire: certificate |
+| p0081 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0084 |  | no request reached the official page of the paper (https://doi.org/10.1016/j.csl.2013.04.010: a page that does not show the title) |
+| p0085 |  | https://doi.org/10.4018/jdet.2013040102: status 429; https://www.igi-global.com/article/content/77839: status 429 |
+| p0087 |  | no request reached the official page of the paper (https://doi.org/10.1016/j.eswa.2012.07.025: a page that does not show the title) |
+| p0088 |  | no request reached the official page of the paper (https://doi.org/10.1016/j.eswa.2012.04.031: a page that does not show the title) |
+| p0089 |  | https://downloads.hindawi.com/journals/aai/2011/107310.pdf: status 403; https://doi.org/10.1155/2011/107310: status 403; http://downloads.hindawi.com/archive/2011/107310.pdf: status 403 |
+| p0094 |  | https://doi.org/10.1142/S0218213010000431: status 403; https://www.worldscientific.com/doi/pdf/10.1142/S0218213010000431: status 403 |
+| p0095 |  | https://ieeexplore.ieee.org/document/5520657: status 202; https://doi.org/10.1109/T-AFFC.2010.3: status 202; http://xplorestaging.ieee.org/ielx5/5165369/5565328/05520657.pdf?arnumber=5520657: status 502 |
+| p0108 |  | https://doi.org/10.1109/star66750.2025.11264800: status 202; http://xplorestaging.ieee.org/ielx8/11264615/11264737/11264800.pdf?arnumber=11264800: status 502 |
+| p0109 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0110 |  | the official page https://www.scitepress.org/Link.aspx?doi=10.5220/0013319500003905 shows "Full Text", and the scan found no PDF address on it |
+| p0111 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0112 |  | https://ieeexplore.ieee.org/document/11009101: status 202 |
+| p0113 |  | https://doi.org/10.1109/rivf64335.2024.11009038: status 202; https://ieeexplore.ieee.org/document/11009038: status 202; http://xplorestaging.ieee.org/ielx8/11009006/11009001/11009038.pdf?arnumber=11009038: status 502 |
+| p0114 |  | https://doi.org/10.1109/rivf64335.2024.11009087: status 202; https://ieeexplore.ieee.org/document/11009087: status 202; http://xplorestaging.ieee.org/ielx8/11009006/11009001/11009087.pdf?arnumber=11009087: status 502 |
+| p0115 |  | https://doi.org/10.1109/rivf64335.2024.11009113: status 202; https://ieeexplore.ieee.org/document/11009113: status 202; http://xplorestaging.ieee.org/ielx8/11009006/11009001/11009113.pdf?arnumber=11009113: status 502 |
+| p0116 |  | https://ieeexplore.ieee.org/document/10902973: status 202 |
+| p0117 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0118 |  | https://doi.org/10.1109/dpsh60098.2024.10774626: status 202; https://ieeexplore.ieee.org/document/10774626: status 202; http://xplorestaging.ieee.org/ielx8/10774562/10774625/10774626.pdf?arnumber=10774626: status 502 |
+| p0119 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0122 |  | https://doi.org/10.1109/icbir61386.2024.10875894: status 202; https://ieeexplore.ieee.org/document/10875894: status 202; http://xplorestaging.ieee.org/ielx8/10875658/10875044/10875894.pdf?arnumber=10875894: status 502 |
+| p0123 |  | https://doi.org/10.1109/iccit60459.2023.10441181: status 202; https://ieeexplore.ieee.org/document/10441181: status 202; http://xplorestaging.ieee.org/ielx7/10440723/10440967/10441181.pdf?arnumber=10441181: status 502 |
+| p0124 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0125 |  | the official page https://www.scitepress.org/Link.aspx?doi=10.5220/0012178700003587 shows "Full Text", and the scan found no PDF address on it |
+| p0126 |  | the official page https://www.scitepress.org/Link.aspx?doi=10.5220/0012178800003587 shows "Full Text", and the scan found no PDF address on it |
+| p0127 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0128 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0130 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0131 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0132 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0134 |  | https://doi.org/10.1007/978-3-031-19958-5_46: status 503; https://link.springer.com/content/pdf/10.1007/978-3-031-19958-5_46: status 503 |
+| p0135 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0136 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0137 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0138 |  | https://doi.org/10.1109/aciiw57231.2022.10086020: status 202; http://xplorestaging.ieee.org/ielx7/10085961/10085990/10086020.pdf?arnumber=10086020: status 502 |
+| p0140 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0141 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0142 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0143 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0144 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0145 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0146 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0147 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0149 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0150 |  | https://doi.org/10.1007/978-3-030-55187-2_29: status 503; http://link.springer.com/content/pdf/10.1007/978-3-030-55187-2_29: status 503 |
+| p0151 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0153 |  | https://doi.org/10.1109/icaicta.2019.8904426: status 202; http://xplorestaging.ieee.org/ielx7/8892711/8904088/08904426.pdf?arnumber=8904426: status 502 |
+| p0154 |  | https://doi.org/10.1007/978-3-030-25719-4_54: status 503; http://link.springer.com/content/pdf/10.1007/978-3-030-25719-4_54: status 503 |
+| p0155 |  | https://doi.org/10.1007/978-3-030-25719-4_50: status 503; http://link.springer.com/content/pdf/10.1007/978-3-030-25719-4_50: status 503 |
+| p0156 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0157 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0158 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0159 |  | a free PDF on a host that is not classed: https://journals.colorado.edu/index.php/computel/article/download/449/429; a free PDF on a host that is not classed: https://journals.colorado.edu/index.php/computel/article/download/449/429/905 |
+| p0160 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0161 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0162 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0163 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0164 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0165 |  | https://doi.org/10.1109/icawst.2018.8517232: status 202; http://xplorestaging.ieee.org/ielx7/8501354/8517185/08517232.pdf?arnumber=8517232: status 502 |
+| p0167 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0168 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0169 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0170 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0171 |  | no request reached the official page of the paper (https://doi.org/10.5220/0006498800890095: a page that does not show the title) |
+| p0172 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0173 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0174 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0175 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0176 |  | the official page https://www.scitepress.org/Link.aspx?doi=10.5220/0006044601820187 shows "Full Text", and the scan found no PDF address on it |
+| p0177 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0178 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0179 |  | https://link.springer.com/chapter/10.1007/978-3-319-41661-8_64: status 503; https://doi.org/10.1007/978-3-319-41661-8_64: status 503; http://link.springer.com/content/pdf/10.1007/978-3-319-41661-8_64: status 503 |
+| p0182 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0183 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0184 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0185 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0186 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0187 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0189 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0191 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0192 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0194 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0195 |  | no request reached the official page of the paper (https://web.archive.org/web/20160102120729/http://www.sdiwc.net/: a page that does not show the title) |
+| p0196 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0197 |  | https://www.sciencedirect.com/science/article/pii/S1877050914010941/pdf?md5=178cc726252970d0e8bf159c20071a67&pid=1-s2.0-S1877050914010941-main.pdf: status 403 |
+| p0199 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0203 |  | https://hai-conference.net/ihai2013/proceedings/pdf/II-2-p9.pdf: status 404; https://hai-conference.net/ihai2013/proceedings/html/paper/paper-II-2-p9.html: status 404 |
+| p0204 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0205 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0208 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0209 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0211 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0212 |  | https://www.kitami-it.ac.jp/research_cooperation/docs/Program: the first two pages do not contain the title |
+| p0213 |  | https://doi.org/10.1609/aaai.v24i1.7715: a waiting page for robots; https://ojs.aaai.org/index.php/AAAI/article/view/7715: a waiting page for robots; https://ojs.aaai.org/index.php/AAAI/article/download/7715/7576: a waiting page for robots |
+| p0215 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0216 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0217 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0218 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0219 |  | https://scispace.com/pdf/development-of-emoticon-database-for-affect-analysis-in-1giasqsgse.pdf: status 202 |
+| p0220 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0222 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0223 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0224 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0225 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0226 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0228 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0230 |  | https://doi.org/10.1007/978-3-642-01129-0_51: status 503; http://link.springer.com/content/pdf/10.1007/978-3-642-01129-0_51: status 503 |
+| p0240 |  | https://doi.org/10.1145/1502650.1502728: status 403; https://dl.acm.org/doi/pdf/10.1145/1502650.1502728: status 403 |
+| p0231 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0232 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0233 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0234 |  | https://doi.org/10.1109/cimca.2008.122: status 202; http://xplorestaging.ieee.org/ielx5/5172579/5172580/05172745.pdf?arnumber=5172745: status 502 |
+| p0235 |  | https://doi.org/10.1109/wiiat.2008.192: status 202; http://xplorestaging.ieee.org/ielx5/4740404/4740691/04740828.pdf?arnumber=4740828: status 502 |
+| p0236 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0237 |  | https://doi.org/10.1007/978-3-540-89378-3_21: status 503; http://link.springer.com/content/pdf/10.1007/978-3-540-89378-3_21: status 503 |
+| p0238 |  | https://doi.org/10.1109/icsmc.2008.4811614: status 202; http://xplorestaging.ieee.org/ielx5/4803719/4811240/04811614.pdf?arnumber=4811614: status 502 |
+| p0239 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0362 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0241 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0242 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0243 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0244 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0245 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0246 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0247 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0248 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0249 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0250 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0251 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0256 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0257 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0258 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0259 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0260 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0261 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0262 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0263 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0264 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0265 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0266 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0267 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0268 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0269 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0270 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0271 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0272 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0273 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0274 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0275 |  | https://www.jstage.jst.go.jp/static/files/ja/howToContactInformation.pdf: unreadable: the first two pages contain no text (a scanned paper); https://www.jstage.jst.go.jp/static/files/en/howToContactInformation.pdf: the first two pages do not contain the title |
+| p0276 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0277 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0278 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0279 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0280 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0281 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0282 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0283 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0284 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0285 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0288 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0289 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0290 |  | the index page https://www.anlp.jp/proceedings/annual_meeting/2022/index.html lists the title, and the scan found no PDF link beside it |
+| p0291 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0292 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0293 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0294 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0295 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0363 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0364 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0366 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0367 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0368 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0369 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0370 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0296 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0297 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0298 |  | https://www.jstage.jst.go.jp/article/pjsai/JSAI2019/0/JSAI2019_2E4OS903/_pdf: the first two pages do not contain the title; https://www.jstage.jst.go.jp/article/pjsai/JSAI2019/0/JSAI2019_2E4OS903/_pdf/-char/ja: the first two pages do not contain the title |
+| p0299 |  | https://www.jstage.jst.go.jp/article/pjsai/JSAI2019/0/JSAI2019_3Rin238/_pdf: the first two pages do not contain the title; https://www.jstage.jst.go.jp/article/pjsai/JSAI2019/0/JSAI2019_3Rin238/_pdf/-char/ja: the first two pages do not contain the title |
+| p0302 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0303 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0304 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0305 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0306 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0307 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0308 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0314 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0315 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0316 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0320 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0321 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0322 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0323 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0324 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0325 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0326 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0327 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0328 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0329 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0330 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0333 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0334 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0335 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0338 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0344 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0348 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0351 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0352 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0353 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0356 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0357 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0359 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0360 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0361 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0374 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0375 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0376 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0377 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0378 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0404 |  | https://web.archive.org/web/20241110224221/http://web.archive.org/screenshot/https://www.kushiro-ct.ac.jp/library/kiyo/kiyo57/kiyo57.pdf: status 404 |
+| p0379 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0380 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0381 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0384 |  | no request reached the official page of the paper (https://researchmap.jp/pp_ny/misc/45725061: a page that does not show the title) |
+| p0385 |  | https://web.archive.org/web/20221225140904*/https://www.kushiro-ct.ac.jp/library/kiyo/kiyo54/14.nakajima.pdf: connection; https://web.archive.org/web/20221225140904/http://web.archive.org/screenshot/https://www.kushiro-ct.ac.jp/library/kiyo/kiyo54/14.nakajima.pdf: status 404 |
+| p0386 |  | the entry has no address of an official page, and its venue has no address rule |
+| p0387 |  | no request reached the official page of the paper (https://researchmap.jp/pp_ny/published_papers/31344267: a page that does not show the title) |
+| p0396 |  | https://www.semanticscholar.org/paper/An-Extraction-Method-for-Future-Reference-Using-and-%E6%A1%9D%E4%BA%95%E6%96%87%E4%BA%BA/3e145d7e80a8c923e8aa0fa7a6db51a14caff37c: status 202 |
+| p0399 |  | https://ipsj.ixsq.nii.ac.jp/record/80595/files/IPSJ-MGN530313.pdf: the first two pages do not contain the title; https://ipsj.ixsq.nii.ac.jp/login/?next=%2Frecords%2F80595%2Ffile_details%2FIPSJ-MGN530313.pdf: an address with a session token or a login |
+| p0401 |  | https://cir.nii.ac.jp/crid/1390285697603965568?lang=en: status 202 |
+| p0402 |  | the entry has no address of an official page, and its venue has no address rule |
