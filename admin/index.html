@@ -285,8 +285,11 @@
 
 		<div class="admin-row" style="grid-template-columns:160px 1fr;">
 			<label>Links</label>
-			<div id="links-rows">
-				<!-- one starter row -->
+			<div>
+				<div id="links-rows">
+					<!-- one starter row -->
+				</div>
+				<p class="hint">A label and an address for each link. In the data file, a link that <code>scripts/open_pdfs.py</code> changed from a local file to the official free PDF has more keys: <code>local</code> (the earlier address in <code>data/</code>), <code>local_label</code>, <code>pdf_source</code> and <code>checked</code>. This form writes none of them, and the public page prints none of them.</p>
 			</div>
 		</div>
 		<div class="admin-row" style="grid-template-columns:160px 1fr;">

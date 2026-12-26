@@ -12,7 +12,7 @@
     "note": "optional. Award, invited talk or paper, reprint, language of the paper. Two or more notes are separated by '; ' (shown as small labels, written to BibTeX as note)",
     "doi": "optional. The DOI of the publication without the address part, for example 10.1109/T-AFFC.2010.3 (read by BibTeX)",
     "image": "cover of the book or of the journal issue, or a photograph shown beside the entry, or null. Never a badge",
-    "links": "array of {label, url}. Only links of the entry itself",
+    "links": "array of {label, url}. Only links of the entry itself. A link that scripts/open_pdfs.py changed from a local file to the official free PDF has more keys, which the page does not print: 'local' (the earlier address in data/), 'local_label' (the earlier label, when it was not PDF), 'pdf_source' (the name of the official source) and 'checked' (the date of the proof, YYYY-MM-DD)",
     "bibtex": "optional. A complete BibTeX record that replaces the generated one"
   },
   "publications": [
