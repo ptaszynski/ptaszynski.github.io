@@ -42,9 +42,9 @@ jobs:
     timeout-minutes: 150
     env:
       REPORT_BRANCH: ${{ inputs.branch || 'reports' }}
-      IDS: ${{ inputs.ids || '' }}
+      IDS: ${{ inputs.ids || 'p0314,p0315,p0316,p0357,p0348,p0079,p0080' }}
       ADDRESSES: ${{ inputs.addresses || '' }}
-      UPDATE: ${{ inputs.update || 'no' }}
+      UPDATE: ${{ inputs.update || 'yes' }}
     steps:
       - uses: actions/checkout@v7
 
