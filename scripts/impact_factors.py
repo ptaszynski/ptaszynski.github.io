@@ -272,9 +272,25 @@ def read_ieee_access(text):
              "near": text[max(0, value.start() - 60):value.end() + 60]}]
 
 
+def read_elsevier_shop(text):
+    """A journal page of shop.elsevier.com: '5 Year impact factor: 4 Impact factor: 3'.
+
+    The page prints no year, and it prints a value without its last zero
+    ('3' for 3.0). The reader writes the value with one decimal, as the
+    Journal Citation Reports print it.
+    """
+    found = []
+    for match in re.finditer(r"(?<![\w-])Impact\s+factor:\s*(\d{1,3}(?:\.\d{1,3})?)(?![\d.])", text, re.I):
+        before = text[max(0, match.start() - 14):match.start()]
+        value = match.group(1) if "." in match.group(1) else match.group(1) + ".0"
+        found.append({"label": (before + "Impact factor").strip(), "value": value, "year": None,
+                      "near": text[max(0, match.start() - 60):match.end() + 60]})
+    return found
+
+
 # The readers: 'page' reads the usual forms, and a named reader reads one page
 # whose form is its own.
-READERS = {"page": find_readings, "ieee-access": read_ieee_access}
+READERS = {"page": find_readings, "ieee-access": read_ieee_access, "elsevier-shop": read_elsevier_shop}
 
 
 def mentions(text, limit=6):

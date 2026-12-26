@@ -33,7 +33,8 @@
       "expect": [
         "2.9",
         null
-      ]
+      ],
+      "reader": "elsevier-shop"
     },
     {
       "name": "inderscience.com: the year before JIF",
@@ -72,6 +73,20 @@
         "4.2",
         2025
       ]
+    },
+    {
+      "name": "shop.elsevier.com: a value without its last zero",
+      "reader": "elsevier-shop",
+      "text": "<dl><dt>ISSN:</dt><dd>0885-2308</dd><dt>5 Year impact factor:</dt><dd>4</dd><dt>Impact factor:</dt><dd>3</dd></dl>",
+      "expect": [
+        "3.0",
+        null
+      ]
+    },
+    {
+      "name": "fujipress.jp: label, year, value",
+      "text": "<p>Journal Impact Factor 2025</p><p>1.1</p>",
+      "expect": null
     }
   ]
 }
