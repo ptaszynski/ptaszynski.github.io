@@ -4,14 +4,14 @@
 
 | Verdict | Papers |
 |---|---|
-| official free PDF | 101 |
-| free copy elsewhere | 9 |
+| official free PDF | 107 |
+| free copy elsewhere | 15 |
 | no free PDF | 0 |
-| not checked | 276 |
+| not checked | 264 |
 
 Papers with a paper link into `data/`: 69. Of these: official free PDF 29, free copy elsewhere 2, no free PDF 0, not checked 38.
 
-## Official free PDF (101)
+## Official free PDF (107)
 
 | Id | Address | Evidence |
 |---|---|---|
@@ -58,7 +58,10 @@ Papers with a paper link into `data/`: 69. Of these: official free PDF 29, free 
 | p0105 | https://ceur-ws.org/Vol-4178/paper5.pdf | https://ceur-ws.org/Vol-4178/paper5.pdf: status 200, %PDF-, 12 page(s) for 12 of the entry, title found (title) |
 | p0106 | https://ceur-ws.org/Vol-4178/paper12.pdf | https://ceur-ws.org/Vol-4178/paper12.pdf: status 200, %PDF-, 12 page(s) for 12 of the entry, title found (title) |
 | p0107 | https://aclanthology.org/2025.wmt-1.100.pdf | https://aclanthology.org/2025.wmt-1.100.pdf: status 200, %PDF-, 7 page(s) for 7 of the entry, title found (title) |
+| p0117 | https://ceur-ws.org/Vol-3862/paper3.pdf | https://ceur-ws.org/Vol-3862/paper3.pdf: status 200, %PDF-, 15 page(s) for 15 of the entry, title found (title) |
 | p0120 | https://aclanthology.org/2024.semeval-1.21.pdf | https://aclanthology.org/2024.semeval-1.21.pdf: status 200, %PDF-, 6 page(s) for 6 of the entry, title found (title) |
+| p0127 | https://aclanthology.org/2023.rocling-1.8.pdf | https://aclanthology.org/2023.rocling-1.8.pdf: status 200, %PDF-, 8 page(s), title found (title) |
+| p0128 | https://aclanthology.org/2023.multi3generation-1.6.pdf | https://aclanthology.org/2023.multi3generation-1.6.pdf: status 200, %PDF-, 7 page(s), title found (title) |
 | p0148 | https://aclanthology.org/2020.coling-demos.16.pdf | https://aclanthology.org/2020.coling-demos.16.pdf: status 200, %PDF-, 6 page(s) for 6 of the entry, title found (title) |
 | p0159 | https://journals.colorado.edu/index.php/computel/article/download/449/429 | https://journals.colorado.edu/index.php/computel/article/download/449/429: status 200, %PDF-, 7 page(s) for 7 of the entry, title found (title) |
 | p0180 | https://ojs.ub.uni-konstanz.de/cpa/article/view/6894/6190 | https://ojs.ub.uni-konstanz.de/cpa/article/view/6894/6190: status 200, %PDF-, 4 page(s) for 4 of the entry, title found (title) |
@@ -80,8 +83,10 @@ Papers with a paper link into `data/`: 69. Of these: official free PDF 29, free 
 | p0286 | https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/A12-3.pdf | https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/A12-3.pdf: status 200, %PDF-, 6 page(s) for 6 of the entry, title found (title) |
 | p0287 | https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/P1-8.pdf | https://www.anlp.jp/proceedings/annual_meeting/2023/pdf_dir/P1-8.pdf: status 200, %PDF-, 5 page(s) for 5 of the entry, title found (title) |
 | p0365 | https://www.anlp.jp/proceedings/annual_meeting/2020/pdf_dir/D1-3.pdf | https://www.anlp.jp/proceedings/annual_meeting/2020/pdf_dir/D1-3.pdf: status 200, %PDF-, 4 page(s), title found (title) |
+| p0297 | https://www.jstage.jst.go.jp/article/pjsai/JSAI2019/0/JSAI2019_2A4E203/_pdf/-char/en | https://www.jstage.jst.go.jp/article/pjsai/JSAI2019/0/JSAI2019_2A4E203/_pdf/-char/en: status 200, %PDF-, 4 page(s), title found (title) |
 | p0300 | https://www.jstage.jst.go.jp/article/pjsai/JSAI2019/0/JSAI2019_2E4OS904/_pdf | https://www.jstage.jst.go.jp/article/pjsai/JSAI2019/0/JSAI2019_2E4OS904/_pdf: status 200, %PDF-, 4 page(s), title found (title) |
 | p0301 | https://www.anlp.jp/proceedings/annual_meeting/2019/pdf_dir/E5-3.pdf | https://www.anlp.jp/proceedings/annual_meeting/2019/pdf_dir/E5-3.pdf: status 200, %PDF-, 4 page(s), title found (title) |
+| p0305 | https://ipsj.ixsq.nii.ac.jp/record/191438/files/IPSJ-NL18237002.pdf | https://ipsj.ixsq.nii.ac.jp/record/191438/files/IPSJ-NL18237002.pdf: status 200, %PDF-, 6 page(s), title found (title) |
 | p0309 | https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/D1-6.pdf | https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/D1-6.pdf: status 200, %PDF-, 4 page(s), title found (title) |
 | p0311 | https://www.ai-gakkai.or.jp/jsai2017/webprogram/2017/pdf/474.pdf | https://www.ai-gakkai.or.jp/jsai2017/webprogram/2017/pdf/474.pdf: status 200, %PDF-, 4 page(s) for 4 of the entry, title found (title) |
 | p0312 | https://www.ai-gakkai.or.jp/jsai2017/webprogram/2017/pdf/510.pdf | https://www.ai-gakkai.or.jp/jsai2017/webprogram/2017/pdf/510.pdf: status 200, %PDF-, 4 page(s) for 4 of the entry, title found (title) |
@@ -92,6 +97,7 @@ Papers with a paper link into `data/`: 69. Of these: official free PDF 29, free 
 | p0317 | https://www.anlp.jp/proceedings/annual_meeting/2016/pdf_dir/P16-2.pdf | https://www.anlp.jp/proceedings/annual_meeting/2016/pdf_dir/P16-2.pdf: status 200, %PDF-, 4 page(s) for 4 of the entry, title found (title) |
 | p0318 | https://www.anlp.jp/proceedings/annual_meeting/2016/pdf_dir/P2-3.pdf | https://www.anlp.jp/proceedings/annual_meeting/2016/pdf_dir/P2-3.pdf: status 200, %PDF-, 2 page(s) for 2 of the entry, title found (title) |
 | p0319 | https://www.anlp.jp/proceedings/annual_meeting/2016/pdf_dir/P2-6.pdf | https://www.anlp.jp/proceedings/annual_meeting/2016/pdf_dir/P2-6.pdf: status 200, %PDF-, 2 page(s) for 2 of the entry, title found (title) |
+| p0324 | https://hokkaido.ipsj.or.jp/info2014/papers/42/Ha_Heon-myong.pdf | https://hokkaido.ipsj.or.jp/info2014/papers/42/Ha_Heon-myong.pdf: status 200, %PDF-, 4 page(s), title found (title) |
 | p0331 | https://www.anlp.jp/proceedings/annual_meeting/2014/pdf_dir/P7-17.pdf | https://www.anlp.jp/proceedings/annual_meeting/2014/pdf_dir/P7-17.pdf: status 200, %PDF-, 4 page(s) for 4 of the entry, title found (title) |
 | p0332 | https://www.anlp.jp/proceedings/annual_meeting/2014/pdf_dir/P1-1.pdf | https://www.anlp.jp/proceedings/annual_meeting/2014/pdf_dir/P1-1.pdf: status 200, %PDF-, 4 page(s) for 4 of the entry, title found (title) |
 | p0336 | https://www.ai-gakkai.or.jp/jsai2013/webprogram/2013/pdf/462.pdf | https://www.ai-gakkai.or.jp/jsai2013/webprogram/2013/pdf/462.pdf: status 200, %PDF-, 4 page(s), title found (title) |
@@ -117,7 +123,7 @@ Papers with a paper link into `data/`: 69. Of these: official free PDF 29, free 
 | p0395 | https://sigai.acm.org/static/aimatters/2-4/AIMatters-2-4-06-Nakajima.pdf | https://sigai.acm.org/static/aimatters/2-4/AIMatters-2-4-06-Nakajima.pdf: status 200, %PDF-, 3 page(s) for 3 of the entry, title found (title) |
 | p0398 | https://ipsj.ixsq.nii.ac.jp/record/80586/files/IPSJ-MGN530304.pdf | https://ipsj.ixsq.nii.ac.jp/record/80586/files/IPSJ-MGN530304.pdf: status 200, %PDF-, 7 page(s) for 7 of the entry, title found (words) |
 
-## Free copy elsewhere (9)
+## Free copy elsewhere (15)
 
 | Id | Address | Evidence |
 |---|---|---|
@@ -126,12 +132,18 @@ Papers with a paper link into `data/`: 69. Of these: official free PDF 29, free 
 | p0090 | https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63623/IJCL-17.pdf | https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63623/IJCL-17.pdf: status 200, %PDF-, 14 page(s) for 13 of the entry, title found (title). Official source not checked: https://www.cscjournals.org/manuscript/Journals/IJCL/Volume2/Issue1/IJCL-17.pdf: status 403 |
 | p0099 | https://eprints.lib.hokudai.ac.jp/repo/huscap/all/47138/IJB2-2_134-154.pdf | https://eprints.lib.hokudai.ac.jp/repo/huscap/all/47138/IJB2-2_134-154.pdf: status 200, %PDF-, 22 page(s) for 21 of the entry, title found (title). The scan read the official page https://www.inderscience.com/info/inarticle.php?artid=31793 (title "Article: Contextual affect analysis: a system for verification of emotion approp"). The page shows "Purchase this article". |
 | p0100 | https://eprints.lib.hokudai.ac.jp/repo/huscap/all/45018/JAISE2-1_31-48.pdf | https://eprints.lib.hokudai.ac.jp/repo/huscap/all/45018/JAISE2-1_31-48.pdf: status 200, %PDF-, 19 page(s) for 18 of the entry, title found (title). Official source not checked: https://doi.org/10.3233/ais-2010-0053: status 403 |
-| p0181 | https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63953/Recognizing%20and%20Converting%20Cockney%20Rhyming%20Slang%20for%20Cyberbullying%20And%20Crime%20Detection.pdf | https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63953/Recognizing%20and%20Converting%20Cockney%20Rhyming%20Slang%20for%20Cyberbullying%20And%20Crime%20Detection.pdf: status 200, %PDF-, 7 page(s), title found (title). Official source not checked: no request reached the official page of the paper (https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63953/Recognizing%20and%20Converting%20Cockney%20Rhyming%20Slang%20for%20Cyberbullying%20And%20Crime%20Detection.pdf: ok) |
+| p0130 | https://arxiv.org/pdf/2308.15448v1.pdf | https://arxiv.org/pdf/2308.15448v1.pdf: status 200, %PDF-, 5 page(s) for 5 of the entry, title found (title). Official source not checked: the entry has no address of an official page and no address rule for its venue |
+| p0135 | https://arxiv.org/pdf/2301.13720.pdf | https://arxiv.org/pdf/2301.13720.pdf: status 200, %PDF-, 23 page(s), title found (title). Official source not checked: the entry has no address of an official page and no address rule for its venue |
+| p0136 | https://arxiv.org/pdf/2301.07295 | https://arxiv.org/pdf/2301.07295: status 200, %PDF-, 14 page(s), title found (title). Official source not checked: the entry has no address of an official page and no address rule for its venue |
+| p0141 | https://arxiv.org/pdf/2206.01950v1.pdf | https://arxiv.org/pdf/2206.01950v1.pdf: status 200, %PDF-, 5 page(s), title found (title). Official source not checked: the entry has no address of an official page and no address rule for its venue |
+| p0147 | https://arxiv.org/pdf/2206.01889 | https://arxiv.org/pdf/2206.01889: status 200, %PDF-, 7 page(s), title found (title). Official source not checked: the entry has no address of an official page and no address rule for its venue |
+| p0181 | https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63953/Recognizing%20and%20Converting%20Cockney%20Rhyming%20Slang%20for%20Cyberbullying%20And%20Crime%20Detection.pdf | https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63953/Recognizing%20and%20Converting%20Cockney%20Rhyming%20Slang%20for%20Cyberbullying%20And%20Crime%20Detection.pdf: status 200, %PDF-, 7 page(s), title found (title). Official source not checked: the entry has no address of an official page and no address rule for its venue |
 | p0214 | https://eprints.lib.hokudai.ac.jp/dspace/bitstream/2115/63988/1/Multi-humoroid-%20joking%20system%20that%20reacts%20with%20humor%20to%20humans%27%20bad%20moods.pdf | https://eprints.lib.hokudai.ac.jp/dspace/bitstream/2115/63988/1/Multi-humoroid-%20joking%20system%20that%20reacts%20with%20humor%20to%20humans%27%20bad%20moods.pdf: status 200, %PDF-, 3 page(s) for 2 of the entry, title found (title). Official source not checked: https://dl.acm.org/doi/10.5555/1838206.1838418: status 403 |
 | p0229 | https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63991/Humoroids%20-%20Coversational%20Agents%20That%20Induce%20Positive%20Emotions%20with%20Humor.pdf | https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63991/Humoroids%20-%20Coversational%20Agents%20That%20Induce%20Positive%20Emotions%20with%20Humor.pdf: status 200, %PDF-, 3 page(s) for 2 of the entry, title found (title). Official source not checked: https://dl.acm.org/doi/10.5555/1558109.1558196: status 403 |
-| p0389 | https://arxiv.org/pdf/1808.00926 | https://arxiv.org/pdf/1808.00926: status 200, %PDF-, 10 page(s), title found (title). Official source not checked: no request reached the official page of the paper (https://arxiv.org/abs/1808.00926: a page that does not show the title, https://arxiv.org/pdf/1808.00926: ok) |
+| p0356 | https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63664/110007114650.pdf | https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63664/110007114650.pdf: status 200, %PDF-, 5 page(s) for 4 of the entry, title found (title_alt). Official source not checked: the entry has no address of an official page and no address rule for its venue |
+| p0389 | https://arxiv.org/pdf/1808.00926 | https://arxiv.org/pdf/1808.00926: status 200, %PDF-, 10 page(s), title found (title). Official source not checked: the entry has no address of an official page and no address rule for its venue |
 
-## Not checked (276)
+## Not checked (264)
 
 | Id | Address | Evidence |
 |---|---|---|
@@ -204,7 +216,6 @@ Papers with a paper link into `data/`: 69. Of these: official free PDF 29, free 
 | p0114 |  | https://doi.org/10.1109/rivf64335.2024.11009087: status 202. https://ieeexplore.ieee.org/document/11009087: status 202. http://xplorestaging.ieee.org/ielx8/11009006/11009001/11009087.pdf?arnumber=11009087: status 502 |
 | p0115 |  | https://doi.org/10.1109/rivf64335.2024.11009113: status 202. https://ieeexplore.ieee.org/document/11009113: status 202. http://xplorestaging.ieee.org/ielx8/11009006/11009001/11009113.pdf?arnumber=11009113: status 502 |
 | p0116 |  | https://ieeexplore.ieee.org/document/10902973: status 202 |
-| p0117 |  | the entry has no address of an official page and no address rule for its venue |
 | p0118 |  | https://doi.org/10.1109/dpsh60098.2024.10774626: status 202. https://ieeexplore.ieee.org/document/10774626: status 202. http://xplorestaging.ieee.org/ielx8/10774562/10774625/10774626.pdf?arnumber=10774626: status 502 |
 | p0119 |  | the entry has no address of an official page and no address rule for its venue |
 | p0122 |  | https://doi.org/10.1109/icbir61386.2024.10875894: status 202. https://ieeexplore.ieee.org/document/10875894: status 202. http://xplorestaging.ieee.org/ielx8/10875658/10875044/10875894.pdf?arnumber=10875894: status 502 |
@@ -212,24 +223,17 @@ Papers with a paper link into `data/`: 69. Of these: official free PDF 29, free 
 | p0124 |  | the entry has no address of an official page and no address rule for its venue |
 | p0125 |  | the official page https://www.scitepress.org/Link.aspx?doi=10.5220/0012178700003587 shows "Full Text", but the scan found no PDF address on it |
 | p0126 |  | the official page https://www.scitepress.org/Link.aspx?doi=10.5220/0012178800003587 shows "Full Text", but the scan found no PDF address on it |
-| p0127 |  | the entry has no address of an official page and no address rule for its venue |
-| p0128 |  | the entry has no address of an official page and no address rule for its venue |
-| p0130 |  | the entry has no address of an official page and no address rule for its venue |
 | p0131 |  | the entry has no address of an official page and no address rule for its venue |
 | p0132 |  | the entry has no address of an official page and no address rule for its venue |
 | p0134 |  | https://doi.org/10.1007/978-3-031-19958-5_46: status 503. https://link.springer.com/content/pdf/10.1007/978-3-031-19958-5_46: status 503 |
-| p0135 |  | the entry has no address of an official page and no address rule for its venue |
-| p0136 |  | the entry has no address of an official page and no address rule for its venue |
 | p0137 |  | the entry has no address of an official page and no address rule for its venue |
 | p0138 |  | https://doi.org/10.1109/aciiw57231.2022.10086020: status 202. http://xplorestaging.ieee.org/ielx7/10085961/10085990/10086020.pdf?arnumber=10086020: status 502 |
 | p0140 |  | the entry has no address of an official page and no address rule for its venue |
-| p0141 |  | the entry has no address of an official page and no address rule for its venue |
 | p0142 |  | the entry has no address of an official page and no address rule for its venue |
 | p0143 |  | the entry has no address of an official page and no address rule for its venue |
 | p0144 |  | the entry has no address of an official page and no address rule for its venue |
 | p0145 |  | the entry has no address of an official page and no address rule for its venue |
 | p0146 |  | the entry has no address of an official page and no address rule for its venue |
-| p0147 |  | the entry has no address of an official page and no address rule for its venue |
 | p0149 |  | the entry has no address of an official page and no address rule for its venue |
 | p0150 |  | https://doi.org/10.1007/978-3-030-55187-2_29: status 503. http://link.springer.com/content/pdf/10.1007/978-3-030-55187-2_29: status 503 |
 | p0151 |  | the entry has no address of an official page and no address rule for its venue |
@@ -263,12 +267,12 @@ Papers with a paper link into `data/`: 69. Of these: official free PDF 29, free 
 | p0184 |  | the entry has no address of an official page and no address rule for its venue |
 | p0185 |  | the entry has no address of an official page and no address rule for its venue |
 | p0186 |  | the entry has no address of an official page and no address rule for its venue |
-| p0187 |  | the entry has no address of an official page and no address rule for its venue |
+| p0187 |  | https://doi.org/10.1109/CIG.2015.7317911: status 202. http://xplorestaging.ieee.org/ielx7/7302806/7317656/07317911.pdf?arnumber=7317911: status 502 |
 | p0189 |  | the entry has no address of an official page and no address rule for its venue |
 | p0191 |  | the entry has no address of an official page and no address rule for its venue |
 | p0192 |  | the entry has no address of an official page and no address rule for its venue |
 | p0194 |  | the entry has no address of an official page and no address rule for its venue |
-| p0195 |  | no request reached the official page of the paper (https://web.archive.org/web/20160102120729/http://www.sdiwc.net/: a page that does not show the title) |
+| p0195 |  | the entry has no address of an official page and no address rule for its venue |
 | p0196 |  | the entry has no address of an official page and no address rule for its venue |
 | p0197 |  | https://www.sciencedirect.com/science/article/pii/S1877050914010941/pdf?md5=178cc726252970d0e8bf159c20071a67&pid=1-s2.0-S1877050914010941-main.pdf: status 403 |
 | p0199 |  | the entry has no address of an official page and no address rule for its venue |
@@ -331,9 +335,9 @@ Papers with a paper link into `data/`: 69. Of these: official free PDF 29, free 
 | p0269 |  | the entry has no address of an official page and no address rule for its venue |
 | p0270 |  | the entry has no address of an official page and no address rule for its venue |
 | p0271 |  | the entry has no address of an official page and no address rule for its venue |
-| p0272 |  | the entry has no address of an official page and no address rule for its venue |
+| p0272 |  | https://ipsj.ixsq.nii.ac.jp/record/234998/files/IPSJ-SI24001015.pdf: the first two pages do not contain the title. https://ipsj.ixsq.nii.ac.jp/login/?next=%2Frecords%2F234998%2Ffile_details%2FIPSJ-SI24001015.pdf: an address with a session token or a login |
 | p0273 |  | the entry has no address of an official page and no address rule for its venue |
-| p0274 |  | the entry has no address of an official page and no address rule for its venue |
+| p0274 |  | https://www.jstage.jst.go.jp/static/files/ja/howToContactInformation.pdf: unreadable: the first two pages contain no text (a scanned paper). https://www.jstage.jst.go.jp/static/files/en/howToContactInformation.pdf: the first two pages do not contain the title |
 | p0275 |  | https://www.jstage.jst.go.jp/static/files/ja/howToContactInformation.pdf: unreadable: the first two pages contain no text (a scanned paper). https://www.jstage.jst.go.jp/static/files/en/howToContactInformation.pdf: the first two pages do not contain the title |
 | p0276 |  | the entry has no address of an official page and no address rule for its venue |
 | p0277 |  | the entry has no address of an official page and no address rule for its venue |
@@ -354,34 +358,31 @@ Papers with a paper link into `data/`: 69. Of these: official free PDF 29, free 
 | p0294 |  | the entry has no address of an official page and no address rule for its venue |
 | p0295 |  | the entry has no address of an official page and no address rule for its venue |
 | p0363 |  | the entry has no address of an official page and no address rule for its venue |
-| p0364 |  | the entry has no address of an official page and no address rule for its venue |
+| p0364 |  | https://ken.ieice.org/ken/paper/20210218QCcc/: status 403 |
 | p0366 |  | the entry has no address of an official page and no address rule for its venue |
 | p0367 |  | the entry has no address of an official page and no address rule for its venue |
 | p0368 |  | the entry has no address of an official page and no address rule for its venue |
 | p0369 |  | the entry has no address of an official page and no address rule for its venue |
 | p0370 |  | the entry has no address of an official page and no address rule for its venue |
-| p0296 |  | the entry has no address of an official page and no address rule for its venue |
-| p0297 |  | the entry has no address of an official page and no address rule for its venue |
+| p0296 |  | https://pub-files.atlas.jp/fs/public/jami2019/ver_3/cover/ja/PO-16.pdf: status 403 |
 | p0298 |  | https://www.jstage.jst.go.jp/article/pjsai/JSAI2019/0/JSAI2019_2E4OS903/_pdf: the first two pages do not contain the title. https://www.jstage.jst.go.jp/article/pjsai/JSAI2019/0/JSAI2019_2E4OS903/_pdf/-char/ja: the first two pages do not contain the title |
 | p0299 |  | https://www.jstage.jst.go.jp/article/pjsai/JSAI2019/0/JSAI2019_3Rin238/_pdf: the first two pages do not contain the title. https://www.jstage.jst.go.jp/article/pjsai/JSAI2019/0/JSAI2019_3Rin238/_pdf/-char/ja: the first two pages do not contain the title |
 | p0302 |  | the entry has no address of an official page and no address rule for its venue |
 | p0303 |  | the entry has no address of an official page and no address rule for its venue |
 | p0304 |  | the entry has no address of an official page and no address rule for its venue |
-| p0305 |  | the entry has no address of an official page and no address rule for its venue |
 | p0306 |  | the entry has no address of an official page and no address rule for its venue |
 | p0307 |  | the entry has no address of an official page and no address rule for its venue |
 | p0308 |  | the entry has no address of an official page and no address rule for its venue |
-| p0320 |  | the entry has no address of an official page and no address rule for its venue |
+| p0320 |  | https://www.jstage.jst.go.jp/article/jsmeshd/2015/0/2015__D-5-1_/_pdf/-char/ja: the first two pages do not contain the title. https://www.jstage.jst.go.jp/article/jsmeshd/2015/0/2015__D-5-1_/_pdf: the first two pages do not contain the title |
 | p0321 |  | the entry has no address of an official page and no address rule for its venue |
 | p0322 |  | the entry has no address of an official page and no address rule for its venue |
 | p0323 |  | the entry has no address of an official page and no address rule for its venue |
-| p0324 |  | the entry has no address of an official page and no address rule for its venue |
 | p0325 |  | the entry has no address of an official page and no address rule for its venue |
 | p0326 |  | the entry has no address of an official page and no address rule for its venue |
 | p0327 |  | the entry has no address of an official page and no address rule for its venue |
 | p0328 |  | the entry has no address of an official page and no address rule for its venue |
 | p0329 |  | the entry has no address of an official page and no address rule for its venue |
-| p0330 |  | the entry has no address of an official page and no address rule for its venue |
+| p0330 |  | https://www.ai-gakkai.or.jp/jsai2014/webprogram/2014/pdf/848.pdf: the first two pages do not contain the title |
 | p0333 |  | the entry has no address of an official page and no address rule for its venue |
 | p0334 |  | the entry has no address of an official page and no address rule for its venue |
 | p0335 |  | the entry has no address of an official page and no address rule for its venue |
@@ -390,7 +391,6 @@ Papers with a paper link into `data/`: 69. Of these: official free PDF 29, free 
 | p0351 |  | the entry has no address of an official page and no address rule for its venue |
 | p0352 |  | the entry has no address of an official page and no address rule for its venue |
 | p0353 |  | the entry has no address of an official page and no address rule for its venue |
-| p0356 |  | the entry has no address of an official page and no address rule for its venue |
 | p0359 |  | the entry has no address of an official page and no address rule for its venue |
 | p0360 |  | the entry has no address of an official page and no address rule for its venue |
 | p0361 |  | the entry has no address of an official page and no address rule for its venue |
@@ -403,10 +403,10 @@ Papers with a paper link into `data/`: 69. Of these: official free PDF 29, free 
 | p0379 |  | the entry has no address of an official page and no address rule for its venue |
 | p0380 |  | the entry has no address of an official page and no address rule for its venue |
 | p0381 |  | the entry has no address of an official page and no address rule for its venue |
-| p0384 |  | no request reached the official page of the paper (https://researchmap.jp/pp_ny/misc/45725061: a page that does not show the title) |
+| p0384 |  | the entry has no address of an official page and no address rule for its venue |
 | p0385 |  | https://web.archive.org/web/20221225140904*/https://www.kushiro-ct.ac.jp/library/kiyo/kiyo54/14.nakajima.pdf: connection. https://web.archive.org/web/20221225140904/http://web.archive.org/screenshot/https://www.kushiro-ct.ac.jp/library/kiyo/kiyo54/14.nakajima.pdf: status 404 |
 | p0386 |  | the entry has no address of an official page and no address rule for its venue |
-| p0387 |  | no request reached the official page of the paper (https://researchmap.jp/pp_ny/published_papers/31344267: a page that does not show the title) |
+| p0387 |  | the entry has no address of an official page and no address rule for its venue |
 | p0396 |  | https://www.semanticscholar.org/paper/An-Extraction-Method-for-Future-Reference-Using-and-%E6%A1%9D%E4%BA%95%E6%96%87%E4%BA%BA/3e145d7e80a8c923e8aa0fa7a6db51a14caff37c: status 202 |
 | p0399 |  | https://ipsj.ixsq.nii.ac.jp/record/80595/files/IPSJ-MGN530313.pdf: the first two pages do not contain the title. https://ipsj.ixsq.nii.ac.jp/login/?next=%2Frecords%2F80595%2Ffile_details%2FIPSJ-MGN530313.pdf: an address with a session token or a login |
 | p0401 |  | https://cir.nii.ac.jp/crid/1390285697603965568?lang=en: status 202 |

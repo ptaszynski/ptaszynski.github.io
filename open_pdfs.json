@@ -3,7 +3,7 @@
  "client": "Mozilla/5.0 (compatible; site-pdf-check/1.0)",
  "pause_seconds": 5.0,
  "poppler": true,
- "seconds": 21,
+ "seconds": 63,
  "papers": [
   {
    "id": "p0000",
@@ -7461,7 +7461,31 @@
    "title": "Towards Japanese Dialect-aware Chatbot: Adapting NLP Models for Japanese Dialect Variation",
    "checked": "2026-12-26",
    "venue_rule": "",
-   "requests": [],
+   "requests": [
+    {
+     "address": "https://ceur-ws.org/Vol-3862/paper3.pdf",
+     "origin": "listed in scripts/pdf_sources.json",
+     "final_address": "https://ceur-ws.org/Vol-3862/paper3.pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "login": false,
+     "pdf": {
+      "bytes": 2201838,
+      "pages": 15,
+      "text_chars": 6952,
+      "title_found": "title",
+      "note": "",
+      "truncated": false,
+      "range_pages": 15
+     }
+    }
+   ],
    "local": [],
    "left_out": []
   },
@@ -7878,9 +7902,35 @@
    "title": "Improving Low-Resource Speech Recognition through Multilingual Fine-Tuning with Language Identifiers and Self-Training",
    "checked": "2026-12-26",
    "venue_rule": "",
-   "requests": [],
+   "requests": [
+    {
+     "address": "https://aclanthology.org/2023.rocling-1.8.pdf",
+     "origin": "listed in scripts/pdf_sources.json",
+     "final_address": "https://aclanthology.org/2023.rocling-1.8.pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "login": false,
+     "pdf": {
+      "bytes": 548245,
+      "pages": 8,
+      "text_chars": 7556,
+      "title_found": "title",
+      "note": "",
+      "truncated": false,
+      "range_pages": null
+     }
+    }
+   ],
    "local": [],
-   "left_out": []
+   "left_out": [
+    "https://aclanthology.org/2023.rocling-1.8/"
+   ]
   },
   {
    "id": "p0128",
@@ -7889,9 +7939,36 @@
    "title": "Improving Polish to English Neural Machine Translation with Transfer Learning: Effects of Data Volume and Language Similarity",
    "checked": "2026-12-26",
    "venue_rule": "",
-   "requests": [],
+   "requests": [
+    {
+     "address": "https://aclanthology.org/2023.multi3generation-1.6.pdf",
+     "origin": "listed in scripts/pdf_sources.json",
+     "final_address": "https://aclanthology.org/2023.multi3generation-1.6.pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "login": false,
+     "pdf": {
+      "bytes": 108658,
+      "pages": 7,
+      "text_chars": 6408,
+      "title_found": "title",
+      "note": "",
+      "truncated": false,
+      "range_pages": null
+     }
+    }
+   ],
    "local": [],
-   "left_out": []
+   "left_out": [
+    "https://aclanthology.org/2023.multi3generation-1.6/",
+    "https://arxiv.org/pdf/2306.00660v1.pdf"
+   ]
   },
   {
    "id": "p0130",
@@ -7900,7 +7977,31 @@
    "title": "Vulgar Remarks Detection in Chittagonian Dialect of Bangla",
    "checked": "2026-12-26",
    "venue_rule": "",
-   "requests": [],
+   "requests": [
+    {
+     "address": "https://arxiv.org/pdf/2308.15448v1.pdf",
+     "origin": "listed in scripts/pdf_sources.json",
+     "final_address": "https://arxiv.org/pdf/2308.15448v1",
+     "redirects": 1,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "free copy elsewhere",
+     "token": false,
+     "login": false,
+     "pdf": {
+      "bytes": 757458,
+      "pages": 5,
+      "text_chars": 8480,
+      "title_found": "title",
+      "note": "",
+      "truncated": false,
+      "range_pages": 5
+     }
+    }
+   ],
    "local": [],
    "left_out": []
   },
@@ -7988,7 +8089,31 @@
    "title": "Zero-Shot Cross-Lingual Transfer Language Selection Using Linguistic Similarity",
    "checked": "2026-12-26",
    "venue_rule": "",
-   "requests": [],
+   "requests": [
+    {
+     "address": "https://arxiv.org/pdf/2301.13720.pdf",
+     "origin": "listed in scripts/pdf_sources.json",
+     "final_address": "https://arxiv.org/pdf/2301.13720",
+     "redirects": 1,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "free copy elsewhere",
+     "token": false,
+     "login": false,
+     "pdf": {
+      "bytes": 30538902,
+      "pages": 23,
+      "text_chars": 8155,
+      "title_found": "title",
+      "note": "",
+      "truncated": false,
+      "range_pages": null
+     }
+    }
+   ],
    "local": [],
    "left_out": []
   },
@@ -7999,7 +8124,60 @@
    "title": "Adapting Multilingual Speech Representation Model for a New, Underresourced Language through Multilingual Fine-tuning and Continued Pretraining",
    "checked": "2026-12-26",
    "venue_rule": "",
-   "requests": [],
+   "requests": [
+    {
+     "address": "https://arxiv.org/abs/2301.07295",
+     "origin": "listed in scripts/pdf_sources.json",
+     "final_address": "https://arxiv.org/abs/2301.07295",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "free copy elsewhere",
+     "token": false,
+     "login": false,
+     "page": {
+      "title": "[2301.07295] Adapting Multilingual Speech Representation Model for a New, Underresourced Language through Multilingual Fine-tuning and Continued Pretraining",
+      "wall": false,
+      "paper_page": "title",
+      "pdf_addresses": [
+       {
+        "address": "https://arxiv.org/pdf/2301.07295",
+        "how": "citation_pdf_url"
+       }
+      ],
+      "more_pdf_links": false,
+      "sells": "",
+      "offers": "PDF",
+      "licence": ""
+     }
+    },
+    {
+     "address": "https://arxiv.org/pdf/2301.07295",
+     "origin": "citation_pdf_url on https://arxiv.org/abs/2301.07295",
+     "final_address": "https://arxiv.org/pdf/2301.07295",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "free copy elsewhere",
+     "token": false,
+     "login": false,
+     "pdf": {
+      "bytes": 536868,
+      "pages": 14,
+      "text_chars": 7964,
+      "title_found": "title",
+      "note": "",
+      "truncated": false,
+      "range_pages": null
+     }
+    }
+   ],
    "local": [],
    "left_out": []
   },
@@ -8087,7 +8265,31 @@
    "title": "Comparing Performance of Different Linguistically-Backed Word Embeddings for Cyberbullying Detection",
    "checked": "2026-12-26",
    "venue_rule": "",
-   "requests": [],
+   "requests": [
+    {
+     "address": "https://arxiv.org/pdf/2206.01950v1.pdf",
+     "origin": "listed in scripts/pdf_sources.json",
+     "final_address": "https://arxiv.org/pdf/2206.01950v1",
+     "redirects": 1,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "free copy elsewhere",
+     "token": false,
+     "login": false,
+     "pdf": {
+      "bytes": 77480,
+      "pages": 5,
+      "text_chars": 7325,
+      "title_found": "title",
+      "note": "",
+      "truncated": false,
+      "range_pages": null
+     }
+    }
+   ],
    "local": [],
    "left_out": []
   },
@@ -8131,7 +8333,32 @@
    "title": "Exploring the Potential of Feature Density in Estimating Machine Learning Classifier Performance with Application to Cyberbullying Detection",
    "checked": "2026-12-26",
    "venue_rule": "",
-   "requests": [],
+   "requests": [
+    {
+     "address": "https://arxiv.org/pdf/2111.01689v1",
+     "origin": "listed in scripts/pdf_sources.json",
+     "final_address": "https://arxiv.org/pdf/2111.01689v1",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "free copy elsewhere",
+     "token": false,
+     "login": false,
+     "pdf": {
+      "bytes": 1643749,
+      "pages": 73,
+      "text_chars": 3653,
+      "title_found": "",
+      "note": "",
+      "text_head": "Improving Classifier Training Efficiency for Automatic Cyberbullying Detection with Feature Density Juuso Eronen†, Michal Ptaszynski†, Fumito Masui†, Aleksander Pohl‡, Gniewosz Leliwa§, Michal Wroczyn",
+      "truncated": false,
+      "range_pages": null
+     }
+    }
+   ],
    "local": [],
    "left_out": []
   },
@@ -8153,7 +8380,87 @@
    "title": "Initial Study into Application of Feature Density and Linguistically-backed Embeddings to Improve Machine Learning-based Cyberbullying Detection",
    "checked": "2026-12-26",
    "venue_rule": "",
-   "requests": [],
+   "requests": [
+    {
+     "address": "https://arxiv.org/abs/2206.01889v1",
+     "origin": "listed in scripts/pdf_sources.json",
+     "final_address": "https://arxiv.org/abs/2206.01889v1",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "free copy elsewhere",
+     "token": false,
+     "login": false,
+     "page": {
+      "title": "[2206.01889v1] Initial Study into Application of Feature Density and Linguistically-backed Embedding to Improve Machine Learning-based Cyberbullying Detection",
+      "wall": false,
+      "paper_page": "words",
+      "pdf_addresses": [
+       {
+        "address": "https://arxiv.org/pdf/2206.01889",
+        "how": "citation_pdf_url"
+       },
+       {
+        "address": "https://arxiv.org/pdf/2206.01889v1",
+        "how": "link 'View PDF'"
+       }
+      ],
+      "more_pdf_links": false,
+      "sells": "",
+      "offers": "PDF",
+      "licence": ""
+     }
+    },
+    {
+     "address": "https://arxiv.org/pdf/2206.01889",
+     "origin": "citation_pdf_url on https://arxiv.org/abs/2206.01889v1",
+     "final_address": "https://arxiv.org/pdf/2206.01889",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "free copy elsewhere",
+     "token": false,
+     "login": false,
+     "pdf": {
+      "bytes": 7970833,
+      "pages": 7,
+      "text_chars": 9676,
+      "title_found": "title",
+      "note": "",
+      "truncated": false,
+      "range_pages": null
+     }
+    },
+    {
+     "address": "https://arxiv.org/pdf/2206.01889v1",
+     "origin": "link 'View PDF' on https://arxiv.org/abs/2206.01889v1",
+     "final_address": "https://arxiv.org/pdf/2206.01889v1",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "free copy elsewhere",
+     "token": false,
+     "login": false,
+     "pdf": {
+      "bytes": 7970833,
+      "pages": 7,
+      "text_chars": 9676,
+      "title_found": "title",
+      "note": "",
+      "truncated": false,
+      "range_pages": null
+     }
+    }
+   ],
    "local": [],
    "left_out": []
   },
@@ -9127,9 +9434,46 @@
    "title": "Toward Curling Informatics - Digital Scorebook Development and Game Information Analysis",
    "checked": "2026-12-26",
    "venue_rule": "",
-   "requests": [],
+   "requests": [
+    {
+     "address": "https://doi.org/10.1109/CIG.2015.7317911",
+     "origin": "link 'DOI' of the entry",
+     "final_address": "https://ieeexplore.ieee.org/document/7317911/",
+     "redirects": 2,
+     "status": 202,
+     "failure": "",
+     "detail": "",
+     "content_type": "text/html",
+     "kind": "refused",
+     "class": "official",
+     "token": false,
+     "login": false
+    },
+    {
+     "address": "http://xplorestaging.ieee.org/ielx7/7302806/7317656/07317911.pdf?arnumber=7317911",
+     "origin": "Crossref record of the DOI",
+     "final_address": "https://xplorestaging.ieee.org/ielx7/7302806/7317656/07317911.pdf?arnumber=7317911",
+     "redirects": 1,
+     "status": 502,
+     "failure": "",
+     "detail": "",
+     "content_type": "",
+     "kind": "status",
+     "class": "official",
+     "token": false,
+     "login": false
+    }
+   ],
    "local": [],
-   "left_out": []
+   "left_out": [],
+   "crossref": {
+    "status": 200,
+    "failure": "",
+    "links": [
+     "http://xplorestaging.ieee.org/ielx7/7302806/7317656/07317911.pdf?arnumber=7317911"
+    ],
+    "licences": []
+   }
   },
   {
    "id": "p0188",
@@ -11103,7 +11447,117 @@
    "title": "ストーントラッキングシステムの有効性向上のためのデータ分析に関する研究",
    "checked": "2026-12-26",
    "venue_rule": "",
-   "requests": [],
+   "requests": [
+    {
+     "address": "https://ipsj.ixsq.nii.ac.jp/records/234998",
+     "origin": "listed in scripts/pdf_sources.json",
+     "final_address": "https://ipsj.ixsq.nii.ac.jp/records/234998",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "official",
+     "token": false,
+     "login": false,
+     "page": {
+      "title": "情報学広場：情報処理学会電子図書館",
+      "wall": false,
+      "paper_page": "",
+      "pdf_addresses": [
+       {
+        "address": "https://ipsj.ixsq.nii.ac.jp/record/234998/files/IPSJ-SI24001015.pdf",
+        "how": "citation_pdf_url"
+       },
+       {
+        "address": "https://ipsj.ixsq.nii.ac.jp/records/234998",
+        "how": "link 'IPSJ-SI24001015.pdf (1.3 MB)'"
+       },
+       {
+        "address": "https://ipsj.ixsq.nii.ac.jp/records/234998/file_details/IPSJ-SI24001015.pdf?filename=IPSJ-SI24001015.pdf&file_order=0",
+        "how": "link 'Information'"
+       }
+      ],
+      "more_pdf_links": false,
+      "sells": "",
+      "offers": "全文",
+      "licence": ""
+     }
+    },
+    {
+     "address": "https://ipsj.ixsq.nii.ac.jp/record/234998/files/IPSJ-SI24001015.pdf",
+     "origin": "citation_pdf_url on https://ipsj.ixsq.nii.ac.jp/records/234998",
+     "final_address": "https://nrjjxl1nnwb4.compat.objectstorage.ap-tokyo-1.oraclecloud.com/contents/ipsj_ixsq_nii_ac_jp/a6/bb/5033-d82c-4416-81c3-54093ede34ac/data?response-content-type=application%2Foctet-stream&response-content-disposition=attachment%3B%20filename%3DIPSJ-SI24001015.pdf&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=2933d73c5ea35b566afd770d1a6af5c853196a77%2F20261226%2Fap-tokyo-1%2Fs3%2Faws4_request&X-Amz-Date=20261226T054437Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host&X-Amz-Signature=a6d55e31d26444ab37df9c0a1ef39566f48a21651edafa8c341dbc26de69526c",
+     "redirects": 1,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "application/octet-stream",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "login": false,
+     "pdf": {
+      "bytes": 1305442,
+      "pages": 2,
+      "text_chars": 3303,
+      "title_found": "",
+      "note": "",
+      "text_head": "Vol.2024-SI-1 No.15 2024/6/21 情報処理学会研究報告 IPSJ SIG Technical Report ストーントラッキングシステムの精緻化手法の実装と 応用可能性に関する考察 吉田 翔稀1 桝井 文人1,2 相原 伸平2 柳 等1 プタシンスキ ミハウ1 概要：カーリングの支援技術の一つに，カーリングストーンの軌道をリアルタイムで計測してデータ化し， PC 画面上に",
+      "truncated": false,
+      "range_pages": null
+     }
+    },
+    {
+     "address": "https://ipsj.ixsq.nii.ac.jp/records/234998/file_details/IPSJ-SI24001015.pdf?filename=IPSJ-SI24001015.pdf&file_order=0",
+     "origin": "link 'Information' on https://ipsj.ixsq.nii.ac.jp/records/234998",
+     "final_address": "https://ipsj.ixsq.nii.ac.jp/records/234998/file_details/IPSJ-SI24001015.pdf?filename=IPSJ-SI24001015.pdf&file_order=0",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "official",
+     "token": false,
+     "login": false,
+     "page": {
+      "title": "情報学広場：情報処理学会電子図書館",
+      "wall": false,
+      "paper_page": "",
+      "pdf_addresses": [
+       {
+        "address": "https://ipsj.ixsq.nii.ac.jp/record/234998/files/IPSJ-SI24001015.pdf",
+        "how": "citation_pdf_url"
+       },
+       {
+        "address": "https://ipsj.ixsq.nii.ac.jp/login/?next=%2Frecords%2F234998%2Ffile_details%2FIPSJ-SI24001015.pdf",
+        "how": "link 'ログイン'"
+       },
+       {
+        "address": "https://ipsj.ixsq.nii.ac.jp/records/234998/file_details/IPSJ-SI24001015.pdf?filename=IPSJ-SI24001015.pdf&file_order=0",
+        "how": "link 'IPSJ-SI24001015.pdf (1.3 MB)'"
+       }
+      ],
+      "more_pdf_links": false,
+      "sells": "",
+      "offers": "全文",
+      "licence": ""
+     }
+    },
+    {
+     "address": "https://ipsj.ixsq.nii.ac.jp/login/?next=%2Frecords%2F234998%2Ffile_details%2FIPSJ-SI24001015.pdf",
+     "origin": "link 'ログイン' on https://ipsj.ixsq.nii.ac.jp/records/234998/file_details/IPSJ-SI24001015.pdf?filename=IPSJ-SI24001015.pdf&file_order=0",
+     "kind": "never",
+     "class": "never",
+     "final_address": "https://ipsj.ixsq.nii.ac.jp/login/?next=%2Frecords%2F234998%2Ffile_details%2FIPSJ-SI24001015.pdf",
+     "status": null,
+     "failure": "",
+     "redirects": 0,
+     "token": false
+    }
+   ],
    "local": [],
    "left_out": []
   },
@@ -11125,7 +11579,147 @@
    "title": "PCAを用いたカーリングにおけるデリバリー動作の特徴抽出",
    "checked": "2026-12-26",
    "venue_rule": "",
-   "requests": [],
+   "requests": [
+    {
+     "address": "https://www.jstage.jst.go.jp/article/jsmeshd/2023/0/2023_B-8-4/_pdf/-char/ja",
+     "origin": "listed in scripts/pdf_sources.json",
+     "final_address": "https://www.jstage.jst.go.jp/sblogin/jsmeshd/2023/0/2023_B-8-4/-char/ja?sourceurl=%2Farticle%2Fjsmeshd%2F2023%2F0%2F2023_B-8-4%2F_pdf&backurl=%2Fbrowse%2F-char%2Fja",
+     "redirects": 1,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "official",
+     "token": false,
+     "login": false,
+     "page": {
+      "title": "購読者認証",
+      "wall": false,
+      "paper_page": "",
+      "pdf_addresses": [
+       {
+        "address": "https://www.jstage.jst.go.jp/static/files/ja/howToContactInformation.pdf",
+        "how": "link 'こちら'"
+       }
+      ],
+      "more_pdf_links": false,
+      "sells": "購入する",
+      "offers": "",
+      "licence": ""
+     }
+    },
+    {
+     "address": "https://www.jstage.jst.go.jp/article/jsmeshd/2023/0/2023_B-8-4/_article/-char/ja",
+     "origin": "listed in scripts/pdf_sources.json",
+     "final_address": "https://www.jstage.jst.go.jp/article/jsmeshd/2023/0/2023_B-8-4/_article/-char/ja",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "official",
+     "token": false,
+     "login": false,
+     "page": {
+      "title": "熟達化に伴うカーリングデリバリーフォームの変化",
+      "wall": false,
+      "paper_page": "",
+      "pdf_addresses": [
+       {
+        "address": "https://www.jstage.jst.go.jp/article/jsmeshd/2023/0/2023_B-8-4/_pdf",
+        "how": "citation_pdf_url"
+       },
+       {
+        "address": "https://www.jstage.jst.go.jp/article/jsmeshd/2023/0/2023_B-8-4/_pdf/-char/ja",
+        "how": "link 'PDFをダウンロード (781K)'"
+       }
+      ],
+      "more_pdf_links": false,
+      "sells": "",
+      "offers": "ダウンロード",
+      "licence": ""
+     }
+    },
+    {
+     "address": "https://www.jstage.jst.go.jp/static/files/ja/howToContactInformation.pdf",
+     "origin": "link 'こちら' on https://www.jstage.jst.go.jp/sblogin/jsmeshd/2023/0/2023_B-8-4/-char/ja?sourceurl=%2Farticle%2Fjsmeshd%2F2023%2F0%2F2023_B-8-4%2F_pdf&backurl=%2Fbrowse%2F-char%2Fja",
+     "final_address": "https://www.jstage.jst.go.jp/static/files/ja/howToContactInformation.pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "login": false,
+     "pdf": {
+      "bytes": 410946,
+      "pages": 1,
+      "text_chars": 198,
+      "title_found": "",
+      "note": "",
+      "text_head": "発行機関の連絡先を調べるには 資料の発行機関の連絡先は、各資料の「この資料について」ページで 確認できます。 「この資料について」ページの表示手順 (1) ヘッダーの「資料・記事を探す」>「資料を探す：資料タイトルか ら」または「資料を探す：発行機関から」をクリック (2) 資料名もしくは発行機関名を検索 ※下記は「資料を探す：発行機関から」の例 (3) 検索結果から連絡先を知りたい資料をクリック",
+      "truncated": false,
+      "range_pages": null
+     }
+    },
+    {
+     "address": "https://www.jstage.jst.go.jp/article/jsmeshd/2023/0/2023_B-8-4/_pdf",
+     "origin": "citation_pdf_url on https://www.jstage.jst.go.jp/article/jsmeshd/2023/0/2023_B-8-4/_article/-char/ja",
+     "final_address": "https://www.jstage.jst.go.jp/sblogin/jsmeshd/2023/0/2023_B-8-4/-char/en?sourceurl=%2Farticle%2Fjsmeshd%2F2023%2F0%2F2023_B-8-4%2F_pdf&backurl=%2Fbrowse%2F-char%2Fen",
+     "redirects": 1,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "official",
+     "token": false,
+     "login": false,
+     "page": {
+      "title": "Sign in with subscription number",
+      "wall": false,
+      "paper_page": "",
+      "pdf_addresses": [
+       {
+        "address": "https://www.jstage.jst.go.jp/static/files/en/howToContactInformation.pdf",
+        "how": "link 'contact the journal publisher'"
+       }
+      ],
+      "more_pdf_links": false,
+      "sells": "Purchase this article",
+      "offers": "",
+      "licence": ""
+     }
+    },
+    {
+     "address": "https://www.jstage.jst.go.jp/static/files/en/howToContactInformation.pdf",
+     "origin": "link 'contact the journal publisher' on https://www.jstage.jst.go.jp/sblogin/jsmeshd/2023/0/2023_B-8-4/-char/en?sourceurl=%2Farticle%2Fjsmeshd%2F2023%2F0%2F2023_B-8-4%2F_pdf&backurl=%2Fbrowse%2F-char%2Fen",
+     "final_address": "https://www.jstage.jst.go.jp/static/files/en/howToContactInformation.pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "login": false,
+     "pdf": {
+      "bytes": 316561,
+      "pages": 1,
+      "text_chars": 387,
+      "title_found": "",
+      "note": "",
+      "text_head": "How to find a publisher’s contact information You can find the contact information for a journal’s publisher on the ‘About the journal’ page. (1) Click on ’Browse’ in the header and select ‘All titles",
+      "truncated": false,
+      "range_pages": null
+     }
+    }
+   ],
    "local": [],
    "left_out": []
   },
@@ -11647,7 +12241,22 @@
    "title": "被害状況判断のための災害時ツイート分類および特徴分析による改良",
    "checked": "2026-12-26",
    "venue_rule": "",
-   "requests": [],
+   "requests": [
+    {
+     "address": "https://ken.ieice.org/ken/paper/20210218QCcc/",
+     "origin": "listed in scripts/pdf_sources.json",
+     "final_address": "https://ken.ieice.org/ken/paper/20210218QCcc/",
+     "redirects": 0,
+     "status": 403,
+     "failure": "",
+     "detail": "",
+     "content_type": "",
+     "kind": "refused",
+     "class": "official",
+     "token": false,
+     "login": false
+    }
+   ],
    "local": [],
    "left_out": []
   },
@@ -11775,7 +12384,22 @@
    "title": "チャンキング及び体言判別を用いた専門用語の自動抽出手法 —放射線技術学関連の医学用語抽出への応用 —",
    "checked": "2026-12-26",
    "venue_rule": "",
-   "requests": [],
+   "requests": [
+    {
+     "address": "https://pub-files.atlas.jp/fs/public/jami2019/ver_3/cover/ja/PO-16.pdf",
+     "origin": "listed in scripts/pdf_sources.json",
+     "final_address": "https://pub-files.atlas.jp/fs/public/jami2019/ver_3/cover/ja/PO-16.pdf",
+     "redirects": 0,
+     "status": 403,
+     "failure": "",
+     "detail": "",
+     "content_type": "",
+     "kind": "refused",
+     "class": "official",
+     "token": false,
+     "login": false
+    }
+   ],
    "local": [],
    "left_out": []
   },
@@ -11786,9 +12410,35 @@
    "title": "Exploring Machine Learning Techniques for Irony Detection",
    "checked": "2026-12-26",
    "venue_rule": "",
-   "requests": [],
+   "requests": [
+    {
+     "address": "https://www.jstage.jst.go.jp/article/pjsai/JSAI2019/0/JSAI2019_2A4E203/_pdf/-char/en",
+     "origin": "listed in scripts/pdf_sources.json",
+     "final_address": "https://www.jstage.jst.go.jp/article/pjsai/JSAI2019/0/JSAI2019_2A4E203/_pdf/-char/en",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "login": false,
+     "pdf": {
+      "bytes": 137014,
+      "pages": 4,
+      "text_chars": 9129,
+      "title_found": "title",
+      "note": "",
+      "truncated": false,
+      "range_pages": null
+     }
+    }
+   ],
    "local": [],
-   "left_out": []
+   "left_out": [
+    "https://www.jstage.jst.go.jp/article/pjsai/JSAI2019/0/JSAI2019_2A4E203/_article/-char/en"
+   ]
   },
   {
    "id": "p0298",
@@ -12152,9 +12802,35 @@
    "title": "A proposal for a unified corpus of the Ainu language",
    "checked": "2026-12-26",
    "venue_rule": "",
-   "requests": [],
+   "requests": [
+    {
+     "address": "https://ipsj.ixsq.nii.ac.jp/record/191438/files/IPSJ-NL18237002.pdf",
+     "origin": "listed in scripts/pdf_sources.json",
+     "final_address": "https://nrjjxl1nnwb4.compat.objectstorage.ap-tokyo-1.oraclecloud.com/contents/ipsj_ixsq_nii_ac_jp/7f/8b/984a-2671-4808-a0e3-5e0f66f12b14/data?response-content-type=application%2Foctet-stream&response-content-disposition=attachment%3B%20filename%3DIPSJ-NL18237002.pdf&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=2933d73c5ea35b566afd770d1a6af5c853196a77%2F20261226%2Fap-tokyo-1%2Fs3%2Faws4_request&X-Amz-Date=20261226T054445Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host&X-Amz-Signature=c7b201ce90c72c23bb85272e7f8c081930088d1aa99f055051702814a13a4020",
+     "redirects": 1,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "application/octet-stream",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "login": false,
+     "pdf": {
+      "bytes": 823505,
+      "pages": 6,
+      "text_chars": 8963,
+      "title_found": "title",
+      "note": "",
+      "truncated": false,
+      "range_pages": null
+     }
+    }
+   ],
    "local": [],
-   "left_out": []
+   "left_out": [
+    "https://ipsj.ixsq.nii.ac.jp/records/191438"
+   ]
   },
   {
    "id": "p0306",
@@ -12585,7 +13261,89 @@
    "title": "カーリング競技データベースを利用した選手特徴情報の分析－ショットスコアに基づくポジション別特徴分析－",
    "checked": "2026-12-26",
    "venue_rule": "",
-   "requests": [],
+   "requests": [
+    {
+     "address": "https://www.jstage.jst.go.jp/article/jsmeshd/2015/0/2015__D-5-1_/_pdf/-char/ja",
+     "origin": "listed in scripts/pdf_sources.json",
+     "final_address": "https://www.jstage.jst.go.jp/article/jsmeshd/2015/0/2015__D-5-1_/_pdf/-char/ja",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "login": false,
+     "pdf": {
+      "bytes": 536461,
+      "pages": 6,
+      "text_chars": 3633,
+      "title_found": "",
+      "note": "",
+      "text_head": "The Japan The Japan Soclety Society of Mechanlcal Mechanical Englneers Engineers of 〔No ． 15 −21〕 シ ン ポ ジ ウ ム ；ス ポーツ 工 学 ・ヒ ュ ーマ ン ダ イ ナ ミ ク ス 2015 〔2015． 10． 30−11 1 ．〕 Cepyright ◎ 2015 一般社 団 法 人 日 本",
+      "truncated": false,
+      "range_pages": null
+     }
+    },
+    {
+     "address": "https://www.jstage.jst.go.jp/article/jsmeshd/2015/0/2015__D-5-1_/_article/-char/ja",
+     "origin": "listed in scripts/pdf_sources.json",
+     "final_address": "https://www.jstage.jst.go.jp/article/jsmeshd/2015/0/2015__D-5-1_/_article/-char/ja",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "text/html",
+     "kind": "page",
+     "class": "official",
+     "token": false,
+     "login": false,
+     "page": {
+      "title": "D-5 カーリング競技データベースを利用した選手特徴情報の分析 : ショットスコアに基づくポジション別特徴分析(カーリング)",
+      "wall": false,
+      "paper_page": "title",
+      "pdf_addresses": [
+       {
+        "address": "https://www.jstage.jst.go.jp/article/jsmeshd/2015/0/2015__D-5-1_/_pdf",
+        "how": "citation_pdf_url"
+       },
+       {
+        "address": "https://www.jstage.jst.go.jp/article/jsmeshd/2015/0/2015__D-5-1_/_pdf/-char/ja",
+        "how": "link 'PDFをダウンロード (524K)'"
+       }
+      ],
+      "more_pdf_links": false,
+      "sells": "",
+      "offers": "ダウンロード",
+      "licence": ""
+     }
+    },
+    {
+     "address": "https://www.jstage.jst.go.jp/article/jsmeshd/2015/0/2015__D-5-1_/_pdf",
+     "origin": "citation_pdf_url on https://www.jstage.jst.go.jp/article/jsmeshd/2015/0/2015__D-5-1_/_article/-char/ja",
+     "final_address": "https://www.jstage.jst.go.jp/article/jsmeshd/2015/0/2015__D-5-1_/_pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "login": false,
+     "pdf": {
+      "bytes": 536461,
+      "pages": 6,
+      "text_chars": 3633,
+      "title_found": "",
+      "note": "",
+      "text_head": "The Japan The Japan Soclety Society of Mechanlcal Mechanical Englneers Engineers of 〔No ． 15 −21〕 シ ン ポ ジ ウ ム ；ス ポーツ 工 学 ・ヒ ュ ーマ ン ダ イ ナ ミ ク ス 2015 〔2015． 10． 30−11 1 ．〕 Cepyright ◎ 2015 一般社 団 法 人 日 本",
+      "truncated": false,
+      "range_pages": null
+     }
+    }
+   ],
    "local": [],
    "left_out": []
   },
@@ -12629,7 +13387,31 @@
    "title": "韓国語における比喩的素描手法に関連する一考察",
    "checked": "2026-12-26",
    "venue_rule": "",
-   "requests": [],
+   "requests": [
+    {
+     "address": "https://hokkaido.ipsj.or.jp/info2014/papers/42/Ha_Heon-myong.pdf",
+     "origin": "listed in scripts/pdf_sources.json",
+     "final_address": "https://hokkaido.ipsj.or.jp/info2014/papers/42/Ha_Heon-myong.pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "login": false,
+     "pdf": {
+      "bytes": 657176,
+      "pages": 4,
+      "text_chars": 3515,
+      "title_found": "title",
+      "note": "",
+      "truncated": false,
+      "range_pages": null
+     }
+    }
+   ],
    "local": [],
    "left_out": []
   },
@@ -12697,7 +13479,32 @@
    "title": "表層的言語情報から読み取れる直接性に着目したツイートログの分類基準",
    "checked": "2026-12-26",
    "venue_rule": "",
-   "requests": [],
+   "requests": [
+    {
+     "address": "https://www.ai-gakkai.or.jp/jsai2014/webprogram/2014/pdf/848.pdf",
+     "origin": "listed in scripts/pdf_sources.json",
+     "final_address": "https://www.ai-gakkai.or.jp/jsai2014/webprogram/2014/pdf/848.pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "official",
+     "token": false,
+     "login": false,
+     "pdf": {
+      "bytes": 352134,
+      "pages": 4,
+      "text_chars": 4827,
+      "title_found": "",
+      "note": "",
+      "text_head": "The 28th Annual Conference of the Japanese Society for Artificial Intelligence, 2014 表層的言語情報から読みとれる 直接性に着目したツイートログの分類 3O1-11in Classification of Tweet Logs Based on Directness Derived from Surface Exp",
+      "truncated": false,
+      "range_pages": 4
+     }
+    }
+   ],
    "local": [],
    "left_out": []
   },
@@ -13518,7 +14325,31 @@
    "title": "Emotive Information Discovery from User Textual Input Using Emotion Expression Element and Web Mining",
    "checked": "2026-12-26",
    "venue_rule": "",
-   "requests": [],
+   "requests": [
+    {
+     "address": "https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63664/110007114650.pdf",
+     "origin": "listed in scripts/pdf_sources.json",
+     "final_address": "https://eprints.lib.hokudai.ac.jp/repo/huscap/all/63664/110007114650.pdf",
+     "redirects": 0,
+     "status": 200,
+     "failure": "",
+     "detail": "",
+     "content_type": "application/pdf",
+     "kind": "pdf",
+     "class": "free copy elsewhere",
+     "token": false,
+     "login": false,
+     "pdf": {
+      "bytes": 823696,
+      "pages": 5,
+      "text_chars": 2404,
+      "title_found": "title_alt",
+      "note": "",
+      "truncated": false,
+      "range_pages": 4
+     }
+    }
+   ],
    "local": [],
    "left_out": []
   },
@@ -14664,13 +15495,26 @@
   }
  ],
  "updated": [
-  "p0079",
-  "p0080",
-  "p0314",
-  "p0315",
-  "p0316",
-  "p0348",
-  "p0357"
+  "p0117",
+  "p0127",
+  "p0128",
+  "p0130",
+  "p0135",
+  "p0136",
+  "p0141",
+  "p0145",
+  "p0147",
+  "p0187",
+  "p0272",
+  "p0274",
+  "p0296",
+  "p0297",
+  "p0305",
+  "p0320",
+  "p0324",
+  "p0330",
+  "p0356",
+  "p0364"
  ],
  "first_scan": "2026-12-26"
 }
