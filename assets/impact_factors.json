@@ -101,8 +101,8 @@
       "jif_year": null,
       "source_url": null,
       "checked": null,
-      "page_url": null,
-      "reader": null,
+      "page_url": "https://shop.elsevier.com/journals/cognitive-systems-research/1389-0417",
+      "reader": "page",
       "note": "",
       "history": []
     },
@@ -128,7 +128,6 @@
     {
       "name": "Computer Speech and Language",
       "aliases": [
-        "Computer Speech & Language",
         "CSL"
       ],
       "issn_print": "0885-2308",
@@ -155,8 +154,8 @@
       "jif_year": null,
       "source_url": null,
       "checked": null,
-      "page_url": null,
-      "reader": null,
+      "page_url": "https://shop.elsevier.com/journals/computers-in-human-behavior/0747-5632",
+      "reader": "page",
       "note": "",
       "history": []
     },
@@ -219,8 +218,8 @@
       "jif_year": null,
       "source_url": null,
       "checked": null,
-      "page_url": null,
-      "reader": null,
+      "page_url": "https://shop.elsevier.com/journals/expert-systems-with-applications/0957-4174",
+      "reader": "page",
       "note": "",
       "history": []
     },
@@ -251,8 +250,8 @@
       "jif_year": null,
       "source_url": null,
       "checked": null,
-      "page_url": null,
-      "reader": null,
+      "page_url": "https://ieeeaccess.ieee.org/about/bibliometrics/",
+      "reader": "ieee-access",
       "note": "",
       "history": []
     },
@@ -323,7 +322,6 @@
     {
       "name": "Information Processing & Management",
       "aliases": [
-        "Information Processing and Management",
         "IP&M"
       ],
       "issn_print": "0306-4573",
@@ -334,8 +332,8 @@
       "jif_year": null,
       "source_url": null,
       "checked": null,
-      "page_url": null,
-      "reader": null,
+      "page_url": "https://shop.elsevier.com/journals/information-processing-and-management/0306-4573",
+      "reader": "page",
       "note": "",
       "history": []
     },
@@ -366,8 +364,8 @@
       "jif_year": null,
       "source_url": null,
       "checked": null,
-      "page_url": null,
-      "reader": null,
+      "page_url": "https://www.inderscience.com/jhome.php?jcode=ijbm",
+      "reader": "page",
       "note": "",
       "history": []
     },
@@ -454,8 +452,8 @@
       "jif_year": null,
       "source_url": null,
       "checked": null,
-      "page_url": null,
-      "reader": null,
+      "page_url": "https://ojs.imeti.org/index.php/IJETI",
+      "reader": "page",
       "note": "",
       "history": []
     },
@@ -522,8 +520,8 @@
       "jif_year": null,
       "source_url": null,
       "checked": null,
-      "page_url": null,
-      "reader": null,
+      "page_url": "https://www.jstage.jst.go.jp/browse/jaciii/_pubinfo/-char/en",
+      "reader": "page",
       "note": "",
       "history": []
     },

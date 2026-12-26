@@ -202,6 +202,8 @@ FORMS = (
     re.compile(r"(?P<label>%s)\s*[:=]?\s*(?P<value>%s)\s*\(\s*(?P<year>%s)\s*\)" % (LABEL, NUMBER, YEAR), re.I),
     # "4.6 (2024) Impact Factor"
     re.compile(r"(?<![\d.])(?P<value>%s)\s*\(\s*(?P<year>%s)\s*\)\s*(?P<label>%s)" % (NUMBER, YEAR, LABEL), re.I),
+    # "0.7 2025 Journal Impact Factor (JIF)"
+    re.compile(r"(?<![\d.])(?P<value>%s)\s+(?P<year>%s)\s+(?P<label>%s)" % (NUMBER, YEAR, LABEL), re.I),
     # "Impact Factor: 6.9", "Impact Factor 6.9" (no year)
     re.compile(r"(?P<label>%s)\s*[:=]?\s*(?P<value>%s)(?![\d.])(?!\s*\(\s*%s)" % (LABEL, NUMBER, YEAR), re.I),
     # "6.9 Impact Factor" (no year)
@@ -258,6 +260,29 @@ def choose_reading(readings):
     return pool[0], None
 
 
+def read_ieee_access(text):
+    """The bibliometrics page of IEEE Access: 'Impact factor of 4.2', and the year in
+    'Impact factor = citations in 2025 to articles published in 2023 and 2024'."""
+    value = re.search(r"Impact\s+factor\s+of\s+(%s)(?![\d.])" % NUMBER, text, re.I)
+    year = re.search(r"Impact\s+factor\s*=\s*citations\s+in\s+(%s)\s+to\s+articles" % YEAR, text, re.I)
+    if not value:
+        return []
+    return [{"label": "Impact factor", "value": value.group(1),
+             "year": int(year.group(1)) if year else None,
+             "near": text[max(0, value.start() - 60):value.end() + 60]}]
+
+
+# The readers: 'page' reads the usual forms, and a named reader reads one page
+# whose form is its own.
+READERS = {"page": find_readings, "ieee-access": read_ieee_access}
+
+
+def mentions(text, limit=6):
+    """The places of a text that name an impact factor, for the report of the probe."""
+    return [text[max(0, m.start() - 90):m.end() + 90]
+            for m in list(re.finditer(r"impact\s+factor|\bJIF\b", text, re.I))[:limit]]
+
+
 def fetch(address):
     """(status, final address, text or error) of one request."""
     request = urllib.request.Request(address, headers={
@@ -276,15 +301,17 @@ def fetch(address):
         return 0, address, "%s: %s" % (type(error).__name__, error)
 
 
-def read_page(address, fetcher=fetch):
-    """One request: {'status', 'final', 'readings', 'reading', 'problem'}."""
+def read_page(address, fetcher=fetch, reader="page"):
+    """One request: {'status', 'final', 'readings', 'reading', 'problem', 'mentions'}."""
     status, final, body = fetcher(address)
     if status != 200:
-        return {"status": status, "final": final, "readings": [], "reading": None,
+        return {"status": status, "final": final, "readings": [], "reading": None, "mentions": [],
                 "problem": "the host did not answer with the page (%s)" % body[:80]}
-    readings = find_readings(page_text(body))
+    text = page_text(body)
+    readings = READERS.get(reader or "page", find_readings)(text)
     reading, problem = choose_reading(readings)
-    return {"status": status, "final": final, "readings": readings, "reading": reading, "problem": problem}
+    return {"status": status, "final": final, "readings": readings, "reading": reading,
+            "problem": problem, "mentions": mentions(text)}
 
 
 def host_of(address):
@@ -307,6 +334,10 @@ def table_problems(table, today):
             if fold_name(alias) in names:
                 failures.append("%s: the name or alias %r stands twice in the table" % (name, alias))
             names.add(fold_name(alias))
+        if journal["reader"] is not None and journal["reader"] not in READERS:
+            failures.append("%s: the reader %r does not exist" % (name, journal["reader"]))
+        if journal["reader"] and not journal["page_url"]:
+            failures.append("%s: a reader without a page" % name)
         if journal["in_jcr"] not in IN_JCR:
             failures.append("%s: in_jcr is %r" % (name, journal["in_jcr"]))
         if journal["jif"] is None:
@@ -505,23 +536,26 @@ def probe_targets(args, table):
                 line = line.strip()
                 if line and not line.startswith("#"):
                     name, _, address = line.rpartition("\t")
-                    targets.append((name or "?", address))
+                    journal = find_journal(table, name)
+                    targets.append((name or "?", address, "page"))
+                    if journal and journal["reader"] and journal["reader"] != "page":
+                        targets.append((name, address, journal["reader"]))
         return targets
-    return [(j["name"], j["page_url"]) for j in table["journals"] if j["page_url"]]
+    return [(j["name"], j["page_url"], j["reader"] or "page") for j in table["journals"] if j["page_url"]]
 
 
 def cmd_probe(args):
     """Requests each page once and reports what it prints. Changes no file of the site."""
     table = load_json(args.root, TABLE)
     rows, hosts = [], {}
-    for name, address in probe_targets(args, table):
-        result = read_page(address)
+    for name, address, reader in probe_targets(args, table):
+        result = read_page(address, reader=reader)
         reading = result["reading"]
         row = {"journal": name, "address": address, "host": host_of(address),
                "status": result["status"], "final": result["final"],
                "value": reading["value"] if reading else None,
                "year": reading["year"] if reading else None,
-               "problem": result["problem"],
+               "problem": result["problem"], "reader": reader, "mentions": result["mentions"],
                "readings": [{k: r[k] for k in ("label", "value", "year", "near")}
                             for r in result["readings"][:12]]}
         rows.append(row)
@@ -579,7 +613,7 @@ def run_update(table, today, fetcher=fetch, read_all=False, test=False, log=prin
         if journal["jif_year"] == expected and not (read_all or test):
             report["skipped"].append(name)
             continue
-        result = read_page(journal["page_url"], fetcher)
+        result = read_page(journal["page_url"], fetcher, journal["reader"])
         report["requests"] += 1
         if result["reading"] is None:
             report["look"].append({"journal": name, "reason": result["problem"],
@@ -733,7 +767,7 @@ def cmd_selftest(args):
     with open(os.path.join(ROOT, SAMPLES), encoding="utf-8") as handle:
         samples = json.load(handle)["samples"]
     for sample in samples:
-        got, problem = choose_reading(find_readings(page_text(sample["text"])))
+        got, problem = choose_reading(READERS[sample.get("reader", "page")](page_text(sample["text"])))
         result = [got["value"], got["year"]] if got else None
         expect("reader: %s" % sample["name"], result, sample["expect"])
 
