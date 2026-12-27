@@ -1620,6 +1620,63 @@ def check_impact_factors(site, res, entries):
         res.notes.append("impact factors: " + line)
 
 
+PROFILE_PAGES = ("profile.htm", "ja/profile.htm", "pl/profile.htm")
+DAMAGED_RE = re.compile("[\u0080-\u009f\u0600-\u06ff\u0750-\u077f\ufffd]")
+DAMAGED_PAGE_SUFFIXES = (".htm", ".html", ".xml")
+DAMAGED_ASSET_SUFFIXES = (".json", ".js", ".css")     # only inside assets/: download files keep their bytes
+
+
+def profile_counts(text):
+    """The number of entries of every section of a profile page, and of every year of the activities."""
+    text = re.sub(r"<!--.*?-->", " ", text, flags=re.S)
+    counts = {}
+    for match in re.finditer(r'<section id="([^"]+)"[^>]*>(.*?)</section>', text, flags=re.S):
+        name, body = match.group(1), match.group(2)
+        if name == "activities":
+            parts = re.split(r'<h3 class="activities-year">([^<]*)</h3>', body)
+            for i in range(1, len(parts), 2):
+                counts["activities %s" % parts[i].strip()] = len(re.findall(r"<li[\s>]", parts[i + 1]))
+        else:
+            counts[name] = len(re.findall(r"<dt[\s>]", body)) or len(re.findall(r"<li[\s>]", body))
+    return counts
+
+
+def check_profile(site, res):
+    problems = []
+    counts = {}
+    for rel in PROFILE_PAGES:
+        if rel not in site.files:
+            problems.append("%s is missing" % rel)
+        else:
+            counts[rel] = profile_counts(site.text(rel))
+    if not problems:
+        base = counts[PROFILE_PAGES[0]]
+        if not base:
+            problems.append("%s: no section was found" % PROFILE_PAGES[0])
+        for rel in PROFILE_PAGES[1:]:
+            for name in sorted(set(base) | set(counts[rel])):
+                if base.get(name) != counts[rel].get(name):
+                    problems.append("%s: section '%s' has %s entries, %s has %s"
+                                    % (rel, name, counts[rel].get(name, "no"), PROFILE_PAGES[0], base.get(name, "no")))
+    res.hard_test("the three profile pages have the same number of entries in every section", problems)
+
+    hits = []
+    for rel in sorted(site.files):
+        low = rel.lower()
+        if not (low.endswith(DAMAGED_PAGE_SUFFIXES)
+                or (low.startswith("assets/") and low.endswith(DAMAGED_ASSET_SUFFIXES))):
+            continue
+        try:
+            text = site.read(rel).decode("utf-8")
+        except UnicodeDecodeError:
+            continue
+        for n, line in enumerate(text.split("\n"), 1):    # splitlines() would cut a line at U+0085
+            found = DAMAGED_RE.search(line)
+            if found:
+                hits.append("%s line %d: U+%04X" % (rel, n, ord(found.group(0))))
+    res.hard_test("no page and no file of assets/ contains a damaged character (U+0080 to U+009F, an Arabic letter, U+FFFD)", hits)
+
+
 def check_tokens(site, res):
     hits = []
     contents = {rel: site.read(rel) for rel in site.files}
@@ -1706,6 +1763,7 @@ def run(root, test_run=False):
     check_workflows(site, res, test_run)
     check_impact_factors(site, res, entries)
     check_tokens(site, res)
+    check_profile(site, res)
     check_link_check_block(site, res)
     summary = {"pages": len(site.pages()), "entries": len(entries),
                "links": sum(len(links_of(e)) for e in entries), "protected_strings": total,
