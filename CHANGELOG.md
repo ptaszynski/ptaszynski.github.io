@@ -2,6 +2,32 @@
 
 All notable changes to the personal homepage.
 
+## 2026-12-27: Profile and CV
+
+- Professional Activities of 2022: the list has its 56 entries of the old
+  profile again (6 before).
+- English profile: nine damaged characters in five Japanese titles and names
+  are repaired. Corrected facts: the places and dates of ICONIP 2012 and
+  ICMLA 2012 (they were swapped), LTC'13 (December 7-9, 2013), the 31st and
+  the 30th JSAI conference (2017, 2016), CIHLI 2016. Three events that
+  stood twice in one year stand once. Thirteen conferences of 2023 that
+  also stood under 2024, and three conferences of 2024 that also stood
+  under 2023, stand only under their own year (2024: 68 entries, 2023: 77). Spelling: "Committee" (31 places),
+  "Japan Society for the Promotion of Science", "funded", "Special",
+  "Programming", "Nano-Electronics", "Virginia".
+- The Japanese and the Polish profile have the same activity entries as the
+  English one for every year. Only the role in brackets is translated.
+- The tea ceremony course is an entry of its own under Courses &
+  Certificates, as on the old profile.
+- Links: the LinkedIn paragraph opens the group, the Japonica Creativa
+  paragraph uses the names and links of the Education section, and the
+  link to the list of ANLP delegates is back.
+- Polish profile: all course titles are in Polish. Japanese profile: the
+  book title in "Elsewhere" is whole again.
+- A CV printed from the dark theme has dark text on white paper.
+- `scripts/check_site.py`: two new hard tests (equal numbers of entries in
+  the three profile pages, no damaged character).
+
 ## 2026-12-26: Impact factors from one table
 
 - New table `assets/impact_factors.json` with the 47 journals of the
