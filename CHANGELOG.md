@@ -10,7 +10,9 @@ All notable changes to the personal homepage.
   are repaired. Corrected facts: the places and dates of ICONIP 2012 and
   ICMLA 2012 (they were swapped), LTC'13 (December 7-9, 2013), the 31st and
   the 30th JSAI conference (2017, 2016), CIHLI 2016. Three events that
-  stood twice in one year stand once. Spelling: "Committee" (31 places),
+  stood twice in one year stand once. Thirteen conferences of 2023 that
+  also stood under 2024, and three conferences of 2024 that also stood
+  under 2023, stand only under their own year (2024: 68 entries, 2023: 77). Spelling: "Committee" (31 places),
   "Japan Society for the Promotion of Science", "funded", "Special",
   "Programming", "Nano-Electronics", "Virginia".
 - The Japanese and the Polish profile have the same activity entries as the
