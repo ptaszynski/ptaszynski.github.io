@@ -5,7 +5,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>ミハウ・プタシンスキ / 研究</title>
 	<meta name="author" content="ミハウ・プタシンスキ">
-	<meta name="description" content="ミハウ・プタシンスキの研究プロジェクトとツール — ML-Ask、CAO、SPEC、POST-AL、YACIS、ネットいじめ検出、そして低資源言語のAIや感情情報処理に関する進行中の研究。">
+	<meta name="description" content="ミハウ・プタシンスキの研究プロジェクトとツール — ML-Ask、CAO、SPEC、POST-AL、YACIS、ネットいじめ検出、そして少資源言語のAIや感情情報処理に関する進行中の研究。">
 	<link rel="alternate" hreflang="en" href="../research.htm">
 	<link rel="alternate" hreflang="ja" href="research.htm">
 	<link rel="alternate" hreflang="pl" href="../pl/research.htm">
@@ -126,6 +126,10 @@
 			.project__cover { width: 80px; height: 80px; }
 			.project__resources strong { display: block; margin-bottom: .15rem; }
 		}
+		.project__more { margin-top: .9rem; }
+		.project__more summary { cursor: pointer; font-family: var(--font-sans); font-size: .8rem; font-weight: 600; color: var(--accent); }
+		.project__more ul { margin: .5rem 0 0; padding-left: 1.1rem; font-size: .85rem; line-height: 1.5; }
+		.project__more p { font-size: .85rem; margin: .5rem 0 0; }
 	</style>
 </head>
 <body>
@@ -186,7 +190,11 @@
 		</a>
 		<a class="card" href="#evaluation">
 			<h3>対話エージェント評価</h3>
-			<p>感情解析を用いた対話エージェントの自動評価。</p>
+			<p>感情分析を用いた対話エージェントの自動評価。</p>
+		</a>
+		<a class="card" href="#current">
+			<h3>現在の研究</h3>
+			<p>2016 年以降：対象言語の拡大、転移元言語の選択、アイヌ語。</p>
 		</a>
 	</nav>
 
@@ -195,17 +203,17 @@
 		<header class="project__head">
 			<div>
 				<h2>ML-Ask · 感情分析システム</h2>
-				<p class="project__tagline">情緒要素・情緒表現・Russell の二次元感情空間に基づく、日本語向け感情分析。</p>
+				<p class="project__tagline">感情要素・感情表現・Russell の二次元感情空間に基づく、日本語向け感情分析。</p>
 			</div>
 			<div class="project__cover"><img src="../images/emotionbook.png" alt="ML-Ask 感情辞書"></div>
 		</header>
 
 		<div class="project__body">
 			<p>
-				ML-Ask（<em>eMotive eLement and Expression Analysis system</em>）は、キーワード方式・言語依存型の日本語感情自動解析システムです。発話における話者の感情状態は <em>情緒的</em> な発話に含まれる情緒表現によって伝達される、という素朴な言語学的仮定に基づいています。まず文が情緒的か否かを判定し、情緒的な文に限って、どのタイプの感情が表現されているかを推定します。
+				ML-Ask（<em>eMotive eLement and Expression Analysis system</em>）は、キーワード方式・言語依存型の日本語感情自動解析システムです。発話における話者の感情状態は <em>情緒的</em> な発話に含まれる感情表現によって伝達される、という素朴な言語学的仮定に基づいています。まず文が情緒的か否かを判定し、情緒的な文に限って、どのタイプの感情が表現されているかを推定します。
 			</p>
 			<p>
-				システムの二つの中核は <strong>情緒素</strong>（emotemes）と <strong>情緒表現</strong> です。情緒素は感情の種類は特定せず、情緒性そのものを示すマーカーで、間投詞（<span lang="ja">すごい</span>）、擬音語・擬態語（<span lang="ja">わくわく</span>）、俗語的形態素（<span lang="ja">〜やがる</span>）、感嘆文末記号（「！」「??」）などが含まれます。情緒表現は感情そのものを名指す語彙群で、名詞（<span lang="ja">愛情</span>）、動詞（<span lang="ja">悲しむ</span>）、形容詞、定型句などです。表現データベースは中村明『感情表現辞典』をもとに、古典的な日本語 10 感情（喜・怒・哀・怖・恥・好・厭・昂・安・驚）に分類された約 2,100 表現で構成されます。2024 年公開の辞書は約 3,600 項目です。
+				システムの二つの中核は <strong>感情要素</strong>（emotemes）と <strong>感情表現</strong> です。感情要素は感情の種類は特定せず、情緒性そのものを示すマーカーで、間投詞（<span lang="ja">すごい</span>）、擬音語・擬態語（<span lang="ja">わくわく</span>）、俗語的形態素（<span lang="ja">〜やがる</span>）、感嘆文末記号（「！」「??」）などが含まれます。感情表現は感情そのものを名指す語彙群で、名詞（<span lang="ja">愛情</span>）、動詞（<span lang="ja">悲しむ</span>）、形容詞、定型句などです。表現データベースは中村明『感情表現辞典』をもとに、古典的な日本語 10 感情（喜・怒・哀・怖・恥・好・厭・昂・安・驚）に分類された約 2,100 表現で構成されます。2024 年公開の辞書は約 3,600 項目です。
 			</p>
 			<p>
 				ML-Ask は <strong>文脈的価値転換子（Contextual Valence Shifters）</strong>（Polanyi &amp; Zaenen, 2006）も実装しており、日本語の否定パターン 108 種類を扱います。また検出された感情を Russell の二次元感情モデル（快–不快 × 覚醒–沈静）上に写像することで、下流タスクが 10 種の離散ラベルではなく、<em>ポジティブ・覚醒</em> や <em>ネガティブ・沈静</em> といったムード次元で扱えるようにしています。
@@ -213,6 +221,7 @@
 
 			<div class="project__resources">
 				<div><strong>試す</strong><a href="https://mlask-official.streamlit.app/" rel="noopener">ML-Ask オンラインデモ ↗</a></div>
+				<div><strong>最新リリース</strong><a href="https://github.com/ptaszynski/mlask-official" rel="noopener">ML-Ask Official（GitHub）↗</a><a href="https://pypi.org/project/mlask-official/" rel="noopener">PyPI ↗</a></div>
 				<div><strong>ダウンロード</strong>
 					<a href="../repository/files/emotions_20240804.zip">辞書 v2024（2.4 MB）</a>
 					<a href="../repository/files/cvs.txt">CVS 構造</a>
@@ -229,6 +238,28 @@
 				</div>
 				<div><strong>ライセンス</strong><a href="../repository/files/LICENSE.txt">New BSD（3 条項）</a></div>
 			</div>
+
+			<details class="project__more">
+				<summary>バージョン履歴と数値</summary>
+				<ul>
+					<li>2026.05 [ML-Ask Official 0.5.0]：オリジナルシステムの Python による書き直し。GitHub と PyPI で公開、オンラインデモあり。</li>
+					<li>2013.08.07 [ML-Ask 4.3.1]：UTF ライブラリの不整合により起動時にクラッシュする不具合を修正。</li>
+					<li>2013.05.20 [ML-Ask 4.3「noregex」]：正規表現の大部分を廃止。4.2 より大幅に高速で、メモリ使用量も大幅に削減。同じ感情表現が二つの感情タイプの辞書にある場合に一方しか抽出されない 4.2 の不具合を修正。この版から ML-Ask と ML-Ask-simple を並行して開発。</li>
+					<li>2011.10.27 [ML-Ask 4.2.2.1.2a「simple」]：感情要素の処理を行わない版。ブログや童話など、会話以外のテキスト向け。</li>
+					<li>2011.10.21 [ML-Ask 4.2「fast and furious」]：顔文字検出の新アルゴリズム、正規表現の最適化と事前コンパイルにより、4.0 の最大 10 倍の速度、メモリ使用量も大幅に削減。YACIS コーパスのアノテーションに使用。</li>
+					<li>2011.09.27 [ML-Ask 4.0]：処理速度が 3〜6 倍に向上。RE2 正規表現エンジン、MeCab による感動詞抽出、CAO の基本顔文字データベース、改良した CVS および二次元感情空間のアルゴリズム、ファイル全体と標準入力の処理を追加。</li>
+					<li>2008 年 11 月頃 [ML-Ask 3.0]：Russell の二次元感情空間を初めて導入。</li>
+					<li>2008 年 9 月頃 [ML-Ask 2.0]：CVS を初めて導入。</li>
+					<li>2007 年 9 月頃 [ML-Ask 1.0]：最初の版（キーワード照合のみ。CVS と二次元感情空間はなし）。</li>
+				</ul>
+				<p>感情要素データベースは、手作業で作成した 907 個の感情要素を含みます。最初の辞書の感情タイプ別の表現数：厭 532、昂 269、哀 232、喜 224、怒 199、好 197、怖 147、驚 129、安 106、恥 65（合計 2,100）。</p>
+			</details>
+			<details class="project__more">
+				<summary>スライド</summary>
+				<ul class="project__cites">
+					<li data-pub="p0222"><a href="../slides/2009.09.01_PACLING2009_Ptaszynski.pdf">スライド</a>（PACLING 2009）：<em>"Affecting Corpora: Experiments with Automatic Affect Annotation System - A Case Study of the 2channel Forum -"</em></li>
+				</ul>
+			</details>
 
 			<h3 style="margin-top:1.25rem; font-size:.78rem;">推奨引用文献</h3>
 			<ul class="project__cites">
@@ -259,18 +290,24 @@
 			</p>
 
 			<div class="project__resources">
-				<div><strong>ダウンロード</strong>
-					<a href="../repository/files/emoticons-sorted-by-length.txt">三つ組の一覧（長さ順）</a>
-					<a href="../repository/files/emoticon-triplets.zip">三つ組（目-口-目）</a>
-					<a href="../repository/files/emoticon-triplets-stats.zip">三つ組 + 頻度</a>
-					<a href="../repository/files/emoticon-mouths-stats.zip">口 + 頻度</a>
-					<a href="../repository/files/emoticon-eyes-stats.zip">目 + 頻度</a>
-					<a href="../repository/files/emoticon-unique-chars-with-frequencies.txt">使用文字 + 頻度</a>
-					<a href="../repository/files/emodetector.zip">単体検出ツール（Perl）</a>
-				</div>
-				<div><strong>ライセンス</strong><a href="../repository/files/LICENSE.txt">New BSD（3 条項）</a></div>
+				<div><strong>試す</strong><a href="https://cao-official.streamlit.app" rel="noopener">CAO オンラインデモ ↗</a></div>
+				<div><strong>最新リリース</strong><a href="https://github.com/ptaszynski/cao-official" rel="noopener">CAO Official（GitHub）↗</a><a href="https://pypi.org/project/cao-official/" rel="noopener">PyPI ↗</a></div>
+				<div><strong>ライセンス</strong><a href="https://github.com/ptaszynski/cao-official/blob/main/LICENSE" rel="noopener">BSD（3 条項）</a></div>
 				<div><strong>受賞</strong>2011 年 IEEE 札幌支部奨励賞。</div>
 			</div>
+			<details class="project__more">
+				<summary>バージョン履歴</summary>
+				<ul>
+					<li>2026.05.21 [CAO Official 0.5.0]：CAO の Python による再実装。GitHub と PyPI で公開、オンラインデモあり。</li>
+					<li>2010 年 1 月 [CAO 1.0]：C# による最初の実験版。スコア計算方法は 5 種類。</li>
+				</ul>
+			</details>
+			<details class="project__more">
+				<summary>スライド</summary>
+				<ul class="project__cites">
+					<li data-pub="p0213"><a href="../slides/2010.07.11_AAAI2010_Ptaszynski.pdf">スライド</a>（AAAI 2010）：<em>"CAO: A Fully Automatic Emoticon Analysis System"</em></li>
+				</ul>
+			</details>
 
 			<h3 style="margin-top:1.25rem; font-size:.78rem;">推奨引用文献</h3>
 			<ul class="project__cites">
@@ -292,13 +329,13 @@
 
 		<div class="project__body">
 			<p>
-				本研究は 2009 年 9 月、PACLING の懇親会で桝井文人先生から、学校の非公式サイトに書き込まれたネットいじめの収集を続けているという話を伺ったところから始まりました。三重県人権センターが手作業で監視を試みていたものの、対象ページが急増し、教員や PTA の人手では追いつかない状況にありました。「自動でトリアージできないか」という問いは、ごく自然なものでした。
+				私にとってこの研究は、2009 年 9 月、PACLING 2009 の懇親会で、この研究を始められた桝井文人先生とお話ししたことから始まりました。先生は、ネットいじめの文に感情的な手がかりが含まれるかを調べるため、データを ML-Ask で処理してみることを提案されました。データは三重県人権センターが収集したものです。対象ページが急増し、教員や PTA の人手では追いつかない状況にありました。「自動でトリアージできないか」という問いは、ごく自然なものでした。
 			</p>
 			<p>
-				最初の手法（AISB 2010）では、ML-Ask により <strong>俗語と暴力的語彙</strong> が最も識別力の高い特徴であることを示し、専用辞書を SVM に投入しました。SVM はやがて性能の頭打ちに達します — 日本語のネットいじめは言葉遊びが多く、語のみでは文脈を捉えきれません。そこで <strong>SO-PMI-IR</strong> に移行しました。鍵となったのは、Turney の手法を単語ではなく <strong>フレーズ</strong> に適用したことです。これで多くの曖昧性が解消され、さらに種語をグループ化することで（Nitta et al., IJCNLP 2013）精度が向上し、最終的に特許として登録されました（<a href="https://patents.google.com/patent/JP6301119B2/ja" rel="noopener">特許第6301119号</a>、2018 年登録）。
+				英語で発表した最初の手法（AISB 2010）では、ML-Ask により <strong>俗語と暴力的語彙</strong> が最も識別力の高い特徴であることを示し、専用辞書を SVM に投入しました。SVM はやがて性能の頭打ちに達します — 日本語のネットいじめは言葉遊びが多く、語のみでは文脈を捉えきれません。そこで <strong>SO-PMI-IR</strong> に移行しました。鍵となったのは、Turney の手法を単語ではなく <strong>フレーズ</strong> に適用したことです。これで多くの曖昧性が解消され、さらに種語をグループ化することで（Nitta et al., IJCNLP 2013）精度が向上し、最終的に特許として登録されました（<a href="https://patents.google.com/patent/JP6301119B2/ja" rel="noopener">特許第6301119号</a>、2018 年登録）。
 			</p>
 			<p>
-				現在は次の 3 方向で研究を進めています。(1) 公開可能な前処理 — 個人情報を被害者の特定ができない程度に十分マスクし、他研究機関と共有可能なデータ形式にする。(2) 学生プロジェクトと連携した辞書拡張・パラメータ最適化による PMI 法の精緻化。(3) 言語コンビナトリクスに基づくパターンマイニングによる、頻出するネットいじめ表現構造の自動抽出。
+				2015 年時点では、次の 3 方向で研究を進めていました。(1) 公開可能な前処理 — 個人情報を被害者の特定ができない程度に十分マスクし、他研究機関と共有可能なデータ形式にする。(2) 学生プロジェクトと連携した辞書拡張・パラメータ最適化による PMI 法の精緻化。(3) 言語コンビナトリクスに基づくパターンマイニングによる、頻出するネットいじめ表現構造の自動抽出。
 			</p>
 
 			<div class="project__resources">
@@ -306,8 +343,24 @@
 				<div><strong>広報活動</strong>
 					<a href="https://www.facebook.com/AutomaticCyberbullyingDetection/" rel="noopener">Facebook プロジェクトページ</a>
 				</div>
-				<div><strong>協力機関</strong>三重県人権センター・Parental Options（米国）</div>
+				<div><strong>データ提供</strong>三重県人権センター</div>
 			</div>
+
+			<details class="project__more">
+				<summary>スライド</summary>
+				<ul class="project__cites">
+					<li data-pub="p0215"><a href="../slides/2010.03.29_AISB2010_Ptaszynski_Cyberbullying.pdf">スライド</a>（AISB 2010）：<em>"Machine Learning and Affect Analysis Against Cyber-Bullying"</em></li>
+					<li data-pub="p0188"><a href="../slides/2015.07.25_IJCAI2015-IP_Ptaszynski.pdf">スライド</a>（IJCAI 2015 IP Workshop）：<em>"Brute Force Works Best Against Bullying"</em></li>
+				</ul>
+			</details>
+			<details class="project__more">
+				<summary>その他の文献</summary>
+				<ul class="project__cites">
+					<li>Tatsuaki Matsuba, Fumito Masui, Atsuo Kawai, Naoki Isu, <em>"Gakkou hikoushiki saito ni okeru yuugai jouhou kenshutsu"</em> [Detection of harmful information on informal school websites] (in Japanese). In Proceedings of The 16th Annual Meeting of The Association for Natural Language Processing (NLP2010), 2010.</li>
+					<li>Tatsuaki Matsuba, Fumito Masui, Atsuo Kawai, Naoki Isu, <em>"Gakkou hi-koushiki saito ni okeru yugai jouhou kenshutsu wo mokuteki to shita kyokusei hantei moderu ni kansuru kenkyuu"</em> [Study on the polarity classification model for the purpose of detecting harmful information on informal school sites] (in Japanese). In Proceedings of The 17th Annual Meeting of The Association for Natural Language Processing (NLP2011), pp. 388-391, 2011.</li>
+					<li data-pub="p0204">Taisei Nitta, Fumito Masui, Michal Ptaszynski, Yasutomo Kimura, Rafal Rzepka, Kenji Araki, <em>"Cyberbullying Detection Based on Category Relevance Maximization"</em>. In Demo Session of 20th International Conference on Language Processing and Intelligent Information Systems (LP&amp;IIS 2013), Warsaw, Poland, June 17-18, 2013.</li>
+				</ul>
+			</details>
 
 			<h3 style="margin-top:1.25rem; font-size:.78rem;">主要文献</h3>
 			<ul class="project__cites">
@@ -336,6 +389,11 @@
 			<p>
 				ML-Ask 4.2 の正規表現プリコンパイルと顔文字検出の書き直し（ML-Ask 4.0 比 約 10 倍高速化）は、YACIS を有限時間でアノテーションするために必要だったことが直接の動機です。
 			</p>
+
+			<h3 style="margin-top:1.25rem; font-size:.78rem;">主要文献</h3>
+			<ul class="project__cites">
+				<li data-pub="p0208">Michal Ptaszynski, Pawel Dybala, Rafal Rzepka, Kenji Araki and Yoshio Momouchi, <em>"YACIS: A Five-Billion-Word Corpus of Japanese Blogs Fully Annotated with Syntactic and Affective Information"</em>. In Proceedings of The AISB/IACAP World Congress 2012 in Honour of Alan Turing, 2nd Symposium on Linguistic and Cognitive Approaches To Dialog Agents (LaCATODA 2012), pp. 40-49, 2-6 July 2012, University of Birmingham, Birmingham, UK.</li>
+			</ul>
 		</div>
 	</article>
 
@@ -356,6 +414,15 @@
 			<p>
 				アーキテクチャは言語非依存です。トークナイザは差し替え可能で、同一エンジンを日本語（MeCab）、ポーランド語、アイヌ語に適用しています。
 			</p>
+
+			<div class="project__resources">
+				<div><strong>入手方法</strong><a href="contact.htm">SPEC はご依頼に応じて提供します</a></div>
+			</div>
+
+			<h3 style="margin-top:1.25rem; font-size:.78rem;">主要文献</h3>
+			<ul class="project__cites">
+				<li data-pub="p0090">Michal Ptaszynski, Rafal Rzepka, Kenji Araki and Yoshio Momouchi, <em>"Language Combinatorics: A Sentence Pattern Extraction Architecture Based on Combinatorial Explosion"</em>. International Journal of Computational Linguistics (IJCL), Vol. 2, Issue 1, pp. 24-36, 2011.</li>
+			</ul>
 		</div>
 	</article>
 
@@ -381,6 +448,11 @@
 				<div><strong>デモ</strong><a href="../repository/demo/postal/postal-demo.html">POST-AL オンラインデモの入力フォーム（保存版。解析プログラムはこのサイトでは動作しません）</a></div>
 				<div><strong>関連</strong><a href="https://huggingface.co/ptaszynski" rel="noopener">Hugging Face モデル ↗</a></div>
 			</div>
+
+			<h3 style="margin-top:1.25rem; font-size:.78rem;">主要文献</h3>
+			<ul class="project__cites">
+				<li data-pub="p0088">Michal Ptaszynski and Yoshio Momouchi, <em>"Part-of-Speech Tagger for Ainu Language Based on Higher Order Hidden Markov Model"</em>. Expert Systems With Applications, Vol. 39, Issue 14 (2012), pp. 11576-11582, Elsevier, 2012. doi: 10.1016/j.eswa.2012.04.031.</li>
+			</ul>
 		</div>
 	</article>
 
@@ -400,6 +472,11 @@
 			<p>
 				本手法は感情分析エンジン（ML-Ask）と <strong>ウェブマイニング</strong> 段を組み合わせます。同種の状況において人々が通常どう感じるかを記述した文をオープンウェブから収集し、そこから得られる「期待される感情分布」と、実際に観測された感情分布とを比較します。対話エージェント内に組み込むと、適切性シグナルにより誠実な発話と皮肉的・不適切な発話を区別し、それに応じた応答を生成できるようになります。
 			</p>
+
+			<h3 style="margin-top:1.25rem; font-size:.78rem;">主要文献</h3>
+			<ul class="project__cites">
+				<li data-pub="p0085">Michal Ptaszynski, Pawel Dybala, Michal Mazur, Rafal Rzepka, Kenji Araki and Yoshio Momouchi, <em>"Towards Computational Fronesis: Verifying Contextual Appropriateness of Emotions"</em>. International Journal of Distance Education Technologies (IJDET), Special Issue on Emotional Intelligence for Online Learning, Vol. 11, No. 2, pp. 16-47, 2013.</li>
+			</ul>
 		</div>
 	</article>
 
@@ -417,7 +494,28 @@
 				日本語の対話エージェントを作るのは難しいですが、<em>評価する</em> のはさらに難しい。会話後アンケートは遅く、コストが高く、新近性バイアスもかかります。私たちは <strong>会話中の感情分析そのもの</strong> を、ゼロコストの連続値プロキシとして用いることを提案しています — ユーザーがエージェントと話している最中、感情的にどれだけ関与しているか。
 			</p>
 			<p>
-				運用上は、ユーザー発話に対して ML-Ask をリアルタイム実行し、ターン単位の感情シグナルを出力します。対話全体で集約したシグナルは、私たちの実験では、事後アンケートでの満足度評価とよく相関しました。つまり感情分析の時系列は、離散的なアンケート値の連続時間的代替として十分に妥当性があると示唆されます。
+				運用上は、ユーザー発話に対して ML-Ask をリアルタイム実行し、ターン単位の感情シグナルを出力します。日本語を話す 2 つの対話エージェントとの会話において、本手法の結果は、会話後に実施したアンケートの結果と同様の傾向を示しました。
+			</p>
+
+			<h3 style="margin-top:1.25rem; font-size:.78rem;">主要文献</h3>
+			<ul class="project__cites">
+				<li data-pub="p0096">Michal Ptaszynski, Pawel Dybala, Rafal Rzepka and Kenji Araki, <em>"An Automatic Evaluation Method for Conversational Agents Based on Affect-as-Information Theory"</em>. Journal of Japan Society for Fuzzy Theory and Intelligent Informatics, Special Issue on Emotions, 知能と情報(日本知能情報ファジィ学会誌)特集「感情」, Vol. 22, No. 1 (February), pp. 73-89, 2010.</li>
+			</ul>
+		</div>
+	</article>
+
+	<!-- ============ CURRENT WORK ============ -->
+	<article class="project" id="current">
+		<header class="project__head">
+			<div>
+				<h2>現在の研究</h2>
+				<p class="project__tagline">2016〜2026 年：対象言語の拡大、転移元言語の選択、アイヌ語、ML-Ask。</p>
+			</div>
+		</header>
+
+		<div class="project__body">
+			<p>
+				2016 年以降、ネットいじめ研究は対象言語を広げてきました。<a href="../publications.htm?id=p0036">ポーランド語</a>、<a href="../publications.htm?id=p0037">ベンガル語とそのチッタゴン方言</a>、さらに<a href="../publications.htm?id=p0039">少資源言語・方言全般</a>です。もう一つの研究の柱は、どの言語から転移すべきかという問いです。この研究では、<a href="../publications.htm?id=p0043">二つの言語の類似度が言語間転移学習の性能を予測する</a>ことを示し、その指標を <a href="../publications.htm?id=p0020">qWALS</a> として公開しました。アイヌ語の研究は、<a href="../publications.htm?id=p0062">単語分割</a>と<a href="../publications.htm?id=p0061">品詞タグ付け</a>へと続いています。ML-Ask は<a href="../publications.htm?id=p0073">オープンソース版（2017 年）</a>と<a href="../publications.htm?id=p0034">拡張辞書（2024 年）</a>を公開しました。
 			</p>
 		</div>
 	</article>

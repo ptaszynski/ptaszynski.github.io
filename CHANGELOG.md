@@ -2,6 +2,36 @@
 
 All notable changes to the personal homepage.
 
+## 2026-12-27: Michal's answers after Sessions 6, 7 and 9
+
+- Publications: four new entries (the book of 2027 with CRC Press, in
+  press, the paper of the Curling Science Symposium 2026, the poster of
+  the CAFFE Symposium 2026, and the special lecture at LAU 2026), 440
+  entries in total. Nine links `Recording` to the talks of LAU 2026, the
+  place of one conference, and the DOIs and full titles of the two Ainu
+  papers in Information (2019).
+- Impact factors: eight values that Michal read on the publishers' pages
+  (29 of 47 journals have a value now), and four journals marked as
+  journals without an impact factor.
+- Profile: eight courses, two grants (2024 and 2026), the memberships in
+  one list, and eight activities of 2026.
+- Home pages: the lede names natural-language processing for Japanese
+  and for low-resource languages such as Ainu, in Michal's wording for
+  Japanese and Polish. Four news items of 2026.
+- Japanese terms: 少資源言語, 感情分析, 感情表現 and 感情要素 on all
+  Japanese pages (`scripts/terms.md`). Polish: "języki o małych zasobach".
+- Research pages: the corrected history of the cyberbullying research
+  (the start in 2009, the data source, the state of 2015), the corrected
+  sentence on the evaluation of conversational agents, the current
+  releases of ML-Ask and CAO (GitHub, PyPI, online demo), closed blocks
+  with the version histories, the slides and more references, one key
+  reference for each of the five projects that had no reference, the line
+  "SPEC is available on request", and a new section "Current work".
+- Demos pages: a card for the CAO online demo, cards for ML-Ask Official
+  and CAO Official, and the two cards of the old CAO files removed.
+- Contact pages: the laboratory name opens the official page of the
+  laboratory, with a link to the mirror site.
+
 ## 2026-12-27: Home, research, demos and contact
 
 - Profile, after Michal's answers to Session 8: activities of 2026 (3
