@@ -921,6 +921,16 @@ body.has-search-open { overflow: hidden; }
 }
 
 @media print {
+	/* Print on white paper with dark text, whatever theme is active on screen. */
+	:root, :root[data-theme="dark"] {
+		--bg: #fff; --surface: #fff;
+		--ink: #000; --ink-soft: #222; --muted: #555;
+		--line: #ccc; --line-strong: #999;
+		--accent: #000; --accent-soft: #222;
+		--accent-bg: transparent; --accent-bg-strong: transparent;
+		--shadow: none;
+		color-scheme: light;
+	}
 	.site-header, .site-footer, .theme-toggle, .lang-switcher { display: none; }
 	body { background: #fff; color: #000; }
 	a { color: #000; border: 0; text-decoration: underline; }

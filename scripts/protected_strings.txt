@@ -89,7 +89,7 @@ Poznan, Poland (graduated with a Master of Arts degree in Japanology, with a spe
 Hokkai-Gakuen University, Faculty of Engineering, High-Tech Research Center, Sapporo, Japan.
 <strong>Professional Researcher</strong><br><span class='profile-timeline__details'>Hokkaido University, Graduate School of Information Science and Technology, Sapporo, Japan.</span>
 <strong>Research Assistant</strong><br><span class='profile-timeline__details'>Hokkaido University, Graduate School of Information Science and Technology, Sapporo, Japan.
-Under The Global Centers of Excellence (GCOE) Program founded by Japanese Ministry of Education, Culture, Sports, Science and Technology (MEXT).
+Under The Global Centers of Excellence (GCOE) Program funded by Japanese Ministry of Education, Culture, Sports, Science and Technology (MEXT).
 <strong>Teaching Assistant</strong><br><span class='profile-timeline__details'>Hokkaido University, Graduate School of Information Science and Technology, Sapporo, Japan
 (courses: 1. Microprocessors; 2. Natural Language Processing Systems).
 # Teaching (edits of December 2026)
