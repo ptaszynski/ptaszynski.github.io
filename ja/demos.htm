@@ -58,6 +58,8 @@
 			letter-spacing: -0.01em;
 			text-transform: none;
 		}
+		.demo__title a { color: inherit; border-bottom: 0; }
+		.demo__title a:hover { color: var(--accent); }
 		.demo__desc {
 			color: var(--ink-soft);
 			font-size: .83rem;
@@ -110,20 +112,22 @@
 		ほとんどは寛容なライセンスの下で公開されています。ご利用の際は対応する論文をご引用ください。
 	</p>
 
-	<!-- Support banner — PLACEHOLDER tip-jar links; update handles when accounts exist -->
+	<!-- Support banner: the same block as on the Research page -->
 	<aside class="support" aria-label="活動を応援する">
 		<span class="support__label">研究を気に入っていただけたら、コーヒーで応援を ☕️</span>
 		<span class="support__links">
-			<a class="support__btn" href="https://buymeacoffee.com/ptaszynski" rel="noopener">Buy Me a Coffee</a>
-			<a class="support__btn" href="https://ko-fi.com/ptaszynski" rel="noopener">Ko-fi</a>
-			<a class="support__btn" href="https://www.patreon.com/ptaszynski" rel="noopener">Patreon</a>
-			<a class="support__btn" href="https://michalptaszynski.gumroad.com/" rel="noopener">Gumroad</a>
-			<a class="support__btn" href="https://patronite.pl/ptaszynski" rel="noopener">Patronite</a>
+			<a href="https://www.buymeacoffee.com/ptaszynski" target="_blank" rel="noopener" title="Buy Me a Coffee"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-violet.png" alt="Buy Me a Coffee"></a>
+			<a rel="me" href="https://suppi.pl/ptaszynski" title="Suppi"><img src="../images/suppi.png" alt="Suppi"></a>
+			<a rel="me" href="https://www.patreon.com/ptaszynski" title="Patreon"><img class="theme-img-light" src="../images/patreon-logo-lite.png" alt="Patreon"><img class="theme-img-dark" src="../images/patreon-logo-dark.png" alt="Patreon"></a>
+			<a rel="me" href="https://gumroad.com/michalptaszynski" title="Gumroad"><img class="theme-img-light" src="../images/gumroad-lite.png" alt="Gumroad"><img class="theme-img-dark" src="../images/gumroad-dark.png" alt="Gumroad"></a>
+			<a rel="me" href="https://patronite.pl/ptaszynski" title="Patronite"><img class="theme-img-light" src="../images/patronite-lite.png" alt="Patronite"><img class="theme-img-dark" src="../images/patronite-dark.png" alt="Patronite"></a>
+			<!-- Ko-fi inline widget -->
+			<script type='text/javascript' src='https://storage.ko-fi.com/cdn/widget/Widget_2.js'></script><script type='text/javascript'>kofiwidget2.init('Support me on Ko-fi', '#72a4f2', 'X7L61ZU4Q9');kofiwidget2.draw();</script>
 		</span>
 	</aside>
 
 	<!-- ============ LIVE DEMOS ============ -->
-	<h2 class="demo-section">🟢 オンラインデモ</h2>
+	<h2 class="demo-section" id="live">🟢 オンラインデモ</h2>
 	<div class="demo-grid">
 
 		<a class="demo" href="https://mlask-official.streamlit.app/" rel="noopener">
@@ -133,22 +137,22 @@
 			<div class="demo__links"><span>デモを開く ↗</span></div>
 		</a>
 
-		<a class="demo" href="https://qwals-app.streamlit.app" rel="noopener">
+		<div class="demo">
 			<div class="demo__kind">Streamlit · 言語類似度</div>
-			<h3 class="demo__title">qWALS · 言語間転移学習</h3>
+			<h3 class="demo__title"><a href="https://qwals-app.streamlit.app" rel="noopener">qWALS · 言語間転移学習</a></h3>
 			<p class="demo__desc">WALS の類型論的特徴に基づいて、任意の 2 言語間における転移学習の性能を予測します。</p>
 			<div class="demo__links">
-				<span>デモを開く ↗</span>
-				<a href="https://github.com/kit-tiplab/qwals">GitHub</a>
-				<a href="https://pypi.org/project/qwals/">PyPI</a>
+				<a href="https://qwals-app.streamlit.app" rel="noopener">デモを開く ↗</a>
+				<a href="https://github.com/kit-tiplab/qwals" rel="noopener">GitHub</a>
+				<a href="https://pypi.org/project/qwals/" rel="noopener">PyPI</a>
 			</div>
-		</a>
+		</div>
 
 		<a class="demo" href="../repository/demo/postal/postal-demo.html">
-			<div class="demo__kind">ブラウザ上 · 品詞解析</div>
+			<div class="demo__kind">保存版フォーム · 品詞解析</div>
 			<h3 class="demo__title">POST-AL · アイヌ語品詞タガー</h3>
-			<p class="demo__desc">アイヌ語の文をブラウザ上で品詞解析できるツール。アイヌ語 NLP ツール群の一部として開発しました。</p>
-			<div class="demo__links"><span>デモを開く ↗</span></div>
+			<p class="demo__desc">アイヌ語品詞タガーのオンラインデモの入力フォーム（保存版）です。解析プログラムはサーバ上で動作するもので、このサイトでは動作しません。アイヌ語 NLP ツール群の一部として開発しました。</p>
+			<div class="demo__links"><span>保存版フォームを開く ↗</span></div>
 		</a>
 
 		<a class="demo" href="https://huggingface.co/ptaszynski" rel="noopener">
@@ -161,11 +165,11 @@
 	</div>
 
 	<!-- ============ DATASETS & LEXICONS ============ -->
-	<h2 class="demo-section">📦 データセット・辞書</h2>
+	<h2 class="demo-section" id="datasets">📦 データセット・辞書</h2>
 	<div class="demo-grid">
 
 		<div class="demo">
-			<div class="demo__kind">辞書 · 約 2,100 語</div>
+			<div class="demo__kind">辞書 · 約 3,600 項目</div>
 			<h3 class="demo__title">ML-Ask 感情辞書（2024 年版）</h3>
 			<p class="demo__desc">日本語の情緒表現データベース。古典的な 10 感情タイプに分類済み。2024 年に大幅に拡張しました。ML-Ask の中核で、単独でも引用可能です。</p>
 			<div class="demo__links">
@@ -175,9 +179,9 @@
 		</div>
 
 		<div class="demo">
-			<div class="demo__kind">辞書 · 108 パターン</div>
+			<div class="demo__kind">辞書 · 72 パターン</div>
 			<h3 class="demo__title">CVS（日本語版）</h3>
-			<p class="demo__desc">Contextual Valence Shifters — Polanyi &amp; Zaenen (2006) を踏まえた日本語の否定・反転パターン 108 種。プレーンテキスト形式。</p>
+			<p class="demo__desc">Contextual Valence Shifters — Polanyi &amp; Zaenen (2006) を踏まえた日本語の否定構造。ML-Ask が用いる 108 種のうち、頻度の高い 72 種を収録。プレーンテキスト形式。</p>
 			<div class="demo__links">
 				<a href="../repository/files/cvs.txt">ダウンロード（2 kB）↗</a>
 			</div>
@@ -188,10 +192,12 @@
 			<h3 class="demo__title">CAO 顔文字データベース</h3>
 			<p class="demo__desc">CAO で用いた日本語顔文字（カオモジ）の全種を収録。目・口・両端のフレーミング部分への分解、要素ごとの感情頻度も付属。</p>
 			<div class="demo__links">
-				<a href="../repository/files/emoticons-sorted-by-length.txt">全顔文字 ↗</a>
+				<a href="../repository/files/emoticons-sorted-by-length.txt">三つ組の一覧（長さ順）↗</a>
 				<a href="../repository/files/emoticon-triplets.zip">三つ組 ZIP</a>
+				<a href="../repository/files/emoticon-triplets-stats.zip">三つ組 + 頻度</a>
 				<a href="../repository/files/emoticon-eyes-stats.zip">目の統計</a>
 				<a href="../repository/files/emoticon-mouths-stats.zip">口の統計</a>
+				<a href="../repository/files/emoticon-unique-chars-with-frequencies.txt">使用文字 + 頻度</a>
 			</div>
 		</div>
 
@@ -208,7 +214,7 @@
 	</div>
 
 	<!-- ============ CODE RELEASES ============ -->
-	<h2 class="demo-section">⚙️ コード公開</h2>
+	<h2 class="demo-section" id="code">⚙️ コード公開</h2>
 	<div class="demo-grid">
 
 		<a class="demo" href="https://github.com/ptaszynski/" rel="noopener">
@@ -218,15 +224,15 @@
 			<div class="demo__links"><span>プロフィールを開く ↗</span></div>
 		</a>
 
-		<a class="demo" href="https://github.com/kit-tiplab/qwals" rel="noopener">
+		<div class="demo">
 			<div class="demo__kind">GitHub · KIT TIP Lab</div>
-			<h3 class="demo__title">qWALS</h3>
+			<h3 class="demo__title"><a href="https://github.com/kit-tiplab/qwals" rel="noopener">qWALS</a></h3>
 			<p class="demo__desc">qWALS の参照実装 — WALS 特徴に基づく言語類似度の定量化ツール。2026 年の MLKE 論文で使用しました。</p>
 			<div class="demo__links">
-				<span>リポジトリを見る ↗</span>
-				<a href="https://pypi.org/project/qwals/">pip install qwals</a>
+				<a href="https://github.com/kit-tiplab/qwals" rel="noopener">リポジトリを見る ↗</a>
+				<a href="https://pypi.org/project/qwals/" rel="noopener">pip install qwals</a>
 			</div>
-		</a>
+		</div>
 
 		<div class="demo">
 			<div class="demo__kind">Perl · スクリプト</div>

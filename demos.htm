@@ -58,6 +58,8 @@
 			letter-spacing: -0.01em;
 			text-transform: none;
 		}
+		.demo__title a { color: inherit; border-bottom: 0; }
+		.demo__title a:hover { color: var(--accent); }
 		.demo__desc {
 			color: var(--ink-soft);
 			font-size: .83rem;
@@ -122,20 +124,22 @@
 		Most are open-source under permissive licenses; cite the corresponding paper when you use them.
 	</p>
 
-	<!-- Support banner — PLACEHOLDER tip-jar links; update handles when accounts exist -->
+	<!-- Support banner: the same block as on the Research page -->
 	<aside class="support" aria-label="Support my work">
 		<span class="support__label">Like my research? Buy me a coffee ☕️</span>
 		<span class="support__links">
-			<a class="support__btn" href="https://buymeacoffee.com/ptaszynski" rel="noopener">Buy Me a Coffee</a>
-			<a class="support__btn" href="https://ko-fi.com/ptaszynski" rel="noopener">Ko-fi</a>
-			<a class="support__btn" href="https://www.patreon.com/ptaszynski" rel="noopener">Patreon</a>
-			<a class="support__btn" href="https://michalptaszynski.gumroad.com/" rel="noopener">Gumroad</a>
-			<a class="support__btn" href="https://patronite.pl/ptaszynski" rel="noopener">Patronite</a>
+			<a href="https://www.buymeacoffee.com/ptaszynski" target="_blank" rel="noopener" title="Buy Me a Coffee"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-violet.png" alt="Buy Me a Coffee"></a>
+			<a rel="me" href="https://suppi.pl/ptaszynski" title="Suppi"><img src="images/suppi.png" alt="Suppi"></a>
+			<a rel="me" href="https://www.patreon.com/ptaszynski" title="Patreon"><img class="theme-img-light" src="images/patreon-logo-lite.png" alt="Patreon"><img class="theme-img-dark" src="images/patreon-logo-dark.png" alt="Patreon"></a>
+			<a rel="me" href="https://gumroad.com/michalptaszynski" title="Gumroad"><img class="theme-img-light" src="images/gumroad-lite.png" alt="Gumroad"><img class="theme-img-dark" src="images/gumroad-dark.png" alt="Gumroad"></a>
+			<a rel="me" href="https://patronite.pl/ptaszynski" title="Patronite"><img class="theme-img-light" src="images/patronite-lite.png" alt="Patronite"><img class="theme-img-dark" src="images/patronite-dark.png" alt="Patronite"></a>
+			<!-- Ko-fi inline widget -->
+			<script type='text/javascript' src='https://storage.ko-fi.com/cdn/widget/Widget_2.js'></script><script type='text/javascript'>kofiwidget2.init('Support me on Ko-fi', '#72a4f2', 'X7L61ZU4Q9');kofiwidget2.draw();</script>
 		</span>
 	</aside>
 
 	<!-- ============ LIVE DEMOS ============ -->
-	<h2 class="demo-section">🟢 Live demos</h2>
+	<h2 class="demo-section" id="live">🟢 Live demos</h2>
 	<div class="demo-grid">
 
 		<a class="demo" href="https://mlask-official.streamlit.app/" rel="noopener">
@@ -145,22 +149,22 @@
 			<div class="demo__links"><span>open demo ↗</span></div>
 		</a>
 
-		<a class="demo" href="https://qwals-app.streamlit.app" rel="noopener">
+		<div class="demo">
 			<div class="demo__kind">Streamlit · Language similarity</div>
-			<h3 class="demo__title">qWALS · cross-lingual transfer</h3>
+			<h3 class="demo__title"><a href="https://qwals-app.streamlit.app" rel="noopener">qWALS · cross-lingual transfer</a></h3>
 			<p class="demo__desc">Predict cross-lingual transfer-learning performance between any two languages using their typological distance (WALS-based).</p>
 			<div class="demo__links">
-				<span>open demo ↗</span>
-				<a href="https://github.com/kit-tiplab/qwals">GitHub</a>
-				<a href="https://pypi.org/project/qwals/">PyPI</a>
+				<a href="https://qwals-app.streamlit.app" rel="noopener">open demo ↗</a>
+				<a href="https://github.com/kit-tiplab/qwals" rel="noopener">GitHub</a>
+				<a href="https://pypi.org/project/qwals/" rel="noopener">PyPI</a>
 			</div>
-		</a>
+		</div>
 
 		<a class="demo" href="repository/demo/postal/postal-demo.html">
-			<div class="demo__kind">Browser · POS tagging</div>
+			<div class="demo__kind">Archived form · POS tagging</div>
 			<h3 class="demo__title">POST-AL · Ainu POS tagger</h3>
-			<p class="demo__desc">In-browser part-of-speech tagger for the Ainu language — paste text, see the analysis. Part of the broader Ainu NLP tooling effort.</p>
-			<div class="demo__links"><span>open demo ↗</span></div>
+			<p class="demo__desc">Archived copy of the form of the online part-of-speech tagger for the Ainu language. The tagger itself needs a server program and does not run on this site. Part of the broader Ainu NLP tooling effort.</p>
+			<div class="demo__links"><span>open the archived form ↗</span></div>
 		</a>
 
 		<a class="demo" href="https://huggingface.co/ptaszynski" rel="noopener">
@@ -173,11 +177,11 @@
 	</div>
 
 	<!-- ============ DATASETS &amp; LEXICONS ============ -->
-	<h2 class="demo-section">📦 Datasets &amp; lexicons</h2>
+	<h2 class="demo-section" id="datasets">📦 Datasets &amp; lexicons</h2>
 	<div class="demo-grid">
 
 		<div class="demo">
-			<div class="demo__kind">Lexicon · ~2,100 expressions</div>
+			<div class="demo__kind">Lexicon · about 3,600 entries</div>
 			<h3 class="demo__title">ML-Ask emotion lexicon (v2024)</h3>
 			<p class="demo__desc">Japanese emotive-expression database, ten classical emotion types, latest 2024 expansion. Used by ML-Ask and citable as a standalone resource.</p>
 			<div class="demo__links">
@@ -187,9 +191,9 @@
 		</div>
 
 		<div class="demo">
-			<div class="demo__kind">Lexicon · 108 patterns</div>
+			<div class="demo__kind">Lexicon · 72 patterns</div>
 			<h3 class="demo__title">CVS structures (Japanese)</h3>
-			<p class="demo__desc">Contextual Valence Shifters — 108 negation patterns for Japanese, after Polanyi &amp; Zaenen (2006). Plain text.</p>
+			<p class="demo__desc">Contextual Valence Shifters — the 72 most frequent of the 108 negation structures that ML-Ask uses for Japanese, after Polanyi &amp; Zaenen (2006). Plain text.</p>
 			<div class="demo__links">
 				<a href="repository/files/cvs.txt">Download (2 kB) ↗</a>
 			</div>
@@ -200,10 +204,12 @@
 			<h3 class="demo__title">CAO emoticon database</h3>
 			<p class="demo__desc">All unique Japanese kaomoji used in CAO, with eye-mouth-eye triplet decomposition and per-emotion frequencies.</p>
 			<div class="demo__links">
-				<a href="repository/files/emoticons-sorted-by-length.txt">all emoticons ↗</a>
+				<a href="repository/files/emoticons-sorted-by-length.txt">unique triplets, sorted by length ↗</a>
 				<a href="repository/files/emoticon-triplets.zip">triplets ZIP</a>
+				<a href="repository/files/emoticon-triplets-stats.zip">triplets + frequencies</a>
 				<a href="repository/files/emoticon-eyes-stats.zip">eyes stats</a>
 				<a href="repository/files/emoticon-mouths-stats.zip">mouths stats</a>
+				<a href="repository/files/emoticon-unique-chars-with-frequencies.txt">unique characters + frequencies</a>
 			</div>
 		</div>
 
@@ -220,7 +226,7 @@
 	</div>
 
 	<!-- ============ CODE RELEASES ============ -->
-	<h2 class="demo-section">⚙️ Code releases</h2>
+	<h2 class="demo-section" id="code">⚙️ Code releases</h2>
 	<div class="demo-grid">
 
 		<a class="demo" href="https://github.com/ptaszynski/" rel="noopener">
@@ -230,15 +236,15 @@
 			<div class="demo__links"><span>open profile ↗</span></div>
 		</a>
 
-		<a class="demo" href="https://github.com/kit-tiplab/qwals" rel="noopener">
+		<div class="demo">
 			<div class="demo__kind">GitHub · KIT TIP Lab</div>
-			<h3 class="demo__title">qWALS</h3>
+			<h3 class="demo__title"><a href="https://github.com/kit-tiplab/qwals" rel="noopener">qWALS</a></h3>
 			<p class="demo__desc">Reference implementation of qWALS — language-similarity quantification on WALS features. Used in the 2026 MLKE paper.</p>
 			<div class="demo__links">
-				<span>view repo ↗</span>
-				<a href="https://pypi.org/project/qwals/">pip install qwals</a>
+				<a href="https://github.com/kit-tiplab/qwals" rel="noopener">view repo ↗</a>
+				<a href="https://pypi.org/project/qwals/" rel="noopener">pip install qwals</a>
 			</div>
-		</a>
+		</div>
 
 		<div class="demo">
 			<div class="demo__kind">Perl · scripts</div>

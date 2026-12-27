@@ -145,7 +145,7 @@
 			</p>
 			<p>
 				System opiera się na dwóch składnikach. <strong>Emotemy</strong> to słowa-sygnały oznaczające emotywność bez wskazywania konkretnej emocji — wykrzykniki (<span lang="ja">すごい</span> <em>sugoi</em>), wyrażenia mimetyczne (<span lang="ja">わくわく</span> <em>wakuwaku</em>), morfemy wulgarne (<span lang="ja">〜やがる</span> <em>-yagaru</em>) oraz emotywne znaki interpunkcyjne („!”, „??”).
-				<strong>Wyrażenia emotywne</strong> to słowa nazywające samą emocję — rzeczowniki (<span lang="ja">愛情</span> <em>aijou</em>, miłość), czasowniki (<span lang="ja">悲しむ</span> <em>kanashimu</em>, smucić się), przymiotniki i utarte zwroty. Baza wyrażeń bazuje na słowniku <em>Emotive Expression Dictionary</em> autorstwa Akiry Nakamury, posortowanym na dziesięć klasycznych japońskich typów emocji (radość, gniew, smutek, strach, wstyd, sympatia, niechęć, podniecenie, ulga, zaskoczenie) — łącznie około 2 100 wyrażeń.
+				<strong>Wyrażenia emotywne</strong> to słowa nazywające samą emocję — rzeczowniki (<span lang="ja">愛情</span> <em>aijou</em>, miłość), czasowniki (<span lang="ja">悲しむ</span> <em>kanashimu</em>, smucić się), przymiotniki i utarte zwroty. Baza wyrażeń bazuje na słowniku <em>Emotive Expression Dictionary</em> autorstwa Akiry Nakamury, posortowanym na dziesięć klasycznych japońskich typów emocji (radość, gniew, smutek, strach, wstyd, sympatia, niechęć, podniecenie, ulga, zaskoczenie) — łącznie około 2 100 wyrażeń. Leksykon wydany w 2024 r. ma około 3 600 haseł.
 			</p>
 			<p>
 				ML-Ask implementuje również <strong>Contextual Valence Shifters</strong> (Polanyi &amp; Zaenen, 2006) — 108 japońskich wzorców negacji — i rzutuje wykrytą emocję na dwuwymiarowy model afektu Russella (walencja × pobudzenie), tak aby aplikacje wyższego rzędu mogły operować na nastrojach
@@ -158,14 +158,25 @@
 					<a href="../repository/files/emotions_20240804.zip">Leksykon v2024 (2,4 MB)</a>
 					<a href="../repository/files/cvs.txt">Struktury CVS</a>
 					<a href="../repository/files/mlask43-noregex.zip">ML-Ask 4.3 (Perl)</a>
+					<a href="../repository/files/mlask43-simple-noregex.zip">ML-Ask-simple 4.3 (Perl)</a>
 				</div>
-				<div><strong>Licencja</strong>New BSD (3-Clause)</div>
+				<div><strong>Starsze wersje</strong>
+					<a href="../repository/files/mlask42212.zip">ML-Ask 4.2</a>
+					<a href="../repository/files/mlask42212a-simple.zip">ML-Ask-simple 4.2</a>
+					<a href="../repository/files/mlask40.zip">ML-Ask 4.0</a>
+					<a href="../repository/files/mlask31.rar">ML-Ask 3.1</a>
+					<a href="../repository/files/emotions.zip">pierwotny leksykon (2 100 wyrażeń)</a>
+					<a href="../repository/files/mlask-benchmarks.txt">testy szybkości wersji</a>
+				</div>
+				<div><strong>Licencja</strong><a href="../repository/files/LICENSE.txt">New BSD (3-Clause)</a></div>
 			</div>
 
 			<h3 style="margin-top:1.25rem; font-size:.78rem;">Preferowane cytowania</h3>
 			<ul class="project__cites">
-				<li>Michal Ptaszynski, Pawel Dybala, Rafal Rzepka, Kenji Araki, <em>"Affecting Corpora: Experiments with Automatic Affect Annotation System — A Case Study of the 2channel Forum"</em>. PACLING-09, Sapporo, 2009.</li>
-				<li>Michal Ptaszynski, Pawel Dybala, Wenhan Shi, Rafal Rzepka, Kenji Araki, <em>"A System for Affect Analysis of Utterances in Japanese Supported with Web Mining"</em>. <i>J. Japan Society for Fuzzy Theory and Intelligent Informatics</i>, 21(2), 2009. <a href="https://www.jstage.jst.go.jp/article/jsoft/21/2/21_2_194/_pdf" rel="noopener">PDF ↗</a></li>
+				<li data-pub="p0034">Lu Wang, Sho Isomura, Michal Ptaszynski, Pawel Dybala, Yuki Urabe, Rafal Rzepka, Fumito Masui, <em>"The Limits of Words: Expanding Word-based Emotion Analysis System with Multiple Emotion Dictionaries and Automatic Extraction of Emotive Expressions"</em>. <i>Applied Sciences</i>, 14(11), 4439, 2024. <a href="https://doi.org/10.3390/app14114439" rel="noopener">DOI ↗</a></li>
+				<li data-pub="p0073">Michal Ptaszynski, Pawel Dybala, Rafal Rzepka, Kenji Araki, Fumito Masui, <em>"ML-Ask: Open Source Affect Analysis Software for Textual Input in Japanese"</em>. <i>Journal of Open Research Software</i>, 5(1), 16, 2017. <a href="https://doi.org/10.5334/jors.149" rel="noopener">DOI ↗</a></li>
+				<li data-pub="p0222">Michal Ptaszynski, Pawel Dybala, Rafal Rzepka, Kenji Araki, <em>"Affecting Corpora: Experiments with Automatic Affect Annotation System — A Case Study of the 2channel Forum"</em>. PACLING-09, Sapporo, 2009.</li>
+				<li data-pub="p0102">Michal Ptaszynski, Pawel Dybala, Wenhan Shi, Rafal Rzepka, Kenji Araki, <em>"A System for Affect Analysis of Utterances in Japanese Supported with Web Mining"</em>. <i>J. Japan Society for Fuzzy Theory and Intelligent Informatics</i>, 21(2), 2009. <a href="https://www.jstage.jst.go.jp/article/jsoft/21/2/21_2_194/_pdf" rel="noopener">PDF ↗</a></li>
 			</ul>
 		</div>
 	</article>
@@ -190,20 +201,22 @@
 
 			<div class="project__resources">
 				<div><strong>Pobierz</strong>
-					<a href="../repository/files/emoticons-sorted-by-length.txt">Wszystkie emotikony (posortowane)</a>
+					<a href="../repository/files/emoticons-sorted-by-length.txt">Unikatowe trójki, według długości</a>
 					<a href="../repository/files/emoticon-triplets.zip">Trójki (oko-usta-oko)</a>
+					<a href="../repository/files/emoticon-triplets-stats.zip">Trójki + częstości</a>
 					<a href="../repository/files/emoticon-mouths-stats.zip">Usta + częstości</a>
 					<a href="../repository/files/emoticon-eyes-stats.zip">Oczy + częstości</a>
+					<a href="../repository/files/emoticon-unique-chars-with-frequencies.txt">Unikatowe znaki + częstości</a>
 					<a href="../repository/files/emodetector.zip">Samodzielny detektor (Perl)</a>
 				</div>
-				<div><strong>Licencja</strong>New BSD (3-Clause)</div>
+				<div><strong>Licencja</strong><a href="../repository/files/LICENSE.txt">New BSD (3-Clause)</a></div>
 				<div><strong>Nagroda</strong>IEEE Sapporo Section Encouragement Award 2011.</div>
 			</div>
 
 			<h3 style="margin-top:1.25rem; font-size:.78rem;">Preferowane cytowania</h3>
 			<ul class="project__cites">
-				<li>Michal Ptaszynski, Jacek Maciejewski, Pawel Dybala, Rafal Rzepka, Kenji Araki, <em>"CAO: A Fully Automatic Emoticon Analysis System Based on Theory of Kinesics"</em>. <i>IEEE Transactions on Affective Computing</i>, 1(1), pp. 46–59, 2010.</li>
-				<li>Michal Ptaszynski, Jacek Maciejewski, Pawel Dybala, Rafal Rzepka, Kenji Araki, <em>"CAO: A Fully Automatic Emoticon Analysis System"</em>. AAAI-10, Atlanta, 2010.</li>
+				<li data-pub="p0095">Michal Ptaszynski, Jacek Maciejewski, Pawel Dybala, Rafal Rzepka, Kenji Araki, <em>"CAO: A Fully Automatic Emoticon Analysis System Based on Theory of Kinesics"</em>. <i>IEEE Transactions on Affective Computing</i>, 1(1), pp. 46–59, 2010.</li>
+				<li data-pub="p0213">Michal Ptaszynski, Jacek Maciejewski, Pawel Dybala, Rafal Rzepka, Kenji Araki, <em>"CAO: A Fully Automatic Emoticon Analysis System"</em>. AAAI-10, Atlanta, 2010.</li>
 			</ul>
 		</div>
 	</article>
@@ -224,14 +237,14 @@
 			</p>
 			<p>
 				Pierwsza opublikowana metoda (AISB 2010) używała ML-Ask do wykazania, że najmocniejszymi cechami dyskryminacyjnymi są <strong>słownictwo wulgarne i agresywne</strong>; następnie zasilała tym leksykonem klasyfikator SVM. SVM-y w pewnym momencie się zatrzymały — japońska cyberprzemoc obfituje w grę słów, a same słowa gubią kontekst — więc przeszliśmy na <strong>SO-PMI-IR</strong>. Sztuczka polegała na zastosowaniu metody Turneya nie do pojedynczych słów, lecz do <strong>fraz</strong>; rozwiązało to większość niejednoznaczności, a dalsze grupowanie słów zarodkowych (Nitta i in., IJCNLP 2013) podniosło skuteczność na tyle, że metoda została w końcu opatentowana
-				(<a href="https://patents.google.com/patent/JP2015103210A/en" rel="noopener">JP 2015-103210</a>).
+				(<a href="https://patents.google.com/patent/JP6301119B2/en" rel="noopener">patent japoński nr 6301119</a>, udzielony w 2018 r.).
 			</p>
 			<p>
 				Aktualne prace idą w trzech kierunkach: (1) opracowanie wersji preprocessingu nadającej się do udostępnienia — maskowanie danych osobowych na poziomie pozwalającym dzielić zbiór z innymi laboratoriami bez ujawniania ofiar; (2) dalsze ulepszanie metody PMI w projektach studenckich poświęconych rozszerzaniu leksykonu i optymalizacji parametrów; (3) odkrywanie powtarzalnych konstrukcji cyberprzemocowych metodą eksploracji wzorców opartą na kombinatoryce językowej.
 			</p>
 
 			<div class="project__resources">
-				<div><strong>Patent</strong><a href="https://patents.google.com/patent/JP2015103210A/en" rel="noopener">JP 2015-103210 (SO-PMI-IR do wykrywania szkód) ↗</a></div>
+				<div><strong>Patent</strong><a href="https://patents.google.com/patent/JP6301119B2/en" rel="noopener">Patent japoński nr 6301119 ↗</a> (udzielony w 2018 r.; zgłoszenie <a href="https://patents.google.com/patent/JP2015103210A/en" rel="noopener">JP 2015-103210 A</a>)</div>
 				<div><strong>Promocja</strong>
 					<a href="https://www.facebook.com/AutomaticCyberbullyingDetection/" rel="noopener">strona projektu na Facebooku</a>
 				</div>
@@ -240,10 +253,10 @@
 
 			<h3 style="margin-top:1.25rem; font-size:.78rem;">Kluczowe pozycje</h3>
 			<ul class="project__cites">
-				<li>Michal Ptaszynski, Pawel Dybala, Tatsuaki Matsuba, Fumito Masui, Rafal Rzepka, Kenji Araki, <em>"Machine Learning and Affect Analysis Against Cyber-Bullying"</em>. AISB'10, Leicester, 2010.</li>
-				<li>Michal Ptaszynski, Pawel Dybala, Tatsuaki Matsuba, Fumito Masui, Rafal Rzepka, Kenji Araki, Yoshio Momouchi, <em>"In the Service of Online Order: Tackling Cyber-Bullying with Machine Learning and Affect Analysis"</em>. <i>Int'l J. Computational Linguistics Research</i>, 1(3), 135–154, 2010.</li>
-				<li>Taisei Nitta, Fumito Masui, Michal Ptaszynski, Yasutomo Kimura, Rafal Rzepka, Kenji Araki, <em>"Detecting Cyberbullying Entries on Informal School Websites Based on Category Relevance Maximization"</em>. IJCNLP 2013, Nagoya, pp. 579–586. <a href="https://aclanthology.org/I13-1066.pdf" rel="noopener">PDF ↗</a></li>
-				<li>Michal Ptaszynski, Fumito Masui, Yasutomo Kimura, Rafal Rzepka, Kenji Araki, <em>"Brute Force Works Best Against Bullying"</em>. IJCAI-15 IP Workshop, Buenos Aires, 2015.</li>
+				<li data-pub="p0215">Michal Ptaszynski, Pawel Dybala, Tatsuaki Matsuba, Fumito Masui, Rafal Rzepka, Kenji Araki, <em>"Machine Learning and Affect Analysis Against Cyber-Bullying"</em>. AISB'10, Leicester, 2010.</li>
+				<li data-pub="p0091">Michal Ptaszynski, Pawel Dybala, Tatsuaki Matsuba, Fumito Masui, Rafal Rzepka, Kenji Araki, Yoshio Momouchi, <em>"In the Service of Online Order: Tackling Cyber-Bullying with Machine Learning and Affect Analysis"</em>. <i>Int'l J. Computational Linguistics Research</i>, 1(3), 135–154, 2010.</li>
+				<li data-pub="p0202">Taisei Nitta, Fumito Masui, Michal Ptaszynski, Yasutomo Kimura, Rafal Rzepka, Kenji Araki, <em>"Detecting Cyberbullying Entries on Informal School Websites Based on Category Relevance Maximization"</em>. IJCNLP 2013, Nagoya, pp. 579–586. <a href="https://aclanthology.org/I13-1066.pdf" rel="noopener">PDF ↗</a></li>
+				<li data-pub="p0188">Michal Ptaszynski, Fumito Masui, Yasutomo Kimura, Rafal Rzepka, Kenji Araki, <em>"Brute Force Works Best Against Bullying"</em>. IJCAI-15 IP Workshop, Buenos Aires, 2015.</li>
 			</ul>
 		</div>
 	</article>
@@ -308,7 +321,7 @@
 			</p>
 
 			<div class="project__resources">
-				<div><strong>Demo</strong><a href="../repository/demo/postal/">POST-AL — demo online</a></div>
+				<div><strong>Demo</strong><a href="../repository/demo/postal/postal-demo.html">Formularz demo POST-AL (kopia archiwalna; sam tager nie działa na tej stronie)</a></div>
 				<div><strong>Powiązane</strong><a href="https://huggingface.co/ptaszynski" rel="noopener">modele na Hugging Face ↗</a></div>
 			</div>
 		</div>
@@ -358,19 +371,16 @@
 
 <script>
 (function () {
-	document.querySelectorAll(".project__cites li").forEach(li => {
-		const em = li.querySelector("em");
-		if (!em) return;
-		const title = (em.textContent || "").trim().replace(/^["'“”‘’]+|["'“”‘’.,]+$/g, "");
-		if (!title) return;
-		const words = title.split(/\s+/).filter(Boolean);
-		const q = words.slice(0, Math.min(5, words.length)).join(" ");
-		if (!q) return;
+	// Each citation with a data-pub attribute gets a link to its entry
+	// in the publication list (publications.htm?id=...).
+	document.querySelectorAll(".project__cites li[data-pub]").forEach(li => {
+		const id = li.getAttribute("data-pub");
+		if (!/^p\d{4}$/.test(id)) return;
 		const a = document.createElement("a");
-		a.href = "../publications.htm?q=" + encodeURIComponent(q);
+		a.href = "../publications.htm?id=" + id;
 		a.className = "cite-link";
-		a.textContent = "→ szukaj w Publikacjach";
-		a.title = "Znajdź ten artykuł na stronie Publikacje";
+		a.textContent = "→ w Publikacjach";
+		a.title = "Pokaż tę pozycję na liście publikacji";
 		li.appendChild(document.createTextNode(" "));
 		li.appendChild(a);
 	});

@@ -570,14 +570,63 @@
 		} catch (_) { /* Without the summary, the block keeps its general sentence and its two links. */ }
 	}
 
+	/* ----- News of the home pages -----
+	   The items are in assets/news.json. scripts/build_news.py writes the same
+	   list into the three home pages, so the page is complete without this
+	   script. With it, an edit of news.json shows at once. */
+	const NEWS_MONTHS = {
+		en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+		pl: ["styczeń", "luty", "marzec", "kwiecień", "maj", "czerwiec", "lipiec", "sierpień",
+			"wrzesień", "październik", "listopad", "grudzień"]
+	};
+
+	function newsDateLabel(date, lang) {
+		const m = /^(\d{4})(?:-(\d{2}))?$/.exec(date);
+		if (!m) return "";
+		const month = m[2] ? +m[2] : 0;
+		if (month > 12) return "";
+		if (lang === "ja") return month ? `${m[1]}年${month}月` : `${m[1]}年`;
+		return month ? `${NEWS_MONTHS[lang][month - 1]} ${m[1]}` : m[1];
+	}
+
+	async function bindNews() {
+		const list = document.querySelector("ul.news-list");
+		if (!list) return;
+		const lang = currentLang();
+		try {
+			const r = await fetch(rootPrefix() + "assets/news.json", { cache: "no-cache" });
+			if (!r.ok) return;
+			const items = (await r.json()).items;
+			if (!Array.isArray(items) || !items.length) return;
+			const rows = [];
+			for (const item of items) {
+				const label = newsDateLabel(String(item.date || ""), lang);
+				if (!/^[a-z0-9-]+$/.test(item.id || "") || !label || !item[lang]) return;
+				rows.push(`<li id="news-${item.id}"><time datetime="${item.date}">${label}</time><p>${item[lang]}</p></li>`);
+			}
+			list.innerHTML = rows.join("");
+			// The list was rebuilt, so go to the item that the address names.
+			if (location.hash.startsWith("#news-")) {
+				const target = document.getElementById(location.hash.slice(1));
+				if (target) target.scrollIntoView();
+			}
+		} catch (_) { /* Without the file, the list written into the page stays. */ }
+	}
+
 	function init() {
 		injectSlot("header", renderHeader());
 		injectSlot("footer", renderFooter());
+		// On a page with <base> (404.html), "#main" would lead to the home page.
+		if (document.querySelector("base[href]")) {
+			const skip = document.querySelector("a.skip-link");
+			if (skip) skip.setAttribute("href", location.pathname + location.search + "#main");
+		}
 		bindThemeToggle();
 		bindSearch();
 		bindProfileToc();
 		bindPortraitRotator();
 		bindLinkCheck();
+		bindNews();
 	}
 
 	initTheme(); // run early to avoid a flash of the wrong palette

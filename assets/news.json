@@ -1,0 +1,29 @@
+{
+	"_comment": "The news of the three home pages and of feed.xml. Newest item first. Fields: id (permanent, used in the address of the item), date (YYYY-MM or YYYY), title (title of the item in the feed, English, plain text), en, ja, pl (the text as HTML). After an edit run: python3 scripts/build_news.py",
+	"items": [
+		{
+			"id": "2026-04-espresso",
+			"date": "2026-04",
+			"title": "New book chapter on causal analysis of espresso quality (Springer)",
+			"en": "New Book Chapter <em>“Causal Analysis of Machine Deviations on Espresso Sensory Quality”</em> appeared in Springer’s <i>AI for Sustainability and Global Security</i>.",
+			"ja": "共著章「<em lang=\"en\">Causal Analysis of Machine Deviations on Espresso Sensory Quality</em>」がSpringer『<em lang=\"en\">AI for Sustainability and Global Security</em>』に掲載。",
+			"pl": "Nowy rozdział „<em lang=\"en\">Causal Analysis of Machine Deviations on Espresso Sensory Quality</em>” ukazał się w monografii Springera <em lang=\"en\">AI for Sustainability and Global Security</em>."
+		},
+		{
+			"id": "2025-professor",
+			"date": "2025",
+			"title": "Promoted to Professor at Kitami Institute of Technology",
+			"en": "Promoted to <strong>Professor</strong> at Kitami Institute of Technology.",
+			"ja": "北見工業大学にて<strong>教授</strong>に昇進。",
+			"pl": "Awans na stanowisko <strong>profesora</strong> w Kitami Institute of Technology."
+		},
+		{
+			"id": "2023-12-ainu-dziady",
+			"date": "2023-12",
+			"title": "Book chapter on AI-assisted research into the Ainu language",
+			"en": "Book chapter on AI-assisted research into the Ainu language published in <i>Forefathers’ Eve — How Mickiewicz travelled to the Ainu</i>.",
+			"ja": "アイヌ語のAI研究に関する共著章が『<em lang=\"pl\">Inne, a jednak Dziady</em>』に掲載。",
+			"pl": "Rozdział współautorski o badaniach nad językiem ajnuskim z wykorzystaniem AI ukazał się w tomie <em>Inne, a jednak Dziady</em>."
+		}
+	]
+}

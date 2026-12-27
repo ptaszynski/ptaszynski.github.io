@@ -14,12 +14,15 @@ This folder contains the two checks of the site, the check of the external addre
 | `pdf_sources.json` | The class of every host of the links, the venues with the form of their PDF addresses and their terms, the candidate addresses of single entries, and the hand checks. |
 | `impact_factors.py` | The table of journals with their Journal Impact Factors: checks, entry of a value by hand, and the yearly update from the publishers' pages. |
 | `impact_factor_samples.json` | Fragments of publishers' pages for the self-test of `impact_factors.py`. |
+| `build_news.py` | Writes `feed.xml` and the news lists of the three home pages from `assets/news.json`. |
+| `terms.md` | One Japanese term per concept, for the Japanese pages. |
 | `parse_pubs.py`, `parse_profile.py` | The migration scripts, kept as a record. |
 
 Day to day:
 
 - To add a publication, edit `assets/publications.json` or use the admin page (`admin/index.html`). The section "The publication list" below describes the fields.
 - To edit the CV, edit `profile.htm`, `ja/profile.htm` and `pl/profile.htm`.
+- To add a news item, edit `assets/news.json` and run `python3 scripts/build_news.py` (see "The news" below).
 - After an edit, run `python3 scripts/check_site.py`. After an edit of a publication, also run `node scripts/bibtex_check.js`.
 
 ## The publication list
@@ -48,6 +51,17 @@ The file is ordered by type, in the order of the list above, and by year inside 
 `publications.htm` reads four values from its address: a search (`?q=ainu`), a type (`?type=journal`), a year (`?year=2024`) and one entry (`?id=p0102`, which shows exactly this entry). The anchors `#t-journal` (a section) and `#p0102` (an entry) work as well. When the address names a type, a year or an id that the list does not have, the page says so in a remark and shows the list without this value.
 
 The folders `papers/` and `slides/` hold the released files of the publication list: papers in `papers/`, slides and posters in `slides/`. A released file has a name of the form `YYYY.MM.DD_<venue>_<firstauthor>.pdf` in plain ASCII without spaces, with as much of the date as is known, and with one more word where two files would share a name. A file goes there only after Michal approved its release, and never into `data/`.
+
+## The news
+
+`assets/news.json` is the only source of the news. Each item has an `id` (small letters, digits and hyphens, never changed), a `date` (`YYYY-MM` or `YYYY`), a `title` (the title of the item in the feed, in English) and the text in three languages (`en`, `ja`, `pl`, as HTML). The newest item stands first.
+
+```bash
+python3 scripts/build_news.py           # writes feed.xml and the lists of the three home pages
+python3 scripts/build_news.py --check   # changes nothing and reports a file that differs
+```
+
+The script writes the list between `<ul class="news-list">` and `</ul>` in `index.html`, `ja/index.html` and `pl/index.html`, and the whole of `feed.xml`. Each item of a page has the id `news-<id>`, and the feed links to this id. `assets/site.js` builds the same list from `assets/news.json` when the page is opened, so the lists in the pages serve visitors without JavaScript and search engines. A hard test of `check_site.py` fails when one of the four files differs from what the script writes.
 
 ## check_site.py
 
@@ -82,6 +96,7 @@ A hard test must always pass.
 - Every HTML file is UTF-8, every tag that needs an end tag is closed, and every end tag has a start tag.
 - Each of the pages `index.html`, `profile.htm`, `research.htm`, `demos.htm` and `contact.htm` exists in English, in `ja/` and in `pl/`. The same rule applies to every further page that one of the two language folders contains.
 - `index.html` has one news list, with as many items as `feed.xml`.
+- The news lists of the three home pages and `feed.xml` are equal to what `scripts/build_news.py` writes from `assets/news.json`.
 - Every string of `protected_strings.txt` is present in its file. In an HTML file, a string inside a comment does not count.
 - The repository tracks no file in the folders `data/` and `photos/`. These folders are not published, and a working copy can contain local files there.
 - A link with the key `local` has an `https://` address on a host of the class `official` in `pdf_sources.json`. Its `local` begins with `data/`, and the link has a `pdf_source` and a `checked` of the form `2026-12-26`. The test also fails when `pdf_sources.json` is missing or cannot be read.
