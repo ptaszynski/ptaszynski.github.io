@@ -133,7 +133,14 @@
 		<a class="demo" href="https://mlask-official.streamlit.app/" rel="noopener">
 			<div class="demo__kind">Streamlit · 感情分析</div>
 			<h3 class="demo__title">ML-Ask オンライン版</h3>
-			<p class="demo__desc">日本語の文を入力すると、情緒的要素・感情タイプ・Russell の二次元感情空間上の位置を返します。</p>
+			<p class="demo__desc">日本語の文を入力すると、感情要素・感情タイプ・Russell の二次元感情空間上の位置を返します。</p>
+			<div class="demo__links"><span>デモを開く ↗</span></div>
+		</a>
+
+		<a class="demo" href="https://cao-official.streamlit.app" rel="noopener">
+			<div class="demo__kind">Streamlit · 顔文字解析</div>
+			<h3 class="demo__title">CAO オンライン版</h3>
+			<p class="demo__desc">日本語の顔文字を含むテキストを入力すると、顔文字を検出して構成要素に分解し、表している感情を推定します。</p>
 			<div class="demo__links"><span>デモを開く ↗</span></div>
 		</a>
 
@@ -171,7 +178,7 @@
 		<div class="demo">
 			<div class="demo__kind">辞書 · 約 3,600 項目</div>
 			<h3 class="demo__title">ML-Ask 感情辞書（2024 年版）</h3>
-			<p class="demo__desc">日本語の情緒表現データベース。古典的な 10 感情タイプに分類済み。2024 年に大幅に拡張しました。ML-Ask の中核で、単独でも引用可能です。</p>
+			<p class="demo__desc">日本語の感情表現データベース。古典的な 10 感情タイプに分類済み。2024 年に大幅に拡張しました。ML-Ask の中核で、単独でも引用可能です。</p>
 			<div class="demo__links">
 				<a href="../repository/files/emotions_20240804.zip">ダウンロード（2.4 MB）↗</a>
 				<a href="research.htm#mlask">ML-Ask について</a>
@@ -184,20 +191,6 @@
 			<p class="demo__desc">Contextual Valence Shifters — Polanyi &amp; Zaenen (2006) を踏まえた日本語の否定構造。ML-Ask が用いる 108 種のうち、頻度の高い 72 種を収録。プレーンテキスト形式。</p>
 			<div class="demo__links">
 				<a href="../repository/files/cvs.txt">ダウンロード（2 kB）↗</a>
-			</div>
-		</div>
-
-		<div class="demo">
-			<div class="demo__kind">データベース · 10,000 種以上</div>
-			<h3 class="demo__title">CAO 顔文字データベース</h3>
-			<p class="demo__desc">CAO で用いた日本語顔文字（カオモジ）の全種を収録。目・口・両端のフレーミング部分への分解、要素ごとの感情頻度も付属。</p>
-			<div class="demo__links">
-				<a href="../repository/files/emoticons-sorted-by-length.txt">三つ組の一覧（長さ順）↗</a>
-				<a href="../repository/files/emoticon-triplets.zip">三つ組 ZIP</a>
-				<a href="../repository/files/emoticon-triplets-stats.zip">三つ組 + 頻度</a>
-				<a href="../repository/files/emoticon-eyes-stats.zip">目の統計</a>
-				<a href="../repository/files/emoticon-mouths-stats.zip">口の統計</a>
-				<a href="../repository/files/emoticon-unique-chars-with-frequencies.txt">使用文字 + 頻度</a>
 			</div>
 		</div>
 
@@ -235,6 +228,28 @@
 		</div>
 
 		<div class="demo">
+			<div class="demo__kind">Python · GitHub と PyPI</div>
+			<h3 class="demo__title"><a href="https://github.com/ptaszynski/mlask-official" rel="noopener">ML-Ask Official</a></h3>
+			<p class="demo__desc">ML-Ask Official 0.5.0（2026 年 5 月）：ML-Ask の Python 版です。</p>
+			<div class="demo__links">
+				<a href="https://github.com/ptaszynski/mlask-official" rel="noopener">リポジトリを見る ↗</a>
+				<a href="https://pypi.org/project/mlask-official/" rel="noopener">pip install mlask-official</a>
+				<a href="research.htm#mlask">ドキュメント</a>
+			</div>
+		</div>
+
+		<div class="demo">
+			<div class="demo__kind">Python · GitHub と PyPI</div>
+			<h3 class="demo__title"><a href="https://github.com/ptaszynski/cao-official" rel="noopener">CAO Official</a></h3>
+			<p class="demo__desc">CAO Official 0.5.0（2026 年 5 月）：顔文字解析システム CAO の Python 版です。</p>
+			<div class="demo__links">
+				<a href="https://github.com/ptaszynski/cao-official" rel="noopener">リポジトリを見る ↗</a>
+				<a href="https://pypi.org/project/cao-official/" rel="noopener">pip install cao-official</a>
+				<a href="research.htm#cao">ドキュメント</a>
+			</div>
+		</div>
+
+		<div class="demo">
 			<div class="demo__kind">Perl · スクリプト</div>
 			<h3 class="demo__title">ML-Ask 4.3（Perl）</h3>
 			<p class="demo__desc">ML-Ask の参照実装。MeCab および mecab-perl バインディングが必要です。「simple」版（ブログ・文書向け）と通常版（会話向け）の 2 種類。</p>
@@ -242,15 +257,6 @@
 				<a href="../repository/files/mlask43-noregex.zip">ML-Ask 4.3</a>
 				<a href="../repository/files/mlask43-simple-noregex.zip">ML-Ask 4.3 simple</a>
 				<a href="research.htm#mlask">ドキュメント</a>
-			</div>
-		</div>
-
-		<div class="demo">
-			<div class="demo__kind">Perl · スクリプト</div>
-			<h3 class="demo__title">顔文字検出ツール（軽量版）</h3>
-			<p class="demo__desc">文字列中の顔文字（カオモジ）を検出するだけのシンプルなツール。CAO のマッチャーを簡略化したものです。</p>
-			<div class="demo__links">
-				<a href="../repository/files/emodetector.zip">ダウンロード（4 kB）↗</a>
 			</div>
 		</div>
 

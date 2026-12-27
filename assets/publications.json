@@ -19,6 +19,17 @@
   "publications": [
     {
       "type": "book",
+      "year": 2027,
+      "authors": "Tanjim Mahmud, Michal Ptaszynski",
+      "title": "Cyberbullying Detection in Low-Resource Languages: Cross-Lingual Transfer, Explainable AI, and Multilingual NLP",
+      "venue": "CRC Press (Taylor & Francis), 2027",
+      "note": "In press",
+      "image": null,
+      "links": [],
+      "id": "p0436"
+    },
+    {
+      "type": "book",
       "year": 2026,
       "authors": "Kouassi Kouakou Kan Maxime, Michal Ptaszynski, Fumito Masui, Tanjim Mahmud, Tsuyoshi Gotoda, Hirofumi Arai, Chao-Hui Feng, Jun Watanabe",
       "title": "Causal Analysis of Machine Deviations on Espresso Sensory Quality",
@@ -1414,11 +1425,16 @@
       "type": "journal",
       "year": 2019,
       "authors": "Karol Nowakowski, Michal Ptaszynski, Fumito Masui, Yoshio Momouchi",
-      "title": "Improving basic NLP tools for the Ainu language",
+      "title": "Improving Basic Natural Language Processing Tools for the Ainu Language",
       "venue": "Information, Special Issue on Computational Linguistics for Low-Resource Languages, Vol. 10, Issue 11, 2019, pp. 1-21, paper ID: 329",
       "journal": "Information",
+      "doi": "10.3390/info10110329",
       "image": null,
       "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.3390/info10110329"
+        },
         {
           "label": "MDPI",
           "url": "https://www.mdpi.com/2078-2489/10/11/329"
@@ -1434,11 +1450,16 @@
       "type": "journal",
       "year": 2019,
       "authors": "Karol Nowakowski, Michal Ptaszynski, Fumito Masui",
-      "title": "MiNgMatch – fast n-gram model for word segmentation of the Ainu language",
+      "title": "MiNgMatch—A Fast N-gram Model for Word Segmentation of the Ainu Language",
       "venue": "Information, Special Issue on Computational Linguistics for Low-Resource Languages, Vol. 10, Issue 10, 2019, pp. 1-19, paper ID: 317",
       "journal": "Information",
+      "doi": "10.3390/info10100317",
       "image": null,
       "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.3390/info10100317"
+        },
         {
           "label": "MDPI",
           "url": "https://www.mdpi.com/2078-2489/10/10/317"
@@ -4527,11 +4548,29 @@
     {
       "type": "local",
       "year": 2026,
+      "authors": "Kouassi Kouakou Kan Maxime, Michal Ptaszynski, Fumito Masui, Hirofumi Arai, Chao-Hui Feng, Jun Watanabe, Satoko Kubota, Tsuyoshi Gotoda, Tanjim Mahmud, Victor Alex Silaa",
+      "authors_alt": "クアシ クアク カン マクシム, プタシンスキ ミハウ, 桝井 文人, 新井 博文, フォン チャオフイ, 渡辺 純, 窪田 さと子, 後藤田 剛, タンジム マハムド, ビクター アレックス シラー",
+      "title": "Predicting Espresso Sensory Quality from Extraction Parameter Inconsistencies",
+      "title_alt": "機械学習によるエスプレッソ官能品質の予測",
+      "venue": "北見工業大学オホーツク農林水産工学連携研究推進センター 2026年度 CAFFEシンポジウム 〜農林水産業の現状の課題と望む未来～オホーツク地域における資源と環境の再発見〜, 2026年 11月 28日（土），北見",
+      "note": "Poster",
+      "image": null,
+      "links": [],
+      "id": "p0438"
+    },
+    {
+      "type": "local",
+      "year": 2026,
       "authors": "Abu Nowhash Chowdhury, Michal Ptaszynski",
       "title": "Does Explicitly Providing Factual Context Influence a Vision-Language Model’s Interpretation of Propagandistic Memes?",
       "venue": "北海道NLPミーティング／言語獲得と理解研究会報告 LAU Technical Reports (LAU Summer 2026), pp. 12-15, 2026/9/26-27, 札幌",
       "image": null,
-      "links": [],
+      "links": [
+        {
+          "label": "Recording",
+          "url": "https://youtu.be/-P6PlLxN5ok?t=22518"
+        }
+      ],
       "id": "p0417"
     },
     {
@@ -4541,7 +4580,12 @@
       "title": "大規模言語モデルによる有害情報分類の性能分析",
       "venue": "北海道NLPミーティング／言語獲得と理解研究会報告 LAU Technical Reports (LAU Summer 2026), pp. 29-35, 2026/9/26-27, 札幌",
       "image": null,
-      "links": [],
+      "links": [
+        {
+          "label": "Recording",
+          "url": "https://youtu.be/LlitysdXa5o?t=9825"
+        }
+      ],
       "id": "p0418"
     },
     {
@@ -4551,7 +4595,12 @@
       "title": "多言語感情分類における言語類似性とクロスリンガル転移 ― XLM-R と qWALS を用いた日本語と他言語間の双方向分析 ―",
       "venue": "北海道NLPミーティング／言語獲得と理解研究会報告 LAU Technical Reports (LAU Summer 2026), pp. 47-56, 2026/9/26-27, 札幌",
       "image": null,
-      "links": [],
+      "links": [
+        {
+          "label": "Recording",
+          "url": "https://youtu.be/LlitysdXa5o?t=7266"
+        }
+      ],
       "id": "p0419"
     },
     {
@@ -4561,7 +4610,12 @@
       "title": "ラップ曲の押韻抽出に関する研究",
       "venue": "北海道NLPミーティング／言語獲得と理解研究会報告 LAU Technical Reports (LAU Summer 2026), pp. 69-74, 2026/9/26-27, 札幌",
       "image": null,
-      "links": [],
+      "links": [
+        {
+          "label": "Recording",
+          "url": "https://youtu.be/LlitysdXa5o?t=15620"
+        }
+      ],
       "id": "p0420"
     },
     {
@@ -4571,7 +4625,12 @@
       "title": "LLM による不正会計の自動検知",
       "venue": "北海道NLPミーティング／言語獲得と理解研究会報告 LAU Technical Reports (LAU Summer 2026), pp. 75-82, 2026/9/26-27, 札幌",
       "image": null,
-      "links": [],
+      "links": [
+        {
+          "label": "Recording",
+          "url": "https://youtu.be/-P6PlLxN5ok?t=16793"
+        }
+      ],
       "id": "p0421"
     },
     {
@@ -4581,7 +4640,12 @@
       "title": "Music Sentiment Analysis Fusing Lyrics and Comments",
       "venue": "北海道NLPミーティング／言語獲得と理解研究会報告 LAU Technical Reports (LAU Summer 2026), pp. 101-104, 2026/9/26-27, 札幌",
       "image": null,
-      "links": [],
+      "links": [
+        {
+          "label": "Recording",
+          "url": "https://youtu.be/-P6PlLxN5ok?t=25242"
+        }
+      ],
       "id": "p0422"
     },
     {
@@ -4591,7 +4655,12 @@
       "title": "Chatbot samurai – can yakuwarigo serve as a persona prompting tool for creating a more immersive experience for tourists?",
       "venue": "北海道NLPミーティング／言語獲得と理解研究会報告 LAU Technical Reports (LAU Summer 2026), pp. 123-130, 2026/9/26-27, 札幌",
       "image": null,
-      "links": [],
+      "links": [
+        {
+          "label": "Recording",
+          "url": "https://youtu.be/-P6PlLxN5ok?t=26608"
+        }
+      ],
       "id": "p0423"
     },
     {
@@ -4601,7 +4670,12 @@
       "title": "Geospatial Analysis of Electronic Word-of-Mouth Using Transformer-Based Satisfaction Classification and Place Name Extraction",
       "venue": "北海道NLPミーティング／言語獲得と理解研究会報告 LAU Technical Reports (LAU Summer 2026), pp. 131-136, 2026/9/26-27, 札幌",
       "image": null,
-      "links": [],
+      "links": [
+        {
+          "label": "Recording",
+          "url": "https://youtu.be/-P6PlLxN5ok?t=28422"
+        }
+      ],
       "id": "p0424"
     },
     {
@@ -4639,10 +4713,25 @@
       "year": 2026,
       "authors": "三浦 凜, プタシンスキ・ミハウ, 桝井文人, レネ・メレンデス, 中嶋 悠太",
       "title": "大規模言語モデルを用いた有害文章に対するアノテーション能力の検証",
-      "venue": "2026年度 人工知能学会全国大会（第40回）(JSAI 2026), 2Yin-B-09, 2026.06.09",
+      "venue": "2026年度 人工知能学会全国大会（第40回）(JSAI 2026), 2Yin-B-09, 2026.06.09, Gメッセ群馬, 高崎市",
       "image": null,
       "links": [],
       "id": "p0428"
+    },
+    {
+      "type": "local",
+      "year": 2026,
+      "authors": "河邉裕也, 桝井文人, 柳等, 相原伸平, プタシンスキ・ミハウ",
+      "title": "実対戦データを用いたカーリングAIへのCNN・DNN導入の検討",
+      "venue": "カーリング科学シンポジウム2026, 2026.03",
+      "image": null,
+      "links": [
+        {
+          "label": "JISS",
+          "url": "https://jiss-informatics.jpnsport.go.jp/research-speech/hupwDeOO"
+        }
+      ],
+      "id": "p0437"
     },
     {
       "type": "local",
@@ -6686,6 +6775,22 @@
       "image": null,
       "links": [],
       "id": "p0432"
+    },
+    {
+      "type": "talk",
+      "year": 2026,
+      "authors": "プタシンスキ・ミハウ",
+      "title": "言語類似性指標qWALSの提案及び言語間転移学習性能向上手法への応用",
+      "venue": "北海道NLPミーティング／第16回 言語獲得と理解研究会 (LAU 2026), 札幌, 2026年9月27日",
+      "note": "Invited talk; Special lecture by IEICE 講習会 at LAU 2026",
+      "image": null,
+      "links": [
+        {
+          "label": "Recording",
+          "url": "https://youtu.be/LlitysdXa5o?t=923"
+        }
+      ],
+      "id": "p0439"
     },
     {
       "type": "talk",

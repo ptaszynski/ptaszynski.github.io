@@ -11,6 +11,46 @@
 		<ttl>1440</ttl>
 
 		<item>
+			<title>New journal paper on propaganda detection in memes (Natural Language Processing Journal)</title>
+			<link>https://ptaszynski.github.io/#news-2026-12-propaganda-memes</link>
+			<guid isPermaLink="false">ptaszynski-news-2026-12-propaganda-memes</guid>
+			<pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+			<description><![CDATA[
+				New journal paper <em>“Retrieval-augmented attention focused multimodal learning for propaganda detection in memes”</em> appeared in the <i>Natural Language Processing Journal</i>.
+			]]></description>
+		</item>
+
+		<item>
+			<title>Plenary talk at GRPI 2026 and invited talk at the MOST 2026 mini-conference of IPI PAN</title>
+			<link>https://ptaszynski.github.io/#news-2026-11-talks-language-similarity</link>
+			<guid isPermaLink="false">ptaszynski-news-2026-11-talks-language-similarity</guid>
+			<pubDate>Sun, 01 Nov 2026 00:00:00 +0000</pubDate>
+			<description><![CDATA[
+				Plenary talk at GRPI 2026 (Kyiv, online) and invited talk at the MOST 2026 mini-conference of IPI PAN (Warsaw), both on measuring the similarity of languages for multilingual AI.
+			]]></description>
+		</item>
+
+		<item>
+			<title>Two papers at the Eleventh Conference on Machine Translation (WMT26)</title>
+			<link>https://ptaszynski.github.io/#news-2026-10-wmt26</link>
+			<guid isPermaLink="false">ptaszynski-news-2026-10-wmt26</guid>
+			<pubDate>Thu, 01 Oct 2026 00:00:00 +0000</pubDate>
+			<description><![CDATA[
+				Two papers at the Eleventh Conference on Machine Translation (WMT26) in Budapest, on Indic languages and on Ainu–Japanese translation.
+			]]></description>
+		</item>
+
+		<item>
+			<title>Hokkaido NLP Meeting / LAU 2026 in Sapporo</title>
+			<link>https://ptaszynski.github.io/#news-2026-09-lau2026</link>
+			<guid isPermaLink="false">ptaszynski-news-2026-09-lau2026</guid>
+			<pubDate>Tue, 01 Sep 2026 00:00:00 +0000</pubDate>
+			<description><![CDATA[
+				The Hokkaido NLP Meeting / LAU 2026 took place in Sapporo, with eight papers of the laboratory and an invited talk.
+			]]></description>
+		</item>
+
+		<item>
 			<title>New book chapter on causal analysis of espresso quality (Springer)</title>
 			<link>https://ptaszynski.github.io/#news-2026-04-espresso</link>
 			<guid isPermaLink="false">ptaszynski-news-2026-04-espresso</guid>

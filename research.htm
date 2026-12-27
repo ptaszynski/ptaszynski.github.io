@@ -137,6 +137,10 @@
 			.project__cover { width: 100px; height: 100px; }
 			.project__resources strong { display: block; margin-bottom: .15rem; }
 		}
+		.project__more { margin-top: .9rem; }
+		.project__more summary { cursor: pointer; font-family: var(--font-sans); font-size: .8rem; font-weight: 600; color: var(--accent); }
+		.project__more ul { margin: .5rem 0 0; padding-left: 1.1rem; font-size: .85rem; line-height: 1.5; }
+		.project__more p { font-size: .85rem; margin: .5rem 0 0; }
 	</style>
 </head>
 <body>
@@ -201,6 +205,10 @@
 			<h3>Agent evaluation</h3>
 			<p>Affect-based auto-rating of conversational agents.</p>
 		</a>
+		<a class="card" href="#current">
+			<h3>Current work</h3>
+			<p>Since 2016: more languages, transfer-language choice, Ainu.</p>
+		</a>
 	</nav>
 
 	<!-- ============ ML-ASK ============ -->
@@ -242,6 +250,7 @@
 
 			<div class="project__resources">
 				<div><strong>Try it</strong><a href="https://mlask-official.streamlit.app/" rel="noopener">ML-Ask online demo ↗</a></div>
+				<div><strong>Current release</strong><a href="https://github.com/ptaszynski/mlask-official" rel="noopener">ML-Ask Official on GitHub ↗</a><a href="https://pypi.org/project/mlask-official/" rel="noopener">PyPI ↗</a></div>
 				<div><strong>Downloads</strong>
 					<a href="repository/files/emotions_20240804.zip">Lexicon v2024 (2.4 MB)</a>
 					<a href="repository/files/cvs.txt">CVS structures</a>
@@ -258,6 +267,28 @@
 				</div>
 				<div><strong>License</strong><a href="repository/files/LICENSE.txt">New BSD (3-Clause)</a></div>
 			</div>
+
+			<details class="project__more">
+				<summary>Version history and numbers</summary>
+				<ul>
+					<li>2026.05 [ML-Ask Official 0.5.0]: Python rewrite of the original system, released on GitHub and PyPI, with an online demo.</li>
+					<li>2013.08.07 [ML-Ask 4.3.1]: fixed a bug that crashed the system on startup (mismatch of UTF libraries).</li>
+					<li>2013.05.20 [ML-Ask 4.3, "noregex"]: most regular expressions removed. Much faster than 4.2, with much less memory. Fixed a bug of 4.2, in which an expression present in the databases of two emotion types yielded only one type. From this version on, ML-Ask and ML-Ask-simple are developed together.</li>
+					<li>2011.10.27 [ML-Ask 4.2.2.1.2a, "simple"]: version without emoteme processing, for text other than conversation, such as blogs or fairy tales.</li>
+					<li>2011.10.21 [ML-Ask 4.2, "fast and furious"]: new algorithm for emoticon detection, optimized and precompiled regular expressions, up to 10 times faster than 4.0, much less memory. This version annotated the YACIS corpus.</li>
+					<li>2011.09.27 [ML-Ask 4.0]: 3 to 6 times faster. Added the RE2 regex engine, interjection extraction with MeCab, the basic emoticon database of CAO, improved algorithms for CVS and for the 2D affect space, and processing of whole files and of STDIN.</li>
+					<li>around November 2008 [ML-Ask 3.0]: first attempt to add Russell's 2D affect space.</li>
+					<li>around September 2008 [ML-Ask 2.0]: first attempt to support ML-Ask with CVS.</li>
+					<li>around September 2007 [ML-Ask 1.0]: first version (keyword matching, no CVS, no 2D affect space).</li>
+				</ul>
+				<p>The emoteme database has 907 hand-crafted emotemes. Expressions per emotion class in the original lexicon: dislike 532, excitement 269, sadness 232, joy 224, anger 199, fondness 197, fear 147, surprise 129, relief 106, shame 65 (2,100 in total).</p>
+			</details>
+			<details class="project__more">
+				<summary>Slides</summary>
+				<ul class="project__cites">
+					<li data-pub="p0222"><a href="slides/2009.09.01_PACLING2009_Ptaszynski.pdf">Slides</a> of the talk at PACLING 2009: <em>"Affecting Corpora: Experiments with Automatic Affect Annotation System - A Case Study of the 2channel Forum -"</em></li>
+				</ul>
+			</details>
 
 			<h3 style="margin-top:1.5rem; font-size:.8rem;">Preferred citations</h3>
 			<ul class="project__cites">
@@ -297,18 +328,24 @@
 			</p>
 
 			<div class="project__resources">
-				<div><strong>Downloads</strong>
-					<a href="repository/files/emoticons-sorted-by-length.txt">Unique triplets, sorted by length</a>
-					<a href="repository/files/emoticon-triplets.zip">Triplets (eye-mouth-eye)</a>
-					<a href="repository/files/emoticon-triplets-stats.zip">Triplets + frequencies</a>
-					<a href="repository/files/emoticon-mouths-stats.zip">Mouths + frequencies</a>
-					<a href="repository/files/emoticon-eyes-stats.zip">Eyes + frequencies</a>
-					<a href="repository/files/emoticon-unique-chars-with-frequencies.txt">Unique characters + frequencies</a>
-					<a href="repository/files/emodetector.zip">Standalone detector (Perl)</a>
-				</div>
-				<div><strong>License</strong><a href="repository/files/LICENSE.txt">New BSD (3-Clause)</a></div>
+				<div><strong>Try it</strong><a href="https://cao-official.streamlit.app" rel="noopener">CAO online demo ↗</a></div>
+				<div><strong>Current release</strong><a href="https://github.com/ptaszynski/cao-official" rel="noopener">CAO Official on GitHub ↗</a><a href="https://pypi.org/project/cao-official/" rel="noopener">PyPI ↗</a></div>
+				<div><strong>License</strong><a href="https://github.com/ptaszynski/cao-official/blob/main/LICENSE" rel="noopener">BSD 3-Clause</a></div>
 				<div><strong>Award</strong>2011 IEEE Sapporo Section Encouragement Award.</div>
 			</div>
+			<details class="project__more">
+				<summary>Version history</summary>
+				<ul>
+					<li>2026.05.21 [CAO Official 0.5.0]: Python reimplementation of CAO, released on GitHub and PyPI, with an online demo.</li>
+					<li>January 2010 [CAO 1.0]: original experimental version in C#, with five ways of score calculation.</li>
+				</ul>
+			</details>
+			<details class="project__more">
+				<summary>Slides</summary>
+				<ul class="project__cites">
+					<li data-pub="p0213"><a href="slides/2010.07.11_AAAI2010_Ptaszynski.pdf">Slides</a> of the talk at AAAI 2010: <em>"CAO: A Fully Automatic Emoticon Analysis System"</em></li>
+				</ul>
+			</details>
 
 			<h3 style="margin-top:1.5rem; font-size:.8rem;">Preferred citations</h3>
 			<ul class="project__cites">
@@ -323,21 +360,22 @@
 		<header class="project__head">
 			<div>
 				<h2>Automatic Cyberbullying Detection</h2>
-				<p class="project__tagline">From ML-Ask + SVM to a patented PMI-IR method — built on the only annotated real-world Japanese cyberbullying dataset.</p>
+				<p class="project__tagline">From ML-Ask + SVM to a patented PMI-IR method — built on annotated real-world Japanese cyberbullying data.</p>
 			</div>
 			<div class="project__cover"><img src="images/Brown_Bag_Cyberbullying_En_thumb.jpg" alt="Cyberbullying project poster"></div>
 		</header>
 
 		<div class="project__body">
 			<p>
-				This research began in September 2009 at the PACLING banquet, when Prof. Fumito Masui mentioned
-				he'd been collecting cyberbullying entries from the unofficial websites of Japanese schools — the
-				kind of pages that the Mie Prefecture Human Rights Center had been trying to monitor manually.
+				This research began for me in September 2009, at the banquet of PACLING 2009, in a talk with
+				Prof. Fumito Masui, who had started the research. He proposed that I process the data with ML-Ask,
+				to see whether cyberbullying sentences contain emotional hints. The data had been gathered by the
+				Human Rights Center of Mie Prefecture.
 				The volume of suspect pages had outgrown what teachers and PTA volunteers could read by hand, so
 				the question was natural: can we automate the triage?
 			</p>
 			<p>
-				The first published method (AISB 2010) used ML-Ask to find that <strong>vulgar and violent
+				The first method published in English (AISB 2010) used ML-Ask to find that <strong>vulgar and violent
 				vocabulary</strong> were the strongest discriminators, then fed a dedicated lexicon into an
 				SVM classifier. SVMs eventually hit a ceiling — Japanese cyberbullying is wordplay-heavy and
 				words alone miss context — so we moved to <strong>SO-PMI-IR</strong>. The trick was to apply
@@ -347,7 +385,7 @@
 				(<a href="https://patents.google.com/patent/JP6301119B2/en" rel="noopener">Japanese Patent No. 6301119</a>, granted in 2018).
 			</p>
 			<p>
-				Current work goes in three directions: (1) finding a release-grade preprocessing for the corpus
+				As of 2015, the work went in three directions: (1) finding a release-grade preprocessing for the corpus
 				— masking enough personal information that the data can be shared with other labs without
 				identifying victims; (2) tightening the PMI method further with student projects on lexicon
 				expansion and parameter optimization; (3) Language-Combinatorics-based pattern mining to find
@@ -359,8 +397,24 @@
 				<div><strong>Outreach</strong>
 					<a href="https://www.facebook.com/AutomaticCyberbullyingDetection/" rel="noopener">Facebook project page</a>
 				</div>
-				<div><strong>Stakeholders</strong>Mie Prefecture Human Rights Center · Parental Options (USA)</div>
+				<div><strong>Data source</strong>Human Rights Center, Mie Prefecture</div>
 			</div>
+
+			<details class="project__more">
+				<summary>Slides</summary>
+				<ul class="project__cites">
+					<li data-pub="p0215"><a href="slides/2010.03.29_AISB2010_Ptaszynski_Cyberbullying.pdf">Slides</a> of the talk at AISB 2010: <em>"Machine Learning and Affect Analysis Against Cyber-Bullying"</em></li>
+					<li data-pub="p0188"><a href="slides/2015.07.25_IJCAI2015-IP_Ptaszynski.pdf">Slides</a> of the talk at IJCAI 2015 IP Workshop: <em>"Brute Force Works Best Against Bullying"</em></li>
+				</ul>
+			</details>
+			<details class="project__more">
+				<summary>More references</summary>
+				<ul class="project__cites">
+					<li>Tatsuaki Matsuba, Fumito Masui, Atsuo Kawai, Naoki Isu, <em>"Gakkou hikoushiki saito ni okeru yuugai jouhou kenshutsu"</em> [Detection of harmful information on informal school websites] (in Japanese). In Proceedings of The 16th Annual Meeting of The Association for Natural Language Processing (NLP2010), 2010.</li>
+					<li>Tatsuaki Matsuba, Fumito Masui, Atsuo Kawai, Naoki Isu, <em>"Gakkou hi-koushiki saito ni okeru yugai jouhou kenshutsu wo mokuteki to shita kyokusei hantei moderu ni kansuru kenkyuu"</em> [Study on the polarity classification model for the purpose of detecting harmful information on informal school sites] (in Japanese). In Proceedings of The 17th Annual Meeting of The Association for Natural Language Processing (NLP2011), pp. 388-391, 2011.</li>
+					<li data-pub="p0204">Taisei Nitta, Fumito Masui, Michal Ptaszynski, Yasutomo Kimura, Rafal Rzepka, Kenji Araki, <em>"Cyberbullying Detection Based on Category Relevance Maximization"</em>. In Demo Session of 20th International Conference on Language Processing and Intelligent Information Systems (LP&amp;IIS 2013), Warsaw, Poland, June 17-18, 2013.</li>
+				</ul>
+			</details>
 
 			<h3 style="margin-top:1.5rem; font-size:.8rem;">Key references</h3>
 			<ul class="project__cites">
@@ -396,6 +450,11 @@
 				ML-Ask 4.2's regex precompilation and emoticon-detection rewrite (≈10× faster than ML-Ask 4.0)
 				were originally driven by what YACIS required to annotate in finite time.
 			</p>
+
+			<h3 style="margin-top:1.25rem; font-size:.78rem;">Key reference</h3>
+			<ul class="project__cites">
+				<li data-pub="p0208">Michal Ptaszynski, Pawel Dybala, Rafal Rzepka, Kenji Araki and Yoshio Momouchi, <em>"YACIS: A Five-Billion-Word Corpus of Japanese Blogs Fully Annotated with Syntactic and Affective Information"</em>. In Proceedings of The AISB/IACAP World Congress 2012 in Honour of Alan Turing, 2nd Symposium on Linguistic and Cognitive Approaches To Dialog Agents (LaCATODA 2012), pp. 40-49, 2-6 July 2012, University of Birmingham, Birmingham, UK.</li>
+			</ul>
 		</div>
 	</article>
 
@@ -422,6 +481,15 @@
 				The architecture is language-independent: tokenization is pluggable, and the same engine has been
 				applied to Japanese (with MeCab), Polish, and Ainu.
 			</p>
+
+			<div class="project__resources">
+				<div><strong>Availability</strong><a href="contact.htm">SPEC is available on request</a></div>
+			</div>
+
+			<h3 style="margin-top:1.25rem; font-size:.78rem;">Key reference</h3>
+			<ul class="project__cites">
+				<li data-pub="p0090">Michal Ptaszynski, Rafal Rzepka, Kenji Araki and Yoshio Momouchi, <em>"Language Combinatorics: A Sentence Pattern Extraction Architecture Based on Combinatorial Explosion"</em>. International Journal of Computational Linguistics (IJCL), Vol. 2, Issue 1, pp. 24-36, 2011.</li>
+			</ul>
 		</div>
 	</article>
 
@@ -455,6 +523,11 @@
 				<div><strong>Demo</strong><a href="repository/demo/postal/postal-demo.html">Form of the POST-AL online demo (archived copy, the tagger itself does not run on this site)</a></div>
 				<div><strong>Related</strong><a href="https://huggingface.co/ptaszynski" rel="noopener">Hugging Face models ↗</a></div>
 			</div>
+
+			<h3 style="margin-top:1.25rem; font-size:.78rem;">Key reference</h3>
+			<ul class="project__cites">
+				<li data-pub="p0088">Michal Ptaszynski and Yoshio Momouchi, <em>"Part-of-Speech Tagger for Ainu Language Based on Higher Order Hidden Markov Model"</em>. Expert Systems With Applications, Vol. 39, Issue 14 (2012), pp. 11576-11582, Elsevier, 2012. doi: 10.1016/j.eswa.2012.04.031.</li>
+			</ul>
 		</div>
 	</article>
 
@@ -482,6 +555,11 @@
 				agent distinguish sincere expressions from sarcastic / inappropriate ones — and choose its
 				response accordingly.
 			</p>
+
+			<h3 style="margin-top:1.25rem; font-size:.78rem;">Key reference</h3>
+			<ul class="project__cites">
+				<li data-pub="p0085">Michal Ptaszynski, Pawel Dybala, Michal Mazur, Rafal Rzepka, Kenji Araki and Yoshio Momouchi, <em>"Towards Computational Fronesis: Verifying Contextual Appropriateness of Emotions"</em>. International Journal of Distance Education Technologies (IJDET), Special Issue on Emotional Intelligence for Online Learning, Vol. 11, No. 2, pp. 16-47, 2013.</li>
+			</ul>
 		</div>
 	</article>
 
@@ -503,10 +581,29 @@
 			</p>
 			<p>
 				Operationally, ML-Ask runs over the user's utterances in real time and outputs per-turn
-				affective signals. Aggregated across a dialog, these correlate well (in our experiments)
-				with the satisfaction scores users would have given on a post-hoc questionnaire — which
-				suggests the affect-analysis trace is a reasonable continuous-time replacement for
-				discrete questionnaire data.
+				affective signals. In conversations with two Japanese-speaking agents, the results of
+				the method showed tendencies similar to those of a questionnaire taken after the conversations.
+			</p>
+
+			<h3 style="margin-top:1.25rem; font-size:.78rem;">Key reference</h3>
+			<ul class="project__cites">
+				<li data-pub="p0096">Michal Ptaszynski, Pawel Dybala, Rafal Rzepka and Kenji Araki, <em>"An Automatic Evaluation Method for Conversational Agents Based on Affect-as-Information Theory"</em>. Journal of Japan Society for Fuzzy Theory and Intelligent Informatics, Special Issue on Emotions, 知能と情報(日本知能情報ファジィ学会誌)特集「感情」, Vol. 22, No. 1 (February), pp. 73-89, 2010.</li>
+			</ul>
+		</div>
+	</article>
+
+	<!-- ============ CURRENT WORK ============ -->
+	<article class="project" id="current">
+		<header class="project__head">
+			<div>
+				<h2>Current work</h2>
+				<p class="project__tagline">2016 to 2026: more languages, the choice of the transfer language, Ainu, and ML-Ask.</p>
+			</div>
+		</header>
+
+		<div class="project__body">
+			<p>
+				Since 2016 the cyberbullying research has grown to more languages: <a href="publications.htm?id=p0036">Polish</a>, <a href="publications.htm?id=p0037">Bangla and the Chittagonian dialect</a>, and <a href="publications.htm?id=p0039">low-resource languages and dialects in general</a>. A second line of work asks which language to transfer from. In this work, we showed that <a href="publications.htm?id=p0043">the similarity of two languages predicts the performance of cross-lingual transfer learning</a>, and we released the measure as <a href="publications.htm?id=p0020">qWALS</a>. The work on Ainu continued with <a href="publications.htm?id=p0062">word segmentation</a> and <a href="publications.htm?id=p0061">part-of-speech tagging</a>. ML-Ask received <a href="publications.htm?id=p0073">an open-source release (2017)</a> and <a href="publications.htm?id=p0034">an expanded lexicon (2024)</a>.
 			</p>
 		</div>
 	</article>
