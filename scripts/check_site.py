@@ -1291,6 +1291,20 @@ def check_news(site, res, pages):
     res.counter("news_feed_diff", "news item whose date or text differs between the home page and feed.xml",
                 mismatch)
 
+    # The lists of the three home pages and feed.xml are written from assets/news.json.
+    source_problems = []
+    try:
+        sys.path.insert(0, os.path.join(site.root, "scripts"))
+        import build_news
+        for rel in build_news.differences(site.root):
+            source_problems.append("%s differs from what scripts/build_news.py writes from assets/news.json" % rel)
+    except Exception as exc:                                  # a broken news.json must fail the test, not the script
+        source_problems.append("assets/news.json or scripts/build_news.py: %s" % exc)
+    finally:
+        if sys.path and sys.path[0] == os.path.join(site.root, "scripts"):
+            del sys.path[0]
+    res.hard_test("the news of the three home pages and feed.xml come from assets/news.json", source_problems)
+
     lang_mismatch = []
     for lang in LANGS:
         other = pages.get("%s/index.html" % lang)

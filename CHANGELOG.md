@@ -2,6 +2,51 @@
 
 All notable changes to the personal homepage.
 
+## 2026-12-27: Home, research, demos and contact
+
+- Profile, after Michal's answers to Session 8: activities of 2026 (3
+  entries) and 2025 (28 entries), three grants (2024 to 2026), memberships
+  in two lists (current: ACL, AAAI, IEEE; former: 11), the link of
+  Japonica Creativa, and corrected facts: BICA 2019 (August 16-19), the
+  4th CAME 2017, "Society for Tourism Informatics", COLING'2020 and
+  LaCATODA 2020 (online), the Graduate School of Engineering of
+  Hokkai-Gakuen University, three Japanese course names, "Poznan" on the
+  English page and "Poznań" on the Polish page.
+- Home pages: the Japanese and the Polish role line name the Faculty of
+  Engineering. The three pages show the same profile links (Academia.edu
+  in Japanese, researchmap in Polish, the Facebook icon in Japanese) and
+  the same list of projects on the Research card. The name of the
+  university is a link again, on the home pages and the contact pages.
+- News: `assets/news.json` is the only source. `scripts/build_news.py`
+  writes `feed.xml` and the lists of the three home pages, and
+  `assets/site.js` builds the same list when a home page is opened. The
+  feed has Michal's wording of 2026-06-20, and each item has its own
+  address (`#news-<id>`).
+- Demos pages: the support banner of the Research pages (the Gumroad
+  account is the right one), the two qWALS cards without a link inside a
+  link, and the ids `live`, `datasets` and `code`. The lexicon of 2024 has
+  about 3,600 entries, the file of negation structures has 72 of the 108,
+  and the link "all emoticons" is named after its content (unique
+  triplets).
+- POST-AL: the link of the Research pages opens the form, and the form is
+  labelled as an archived copy whose tagger does not run on this site.
+- Research pages: the citations of ML-Ask start with the papers of 2024
+  and 2017, as the newest release asks. Each citation opens its entry
+  (`publications.htm?id=...`). The patent is stated as granted (Japanese
+  Patent No. 6301119). Eight download files have a link again (older
+  versions of ML-Ask, the original lexicon, the benchmarks, two files of
+  CAO), and the licence is a link to its text.
+- Old addresses: the eight project pages under `repository/` and
+  `links.htm` forward to their new places.
+- Contact: the English page has the section about invitations. Japanese:
+  講演 without ご for Michal's own talks, 怖 in the ten emotion classes.
+  Polish: two sentences of the contact page.
+- `404.html` works for a missing address in any folder (`<base href="/">`).
+- Site search: the entries of the Demos page lead to their sections.
+- `scripts/terms.md` records one Japanese term per concept.
+- `scripts/check_site.py`: one new hard test (the news come from
+  `assets/news.json`).
+
 ## 2026-12-27: Profile and CV
 
 - Professional Activities of 2022: the list has its 56 entries of the old

@@ -73,7 +73,7 @@
 	<section class="hero">
 		<div class="hero__text">
 			<h1>Michal Ptaszynski</h1>
-			<p class="hero__role">Professor · Faculty of Engineering, Kitami Institute of Technology · Kitami, Japan</p>
+			<p class="hero__role">Professor · Faculty of Engineering, <a href="https://www.kitami-it.ac.jp/en/">Kitami Institute of Technology</a> · Kitami, Japan</p>
 			<p class="hero__lede">
 				I work on <strong>affect &amp; sentiment analysis</strong>, <strong>automatic cyberbullying detection</strong>,
 				and <strong>natural-language processing for low-resource languages</strong> — including Ainu and Japanese.
@@ -101,21 +101,22 @@
 	</section>
 
 	<!-- ============== NEWS / LATEST ==============
-	     EDIT ME: keep the most recent 3–5 items.
-	     Newest goes on top. Use <time datetime="YYYY-MM"> for the date column.
+	     The items come from assets/news.json (newest on top, keep the most recent 3–5).
+	     After an edit of that file run: python3 scripts/build_news.py
+	     The script writes this list, the lists of ja/ and pl/, and feed.xml.
 	-->
 	<section aria-labelledby="news-heading">
 		<h2 class="section-heading" id="news-heading">Latest <a href="feed.xml" class="news-rss" title="RSS feed">RSS</a></h2>
 		<ul class="news-list">
-			<li>
+			<li id="news-2026-04-espresso">
 				<time datetime="2026-04">Apr 2026</time>
 				<p>New Book Chapter <em>“Causal Analysis of Machine Deviations on Espresso Sensory Quality”</em> appeared in Springer’s <i>AI for Sustainability and Global Security</i>.</p>
 			</li>
-			<li>
+			<li id="news-2025-professor">
 				<time datetime="2025">2025</time>
 				<p>Promoted to <strong>Professor</strong> at Kitami Institute of Technology.</p>
 			</li>
-			<li>
+			<li id="news-2023-12-ainu-dziady">
 				<time datetime="2023-12">Dec 2023</time>
 				<p>Book chapter on AI-assisted research into the Ainu language published in <i>Forefathers’ Eve — How Mickiewicz travelled to the Ainu</i>.</p>
 			</li>

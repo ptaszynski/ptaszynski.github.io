@@ -19,7 +19,7 @@
 
 [index.html]
 # Role under the name (hero)
-Professor · Faculty of Engineering, Kitami Institute of Technology · Kitami, Japan
+Professor · Faculty of Engineering, <a href="https://www.kitami-it.ac.jp/en/">Kitami Institute of Technology</a> · Kitami, Japan
 # Card "Research"
 Projects, systems and tools — ML-Ask, CAO, qWALS, YACIS, POST-AL, and ongoing work.
 # News, April 2026

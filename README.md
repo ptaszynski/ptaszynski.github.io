@@ -44,7 +44,7 @@ python3 -m http.server 8000
 │                            #   research, demos and contact pages
 ├── page-template.html       # skeleton to copy when adding a new page
 ├── 404.html
-├── feed.xml                 # RSS feed of the news on the home page
+├── feed.xml                 # RSS feed of the news, written by scripts/build_news.py from assets/news.json
 ├── admin/                   # form that adds an entry to assets/publications.json
 ├── assets/
 │   ├── site.css             # all visual styling (CSS variables on top)

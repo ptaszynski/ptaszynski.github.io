@@ -58,6 +58,8 @@
 			letter-spacing: -0.01em;
 			text-transform: none;
 		}
+		.demo__title a { color: inherit; border-bottom: 0; }
+		.demo__title a:hover { color: var(--accent); }
 		.demo__desc {
 			color: var(--ink-soft);
 			font-size: .83rem;
@@ -110,20 +112,22 @@
 		Większość udostępniam na liberalnych licencjach — przy użyciu prosimy o cytowanie odpowiedniej publikacji.
 	</p>
 
-	<!-- Support banner — PLACEHOLDER tip-jar links; update handles when accounts exist -->
+	<!-- Support banner: the same block as on the Research page -->
 	<aside class="support" aria-label="Wesprzyj moją pracę">
 		<span class="support__label">Podoba Ci się moja praca? Postaw mi kawę ☕️</span>
 		<span class="support__links">
-			<a class="support__btn" href="https://buymeacoffee.com/ptaszynski" rel="noopener">Buy Me a Coffee</a>
-			<a class="support__btn" href="https://ko-fi.com/ptaszynski" rel="noopener">Ko-fi</a>
-			<a class="support__btn" href="https://www.patreon.com/ptaszynski" rel="noopener">Patreon</a>
-			<a class="support__btn" href="https://michalptaszynski.gumroad.com/" rel="noopener">Gumroad</a>
-			<a class="support__btn" href="https://patronite.pl/ptaszynski" rel="noopener">Patronite</a>
+			<a href="https://www.buymeacoffee.com/ptaszynski" target="_blank" rel="noopener" title="Buy Me a Coffee"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-violet.png" alt="Buy Me a Coffee"></a>
+			<a rel="me" href="https://suppi.pl/ptaszynski" title="Suppi"><img src="../images/suppi.png" alt="Suppi"></a>
+			<a rel="me" href="https://www.patreon.com/ptaszynski" title="Patreon"><img class="theme-img-light" src="../images/patreon-logo-lite.png" alt="Patreon"><img class="theme-img-dark" src="../images/patreon-logo-dark.png" alt="Patreon"></a>
+			<a rel="me" href="https://gumroad.com/michalptaszynski" title="Gumroad"><img class="theme-img-light" src="../images/gumroad-lite.png" alt="Gumroad"><img class="theme-img-dark" src="../images/gumroad-dark.png" alt="Gumroad"></a>
+			<a rel="me" href="https://patronite.pl/ptaszynski" title="Patronite"><img class="theme-img-light" src="../images/patronite-lite.png" alt="Patronite"><img class="theme-img-dark" src="../images/patronite-dark.png" alt="Patronite"></a>
+			<!-- Ko-fi inline widget -->
+			<script type='text/javascript' src='https://storage.ko-fi.com/cdn/widget/Widget_2.js'></script><script type='text/javascript'>kofiwidget2.init('Support me on Ko-fi', '#72a4f2', 'X7L61ZU4Q9');kofiwidget2.draw();</script>
 		</span>
 	</aside>
 
 	<!-- ============ ŻYWE DEMA ============ -->
-	<h2 class="demo-section">🟢 Dema online</h2>
+	<h2 class="demo-section" id="live">🟢 Dema online</h2>
 	<div class="demo-grid">
 
 		<a class="demo" href="https://mlask-official.streamlit.app/" rel="noopener">
@@ -133,22 +137,22 @@
 			<div class="demo__links"><span>otwórz demo ↗</span></div>
 		</a>
 
-		<a class="demo" href="https://qwals-app.streamlit.app" rel="noopener">
+		<div class="demo">
 			<div class="demo__kind">Streamlit · Podobieństwo języków</div>
-			<h3 class="demo__title">qWALS · transfer międzyjęzykowy</h3>
+			<h3 class="demo__title"><a href="https://qwals-app.streamlit.app" rel="noopener">qWALS · transfer międzyjęzykowy</a></h3>
 			<p class="demo__desc">Predykcja skuteczności transferu uczenia między dwoma dowolnymi językami na podstawie ich odległości typologicznej (cechy WALS).</p>
 			<div class="demo__links">
-				<span>otwórz demo ↗</span>
-				<a href="https://github.com/kit-tiplab/qwals">GitHub</a>
-				<a href="https://pypi.org/project/qwals/">PyPI</a>
+				<a href="https://qwals-app.streamlit.app" rel="noopener">otwórz demo ↗</a>
+				<a href="https://github.com/kit-tiplab/qwals" rel="noopener">GitHub</a>
+				<a href="https://pypi.org/project/qwals/" rel="noopener">PyPI</a>
 			</div>
-		</a>
+		</div>
 
 		<a class="demo" href="../repository/demo/postal/postal-demo.html">
-			<div class="demo__kind">Przeglądarka · Tagowanie POS</div>
+			<div class="demo__kind">Formularz archiwalny · Tagowanie POS</div>
 			<h3 class="demo__title">POST-AL · tager POS dla ajnuskiego</h3>
-			<p class="demo__desc">Tager części mowy dla języka ajnuskiego, działający w całości w przeglądarce. Element szerszego pakietu narzędzi NLP dla ajnuskiego.</p>
-			<div class="demo__links"><span>otwórz demo ↗</span></div>
+			<p class="demo__desc">Archiwalna kopia formularza tagera części mowy dla języka ajnuskiego. Sam tager wymaga programu po stronie serwera i nie działa na tej stronie. Element szerszego pakietu narzędzi NLP dla ajnuskiego.</p>
+			<div class="demo__links"><span>otwórz formularz ↗</span></div>
 		</a>
 
 		<a class="demo" href="https://huggingface.co/ptaszynski" rel="noopener">
@@ -161,11 +165,11 @@
 	</div>
 
 	<!-- ============ ZBIORY DANYCH I LEKSYKONY ============ -->
-	<h2 class="demo-section">📦 Zbiory danych i leksykony</h2>
+	<h2 class="demo-section" id="datasets">📦 Zbiory danych i leksykony</h2>
 	<div class="demo-grid">
 
 		<div class="demo">
-			<div class="demo__kind">Leksykon · ~2 100 wyrażeń</div>
+			<div class="demo__kind">Leksykon · ok. 3 600 haseł</div>
 			<h3 class="demo__title">Leksykon emocji ML-Ask (wersja 2024)</h3>
 			<p class="demo__desc">Japoński słownik wyrażeń emotywnych z podziałem na dziesięć klasycznych typów emocji. Najnowsze rozszerzenie z 2024 r. Używany przez ML-Ask; możliwy do cytowania osobno.</p>
 			<div class="demo__links">
@@ -175,9 +179,9 @@
 		</div>
 
 		<div class="demo">
-			<div class="demo__kind">Leksykon · 108 wzorców</div>
+			<div class="demo__kind">Leksykon · 72 wzorce</div>
 			<h3 class="demo__title">Struktury CVS (japoński)</h3>
-			<p class="demo__desc">Contextual Valence Shifters — 108 wzorców negacji i przesunięcia walencji dla japońskiego, w ujęciu Polanyi &amp; Zaenen (2006). Plik tekstowy.</p>
+			<p class="demo__desc">Contextual Valence Shifters — 72 najczęstsze spośród 108 struktur negacji, których ML-Ask używa dla japońskiego, w ujęciu Polanyi &amp; Zaenen (2006). Plik tekstowy.</p>
 			<div class="demo__links">
 				<a href="../repository/files/cvs.txt">pobierz (2 kB) ↗</a>
 			</div>
@@ -188,10 +192,12 @@
 			<h3 class="demo__title">Baza emotikonów CAO</h3>
 			<p class="demo__desc">Wszystkie unikatowe japońskie emotikony (<em lang="ja">kaomoji</em>) używane w CAO, z dekompozycją na trójki oko–usta–oko i częstościami dla poszczególnych emocji.</p>
 			<div class="demo__links">
-				<a href="../repository/files/emoticons-sorted-by-length.txt">wszystkie emotikony ↗</a>
+				<a href="../repository/files/emoticons-sorted-by-length.txt">unikatowe trójki, według długości ↗</a>
 				<a href="../repository/files/emoticon-triplets.zip">trójki (ZIP)</a>
+				<a href="../repository/files/emoticon-triplets-stats.zip">trójki + częstości</a>
 				<a href="../repository/files/emoticon-eyes-stats.zip">statystyki oczu</a>
 				<a href="../repository/files/emoticon-mouths-stats.zip">statystyki ust</a>
+				<a href="../repository/files/emoticon-unique-chars-with-frequencies.txt">unikatowe znaki + częstości</a>
 			</div>
 		</div>
 
@@ -208,7 +214,7 @@
 	</div>
 
 	<!-- ============ WYDANIA KODU ============ -->
-	<h2 class="demo-section">⚙️ Wydania kodu</h2>
+	<h2 class="demo-section" id="code">⚙️ Wydania kodu</h2>
 	<div class="demo-grid">
 
 		<a class="demo" href="https://github.com/ptaszynski/" rel="noopener">
@@ -218,15 +224,15 @@
 			<div class="demo__links"><span>otwórz profil ↗</span></div>
 		</a>
 
-		<a class="demo" href="https://github.com/kit-tiplab/qwals" rel="noopener">
+		<div class="demo">
 			<div class="demo__kind">GitHub · KIT TIP Lab</div>
-			<h3 class="demo__title">qWALS</h3>
+			<h3 class="demo__title"><a href="https://github.com/kit-tiplab/qwals" rel="noopener">qWALS</a></h3>
 			<p class="demo__desc">Implementacja referencyjna qWALS — kwantyfikacja podobieństwa języków na podstawie cech WALS. Wykorzystana w artykule MLKE 2026.</p>
 			<div class="demo__links">
-				<span>repozytorium ↗</span>
-				<a href="https://pypi.org/project/qwals/">pip install qwals</a>
+				<a href="https://github.com/kit-tiplab/qwals" rel="noopener">repozytorium ↗</a>
+				<a href="https://pypi.org/project/qwals/" rel="noopener">pip install qwals</a>
 			</div>
-		</a>
+		</div>
 
 		<div class="demo">
 			<div class="demo__kind">Perl · skrypty</div>
