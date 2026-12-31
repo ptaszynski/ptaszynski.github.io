@@ -2,6 +2,20 @@
 
 All notable changes to the personal homepage.
 
+## 2026-12-31: Final review, security fixes and maintenance guide
+
+- Buy Me a Coffee and Ko-fi are plain links. The pages load no script
+  and no button picture from these two sites.
+- Admin page: the GitHub token stays in the browser tab and is forgotten
+  when the tab closes. The option "Remember on this computer" is gone,
+  and a token that an earlier version saved is removed.
+- Every page that runs a script has a Content Security Policy, which
+  refuses scripts from other sites. A new hard test of
+  `scripts/check_site.py` compares the policy of every page.
+- New file `MAINTENANCE.md`: the routine tasks of the site step by step.
+- `README.md` and `scripts/README.md` describe the policy, and the link
+  check is named as monthly.
+
 ## 2026-12-31: Photo galleries switched on
 
 - Photos page: the cards, the thumbnails and the viewer are switched on

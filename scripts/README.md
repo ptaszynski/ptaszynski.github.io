@@ -280,6 +280,7 @@ A hard test must always pass.
 - The three profile pages (`profile.htm`, `ja/profile.htm`, `pl/profile.htm`) have the same number of entries in every section, and in every year of the Professional Activities.
 - No page (`.htm`, `.html`, `.xml`) and no `.json`, `.js` or `.css` file of `assets/` contains a damaged character: U+0080 to U+009F, an Arabic letter, or the replacement character U+FFFD. Such characters were left in the English profile by a faulty conversion of Japanese text.
 - `check_limits.json` is readable.
+- Every page that runs a script states the content security policy of the site once, before its first script (`check_policy`). `publications.htm` may also read data from `raw.githubusercontent.com`, and `admin/index.html` from `api.github.com`. The pages under `scripts/` are tools and are left out.
 
 A file that is not UTF-8 text, or an address that does not parse, stops the script with a message that states the file.
 - The visitor statistics: `counter` of `assets/site.json` is empty or complete (`service`, `code`, `since`), `assets/site.js` has the same code in `COUNTER_CODE` and still tests Do Not Track, Global Privacy Control, the pages under `admin/` and `localhost`, only `assets/site.js` names the host of the counter, and `assets/visitors.json` has its form (months in order, whole numbers, pages that add up to the visits of the month).
@@ -727,7 +728,7 @@ The count is on since 2026-12-31 with the code `ptaszynski` (dashboard: https://
 3. Write the code of the site (the part of its address before `.goatcounter.com`) into `counter.code` of `assets/site.json`, and the day of the start into `counter.since` (`YYYY-MM-DD`).
 4. Write the same code into the line `const COUNTER_CODE = "";` of `assets/site.js`.
 5. Add the line `<code>.goatcounter.com  load  one request per page view to the counter of the visitor statistics` to `scripts/third_party_allow.txt`.
-6. If the pages have a content security policy, add `https://<code>.goatcounter.com` to its `img-src`.
+6. The content security policy of the pages needs no change: its `img-src` allows a picture from every `https:` address, and the request to the counter is sent as a picture.
 
 A hard test of `check_site.py` fails when the two codes differ, when the code is set without `counter.since` or without the line of step 5, when another file names the host of the counter, and when `assets/site.js` has lost one of its exceptions. To switch the count off again, empty the three places.
 

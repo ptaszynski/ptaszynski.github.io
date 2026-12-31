@@ -21,7 +21,7 @@ The source of <https://ptaszynski.github.io/>. The site consists of static HTML,
 | Lines of the site search | `assets/search-index.json` |
 | A new page | Copy `page-template.html`, and add the page to `NAV_ITEMS` if the menu should show it |
 
-`scripts/README.md` describes the fields of the data files and every script.
+`scripts/README.md` describes the fields of the data files and every script. `MAINTENANCE.md` lists the routine tasks step by step: a new publication, news, a gallery, the yearly impact factors, the citation counts, and the workflows.
 
 ## Three languages
 
@@ -56,6 +56,8 @@ python3 scripts/build.py && python3 scripts/check_site.py --built _site     # th
 
 GitHub runs the same checks on every pull request and on every push to `improvement` and `main` (`.github/workflows/publish.yml`, jobs `check` and `build`).
 
+Every page that runs a script states a content security policy, which lets the browser run scripts of the site alone. `MAINTENANCE.md`, part "Security rules of the pages", describes the policy and how to extend it.
+
 Two lists belong to the checks. `scripts/protected_strings.txt` contains wording that must stay on the pages. `scripts/third_party_allow.txt` contains every host outside the site from which a page loads something. When a page needs a new outside host, add a line with the reason.
 
 ## Folders
@@ -69,7 +71,7 @@ Two lists belong to the checks. `scripts/protected_strings.txt` contains wording
 | `repository/` | Download files and demo pages of the tools |
 | `admin/` | The form that adds a publication through GitHub |
 | `scripts/` | The checks and the programs that write derived files |
-| `.github/workflows/` | The checks and the publication (`publish.yml`), the weekly link check, the search for free PDFs, the update of the impact factors and the monthly copy of the visitor totals |
+| `.github/workflows/` | The checks and the publication (`publish.yml`), the monthly link check, the search for free PDFs, the update of the impact factors and the monthly copy of the visitor totals |
 | `feed.xml` | The RSS feed of the news, written by `scripts/build_news.py` |
 | `_site/` | The built site, written by `scripts/build.py`. Not in the repository. |
 | `404.html` | The page for an address that does not exist |
