@@ -36,7 +36,6 @@ github.com                 link  the admin page links to the runs of the publish
 www.goatcounter.com        link  the note on the visitor statistics in the footer links to the service. The note appears only while the count is active
 
 # Visitor statistics
-# While counter.code of assets/site.json is empty, no page contacts the counter and
-# this part has no line. With a code, add the line
-#   <code>.goatcounter.com    load  one request per page view to the counter of the visitor statistics
-# The check then expects this line, and it fails when the line stands here without a code.
+# The line stands here while counter.code of assets/site.json is set. The check
+# fails when the line is missing with a code, and when it stands here without one.
+ptaszynski.goatcounter.com load  one request per page view to the counter of the visitor statistics

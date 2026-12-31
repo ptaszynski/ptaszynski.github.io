@@ -14,11 +14,12 @@
   "counter": {
     "_comment": "Visitor statistics. While code is empty, no page sends a request and the footer shows no note. code is the code of the site at GoatCounter (the part before .goatcounter.com), and since is the day on which the count started (YYYY-MM-DD). The same code stands in COUNTER_CODE of assets/site.js. See scripts/README.md, part 'Visitor statistics'.",
     "service": "goatcounter",
-    "code": "",
-    "since": ""
+    "code": "ptaszynski",
+    "since": "2026-12-31"
   },
   "kept_as_written": [
-    "repository/demo/"
+    "repository/demo/",
+    "google33033307a0e2219a.html"
   ],
   "person": {
     "name": "Michal Ptaszynski",

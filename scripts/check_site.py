@@ -278,7 +278,9 @@ class Site:
             raise Stop("%s is not UTF-8 text (%s)" % (rel, exc))
 
     def pages(self):
-        return sorted(f for f in self.files if re.search(r"\.html?$", f, re.I))
+        # A verification file of Google Search Console is one line of text with
+        # the ending .html. It is no page: check_counter tests its content.
+        return sorted(f for f in self.files if re.search(r"\.html?$", f, re.I) and not VERIFICATION_FILE_RE.match(f))
 
 
 # --------------------------------------------------------------------------
@@ -1519,6 +1521,7 @@ SITE_SCRIPT = "assets/site.js"
 COUNTER_CODE_RE = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$")
 COUNTER_CONST_RE = re.compile(r'''^\s*const COUNTER_CODE = "([^"]*)";\s*$''', re.M)
 COUNTER_HOST = "%s.goatcounter.com"
+VERIFICATION_FILE_RE = re.compile(r"^google[0-9a-f]{16}\.html$")
 # The branches whose pushes may start a workflow. A workflow is tested through a
 # temporary push trigger for one work branch, which is removed before the merge.
 PUSH_BRANCHES = {"improvement", "main"}
@@ -2060,6 +2063,10 @@ def check_counter(site, res):
                     problems.append("%s has months, but counter.code of %s is empty" % (VISITORS_FILE, SITE_SETTINGS))
     if VISITORS_SCRIPT not in site.files:
         problems.append("%s is missing" % VISITORS_SCRIPT)
+    # A verification file of Search Console contains its own name and no other text.
+    for rel in sorted(f for f in site.files if VERIFICATION_FILE_RE.match(f)):
+        if site.text(rel).strip() != "google-site-verification: " + rel:
+            problems.append("%s: the file must contain the line 'google-site-verification: %s' alone" % (rel, rel))
     res.hard_test("the visitor statistics: counter of %s is empty or complete, %s has the same code and its four "
                   "exceptions, only %s names the host of the counter, and %s has its form (count: %s)"
                   % (SITE_SETTINGS, SITE_SCRIPT, SITE_SCRIPT, VISITORS_FILE, "on" if code else "off"), problems)
