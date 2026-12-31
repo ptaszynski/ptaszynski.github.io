@@ -17,7 +17,7 @@
     "history": "Earlier values: jif, jif_year, source_url, checked, replaced (the date of the replacement)"
   },
   "update": {
-    "lock_on": false,
+    "lock_on": true,
     "lock_months": 10,
     "last_run": null
   },

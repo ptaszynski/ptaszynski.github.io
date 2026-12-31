@@ -54,7 +54,7 @@ MARKER = "build.json"          # a folder with this file was written by this scr
 
 # Files of the repository that are not part of the published site.
 LEFT_OUT_DIRS = ("scripts/", ".github/")
-LEFT_OUT_FILES = {"page-template.html", "README.md", "CHANGELOG.md", ".gitignore"}
+LEFT_OUT_FILES = {"page-template.html", "README.md", "CHANGELOG.md", "MAINTENANCE.md", ".gitignore"}
 # Files that the build writes. A file of the repository with one of these names
 # is replaced (feed.xml), and the others must not exist in the repository.
 GENERATED = ("sitemap.xml", "robots.txt", "feed.xml", MARKER)

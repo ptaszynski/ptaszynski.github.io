@@ -18,7 +18,7 @@ import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 
 LANGS = ("en", "ja", "pl")
-LEFT_OUT = ("scripts", ".github", "page-template.html", "README.md", "CHANGELOG.md", ".gitignore")
+LEFT_OUT = ("scripts", ".github", "page-template.html", "README.md", "CHANGELOG.md", "MAINTENANCE.md", ".gitignore")
 PROFILE_PAGES = ("index.html", "profile.htm", "ja/index.html", "ja/profile.htm", "pl/index.html", "pl/profile.htm")
 PUBS_PAGE = "publications.htm"
 LD_TYPE = {"journal": "ScholarlyArticle", "conference": "ScholarlyArticle", "dissertation": "Thesis"}

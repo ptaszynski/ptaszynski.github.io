@@ -2304,6 +2304,7 @@ def run(root, test_run=False):
     check_link_check_block(site, res)
     check_third_party(site, res, entries)
     check_counter(site, res)
+    check_policy(site, res)
     check_author_lines(res, entries)
     summary = {"pages": len(site.pages()), "entries": len(entries),
                "links": sum(len(links_of(e)) for e in entries), "protected_strings": total,
@@ -2334,6 +2335,39 @@ def store_limits(root, args, res, limits):
     else:
         print("\n%s is unchanged." % LIMITS_FILE)
     return new
+
+
+def check_policy(site, res):
+    """Every page that runs a script states a content security policy before its first script."""
+    base = ("default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; "
+            "img-src %s; connect-src %s; object-src 'none'; base-uri 'self'; form-action 'self'")
+    images = "'self' data: https: http:"
+    # The pages that read data from another host, with the host that each one may reach.
+    special = {
+        "publications.htm": base % (images, "'self' https://raw.githubusercontent.com"),
+        "admin/index.html": base % ("'self' data:", "'self' https://api.github.com"),
+    }
+    usual = base % (images, "'self'")
+    meta_re = re.compile(r'<meta\s+http-equiv="Content-Security-Policy"\s+content="([^"]*)"\s*/?>', re.I)
+    problems = []
+    for rel in site.pages():
+        if rel.startswith("scripts/"):
+            continue
+        text = site.text(rel)
+        first_script = re.search(r"<script\b", text, re.I)
+        found = list(meta_re.finditer(text))
+        if not first_script:
+            continue
+        if len(found) != 1:
+            problems.append("%s: the page runs a script and has %d content security policies in place of one"
+                            % (rel, len(found)))
+            continue
+        if found[0].start() > first_script.start():
+            problems.append("%s: the content security policy stands after the first script" % rel)
+        if found[0].group(1) != special.get(rel, usual):
+            problems.append("%s: the content security policy differs from the one that check_policy expects"
+                            % rel)
+    res.hard_test("every page that runs a script has the content security policy of the site", problems)
 
 
 def check_author_lines(res, entries):
