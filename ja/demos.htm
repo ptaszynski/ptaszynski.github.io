@@ -7,6 +7,7 @@
 	<meta name="author" content="ミハウ・プタシンスキ">
 	<meta name="description" content="ミハウ・プタシンスキの研究から生まれたオンラインデモ・データセット・モデル・コード公開物 — ML-Ask、POST-AL、YACIS、ネットいじめ検出など。">
 	<!-- build:head  scripts/build.py writes the canonical address, the links between the language versions, the tags for shared links and the structured data here. -->
+	<!-- build:data-jsonld  scripts/build.py writes the structured data of the datasets and the code (assets/datasets.json) here. -->
 
 	<link rel="icon" href="../images/favico.ico" type="image/x-icon">
 	<script>/* The theme, before the page is drawn: the stored choice of the visitor, or the system setting. */(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
@@ -173,7 +174,7 @@
 	<h2 class="demo-section" id="datasets">📦 データセット・辞書</h2>
 	<div class="demo-grid">
 
-		<div class="demo">
+		<div class="demo" id="item-mlask-lexicon">
 			<div class="demo__kind">辞書 · 約 3,600 項目</div>
 			<h3 class="demo__title">ML-Ask 感情辞書（2024 年版）</h3>
 			<p class="demo__desc">日本語の感情表現データベース。古典的な 10 感情タイプに分類済み。2024 年に大幅に拡張しました。ML-Ask の中核で、単独でも引用可能です。</p>
@@ -181,18 +182,22 @@
 				<a href="../repository/files/emotions_20240804.zip">ダウンロード（2.4 MB）↗</a>
 				<a href="research.htm#mlask">ML-Ask について</a>
 			</div>
+			<p class="demo__cite"><strong>ライセンス:</strong> <a href="https://opensource.org/license/bsd-3-clause" rel="noopener">BSD-3-Clause</a></p>
+			<p class="demo__cite"><strong>引用方法:</strong> Lu Wang, Sho Isomura, Michal Ptaszynski, Pawel Dybala, Yuki Urabe, Rafal Rzepka, Fumito Masui, <em>“The Limits of Words: Expanding Word-based Emotion Analysis System with Multiple Emotion Dictionaries and Automatic Extraction of Emotive Expressions”</em>. Applied Sciences, Volume 14, Issue 11, pp. 1-34, May, 2024, paper ID: 4439. <a href="../publications.htm?id=p0034">業績一覧の項目</a></p>
 		</div>
 
-		<div class="demo">
+		<div class="demo" id="item-cvs">
 			<div class="demo__kind">辞書 · 72 パターン</div>
 			<h3 class="demo__title">CVS（日本語版）</h3>
 			<p class="demo__desc">Contextual Valence Shifters — Polanyi &amp; Zaenen (2006) を踏まえた日本語の否定構造。ML-Ask が用いる 108 種のうち、頻度の高い 72 種を収録。プレーンテキスト形式。</p>
 			<div class="demo__links">
 				<a href="../repository/files/cvs.txt">ダウンロード（2 kB）↗</a>
 			</div>
+			<p class="demo__cite"><strong>ライセンス:</strong> <a href="https://opensource.org/license/bsd-3-clause" rel="noopener">BSD-3-Clause</a></p>
+			<p class="demo__cite"><strong>引用方法:</strong> Michal Ptaszynski, Pawel Dybala, Rafal Rzepka, Kenji Araki, Fumito Masui, <em>“ML-Ask: Open Source Affect Analysis Software for Textual Input in Japanese”</em>. Journal of Open Research Software, Vol. 5, No. 1, pp. 1-16, 2017. <a href="../publications.htm?id=p0073">業績一覧の項目</a> <a href="https://doi.org/10.5334/jors.149" rel="noopener">DOI ↗</a></p>
 		</div>
 
-		<div class="demo">
+		<div class="demo" id="item-yacis">
 			<div class="demo__kind">コーパス · 約 56 億語</div>
 			<h3 class="demo__title">YACIS · 日本語ブログコーパス</h3>
 			<p class="demo__desc">Yet Another Corpus of Internet Sentences — 日本語ブログ本文を ML-Ask と CAO で構文・情緒の両層にアノテーションした大規模コーパス。</p>
@@ -200,6 +205,20 @@
 				<a href="research.htm#yacis">YACIS について</a>
 				<a href="https://huggingface.co/ptaszynski" rel="noopener">YACIS で学習した HF モデル</a>
 			</div>
+			<p class="demo__cite"><strong>引用方法:</strong> Michal Ptaszynski, Pawel Dybala, Rafal Rzepka, Kenji Araki and Yoshio Momouchi, <em>“YACIS: A Five-Billion-Word Corpus of Japanese Blogs Fully Annotated with Syntactic and Affective Information”</em>. In Proceedings of The AISB/IACAP World Congress 2012 in Honour of Alan Turing, 2nd Symposium on Linguistic and Cognitive Approaches To Dialog Agents (LaCATODA 2012), pp. 40-49, 2-6 July 2012, University of Birmingham, Birmingham, UK. <a href="../publications.htm?id=p0208">業績一覧の項目</a></p>
+		</div>
+
+		<div class="demo" id="item-polish-cyberbullying">
+			<div class="demo__kind">データセット · ポーランド語 · CC BY 4.0</div>
+			<h3 class="demo__title">ポーランド語ネットいじめデータセット</h3>
+			<p class="demo__desc">ポーランド語のネットいじめとヘイトスピーチを研究するための、専門家がアノテーションしたデータセットです。収集とアノテーションの方法は Data 誌の論文（2023 年）で説明しています。</p>
+			<div class="demo__links">
+				<a href="https://doi.org/10.5281/zenodo.7188178" rel="noopener">Zenodo（DOI）↗</a>
+				<a href="https://huggingface.co/datasets/ptaszynski/PolishCyberbullyingDataset" rel="noopener">Hugging Face ↗</a>
+				<a href="https://huggingface.co/ptaszynski/bert-base-polish-cyberbullying" rel="noopener">モデル</a>
+			</div>
+			<p class="demo__cite"><strong>ライセンス:</strong> <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a> · <strong>DOI:</strong> <a href="https://doi.org/10.5281/zenodo.7188178" rel="noopener">10.5281/zenodo.7188178</a></p>
+			<p class="demo__cite"><strong>引用方法:</strong> Michal Ptaszynski, Agata Pieciukiewicz, Pawel Dybala, Pawel Skrzek, Kamil Soliwoda, Marcin Fortuna, Gniewosz Leliwa, Michal Wroczynski, <em>“Expert-annotated dataset to study cyberbullying in Polish language”</em>. Data, Volume 9, Issue 1, pp. 1-26, December 20, 2023, paper ID: 1. <a href="../publications.htm?id=p0036">業績一覧の項目</a> <a href="https://doi.org/10.3390/data9010001" rel="noopener">DOI ↗</a></p>
 		</div>
 
 	</div>
@@ -208,14 +227,14 @@
 	<h2 class="demo-section" id="code">⚙️ コード公開</h2>
 	<div class="demo-grid">
 
-		<a class="demo" href="https://github.com/ptaszynski/" rel="noopener">
+		<a class="demo" id="item-github-profile" href="https://github.com/ptaszynski/" rel="noopener">
 			<div class="demo__kind">GitHub · プロフィール</div>
 			<h3 class="demo__title">github.com/ptaszynski</h3>
 			<p class="demo__desc">メイン GitHub アカウント。qWALS、ML-Ask 関連、ネットいじめ検出ベンチマーク、アイヌ語 NLP の試作などが置いてあります。</p>
 			<div class="demo__links"><span>プロフィールを開く ↗</span></div>
 		</a>
 
-		<div class="demo">
+		<div class="demo" id="item-qwals">
 			<div class="demo__kind">GitHub · KIT TIP Lab</div>
 			<h3 class="demo__title"><a href="https://github.com/kit-tiplab/qwals" rel="noopener">qWALS</a></h3>
 			<p class="demo__desc">qWALS の参照実装 — WALS 特徴に基づく言語類似度の定量化ツール。2026 年の MLKE 論文で使用しました。</p>
@@ -223,9 +242,11 @@
 				<a href="https://github.com/kit-tiplab/qwals" rel="noopener">リポジトリを見る ↗</a>
 				<a href="https://pypi.org/project/qwals/" rel="noopener">pip install qwals</a>
 			</div>
+			<p class="demo__cite"><strong>ライセンス:</strong> <a href="https://opensource.org/license/mit" rel="noopener">MIT</a></p>
+			<p class="demo__cite"><strong>引用方法:</strong> Juuso Eronen, Michal Ptaszynski, Tomasz Wicherkiewicz, Robert Borges, Katarzyna Janic, Zhenzhen Liu, Tanjim Mahmud, Fumito Masui, <em>“Language Models are Polyglots: Language Similarity Predicts Cross-Lingual Transfer Learning Performance”</em>. Machine Learning and Knowledge Extraction, Vol. 8, Issue 3, Paper ID: 65, pp. 1-51, 2026. <a href="../publications.htm?id=p0020">業績一覧の項目</a> <a href="https://doi.org/10.3390/make8030065" rel="noopener">DOI ↗</a></p>
 		</div>
 
-		<div class="demo">
+		<div class="demo" id="item-mlask-official">
 			<div class="demo__kind">Python · GitHub と PyPI</div>
 			<h3 class="demo__title"><a href="https://github.com/ptaszynski/mlask-official" rel="noopener">ML-Ask Official</a></h3>
 			<p class="demo__desc">ML-Ask Official 0.5.0（2026 年 5 月）：ML-Ask の Python 版です。</p>
@@ -234,9 +255,11 @@
 				<a href="https://pypi.org/project/mlask-official/" rel="noopener">pip install mlask-official</a>
 				<a href="research.htm#mlask">ドキュメント</a>
 			</div>
+			<p class="demo__cite"><strong>ライセンス:</strong> <a href="https://opensource.org/license/bsd-3-clause" rel="noopener">BSD-3-Clause</a></p>
+			<p class="demo__cite"><strong>引用方法:</strong> Michal Ptaszynski, Pawel Dybala, Rafal Rzepka, Kenji Araki, Fumito Masui, <em>“ML-Ask: Open Source Affect Analysis Software for Textual Input in Japanese”</em>. Journal of Open Research Software, Vol. 5, No. 1, pp. 1-16, 2017. <a href="../publications.htm?id=p0073">業績一覧の項目</a> <a href="https://doi.org/10.5334/jors.149" rel="noopener">DOI ↗</a></p>
 		</div>
 
-		<div class="demo">
+		<div class="demo" id="item-cao-official">
 			<div class="demo__kind">Python · GitHub と PyPI</div>
 			<h3 class="demo__title"><a href="https://github.com/ptaszynski/cao-official" rel="noopener">CAO Official</a></h3>
 			<p class="demo__desc">CAO Official 0.5.0（2026 年 5 月）：顔文字解析システム CAO の Python 版です。</p>
@@ -245,9 +268,11 @@
 				<a href="https://pypi.org/project/cao-official/" rel="noopener">pip install cao-official</a>
 				<a href="research.htm#cao">ドキュメント</a>
 			</div>
+			<p class="demo__cite"><strong>ライセンス:</strong> <a href="https://opensource.org/license/bsd-3-clause" rel="noopener">BSD-3-Clause</a></p>
+			<p class="demo__cite"><strong>引用方法:</strong> Michal Ptaszynski, Jacek Maciejewski, Pawel Dybala, Rafal Rzepka and Kenji Araki, <em>“CAO: A Fully Automatic Emoticon Analysis System Based on Theory of Kinesics”</em>. In IEEE Transactions on Affective Computing, vol. 1, no. 1, pp. 46-59, Jan.-June 2010. <a href="../publications.htm?id=p0095">業績一覧の項目</a> <a href="https://doi.org/10.1109/T-AFFC.2010.3" rel="noopener">DOI ↗</a></p>
 		</div>
 
-		<div class="demo">
+		<div class="demo" id="item-mlask-perl">
 			<div class="demo__kind">Perl · スクリプト</div>
 			<h3 class="demo__title">ML-Ask 4.3（Perl）</h3>
 			<p class="demo__desc">ML-Ask の参照実装。MeCab および mecab-perl バインディングが必要です。「simple」版（ブログ・文書向け）と通常版（会話向け）の 2 種類。</p>
@@ -256,6 +281,8 @@
 				<a href="../repository/files/mlask43-simple-noregex.zip">ML-Ask 4.3 simple</a>
 				<a href="research.htm#mlask">ドキュメント</a>
 			</div>
+			<p class="demo__cite"><strong>ライセンス:</strong> <a href="https://opensource.org/license/bsd-3-clause" rel="noopener">BSD-3-Clause</a></p>
+			<p class="demo__cite"><strong>引用方法:</strong> Michal Ptaszynski, Pawel Dybala, Rafal Rzepka, Kenji Araki, Fumito Masui, <em>“ML-Ask: Open Source Affect Analysis Software for Textual Input in Japanese”</em>. Journal of Open Research Software, Vol. 5, No. 1, pp. 1-16, 2017. <a href="../publications.htm?id=p0073">業績一覧の項目</a> <a href="https://doi.org/10.5334/jors.149" rel="noopener">DOI ↗</a></p>
 		</div>
 
 	</div>

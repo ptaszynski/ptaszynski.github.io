@@ -11,6 +11,8 @@ to a folder (default: _site/) and adds what a program can derive from them:
   - in the three home pages: the selected and the newest publications
   - in the three profile pages: the lines that only the printed CV shows, and with
     --cv the button "Download CV (PDF)" and the three PDF files in cv/
+  - in the three Demos pages: one JSON-LD node per dataset and per code release
+    of assets/datasets.json
   - sitemap.xml, robots.txt, feed.xml and build.json
 
 Nothing that this script writes is committed. Every source page still works
@@ -40,6 +42,7 @@ import unicodedata
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_news          # noqa: E402
+import build_data_pages    # noqa: E402
 from check_site import Site          # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -66,6 +69,9 @@ PAGE_DATA = {
     "pl/index.html": ["assets/news.json"],
     "publications.htm": [DATA, JOURNALS],
     "photos.htm": ["assets/galleries.json"],
+    "demos.htm": ["assets/datasets.json"],
+    "ja/demos.htm": ["assets/datasets.json"],
+    "pl/demos.htm": ["assets/datasets.json"],
 }
 # The pages that are about the person: they receive the ProfilePage block.
 PROFILE_NAMES = ("index.html", "profile.htm")
@@ -77,6 +83,7 @@ HOME_SELECTED_SLOT = re.compile(r"^([ \t]*)<!-- build:home-selected\b[^>]*-->[ \
 HOME_NEWEST_SLOT = re.compile(r"^([ \t]*)<!-- build:home-newest\b[^>]*-->[ \t]*\n", re.M)
 CV_BUTTON_SLOT = re.compile(r"^([ \t]*)<!-- build:cv-button\b[^>]*-->[ \t]*\n", re.M)
 CV_PRINT_SLOT = re.compile(r"^([ \t]*)<!-- build:cv-print\b[^>]*-->[ \t]*\n", re.M)
+DATA_JSONLD_SLOT = re.compile(r"^([ \t]*)<!-- build:data-jsonld\b[^>]*-->[ \t]*\n", re.M)
 ANY_SLOT = re.compile(r"<!-- build:")
 
 # The home pages and the profile pages, by language.
@@ -714,6 +721,57 @@ def pubs_jsonld(entries, page, settings):
 
 
 # --------------------------------------------------------------------------
+# The structured data of the Demos pages (assets/datasets.json)
+# --------------------------------------------------------------------------
+
+def absolute(base, href):
+    return href if build_data_pages.is_external(href) else "%s/%s" % (base, href)
+
+
+def data_jsonld(doc, pubs, page, settings):
+    """One node per item of assets/datasets.json that states a licence."""
+    base = settings["base_url"]
+    address = "%s/%s" % (base, canonical_path(page.rel))
+    owner = settings["person"]["name"]
+    graph = []
+    for item in doc["items"]:
+        if item["type"] not in ("Dataset", "SoftwareSourceCode") or not item.get("licence"):
+            continue
+        people = [{"@id": base + "/#person"} if name == owner else {"@type": "Person", "name": name}
+                  for name in item["creators"]]
+        url = absolute(base, item["url"])
+        node = {"@type": item["type"], "@id": "%s#item-%s" % (address, item["id"]),
+                "name": build_data_pages.plain(item["name"][page.lang]),
+                "description": build_data_pages.plain(item["description"][page.lang]),
+                "inLanguage": page.lang, "url": url}
+        if item.get("doi"):
+            node["identifier"] = "https://doi.org/" + item["doi"]
+            node["sameAs"] = "https://doi.org/" + item["doi"]
+        if item["type"] == "Dataset":
+            node["creator"] = people
+            node["isAccessibleForFree"] = True
+        else:
+            node["author"] = people
+            node["codeRepository" if "github.com/" in url else "downloadUrl"] = url
+            if item.get("language"):
+                node["programmingLanguage"] = item["language"]
+        node["license"] = item["licence"]["url"]
+        if item.get("version"):
+            node["version"] = item["version"]
+        entry = pubs[item["cite"]]
+        cite = {"@type": "ScholarlyArticle" if type_of(entry) in ("journal", "conference") else "CreativeWork",
+                "name": entry["title"], "url": "%s/%s?id=%s" % (base, PUBS_PAGE, entry["id"])}
+        if entry.get("doi"):
+            cite["sameAs"] = "https://doi.org/" + entry["doi"]
+        node["citation"] = cite
+        graph.append(node)
+    if any(node.get("creator") == [{"@id": base + "/#person"}] or {"@id": base + "/#person"} in
+           (node.get("creator") or node.get("author") or []) for node in graph):
+        graph.insert(0, person_node(settings))
+    return {"@context": "https://schema.org", "@graph": graph}
+
+
+# --------------------------------------------------------------------------
 # The build
 # --------------------------------------------------------------------------
 
@@ -782,6 +840,15 @@ def build(root, out, base_url=None, cv=False):
             journals = {j["name"]: j for j in json.load(fh).get("journals", []) if isinstance(j, dict) and j.get("name")}
     except (OSError, ValueError, KeyError) as exc:
         raise Stop("the data of the publications cannot be read: %s" % exc)
+    try:
+        by_id = {e["id"]: e for e in entries if e.get("id")}
+        datasets = build_data_pages.read_datasets(root, by_id)
+        stale = build_data_pages.differences(root)
+    except (OSError, ValueError, KeyError) as exc:
+        raise Stop("the data of the Demos pages cannot be read: %s" % exc)
+    if stale:
+        raise Stop("%s: the cards differ from %s. Run: python3 scripts/build_data_pages.py"
+                   % (", ".join(stale), build_data_pages.DATASETS))
 
     out = prepare_out(root, out)
     rewritten = set(pages) | {"feed.xml", "assets/bibtex.js"}
@@ -810,6 +877,11 @@ def build(root, out, base_url=None, cv=False):
                     raise Stop("%s lacks the slot 'build:cv-button' or the slot 'build:cv-print'" % rel)
                 text = CV_BUTTON_SLOT.sub(lambda m: cv_button(page.lang, m.group(1)) if cv else "", text)
                 text = CV_PRINT_SLOT.sub(lambda m: cv_print_block(page.lang, entries, settings, history, m.group(1)), text)
+            if rel == build_data_pages.DEMOS_PAGES.get(page.lang):
+                if len(DATA_JSONLD_SLOT.findall(text)) != 1:
+                    raise Stop("%s lacks the slot 'build:data-jsonld'" % rel)
+                text = DATA_JSONLD_SLOT.sub(lambda m: '%s<script type="application/ld+json">%s</script>\n'
+                                            % (m.group(1), json_script(data_jsonld(datasets, by_id, page, settings))), text)
             if rel == PUBS_PAGE:
                 if len(LIST_SLOT.findall(text)) != 1 or len(JSONLD_SLOT.findall(text)) != 1:
                     raise Stop("%s lacks the slot 'build:pubs-list' ... 'build:end' or the slot 'build:pubs-jsonld'" % rel)
@@ -869,6 +941,10 @@ def build(root, out, base_url=None, cv=False):
             "base_url": base,
             "cv": [CV_FILES[lang] for lang in LANGS] if cv else [],
             "home": {"selected": [e["id"] for e in selected], "newest": [e["id"] for e in newest]},
+            "data": {"structured": [i["id"] for i in datasets["items"]
+                                    if i["type"] != "Link" and i.get("licence")],
+                     "cards_only": [i["id"] for i in datasets["items"]
+                                    if i["type"] == "Link" or not i.get("licence")]},
             "counts": {"pages": len(indexable), "publications": len(entries), "files": count}}
     write(out, MARKER, json.dumps(info, indent=2) + "\n")
     return info, history

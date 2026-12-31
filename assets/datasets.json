@@ -1,0 +1,554 @@
+{
+  "_comment": "The catalogue of datasets and code on the three Demos pages (sections #datasets and #code). scripts/build_data_pages.py writes the cards of the pages from this file, and scripts/build.py writes the structured data (JSON-LD). After a change run: python3 scripts/build_data_pages.py. See scripts/README.md, part 'Datasets and code'.",
+  "_schema": {
+    "id": "Permanent id: small letters, digits and hyphens.",
+    "section": "datasets or code: the section of the Demos page.",
+    "type": "Dataset, SoftwareSourceCode, or Link (a card without structured data).",
+    "name, kind, description": "Text of the card in en, ja and pl. HTML entities are allowed (&amp;). The description of a Dataset has 50 to 5000 characters.",
+    "links": "The links of the card: href (an address inside the site is written from the root, as in the English page) and text in en, ja and pl.",
+    "card_href, card_text": "Only for a card that is one link as a whole.",
+    "title_href": "Optional address behind the title of the card.",
+    "url": "The address of the item for the structured data: the DOI address, the repository, or the file.",
+    "creators": "Names, as the licence, the repository or the paper of the item states them.",
+    "licence": "name and url of the licence that the item states, or null. An item without a licence gets no structured data.",
+    "licence_source": "Where the licence was read.",
+    "version, language": "Optional.",
+    "doi": "The DOI of the record of the item itself (not of the paper), without https://doi.org/, or null. After a deposit: the version DOI.",
+    "concept_doi": "Optional: the DOI of Zenodo for all versions.",
+    "cite": "The id of the entry in assets/publications.json that the line 'How to cite' shows.",
+    "related": "Ids of the related entries in assets/publications.json."
+  },
+  "labels": {
+    "cite": {
+      "en": "How to cite",
+      "ja": "引用方法",
+      "pl": "Jak cytować"
+    },
+    "licence": {
+      "en": "Licence",
+      "ja": "ライセンス",
+      "pl": "Licencja"
+    },
+    "entry": {
+      "en": "entry in the list",
+      "ja": "業績一覧の項目",
+      "pl": "wpis na liście"
+    }
+  },
+  "items": [
+    {
+      "id": "mlask-lexicon",
+      "section": "datasets",
+      "type": "Dataset",
+      "name": {
+        "en": "ML-Ask emotion lexicon (v2024)",
+        "ja": "ML-Ask 感情辞書（2024 年版）",
+        "pl": "Leksykon emocji ML-Ask (wersja 2024)"
+      },
+      "kind": {
+        "en": "Lexicon · about 3,600 entries",
+        "ja": "辞書 · 約 3,600 項目",
+        "pl": "Leksykon · ok. 3 600 haseł"
+      },
+      "description": {
+        "en": "Japanese emotive-expression database, ten classical emotion types, latest 2024 expansion. Used by ML-Ask and citable as a standalone resource.",
+        "ja": "日本語の感情表現データベース。古典的な 10 感情タイプに分類済み。2024 年に大幅に拡張しました。ML-Ask の中核で、単独でも引用可能です。",
+        "pl": "Japoński słownik wyrażeń emotywnych z podziałem na dziesięć klasycznych typów emocji. Najnowsze rozszerzenie z 2024 r. Używany przez ML-Ask; możliwy do cytowania osobno."
+      },
+      "links": [
+        {
+          "href": "repository/files/emotions_20240804.zip",
+          "text": {
+            "en": "Download (2.4 MB) ↗",
+            "ja": "ダウンロード（2.4 MB）↗",
+            "pl": "pobierz (2,4 MB) ↗"
+          }
+        },
+        {
+          "href": "research.htm#mlask",
+          "text": {
+            "en": "about ML-Ask",
+            "ja": "ML-Ask について",
+            "pl": "o ML-Ask"
+          }
+        }
+      ],
+      "url": "repository/files/emotions_20240804.zip",
+      "creators": [
+        "Michal Ptaszynski",
+        "Pawel Dybala",
+        "Rafal Rzepka",
+        "Kenji Araki"
+      ],
+      "licence": {
+        "name": "BSD-3-Clause",
+        "url": "https://opensource.org/license/bsd-3-clause"
+      },
+      "licence_source": "research.htm#mlask (line License) and repository/files/LICENSE.txt",
+      "version": "2024-08-04",
+      "language": "ja",
+      "doi": null,
+      "cite": "p0034",
+      "related": [
+        "p0034",
+        "p0073"
+      ]
+    },
+    {
+      "id": "cvs",
+      "section": "datasets",
+      "type": "Dataset",
+      "name": {
+        "en": "CVS structures (Japanese)",
+        "ja": "CVS（日本語版）",
+        "pl": "Struktury CVS (japoński)"
+      },
+      "kind": {
+        "en": "Lexicon · 72 patterns",
+        "ja": "辞書 · 72 パターン",
+        "pl": "Leksykon · 72 wzorce"
+      },
+      "description": {
+        "en": "Contextual Valence Shifters — the 72 most frequent of the 108 negation structures that ML-Ask uses for Japanese, after Polanyi &amp; Zaenen (2006). Plain text.",
+        "ja": "Contextual Valence Shifters — Polanyi &amp; Zaenen (2006) を踏まえた日本語の否定構造。ML-Ask が用いる 108 種のうち、頻度の高い 72 種を収録。プレーンテキスト形式。",
+        "pl": "Contextual Valence Shifters — 72 najczęstsze spośród 108 struktur negacji, których ML-Ask używa dla japońskiego, w ujęciu Polanyi &amp; Zaenen (2006). Plik tekstowy."
+      },
+      "links": [
+        {
+          "href": "repository/files/cvs.txt",
+          "text": {
+            "en": "Download (2 kB) ↗",
+            "ja": "ダウンロード（2 kB）↗",
+            "pl": "pobierz (2 kB) ↗"
+          }
+        }
+      ],
+      "url": "repository/files/cvs.txt",
+      "creators": [
+        "Michal Ptaszynski",
+        "Pawel Dybala",
+        "Rafal Rzepka",
+        "Kenji Araki"
+      ],
+      "licence": {
+        "name": "BSD-3-Clause",
+        "url": "https://opensource.org/license/bsd-3-clause"
+      },
+      "licence_source": "research.htm#mlask (line License) and repository/files/LICENSE.txt",
+      "version": null,
+      "language": "ja",
+      "doi": null,
+      "cite": "p0073",
+      "related": [
+        "p0073"
+      ]
+    },
+    {
+      "id": "yacis",
+      "section": "datasets",
+      "type": "Dataset",
+      "name": {
+        "en": "YACIS · Japanese blog corpus",
+        "ja": "YACIS · 日本語ブログコーパス",
+        "pl": "YACIS · korpus japońskich blogów"
+      },
+      "kind": {
+        "en": "Corpus · 5.6 B words",
+        "ja": "コーパス · 約 56 億語",
+        "pl": "Korpus · 5,6 mld słów"
+      },
+      "description": {
+        "en": "Yet Another Corpus of Internet Sentences — Japanese blog text, fully annotated with syntactic + affective layers via ML-Ask and CAO.",
+        "ja": "Yet Another Corpus of Internet Sentences — 日本語ブログ本文を ML-Ask と CAO で構文・情緒の両層にアノテーションした大規模コーパス。",
+        "pl": "Yet Another Corpus of Internet Sentences — japońskie wpisy blogowe z pełną anotacją syntaktyczną oraz afektywną (ML-Ask + CAO)."
+      },
+      "links": [
+        {
+          "href": "research.htm#yacis",
+          "text": {
+            "en": "about YACIS",
+            "ja": "YACIS について",
+            "pl": "o YACIS"
+          }
+        },
+        {
+          "href": "https://huggingface.co/ptaszynski",
+          "text": {
+            "en": "HF models trained on YACIS",
+            "ja": "YACIS で学習した HF モデル",
+            "pl": "modele HF trenowane na YACIS"
+          }
+        }
+      ],
+      "url": "research.htm#yacis",
+      "creators": [
+        "Michal Ptaszynski",
+        "Pawel Dybala",
+        "Rafal Rzepka",
+        "Kenji Araki",
+        "Yoshio Momouchi"
+      ],
+      "licence": null,
+      "licence_source": "The corpus is not distributed and states no licence. Without a licence the build writes no structured data for this item.",
+      "version": null,
+      "language": "ja",
+      "doi": null,
+      "cite": "p0208",
+      "related": [
+        "p0208",
+        "p0290"
+      ]
+    },
+    {
+      "id": "polish-cyberbullying",
+      "section": "datasets",
+      "type": "Dataset",
+      "name": {
+        "en": "Polish cyberbullying dataset",
+        "ja": "ポーランド語ネットいじめデータセット",
+        "pl": "Polski zbiór danych o cyberprzemocy"
+      },
+      "kind": {
+        "en": "Dataset · Polish · CC BY 4.0",
+        "ja": "データセット · ポーランド語 · CC BY 4.0",
+        "pl": "Zbiór danych · polski · CC BY 4.0"
+      },
+      "description": {
+        "en": "Expert-annotated dataset for the study of cyberbullying and hate speech in the Polish language. The paper in the journal Data (2023) describes the collection and the annotation.",
+        "ja": "ポーランド語のネットいじめとヘイトスピーチを研究するための、専門家がアノテーションしたデータセットです。収集とアノテーションの方法は Data 誌の論文（2023 年）で説明しています。",
+        "pl": "Zbiór danych z anotacją ekspercką do badań nad cyberprzemocą i mową nienawiści w języku polskim. Sposób zebrania i anotacji danych opisuje artykuł w czasopiśmie Data (2023)."
+      },
+      "links": [
+        {
+          "href": "https://doi.org/10.5281/zenodo.7188178",
+          "text": {
+            "en": "Zenodo (DOI) ↗",
+            "ja": "Zenodo（DOI）↗",
+            "pl": "Zenodo (DOI) ↗"
+          }
+        },
+        {
+          "href": "https://huggingface.co/datasets/ptaszynski/PolishCyberbullyingDataset",
+          "text": {
+            "en": "Hugging Face ↗",
+            "ja": "Hugging Face ↗",
+            "pl": "Hugging Face ↗"
+          }
+        },
+        {
+          "href": "https://huggingface.co/ptaszynski/bert-base-polish-cyberbullying",
+          "text": {
+            "en": "model",
+            "ja": "モデル",
+            "pl": "model"
+          }
+        }
+      ],
+      "url": "https://doi.org/10.5281/zenodo.7188178",
+      "creators": [
+        "Michal Ptaszynski",
+        "Agata Pieciukiewicz",
+        "Pawel Dybala",
+        "Pawel Skrzek",
+        "Kamil Soliwoda",
+        "Marcin Fortuna",
+        "Gniewosz Leliwa",
+        "Michal Wroczynski"
+      ],
+      "licence": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "licence_source": "https://huggingface.co/datasets/ptaszynski/PolishCyberbullyingDataset (licence tag cc-by-4.0, read on 2026-12-31)",
+      "version": null,
+      "language": "pl",
+      "doi": "10.5281/zenodo.7188178",
+      "cite": "p0036",
+      "related": [
+        "p0036"
+      ]
+    },
+    {
+      "id": "github-profile",
+      "section": "code",
+      "type": "Link",
+      "card_href": "https://github.com/ptaszynski/",
+      "name": {
+        "en": "github.com/ptaszynski",
+        "ja": "github.com/ptaszynski",
+        "pl": "github.com/ptaszynski"
+      },
+      "kind": {
+        "en": "GitHub · profile",
+        "ja": "GitHub · プロフィール",
+        "pl": "GitHub · profil"
+      },
+      "description": {
+        "en": "Main GitHub. Active forks include qWALS, ML-Ask experiments, cyberbullying-detection benchmarks, and Ainu-NLP scratch work.",
+        "ja": "メイン GitHub アカウント。qWALS、ML-Ask 関連、ネットいじめ検出ベンチマーク、アイヌ語 NLP の試作などが置いてあります。",
+        "pl": "Główne konto na GitHubie. Aktywne forki obejmują m.in. qWALS, eksperymenty z ML-Ask, benchmarki wykrywania cyberprzemocy oraz prace nad NLP dla ajnuskiego."
+      },
+      "card_text": {
+        "en": "open profile ↗",
+        "ja": "プロフィールを開く ↗",
+        "pl": "otwórz profil ↗"
+      }
+    },
+    {
+      "id": "qwals",
+      "section": "code",
+      "type": "SoftwareSourceCode",
+      "title_href": "https://github.com/kit-tiplab/qwals",
+      "name": {
+        "en": "qWALS",
+        "ja": "qWALS",
+        "pl": "qWALS"
+      },
+      "kind": {
+        "en": "GitHub · KIT TIP Lab",
+        "ja": "GitHub · KIT TIP Lab",
+        "pl": "GitHub · KIT TIP Lab"
+      },
+      "description": {
+        "en": "Reference implementation of qWALS — language-similarity quantification on WALS features. Used in the 2026 MLKE paper.",
+        "ja": "qWALS の参照実装 — WALS 特徴に基づく言語類似度の定量化ツール。2026 年の MLKE 論文で使用しました。",
+        "pl": "Implementacja referencyjna qWALS — kwantyfikacja podobieństwa języków na podstawie cech WALS. Wykorzystana w artykule MLKE 2026."
+      },
+      "links": [
+        {
+          "href": "https://github.com/kit-tiplab/qwals",
+          "text": {
+            "en": "view repo ↗",
+            "ja": "リポジトリを見る ↗",
+            "pl": "repozytorium ↗"
+          }
+        },
+        {
+          "href": "https://pypi.org/project/qwals/",
+          "text": {
+            "en": "pip install qwals",
+            "ja": "pip install qwals",
+            "pl": "pip install qwals"
+          }
+        }
+      ],
+      "url": "https://github.com/kit-tiplab/qwals",
+      "creators": [
+        "Michal Ptaszynski"
+      ],
+      "licence": {
+        "name": "MIT",
+        "url": "https://opensource.org/license/mit"
+      },
+      "licence_source": "LICENSE and pyproject.toml of github.com/kit-tiplab/qwals (read on 2026-12-31)",
+      "version": null,
+      "language": "Python",
+      "doi": null,
+      "cite": "p0020",
+      "related": [
+        "p0020"
+      ]
+    },
+    {
+      "id": "mlask-official",
+      "section": "code",
+      "type": "SoftwareSourceCode",
+      "title_href": "https://github.com/ptaszynski/mlask-official",
+      "name": {
+        "en": "ML-Ask Official",
+        "ja": "ML-Ask Official",
+        "pl": "ML-Ask Official"
+      },
+      "kind": {
+        "en": "Python · GitHub and PyPI",
+        "ja": "Python · GitHub と PyPI",
+        "pl": "Python · GitHub i PyPI"
+      },
+      "description": {
+        "en": "ML-Ask Official 0.5.0 (May 2026): the Python release of ML-Ask.",
+        "ja": "ML-Ask Official 0.5.0（2026 年 5 月）：ML-Ask の Python 版です。",
+        "pl": "ML-Ask Official 0.5.0 (maj 2026): wydanie systemu ML-Ask w Pythonie."
+      },
+      "links": [
+        {
+          "href": "https://github.com/ptaszynski/mlask-official",
+          "text": {
+            "en": "view repo ↗",
+            "ja": "リポジトリを見る ↗",
+            "pl": "repozytorium ↗"
+          }
+        },
+        {
+          "href": "https://pypi.org/project/mlask-official/",
+          "text": {
+            "en": "pip install mlask-official",
+            "ja": "pip install mlask-official",
+            "pl": "pip install mlask-official"
+          }
+        },
+        {
+          "href": "research.htm#mlask",
+          "text": {
+            "en": "docs",
+            "ja": "ドキュメント",
+            "pl": "dokumentacja"
+          }
+        }
+      ],
+      "url": "https://github.com/ptaszynski/mlask-official",
+      "creators": [
+        "Michal Ptaszynski",
+        "Pawel Dybala",
+        "Rafal Rzepka",
+        "Kenji Araki",
+        "Fumito Masui"
+      ],
+      "licence": {
+        "name": "BSD-3-Clause",
+        "url": "https://opensource.org/license/bsd-3-clause"
+      },
+      "licence_source": "LICENSE and CITATION.cff of github.com/ptaszynski/mlask-official (read on 2026-12-31)",
+      "version": "0.5.0",
+      "language": "Python",
+      "doi": null,
+      "cite": "p0073",
+      "related": [
+        "p0073",
+        "p0034"
+      ]
+    },
+    {
+      "id": "cao-official",
+      "section": "code",
+      "type": "SoftwareSourceCode",
+      "title_href": "https://github.com/ptaszynski/cao-official",
+      "name": {
+        "en": "CAO Official",
+        "ja": "CAO Official",
+        "pl": "CAO Official"
+      },
+      "kind": {
+        "en": "Python · GitHub and PyPI",
+        "ja": "Python · GitHub と PyPI",
+        "pl": "Python · GitHub i PyPI"
+      },
+      "description": {
+        "en": "CAO Official 0.5.0 (May 2026): the Python release of the CAO emoticon analysis system.",
+        "ja": "CAO Official 0.5.0（2026 年 5 月）：顔文字解析システム CAO の Python 版です。",
+        "pl": "CAO Official 0.5.0 (maj 2026): wydanie systemu analizy emotikonów CAO w Pythonie."
+      },
+      "links": [
+        {
+          "href": "https://github.com/ptaszynski/cao-official",
+          "text": {
+            "en": "view repo ↗",
+            "ja": "リポジトリを見る ↗",
+            "pl": "repozytorium ↗"
+          }
+        },
+        {
+          "href": "https://pypi.org/project/cao-official/",
+          "text": {
+            "en": "pip install cao-official",
+            "ja": "pip install cao-official",
+            "pl": "pip install cao-official"
+          }
+        },
+        {
+          "href": "research.htm#cao",
+          "text": {
+            "en": "docs",
+            "ja": "ドキュメント",
+            "pl": "dokumentacja"
+          }
+        }
+      ],
+      "url": "https://github.com/ptaszynski/cao-official",
+      "creators": [
+        "Michal Ptaszynski",
+        "Pawel Dybala",
+        "Rafal Rzepka",
+        "Kenji Araki"
+      ],
+      "licence": {
+        "name": "BSD-3-Clause",
+        "url": "https://opensource.org/license/bsd-3-clause"
+      },
+      "licence_source": "LICENSE and pyproject.toml of github.com/ptaszynski/cao-official (read on 2026-12-31)",
+      "version": "0.5.0",
+      "language": "Python",
+      "doi": null,
+      "cite": "p0095",
+      "related": [
+        "p0095",
+        "p0213"
+      ]
+    },
+    {
+      "id": "mlask-perl",
+      "section": "code",
+      "type": "SoftwareSourceCode",
+      "name": {
+        "en": "ML-Ask 4.3 (Perl)",
+        "ja": "ML-Ask 4.3（Perl）",
+        "pl": "ML-Ask 4.3 (Perl)"
+      },
+      "kind": {
+        "en": "Perl · scripts",
+        "ja": "Perl · スクリプト",
+        "pl": "Perl · skrypty"
+      },
+      "description": {
+        "en": "Reference implementation of ML-Ask. Requires MeCab + mecab-perl-binding. Two flavours: \"simple\" for blog/document text, default for conversation-like inputs.",
+        "ja": "ML-Ask の参照実装。MeCab および mecab-perl バインディングが必要です。「simple」版（ブログ・文書向け）と通常版（会話向け）の 2 種類。",
+        "pl": "Implementacja referencyjna ML-Ask. Wymaga MeCab oraz wiązania Perla. Dwa warianty: „simple” dla tekstów blogowych/dokumentów oraz domyślny dla wypowiedzi konwersacyjnych."
+      },
+      "links": [
+        {
+          "href": "repository/files/mlask43-noregex.zip",
+          "text": {
+            "en": "ML-Ask 4.3",
+            "ja": "ML-Ask 4.3",
+            "pl": "ML-Ask 4.3"
+          }
+        },
+        {
+          "href": "repository/files/mlask43-simple-noregex.zip",
+          "text": {
+            "en": "ML-Ask 4.3 simple",
+            "ja": "ML-Ask 4.3 simple",
+            "pl": "ML-Ask 4.3 simple"
+          }
+        },
+        {
+          "href": "research.htm#mlask",
+          "text": {
+            "en": "docs",
+            "ja": "ドキュメント",
+            "pl": "dokumentacja"
+          }
+        }
+      ],
+      "url": "repository/files/mlask43-noregex.zip",
+      "creators": [
+        "Michal Ptaszynski",
+        "Pawel Dybala",
+        "Rafal Rzepka",
+        "Kenji Araki"
+      ],
+      "licence": {
+        "name": "BSD-3-Clause",
+        "url": "https://opensource.org/license/bsd-3-clause"
+      },
+      "licence_source": "research.htm#mlask (line License) and repository/files/LICENSE.txt",
+      "version": "4.3",
+      "language": "Perl",
+      "doi": null,
+      "cite": "p0073",
+      "related": [
+        "p0073",
+        "p0222"
+      ]
+    }
+  ]
+}

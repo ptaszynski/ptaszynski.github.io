@@ -1395,6 +1395,38 @@ def check_protected(site, res):
     return total
 
 
+def check_data_pages(site, res, entries):
+    """assets/datasets.json and the cards that scripts/build_data_pages.py writes from it."""
+    name = ("assets/datasets.json has its required fields (a description of 50 to 5000 characters for a dataset, "
+            "the form of a DOI, the address of a licence, existing entries), and the cards of the three Demos "
+            "pages come from it")
+    problems = []
+    scripts = os.path.join(site.root, "scripts")
+    sys.path.insert(0, scripts)
+    try:
+        import build_data_pages
+        rel = build_data_pages.DATASETS
+        if rel not in site.files:
+            problems.append("%s is missing" % rel)
+        else:
+            pubs = {e.get("id"): e for e in entries if isinstance(e, dict)}
+            doc = json.loads(site.text(rel))
+            problems += ["%s: %s" % (rel, p) for p in build_data_pages.dataset_problems(doc, pubs)]
+            if not problems:
+                for page in build_data_pages.differences(site.root):
+                    problems.append("%s differs from what scripts/build_data_pages.py writes from %s" % (page, rel))
+                without = [i["id"] for i in doc["items"] if i.get("type") != "Link" and not i.get("licence")]
+                if without:
+                    res.notes.append("datasets: %d item(s) state no licence and get no structured data: %s"
+                                     % (len(without), ", ".join(without)))
+    except Exception as exc:                                  # a broken data file must fail the test, not the script
+        problems.append("assets/datasets.json or scripts/build_data_pages.py: %s" % exc)
+    finally:
+        if sys.path and sys.path[0] == scripts:
+            del sys.path[0]
+    res.hard_test(name, problems)
+
+
 def check_galleries(site, res):
     """The tests of scripts/galleries.py check, without the image files, which are stored elsewhere."""
     name = "assets/galleries.json is well formed, and photos.htm and the site search list its galleries"
@@ -2047,6 +2079,7 @@ def run(root, test_run=False):
     total = check_protected(site, res)
     check_reserved(site, res)
     check_galleries(site, res)
+    check_data_pages(site, res, entries)
     check_workflows(site, res, test_run)
     check_impact_factors(site, res, entries)
     check_citations(site, res, entries)
