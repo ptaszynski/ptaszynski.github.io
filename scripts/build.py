@@ -8,6 +8,9 @@ to a folder (default: _site/) and adds what a program can derive from them:
     links between the language versions (hreflang), the Open Graph and Twitter
     tags, and the structured data (JSON-LD)
   - in publications.htm: the whole list as plain HTML and one JSON-LD node per entry
+  - in the three home pages: the selected and the newest publications
+  - in the three profile pages: the lines that only the printed CV shows, and with
+    --cv the button "Download CV (PDF)" and the three PDF files in cv/
   - sitemap.xml, robots.txt, feed.xml and build.json
 
 Nothing that this script writes is committed. Every source page still works
@@ -18,6 +21,7 @@ Usage:
     python3 scripts/build.py --out FOLDER         builds another folder
     python3 scripts/build.py --base-url https://example.org
                                                   another address than base_url of assets/site.json
+    python3 scripts/build.py --cv                 also prints the three profile pages to cv/*.pdf (needs Chrome)
 
 Two runs on the same commit write the same files. Python 3.9 or later, no extra package.
 """
@@ -31,6 +35,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import unicodedata
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -68,7 +73,53 @@ PROFILE_NAMES = ("index.html", "profile.htm")
 HEAD_SLOT = re.compile(r"^([ \t]*)<!-- build:head\b[^>]*-->[ \t]*\n", re.M)
 LIST_SLOT = re.compile(r"^([ \t]*)<!-- build:pubs-list\b[^>]*-->.*?<!-- build:end -->[ \t]*\n", re.M | re.S)
 JSONLD_SLOT = re.compile(r"^([ \t]*)<!-- build:pubs-jsonld\b[^>]*-->[ \t]*\n", re.M)
+HOME_SELECTED_SLOT = re.compile(r"^([ \t]*)<!-- build:home-selected\b[^>]*-->[ \t]*\n", re.M)
+HOME_NEWEST_SLOT = re.compile(r"^([ \t]*)<!-- build:home-newest\b[^>]*-->[ \t]*\n", re.M)
+CV_BUTTON_SLOT = re.compile(r"^([ \t]*)<!-- build:cv-button\b[^>]*-->[ \t]*\n", re.M)
+CV_PRINT_SLOT = re.compile(r"^([ \t]*)<!-- build:cv-print\b[^>]*-->[ \t]*\n", re.M)
 ANY_SLOT = re.compile(r"<!-- build:")
+
+# The home pages and the profile pages, by language.
+HOME_PAGES = {"en": "index.html", "ja": "ja/index.html", "pl": "pl/index.html"}
+CV_PAGES = {"en": "profile.htm", "ja": "ja/profile.htm", "pl": "pl/profile.htm"}
+CV_FOLDER = "cv"
+CV_FILES = {lang: "%s/ptaszynski-cv-%s.pdf" % (CV_FOLDER, lang) for lang in ("en", "ja", "pl")}
+# The types that count as "newest publications" on the home pages, and how many are shown.
+NEWEST_TYPES = ("book", "journal", "conference")
+NEWEST_COUNT = 5
+
+# The words that the build writes into a page, by language.
+WORDS = {
+    "en": {"selected": "Selected publications", "newest": "Newest publications",
+           "all_selected": "All selected publications →", "all": "All publications →",
+           "cv_button": "Download CV (PDF)",
+           "cv_pubs": "Publications", "cv_total": "%d publications in total: %s.",
+           "cv_list": "The full list with links and BibTeX records:", "cv_contact": "Contact:",
+           "types": {"book": "books and book chapters", "journal": "journal papers",
+                     "conference": "papers at international conferences",
+                     "local": "papers at local conferences and workshops", "talk": "talks and lectures",
+                     "patent": "patents and standards", "dissertation": "dissertations", "other": "other"},
+           "count": "%d %s", "join": ", "},
+    "ja": {"selected": "主な業績", "newest": "最新の業績",
+           "all_selected": "主な業績をすべて見る →", "all": "すべての業績 →",
+           "cv_button": "履歴書をダウンロード（PDF）",
+           "cv_pubs": "業績", "cv_total": "業績は合計 %d 件です：%s。",
+           "cv_list": "リンクと BibTeX 付きの全業績一覧：", "cv_contact": "連絡先：",
+           "types": {"book": "書籍・分担執筆", "journal": "学術雑誌論文", "conference": "国際会議論文",
+                     "local": "国内学会・ワークショップ発表", "talk": "講演・講義", "patent": "特許・標準",
+                     "dissertation": "学位論文", "other": "その他"},
+           "count": "%s %d 件", "join": "、"},
+    "pl": {"selected": "Wybrane publikacje", "newest": "Najnowsze publikacje",
+           "all_selected": "Wszystkie wybrane publikacje →", "all": "Wszystkie publikacje →",
+           "cv_button": "Pobierz CV (PDF)",
+           "cv_pubs": "Publikacje", "cv_total": "Łączna liczba publikacji: %d, w tym: %s.",
+           "cv_list": "Pełna lista z linkami i rekordami BibTeX:", "cv_contact": "Kontakt:",
+           "types": {"book": "książki i rozdziały", "journal": "artykuły w czasopismach",
+                     "conference": "referaty na konferencjach międzynarodowych",
+                     "local": "referaty na konferencjach krajowych i warsztatach", "talk": "wykłady i odczyty",
+                     "patent": "patenty i standardy", "dissertation": "rozprawy", "other": "inne"},
+           "count": "%s: %d", "join": ", "},
+}
 TITLE_RE = re.compile(r"<title>(.*?)</title>", re.S)
 DESC_RE = re.compile(r'<meta\s+name="description"\s+content="([^"]*)"\s*/?>')
 LANG_RE = re.compile(r'<html\b[^>]*\slang="([^"]+)"')
@@ -481,6 +532,139 @@ def static_list(entries, journals, indent):
 
 
 # --------------------------------------------------------------------------
+# The home pages: selected and newest publications
+# --------------------------------------------------------------------------
+
+def is_selected(entry):
+    place = entry.get("selected")
+    return isinstance(place, int) and not isinstance(place, bool) and place > 0
+
+
+def date_key(entry):
+    """The field date as a text of ten characters. A month without a day stands
+    after the days of that month, and an entry without a date after the dated ones of its year."""
+    date = str(entry.get("date") or "")
+    return date + "-00" if len(date) == 7 else date
+
+
+def newest_first(entries):
+    """Newer before older: by the year, then by the field date where an entry has
+    it, then by the place in the file. The same rule as pubsNewestFirst() of assets/site.js."""
+    return sorted(entries, key=lambda e: (e.get("year") or 0, date_key(e)), reverse=True)     # a stable sort
+
+
+def home_lists(entries):
+    """(selected, newest): the marked entries in the order of their numbers, and the
+    newest books, journal papers and conference papers that are not marked."""
+    selected = sorted((e for e in entries if is_selected(e)), key=lambda e: e["selected"])
+    newest = [e for e in newest_first(entries) if type_of(e) in NEWEST_TYPES and not is_selected(e)]
+    return selected, newest[:NEWEST_COUNT]
+
+
+def home_section(kind, items, lang, indent):
+    """One block of a home page. Each line: the authors, the title as a link to
+    the entry in the list, the venue and the notes."""
+    if not items:
+        return ""
+    words = WORDS[lang]
+    prefix = "" if lang == "en" else "../"
+    more = prefix + PUBS_PAGE + ("?selected=1" if kind == "selected" else "")
+    lines = ['<section class="home-pubs" id="%s-publications" aria-labelledby="%s-pubs-heading">' % (kind, kind),
+             '\t<h2 class="section-heading" id="%s-pubs-heading">%s</h2>' % (kind, esc(words[kind])),
+             '\t<ul class="home-pubs__list">']
+    for entry in items:
+        parts = []
+        if entry.get("authors"):
+            parts.append('<span class="home-pubs__authors"%s>%s</span>'
+                         % (ja_attr(entry["authors"]), mark_authors(entry["authors"])))
+        parts.append('<a class="home-pubs__title" href="%s%s?id=%s"%s>%s</a>'
+                     % (prefix, PUBS_PAGE, esc(entry["id"]), ja_attr(entry.get("title")), esc(entry.get("title"))))
+        if entry.get("venue"):
+            parts.append('<span class="home-pubs__venue"%s>%s</span>' % (ja_attr(entry["venue"]), esc(entry["venue"])))
+        if entry.get("note"):
+            parts.append('<span class="home-pubs__notes">%s</span>' % render_notes(entry["note"]))
+        lines.append('\t\t<li data-pub="%s">%s</li>' % (esc(entry["id"]), " ".join(parts)))
+    lines += ['\t</ul>',
+              '\t<p class="home-pubs__more"><a href="%s">%s</a></p>'
+              % (esc(more), esc(words["all_selected" if kind == "selected" else "all"])),
+              '</section>', '']
+    return "".join("%s%s\n" % (indent if line else "", line) for line in lines)
+
+
+# --------------------------------------------------------------------------
+# The CV: the profile pages in print
+# --------------------------------------------------------------------------
+
+def cv_button(lang, indent):
+    prefix = "" if lang == "en" else "../"
+    return ('%s<p class="cv-download"><a class="cv-button" href="%s%s" download>%s</a></p>\n'
+            % (indent, prefix, CV_FILES[lang], esc(WORDS[lang]["cv_button"])))
+
+
+def cv_print_block(lang, entries, settings, history, indent):
+    """The lines that only the printed profile shows: the number of publications
+    per type with the address of the list, the address of the contact page, and
+    a last line with the address of the page and the date of the version."""
+    words = WORDS[lang]
+    base = settings["base_url"]
+    counts = {}
+    for entry in entries:
+        counts[type_of(entry)] = counts.get(type_of(entry), 0) + 1
+    if lang == "en":
+        per_type = [words["count"] % (counts[k], words["types"][k]) for k in TYPE_ORDER if counts.get(k)]
+    else:
+        per_type = [words["count"] % (words["types"][k], counts[k]) for k in TYPE_ORDER if counts.get(k)]
+    home = HOME_PAGES[lang]
+    contact = "%s/%s" % (base, posixpath.join(posixpath.dirname(home), "contact.htm"))
+    address = "%s/%s" % (base, CV_PAGES[lang])
+    day = history.head_time.strftime("%Y-%m-%d") if history.head_time else datetime.date.today().isoformat()
+    lines = ['<div class="cv-print">',
+             '\t<h2 class="section-heading">%s</h2>' % esc(words["cv_pubs"]),
+             '\t<p>%s %s <a href="%s/%s">%s/%s</a></p>'
+             % (esc(words["cv_total"] % (len(entries), words["join"].join(per_type))), esc(words["cv_list"]),
+                base, PUBS_PAGE, base, PUBS_PAGE),
+             '\t<p>%s <a href="%s">%s</a></p>' % (esc(words["cv_contact"]), esc(contact), esc(contact)),
+             '\t<p class="cv-print__last">%s</p>' % esc("%s · %s" % (address, day)),
+             '</div>']
+    return "".join("%s%s\n" % (indent, line) for line in lines)
+
+
+CHROME_NAMES = ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "chrome",
+                "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+                "/Applications/Chromium.app/Contents/MacOS/Chromium")
+
+
+def find_chrome():
+    """The Chrome of the machine: the value of CHROME, or the first name that is found."""
+    named = os.environ.get("CHROME", "").strip()
+    for name in ([named] if named else []) + list(CHROME_NAMES):
+        path = name if os.path.isabs(name) and os.access(name, os.X_OK) else shutil.which(name)
+        if path:
+            return path
+    return None
+
+
+def print_cv(out, chrome):
+    """Prints the three built profile pages to PDF files in cv/, with the print style
+    of the pages. Chrome reads the files of the build from the disk."""
+    os.makedirs(os.path.join(out, CV_FOLDER), exist_ok=True)
+    for lang in LANGS:
+        page = os.path.join(out, CV_PAGES[lang])
+        target = os.path.join(out, CV_FILES[lang])
+        with tempfile.TemporaryDirectory() as profile:
+            cmd = [chrome, "--headless=new", "--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage", "--disable-background-networking", "--no-first-run",
+                   "--user-data-dir=" + profile, "--no-pdf-header-footer", "--print-to-pdf-no-header",
+                   "--print-to-pdf=" + target, "file://" + page]
+            try:
+                done = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=180)
+            except (OSError, subprocess.TimeoutExpired) as exc:
+                raise Stop("Chrome did not print %s: %s" % (CV_PAGES[lang], exc))
+        if done.returncode != 0 or not os.path.isfile(target) or os.path.getsize(target) < 1000:
+            raise Stop("Chrome did not print %s (exit %d): %s"
+                       % (CV_PAGES[lang], done.returncode, done.stdout.decode("utf-8", "replace")[-600:]))
+
+
+# --------------------------------------------------------------------------
 # JSON-LD of the publications
 # --------------------------------------------------------------------------
 
@@ -565,8 +749,11 @@ def write(out, rel, text):
         fh.write(text)
 
 
-def build(root, out, base_url=None):
+def build(root, out, base_url=None, cv=False):
     settings = read_settings(root, base_url)
+    chrome = find_chrome() if cv else None
+    if cv and not chrome:
+        raise Stop("--cv needs Chrome or Chromium. None was found: install one, or name it in the variable CHROME.")
     base = settings["base_url"]
     site = Site(root)
     out_abs = os.path.abspath(out)
@@ -577,6 +764,8 @@ def build(root, out, base_url=None):
     for name in GENERATED:
         if name in files and name != "feed.xml":
             raise Stop("the repository contains %s, which the build writes" % name)
+    if any(f.startswith(CV_FOLDER + "/") for f in files):
+        raise Stop("the repository contains the folder %s/, which the build writes" % CV_FOLDER)
     for lang in LANGS:
         if settings["share_image"][lang] not in site.files:
             raise Stop("%s: the share image %s does not exist" % (SETTINGS, settings["share_image"][lang]))
@@ -602,11 +791,25 @@ def build(root, out, base_url=None):
 
     # The pages.
     indexable = []
+    selected, newest = home_lists(entries)
+    for rel in list(HOME_PAGES.values()) + list(CV_PAGES.values()):
+        if rel not in pages or not pages[rel].indexable:
+            raise Stop("%s is missing or has no slot 'build:head'" % rel)
     for rel, page in pages.items():
         text = page.text
         if page.indexable:
             indexable.append(page)
             text = HEAD_SLOT.sub(lambda m: head_block(page, m.group(1), settings, groups, history), text)
+            if rel == HOME_PAGES.get(page.lang):
+                if len(HOME_SELECTED_SLOT.findall(text)) != 1 or len(HOME_NEWEST_SLOT.findall(text)) != 1:
+                    raise Stop("%s lacks the slot 'build:home-selected' or the slot 'build:home-newest'" % rel)
+                text = HOME_SELECTED_SLOT.sub(lambda m: home_section("selected", selected, page.lang, m.group(1)), text)
+                text = HOME_NEWEST_SLOT.sub(lambda m: home_section("newest", newest, page.lang, m.group(1)), text)
+            if rel == CV_PAGES.get(page.lang):
+                if len(CV_BUTTON_SLOT.findall(text)) != 1 or len(CV_PRINT_SLOT.findall(text)) != 1:
+                    raise Stop("%s lacks the slot 'build:cv-button' or the slot 'build:cv-print'" % rel)
+                text = CV_BUTTON_SLOT.sub(lambda m: cv_button(page.lang, m.group(1)) if cv else "", text)
+                text = CV_PRINT_SLOT.sub(lambda m: cv_print_block(page.lang, entries, settings, history, m.group(1)), text)
             if rel == PUBS_PAGE:
                 if len(LIST_SLOT.findall(text)) != 1 or len(JSONLD_SLOT.findall(text)) != 1:
                     raise Stop("%s lacks the slot 'build:pubs-list' ... 'build:end' or the slot 'build:pubs-jsonld'" % rel)
@@ -654,12 +857,18 @@ def build(root, out, base_url=None):
     write(out, "sitemap.xml", "\n".join(lines))
     write(out, "robots.txt", "User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % base)
 
+    # The CV files. Chrome reads the finished pages, so this step comes last.
+    if cv:
+        print_cv(out, chrome)
+
     # build.json: what was built. The time is the time of the commit, so that two
     # builds of one commit are equal.
     count = sum(len(names) for _, _, names in os.walk(out)) + 1
     info = {"commit": history.head or "unknown",
             "commit_time": history.head_time.strftime("%Y-%m-%dT%H:%M:%SZ") if history.head_time else None,
             "base_url": base,
+            "cv": [CV_FILES[lang] for lang in LANGS] if cv else [],
+            "home": {"selected": [e["id"] for e in selected], "newest": [e["id"] for e in newest]},
             "counts": {"pages": len(indexable), "publications": len(entries), "files": count}}
     write(out, MARKER, json.dumps(info, indent=2) + "\n")
     return info, history
@@ -670,16 +879,22 @@ def main(argv=None):
     ap.add_argument("--out", default="_site", help="the folder to write (default: _site)")
     ap.add_argument("--root", default=ROOT, help="the folder of the repository (default: the folder above scripts/)")
     ap.add_argument("--base-url", help="the address of the site, in place of base_url of %s" % SETTINGS)
+    ap.add_argument("--cv", action="store_true",
+                    help="print the three profile pages to cv/*.pdf with Chrome, and write the button "
+                         "'Download CV (PDF)' into them")
     args = ap.parse_args(argv)
     out = args.out if os.path.isabs(args.out) else os.path.join(os.getcwd(), args.out)
     try:
-        info, history = build(os.path.abspath(args.root), out, args.base_url)
+        info, history = build(os.path.abspath(args.root), out, args.base_url, args.cv)
     except Stop as exc:
         print("build.py stopped: %s" % exc)
         return 1
     print("build.py: %s written: %d pages for search engines, %d publications, %d files, commit %s"
           % (args.out, info["counts"]["pages"], info["counts"]["publications"], info["counts"]["files"],
              info["commit"][:7]))
+    print("build.py: home pages: %d selected and %d newest publications. CV files: %s"
+          % (len(info["home"]["selected"]), len(info["home"]["newest"]),
+             ", ".join(info["cv"]) if info["cv"] else "not printed (run with --cv)"))
     if history.shallow:
         print("Note: this clone has only a part of the history, so the dates of the sitemap can be too new. "
               "A full clone gives the right dates.")

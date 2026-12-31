@@ -524,6 +524,58 @@ button:focus-visible {
 }
 .news-list p { margin: 0; color: var(--ink-soft); line-height: 1.5; font-size: .94rem; }
 
+/* ----- Publication lists of the home pages (written by scripts/build.py) ----- */
+.home-pubs__list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+.home-pubs__list li {
+	padding: .55rem 0;
+	border-bottom: 1px dashed var(--line);
+	line-height: 1.5;
+	font-size: .94rem;
+	color: var(--ink-soft);
+}
+.home-pubs__list li:last-child { border-bottom: 0; }
+.home-pubs__authors::after { content: ":"; }
+.home-pubs__authors b, .home-pubs__authors strong { color: var(--ink); }
+.home-pubs__title { font-weight: 600; }
+.home-pubs__venue { display: block; color: var(--muted); font-style: italic; font-size: .9rem; }
+.home-pubs__notes { display: block; margin-top: .15rem; }
+.home-pubs__notes span {
+	display: inline-block;
+	margin: 0 .35rem .15rem 0;
+	padding: .05rem .5rem;
+	font-family: var(--font-sans);
+	font-size: .72rem;
+	color: var(--accent);
+	background: var(--accent-bg);
+	border-radius: 999px;
+}
+.home-pubs__more {
+	margin: .5rem 0 0;
+	font-family: var(--font-sans);
+	font-size: .82rem;
+}
+
+/* ----- The CV: the button of the profile pages, and the lines that only print shows ----- */
+.cv-download { margin: 0 0 1.25rem; }
+.cv-button {
+	display: inline-block;
+	padding: .4rem .95rem;
+	font-family: var(--font-sans);
+	font-size: .82rem;
+	font-weight: 600;
+	color: var(--accent);
+	background: var(--accent-bg);
+	border: 1px solid var(--accent);
+	border-radius: 999px;
+}
+.cv-button:hover { color: #fff; background: var(--accent); }
+:root[data-theme="dark"] .cv-button:hover { color: var(--bg); }
+.cv-print { display: none; }
+
 .news-rss {
 	float: right;
 	font-family: var(--font-sans);
@@ -1071,4 +1123,18 @@ body.has-search-open { overflow: hidden; }
 	.site-header, .site-footer, .theme-toggle, .lang-switcher, .portrait-pause, .noscript-nav { display: none; }
 	body { background: #fff; color: #000; }
 	a { color: #000; border: 0; text-decoration: underline; }
+
+	/* The profile pages in print are the CV (scripts/build.py --cv prints them to PDF). */
+	.cv-download, .cv-tip, .profile-toc, .skip-link, .search-overlay { display: none !important; }
+	.cv-print { display: block; }
+	.cv-print__last { margin-top: 1.5rem; padding-top: .4rem; border-top: 1px solid #999; font-family: var(--font-sans); font-size: .75rem; color: #555; }
+	/* Always the same portrait, whatever frame the page shows at the moment. */
+	.profile-meta img { content: url("../images/ptaszynski.jpg"); opacity: 1 !important; box-shadow: none; }
+	.profile-meta .portrait-wrap img + img { display: none; }
+	.profile-section h2, .profile-section h3, .activities-year, .cv-print h2 { break-after: avoid; }
+	.profile-timeline dt, .profile-timeline dd, .activities-list li, .profile-meta, .cv-print p { break-inside: avoid; }
+	.profile-section { break-inside: auto; }
+	h1, h2, h3 { break-after: avoid; }
+	p, li { orphans: 3; widows: 3; }
 }
+@page { size: A4; margin: 16mm 15mm 16mm; }

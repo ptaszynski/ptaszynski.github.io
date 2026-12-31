@@ -64,7 +64,10 @@ TRANSLATED_PAGES = ("index.html", "profile.htm", "research.htm", "demos.htm", "c
 PUB_TYPES = ("book", "journal", "conference", "local", "talk", "patent", "dissertation", "other")
 PUB_FIELDS = ("id", "type", "year", "authors", "title", "venue", "image", "links")
 # Fields that an entry may leave out. A field that is present contains text.
-PUB_OPTIONAL = ("authors_alt", "title_alt", "journal", "note", "doi", "bibtex")
+PUB_OPTIONAL = ("authors_alt", "title_alt", "journal", "note", "doi", "bibtex", "date")
+# An optional field that is a whole number: the place of the entry among the selected publications.
+PUB_NUMBERS = ("selected",)
+DATE_RE = re.compile(r"(\d{4})-(\d{2})(?:-(\d{2}))?")
 # The keys of a link. 'label' and 'url' are printed by the page. The other keys are
 # written by scripts/open_pdfs.py for a link that it changed to an official free PDF.
 LINK_KEYS = ("label", "url")
@@ -123,6 +126,18 @@ def doi_problem(doi):
         return "ends with a punctuation mark that is no part of the DOI"
     return None
 # Images that mark an award or an invitation. They are not covers.
+def date_problem(date):
+    """A reason why a value of the field date is not YYYY-MM-DD or YYYY-MM, or None."""
+    m = DATE_RE.fullmatch(date)
+    if not m:
+        return "does not have the form YYYY-MM-DD or YYYY-MM"
+    try:
+        datetime.date(int(m.group(1)), int(m.group(2)), int(m.group(3) or 1))
+    except ValueError:
+        return "is not a day of the calendar"
+    return None
+
+
 BADGE_IMAGES = {"images/best.png", "images/invited.png", "images/invitedpaper.png",
                 "images/googlepatentslogo.png"}
 
@@ -654,6 +669,7 @@ def check_publications(site, res):
     if not data["publications"]:
         problems.append("the list 'publications' is empty")
     seen = {}
+    selected = {}
     classes, local_problems = pdf_source_classes(site)
     for n, e in enumerate(data["publications"]):
         where = "entry %d" % n
@@ -667,7 +683,7 @@ def check_publications(site, res):
             if field not in e:
                 problems.append("%s: the field '%s' is missing" % (where, field))
         for field in e:
-            if field not in PUB_FIELDS and field not in PUB_OPTIONAL:
+            if field not in PUB_FIELDS and field not in PUB_OPTIONAL and field not in PUB_NUMBERS:
                 problems.append("%s: unknown field %r (the fields are listed in '_schema')" % (where, field))
         if not isinstance(eid, str) or not re.fullmatch(r"p[0-9]{4}", eid):
             problems.append("%s: the id does not have the form p0000" % where)
@@ -691,6 +707,16 @@ def check_publications(site, res):
             if field in e and (not isinstance(e[field], str) or not strip_ws(e[field]) or e[field] != strip_ws(e[field])):
                 problems.append("%s: the field '%s' is empty, is not text, or begins or ends with white space"
                                 % (where, field))
+        if isinstance(e.get("date"), str) and date_problem(e["date"]):
+            problems.append("%s: the field 'date' %s" % (where, date_problem(e["date"])))
+        if "selected" in e:
+            place = e["selected"]
+            if isinstance(place, bool) or not isinstance(place, int) or place < 1:
+                problems.append("%s: the field 'selected' is not a whole number from 1" % where)
+            elif place in selected:
+                problems.append("%s: the number %d of 'selected' is also used by %s" % (where, place, selected[place]))
+            else:
+                selected[place] = eid
         if isinstance(e.get("doi"), str) and doi_problem(e["doi"]):
             problems.append("%s: the field 'doi' %s" % (where, doi_problem(e["doi"])))
         if isinstance(e.get("note"), str) and any(not strip_ws(part) for part in e["note"].split(";")):
@@ -741,6 +767,14 @@ def check_publications(site, res):
     res.hard_test("publications.htm draws the types of scripts/check_site.py (TYPE_ORDER)",
                   [] if sorted(drawn) == sorted(PUB_TYPES) else
                   ["TYPE_ORDER of publications.htm is %s, PUB_TYPES is %s" % (drawn, list(PUB_TYPES))])
+    # assets/site.js holds the type order that the search and the list share.
+    shared = []
+    if "assets/site.js" in site.files:
+        m = re.search(r"const\s+PUB_TYPE_ORDER\s*=\s*\[([^\]]*)\]", site.text("assets/site.js"))
+        shared = re.findall(r"[\"']([a-z]+)[\"']", m.group(1)) if m else []
+    res.hard_test("assets/site.js names the types of scripts/check_site.py in their order (PUB_TYPE_ORDER)",
+                  [] if shared == list(PUB_TYPES) else
+                  ["PUB_TYPE_ORDER of assets/site.js is %s, PUB_TYPES is %s" % (shared, list(PUB_TYPES))])
     return entries
 
 
@@ -859,6 +893,9 @@ def count_publications(site, res, entries):
             http.append("%s: image %s" % (e.get("id"), image.strip()))
     res.counter("label_file_or_host", "link label that is a file name or a host name", bad_labels)
     res.counter("pub_http", "link or image with a plain http:// address in assets/publications.json", http)
+    res.counter("date_year_differs", "entry whose field 'date' names another year than its field 'year'",
+                ["%s: date %s, year %s" % (e.get("id"), e["date"], e.get("year")) for e in entries
+                 if isinstance(e.get("date"), str) and e["date"][:4] != str(e.get("year"))])
     res.counter("url_whitespace", "address with white space in assets/publications.json", white)
     res.counter("url_empty", "address that is empty or only 'https://' in assets/publications.json", empty)
     res.counter("badge_cover", "badge or logo used as cover",
@@ -1095,7 +1132,8 @@ def check_site(site, res, entries):
 
 # Files that only scripts/build.py writes. They exist in the built site and not in
 # the repository, so a script may name them.
-BUILT_ONLY_FILES = {"build.json", "sitemap.xml", "robots.txt"}
+BUILT_ONLY_FILES = {"build.json", "sitemap.xml", "robots.txt",
+                    "cv/ptaszynski-cv-en.pdf", "cv/ptaszynski-cv-ja.pdf", "cv/ptaszynski-cv-pl.pdf"}
 
 
 def check_js_literals(source, rel, site, missing, data_links, photos_links, where):
@@ -2015,13 +2053,13 @@ def check_author_lines(res, entries):
     res.counter("jsonld_authors_unsplit", "author line that the build cannot split into names", items)
 
 
-def main_built(folder, root):
+def main_built(folder, root, with_cv=False):
     """The tests of a folder that scripts/build.py wrote. These tests have no limits:
     every one of them passes or fails."""
     import check_built                    # here, because check_built.py imports this file
     res = Results()
     try:
-        check_built.run_built(folder, res, source_root=root)
+        check_built.run_built(folder, res, source_root=root, with_cv=with_cv)
     except Stop as exc:
         print("check_site.py --built stopped: %s" % exc)
         print("\nRESULT: FAIL (the check could not read the built site)")
@@ -2063,6 +2101,8 @@ def main(argv=None):
     ap.add_argument("--built", metavar="FOLDER",
                     help="test a folder that scripts/build.py wrote (for example _site), "
                          "in place of the source files")
+    ap.add_argument("--cv", action="store_true",
+                    help="with --built: the three CV files must be there (the build ran with --cv)")
     args = ap.parse_args(argv)
     root = os.path.abspath(args.root)
     for stream in (sys.stdout, sys.stderr):
@@ -2073,7 +2113,7 @@ def main(argv=None):
         return 2
 
     if args.built:
-        return main_built(os.path.abspath(args.built), root)
+        return main_built(os.path.abspath(args.built), root, args.cv)
 
     try:
         res, summary = run(root, args.test_run)

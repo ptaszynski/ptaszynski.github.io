@@ -91,6 +91,13 @@
 		</ul>
 	</section>
 
+	<!-- ============== 業績 ==============
+	     2つのリストは assets/publications.json から作られます。サイトの公開時に scripts/build.py が書き込みます：
+	     「selected」フィールドのある業績と、最新の書籍・学術雑誌論文・国際会議論文5件。ソースのページにはどちらも表示されません。
+	-->
+	<!-- build:home-selected  scripts/build.py writes the selected publications here, when an entry is marked. -->
+	<!-- build:home-newest  scripts/build.py writes the newest publications here. -->
+
 	<!-- ============== 自己紹介 ============== -->
 	<section aria-labelledby="about-heading">
 		<h2 class="section-heading" id="about-heading">自己紹介</h2>

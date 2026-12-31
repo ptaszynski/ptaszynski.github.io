@@ -40,10 +40,10 @@
 			box-shadow: 0 4px 12px rgba(0,0,0,0.06);
 		}
 		.pubs-toolbar.is-compact .pubs-filters,
-		.pubs-toolbar.is-compact .pubs-count { display: none; }
+		.pubs-toolbar.is-compact .pubs-side { display: none; }
 		.pubs-toolbar.is-compact.is-expanded { padding-bottom: .6rem; }
-		.pubs-toolbar.is-compact.is-expanded .pubs-filters { display: flex; }
-		.pubs-toolbar.is-compact.is-expanded .pubs-count { display: block; }
+		.pubs-toolbar.is-compact.is-expanded .pubs-filters,
+		.pubs-toolbar.is-compact.is-expanded .pubs-side { display: flex; }
 		.pubs-search {
 			display: flex;
 			gap: .5rem;
@@ -74,12 +74,37 @@
 			outline-offset: 1px;
 			border-color: var(--accent);
 		}
+		.pubs-side {
+			display: flex;
+			align-items: center;
+			gap: .7rem;
+		}
 		.pubs-count {
 			font-family: var(--font-sans);
 			font-size: .85rem;
 			color: var(--muted);
 			white-space: nowrap;
 		}
+		/* The download of the shown entries as one .bib file. */
+		.pubs-bib-all {
+			font-family: var(--font-sans);
+			font-size: .8rem;
+			padding: .3rem .7rem;
+			background: var(--bg);
+			color: var(--ink-soft);
+			border: 1px solid var(--line-strong);
+			border-radius: var(--radius);
+			cursor: pointer;
+			white-space: nowrap;
+			display: inline-flex;
+			align-items: center;
+			gap: .35rem;
+			transition: background .15s ease, color .15s ease, border-color .15s ease;
+		}
+		.pubs-bib-all svg { width: 13px; height: 13px; }
+		.pubs-bib-all:hover:not(:disabled),
+		.pubs-bib-all:focus-visible { color: var(--accent); border-color: var(--accent); background: var(--accent-bg); }
+		.pubs-bib-all:disabled { opacity: .45; cursor: not-allowed; }
 		.pubs-filters {
 			grid-column: 1 / -1;
 			display: flex;
@@ -377,6 +402,7 @@
 
 		@media (max-width: 600px) {
 			.pubs-toolbar { grid-template-columns: 1fr; }
+			.pubs-side { justify-content: space-between; }
 			.pub { grid-template-columns: 36px 1fr; gap: .6rem; }
 			.pub__cover { width: 36px; }
 			.pub__cover--empty { height: 36px; }
@@ -403,7 +429,10 @@
 				<option value="all">All years</option>
 			</select>
 		</div>
-		<div class="pubs-count" role="status"><span id="pubs-shown">…</span> shown</div>
+		<div class="pubs-side">
+			<div class="pubs-count" role="status"><span id="pubs-shown">…</span> shown</div>
+			<button type="button" class="pubs-bib-all" id="pubs-bib-all" disabled title="Download the shown entries as one BibTeX file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Download .bib</button>
+		</div>
 		<div class="pubs-filters" id="pubs-filters" role="group" aria-label="Filter by type">
 			<!-- Filled by JS -->
 		</div>
@@ -455,7 +484,8 @@
 
 	const state = {
 		all: [],
-		filter: "all",   // "all" or one of TYPE_ORDER
+		shown: [],       // the entries that the list shows now, in the order of the list
+		filter: "all",   // "all", "selected" or one of TYPE_ORDER
 		year: "all",     // "all" or a year as text
 		query: "",
 		id: "",          // the id of the one entry to show, from the address ?id=p0102
@@ -491,37 +521,15 @@
 
 	// ---- Search ------------------------------------------------
 
-	// The search compares texts without capitals, diacritics and hyphens,
-	// so "Ptaszyński" finds "Ptaszynski" and "low resource" finds "low-resource".
-	const PLAIN = { "ł": "l", "ø": "o", "đ": "d", "ß": "ss", "æ": "ae", "œ": "oe", "ı": "i" };
-	function fold(s) {
-		return String(s == null ? "" : s).toLowerCase()
-			.replace(/[łøđßæœı]/g, (c) => PLAIN[c])
-			.normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
-			.replace(/[\u002d\u00ad\u2010-\u2015\u2212]/g, "");
-	}
+	// The rules of the search are in assets/site.js (window.sitePubs), where the
+	// search of the site uses them too: texts are compared without capitals,
+	// diacritics and hyphens, and every word of the query must occur in the entry.
+	let pubs = null;
+	const fold = (s) => pubs.fold(s);
+	const matchQuery = (p, q) => pubs.matches(p, q);
 
-	const HAY = new Map();
-	function hayOf(p) {
-		let hay = HAY.get(p);
-		if (hay == null) {
-			const type = typeOf(p);
-			hay = fold([p.title, p.title_alt, p.authors, p.authors_alt, p.venue, p.year, p.note, p.doi,
-				TYPE_META[type].label, type].filter((v) => v != null).join(" "));
-			HAY.set(p, hay);
-		}
-		return hay;
-	}
-
-	// A hyphen of the query divides two words: "low-resource" and "low resource"
-	// find the same entries. The full-width hyphen of a Japanese keyboard
-	// becomes a plain hyphen first.
-	function matchQuery(p, q) {
-		const tokens = fold(String(q == null ? "" : q).normalize("NFKD").replace(/[\u002d\u00ad\u2010-\u2015\u2212]/g, " ")).split(/\s+/).filter(Boolean);
-		if (!tokens.length) return true;
-		const hay = hayOf(p);
-		return tokens.every((tok) => hay.includes(tok));
-	}
+	// A selected publication has a number in the field "selected".
+	const isSelected = (p) => Number.isInteger(p.selected) && p.selected > 0;
 
 	// ---- One entry ---------------------------------------------
 
@@ -635,12 +643,14 @@
 
 	function render() {
 		const list = el("#pubs-list");
+		const tokens = pubs.queryTokens(state.query);
 		const shown = state.id
 			? state.all.filter((p) => p.id === state.id)
 			: state.all.filter((p) =>
-				(state.filter === "all" || typeOf(p) === state.filter) &&
+				(state.filter === "all" || (state.filter === "selected" ? isSelected(p) : typeOf(p) === state.filter)) &&
 				(state.year === "all" || String(p.year) === state.year) &&
-				matchQuery(p, state.query));
+				matchQuery(p, tokens));
+		state.shown = [];
 
 		let remark = state.remark;
 		if (state.id) remark = `One entry is shown. <a href="publications.htm">Show all publications</a>`;
@@ -649,6 +659,7 @@
 		if (!shown.length) {
 			list.innerHTML = html + `<p class="pubs-empty">No publications match your filters.</p>`;
 			el("#pubs-shown").textContent = "0";
+			el("#pubs-bib-all").disabled = true;
 			return;
 		}
 
@@ -669,12 +680,14 @@
 					html += `<div class="pub-year">${esc(y)}</div>`;
 				}
 				html += renderPub(p);
+				state.shown.push(p);
 			});
 			if (t === "journal") html += impactRemark();
 		});
 
 		list.innerHTML = html;
 		el("#pubs-shown").textContent = shown.length;
+		el("#pubs-bib-all").disabled = !(state.bib && state.shown.some((p) => state.bib.records[p.id]));
 	}
 
 	// A change of the search, of a type or of the year ends the view of one entry.
@@ -700,10 +713,13 @@
 		state.all.forEach((p) => { const t = typeOf(p); counts[t] = (counts[t] || 0) + 1; });
 		const wrap = el("#pubs-filters");
 		const all = `<button class="filter-btn is-active" data-type="all" type="button" aria-pressed="true">All · ${counts.all}</button>`;
+		// The chip "Selected" exists only when an entry is marked.
+		const marked = state.all.filter(isSelected).length;
+		const selected = marked ? `<button class="filter-btn" data-type="selected" type="button" aria-pressed="false">★ Selected · ${marked}</button>` : "";
 		const typed = TYPE_ORDER.filter((t) => counts[t]).map((t) =>
 			`<button class="filter-btn" data-type="${t}" type="button" aria-pressed="false">${esc(TYPE_META[t].label)} · ${counts[t]}</button>`
 		).join("");
-		wrap.innerHTML = all + typed;
+		wrap.innerHTML = all + selected + typed;
 
 		wrap.addEventListener("click", (e) => {
 			const btn = e.target.closest(".filter-btn");
@@ -850,8 +866,58 @@
 		});
 	}
 
+	// ---- The shown entries as one .bib file ---------------------
+
+	// What the list shows, in words, for the comment line of the file.
+	function filterWords() {
+		if (state.id) return "the entry " + state.id;
+		const parts = [];
+		if (state.filter === "selected") parts.push("selected publications");
+		else if (state.filter !== "all") parts.push("type " + TYPE_META[state.filter].label);
+		if (state.year !== "all") parts.push("year " + state.year);
+		if (state.query) parts.push('search "' + state.query + '"');
+		return parts.join(", ") || "all entries";
+	}
+
+	// The name of the file follows the filter: ptaszynski-publications-journal-2024.bib.
+	function filterFileName() {
+		const parts = ["ptaszynski"];
+		if (state.id) parts.push(state.id);
+		else {
+			parts.push("publications");
+			if (state.filter !== "all") parts.push(state.filter);
+			if (state.year !== "all") parts.push(state.year);
+			if (state.query) {
+				const words = state.query.normalize("NFKC").toLowerCase()
+					.replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-+|-+$/g, "").slice(0, 40).replace(/-+$/, "");
+				if (words) parts.push("search", words);
+			}
+		}
+		return parts.join("-") + ".bib";
+	}
+
+	function bindBibFile() {
+		el("#pubs-bib-all").addEventListener("click", () => {
+			if (!state.bib || !window.PubBibtex || !state.shown.length) return;
+			const now = new Date();
+			const day = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, "0"), String(now.getDate()).padStart(2, "0")].join("-");
+			const text = window.PubBibtex.file(state.shown, state.bib, { filter: filterWords(), date: day });
+			// A Blob of a string is UTF-8 without a byte order mark.
+			const url = URL.createObjectURL(new Blob([text], { type: "application/x-bibtex;charset=utf-8" }));
+			const a = document.createElement("a");
+			a.href = url;
+			a.download = filterFileName();
+			document.body.appendChild(a);
+			a.click();
+			a.remove();
+			setTimeout(() => URL.revokeObjectURL(url), 1000);
+			const say = el("#pubs-announce");
+			if (say) { say.textContent = ""; setTimeout(() => { say.textContent = "The BibTeX file was downloaded."; }, 30); }
+		});
+	}
+
 	// The address can name a search (?q=), a type (?type=journal), a year
-	// (?year=2024) and one entry (?id=p0102). The pages of the site use these
+	// (?year=2024), the selected publications (?selected=1) and one entry (?id=p0102). The pages of the site use these
 	// forms to link into the list. A value that the list does not have is
 	// named in a remark, and the list is shown without it.
 	function applyUrlQuery() {
@@ -872,6 +938,12 @@
 			const known = TYPE_ORDER.find((t) => t === type.toLowerCase() && state.all.some((p) => typeOf(p) === t));
 			if (known) state.filter = known;
 			else remarks.push(`This list has no type “${esc(type)}”, so the entries of all types are shown.`);
+		}
+
+		// The selected publications: only when no type is named and an entry is marked.
+		if (/^(1|true|yes)$/i.test((params.get("selected") || "").trim()) && state.filter === "all") {
+			if (state.all.some(isSelected)) state.filter = "selected";
+			else remarks.push("This list has no selected publications at the moment, so all entries are shown.");
 		}
 
 		const year = (params.get("year") || "").trim();
@@ -918,6 +990,10 @@
 
 	async function init() {
 		try {
+			// assets/site.js is loaded after the page is read: wait for it.
+			if (document.readyState === "loading") await new Promise((done) => document.addEventListener("DOMContentLoaded", done, { once: true }));
+			pubs = window.sitePubs;
+			if (!pubs) throw new Error("assets/site.js did not load");
 			const r = await fetch("assets/publications.json", { cache: "no-cache" });
 			if (!r.ok) throw new Error("HTTP " + r.status);
 			const data = await r.json();
@@ -940,6 +1016,7 @@
 			buildYears();
 			bindSearch();
 			bindBibtex();
+			bindBibFile();
 			bindCovers();
 			bindToolbarCompact();
 			applyUrlQuery();
