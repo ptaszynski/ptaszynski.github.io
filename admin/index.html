@@ -2,6 +2,7 @@
 <html lang="en" data-site-depth="1">
 <head>
 	<meta charset="utf-8">
+	<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Admin · Add publication</title>
 	<meta name="robots" content="noindex, nofollow">
@@ -157,8 +158,8 @@
 		<h2>Sign in with a GitHub Personal Access Token</h2>
 		<p class="muted small">
 			This page is 100% static — there is no backend. To save a new publication, it commits to
-			the GitHub repo via your token, which lives only in your browser
-			(<code>localStorage</code>) and is sent only to <code>api.github.com</code>.
+			the GitHub repo via your token, which is sent only to <code>api.github.com</code>.
+			The token stays in this browser tab and is forgotten when you close the tab.
 		</p>
 
 		<details class="help">
@@ -182,7 +183,7 @@
 			<label for="pat">Personal access token</label>
 			<div>
 				<input type="password" id="pat" autocomplete="off" placeholder="github_pat_…" spellcheck="false">
-				<p class="hint">Stays in your browser only. Use the masked field; revoke at <a href="https://github.com/settings/tokens?type=beta" rel="noopener" target="_blank">github.com/settings/tokens</a>.</p>
+				<p class="hint">Kept until you close this tab. Use the masked field; revoke at <a href="https://github.com/settings/tokens?type=beta" rel="noopener" target="_blank">github.com/settings/tokens</a>.</p>
 			</div>
 		</div>
 		<div class="admin-row">
@@ -305,6 +306,9 @@
 		return el;
 	};
 
+	// The banner takes HTML, so every value from outside goes through esc().
+	const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
 	function setBanner(elSel, kind, msg) {
 		const wrap = $(elSel);
 		wrap.innerHTML = `<div class="status-banner ${kind}">${msg}</div>`;
@@ -321,17 +325,21 @@
 	}
 
 	// ---------- Token storage ----------
+	// The token is kept for this tab only (sessionStorage). Every page of this
+	// address can read localStorage, so a token that an earlier version of this
+	// page saved there is removed when the page opens.
+	try { localStorage.removeItem("admin_gh_token"); } catch (_) { /* storage is off */ }
 	const LS = {
-		token:  () => localStorage.getItem("admin_gh_token") || "",
+		token:  () => sessionStorage.getItem("admin_gh_token") || "",
 		repo:   () => localStorage.getItem("admin_gh_repo")  || guessRepo(),
 		branch: () => localStorage.getItem("admin_gh_branch") || "main",
 		set:    (t, r, b) => {
-			if (t) localStorage.setItem("admin_gh_token", t);
+			if (t) sessionStorage.setItem("admin_gh_token", t);
 			if (r) localStorage.setItem("admin_gh_repo", r);
 			if (b) localStorage.setItem("admin_gh_branch", b);
 		},
 		clear:  () => {
-			localStorage.removeItem("admin_gh_token");
+			sessionStorage.removeItem("admin_gh_token");
 			// keep repo/branch — they're not secret
 		},
 	};
@@ -472,11 +480,11 @@
 			.then(u => {
 				LS.set(t, r, b);
 				setBanner("#auth-status", "ok",
-					`Signed in as <strong>${u.login}</strong>. Repo <code>${r}@${b}</code> is reachable.`);
+					`Signed in as <strong>${esc(u.login)}</strong>. Repo <code>${esc(r)}@${esc(b)}</code> is reachable.`);
 				paint();
 			})
 			.catch(err => setBanner("#auth-status", "err",
-				`Couldn't authenticate or access <code>${PUB_PATH}</code> in <code>${r}</code>: ${err.message}.<br>Token needs <em>Contents: Read and write</em> on that repo.`));
+				`Couldn't authenticate or access <code>${PUB_PATH}</code> in <code>${esc(r)}</code>: ${esc(err.message)}.<br>Token needs <em>Contents: Read and write</em> on that repo.`));
 	}
 
 	function onSignOut() {
@@ -544,11 +552,11 @@
 			const commitUrl = res.commit && res.commit.html_url;
 			setBanner("#form-status", "ok",
 				`Saved as <strong>${id}</strong>. ` +
-				(commitUrl ? `<a href="${commitUrl}" rel="noopener" target="_blank">View commit ↗</a>` : "") +
+				(commitUrl ? `<a href="${esc(commitUrl)}" rel="noopener" target="_blank">View commit ↗</a>` : "") +
 				` &middot; <a href="../publications.htm#t-${entry.type}">View publications page ↗</a>`);
 			onReset();
 		} catch (err) {
-			setBanner("#form-status", "err", `Save failed: ${err.message}`);
+			setBanner("#form-status", "err", `Save failed: ${esc(err.message)}`);
 		} finally {
 			btn.disabled = false;
 		}

@@ -2,6 +2,20 @@
 
 All notable changes to the personal homepage.
 
+## 2026-12-31: Security fixes
+
+- Admin page: the GitHub token stays in the browser tab and is forgotten
+  when the tab closes. A token saved by the earlier version is removed.
+  Values from outside are escaped in the status messages.
+- Buy Me a Coffee and Ko-fi are plain links. The pages load no script and
+  no button picture from these two sites.
+- Every page that runs a script has a Content Security Policy, which
+  refuses scripts from other sites.
+- Publications: quotation marks in links are escaped, p0264 links to the
+  present address of its model, and p0265 no longer lists that model.
+
+---
+
 ## 2026-05-20 — Phase 8.5: Icon fixes (Bluesky swap, Reddit/GitHub theming)
 
 - **Bluesky theme variants swapped** — they were inverted on screen.

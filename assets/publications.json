@@ -4718,7 +4718,7 @@
         },
         {
           "label": "model @ HuggingFace 🤗",
-          "url": "https://huggingface.co/arcsoul"
+          "url": "https://huggingface.co/kit-nlp/bert-base-japanese-review-feature-multi-label-analysis"
         }
       ],
       "id": "p0264"
@@ -4731,10 +4731,6 @@
       "venue": "北海道NLPミーティング／言語獲得と理解研究会報告 LAU Technical Reports (LAU Summer 2024) , pp. 49-54, 2024.09.28-29, 釧路, slides , recording (Live) , recording (Webex)",
       "image": null,
       "links": [
-        {
-          "label": "model @ HuggingFace 🤗",
-          "url": "https://huggingface.co/arcsoul"
-        },
         {
           "label": "recording (Webex)",
           "url": "https://www.youtube.com/watch?v=rLrwF0PL4ts&t=21305s"
