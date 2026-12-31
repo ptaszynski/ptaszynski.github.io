@@ -1,9 +1,12 @@
 # Scripts
 
-This folder contains the two checks of the site, the check of the external addresses, the search for free PDFs, the program for the impact factors and the two scripts of the migration of May 2026.
+This folder contains the build of the published site, the two checks of the site, the check of the external addresses, the search for free PDFs, the program for the impact factors and the two scripts of the migration of May 2026.
 
 | File | Purpose |
 |---|---|
+| `build.py` | Writes the published site to `_site/`: the source files, the tags in the `<head>` of every page, the plain publication list, `sitemap.xml`, `robots.txt` and `build.json`. |
+| `check_built.py` | The tests of a built site. `check_site.py --built _site` runs them. |
+| `share-card.html`, `share_images.js` | The page and the program that draw the three share images in `images/share/`. |
 | `check_site.py` | Checks the data files, the pages and the links of the site. |
 | `check_limits.json` | The highest allowed value of each counter of `check_site.py`. |
 | `protected_strings.txt` | Wording that must stay in the pages. |
@@ -26,6 +29,86 @@ Day to day:
 - To edit the CV, edit `profile.htm`, `ja/profile.htm` and `pl/profile.htm`.
 - To add a news item, edit `assets/news.json` and run `python3 scripts/build_news.py` (see "The news" below).
 - After an edit, run `python3 scripts/check_site.py`. After an edit of a publication, also run `node scripts/bibtex_check.js`.
+- To see the site as GitHub publishes it, run `python3 scripts/build.py` and serve the folder `_site/` (see "The build" below).
+
+## The build
+
+The pages of the repository are written by hand and work as they are. `build.py` copies the site to a folder (default `_site/`) and adds the parts that a program can derive from the pages and the data files. The script needs Python 3.9 or later and no extra package, and it changes no file of the repository.
+
+```bash
+python3 scripts/build.py                                   # writes _site/
+python3 scripts/build.py --out /tmp/site                   # writes another folder
+python3 scripts/build.py --base-url https://example.org    # builds once with another address
+python3 scripts/check_site.py --built _site                # tests the built site
+```
+
+Two builds of the same commit are identical, byte for byte. The script refuses to write into a folder that contains files and no `build.json`, so a wrong `--out` cannot overwrite other work.
+
+### assets/site.json
+
+| Key | Content |
+|---|---|
+| `base_url` | The address of the site, without a slash at the end. Every generated address starts with this value. |
+| `site_name` | The name of the site for shared links, per language. |
+| `share_image` | The share image of each language (1200 x 630 px, PNG). |
+| `person` | The name, the other spellings of the name, the position, the university, the portrait and the profile addresses (`sameAs`) for the structured data. |
+| `kept_as_written` | Folders whose pages the build copies unchanged (the old demo under `repository/demo/`). |
+
+### What the build writes
+
+- Into the `<head>` of every page for search engines: the canonical address, the tags for shared links (Open Graph and Twitter), and, on a page with Japanese and Polish versions, the links between the language versions (`hreflang` for `en`, `ja`, `pl` and `x-default`, as absolute addresses). The title and the description come from the `<title>` and the description of the page itself.
+- Into the six home and profile pages: structured data of the types `ProfilePage` and `Person` (JSON-LD). The date `dateModified` is the date of the last commit that changed the page.
+- Into `publications.htm`: every publication as plain HTML, in the markup that the page script draws, and structured data with one node per publication (`ScholarlyArticle` for a journal or conference paper, `Thesis` for a dissertation, `CreativeWork` for the rest). The page script replaces the plain list with the interactive one. Without JavaScript, the plain list stays.
+- Into a forwarding page (`links.htm`, `repository/*.htm`): the canonical address of the page that it forwards to.
+- `sitemap.xml` with every page for search engines and the date of the last commit that changed the page or its data file, `robots.txt` with the address of the sitemap, and `build.json` with the commit, its time, the address and the counts.
+- `feed.xml` and the address in `assets/bibtex.js`, with the address of `base_url`.
+
+The build leaves out `scripts/`, `.github/`, `page-template.html`, `README.md`, `CHANGELOG.md` and the hidden files apart from `.nojekyll`.
+
+### Slots
+
+The build writes only into named places of a page. A slot is an HTML comment that starts with `build:` and the name of the slot. Every page for search engines has the slot `build:head` after its description. `publications.htm` also has `build:pubs-list` (closed by `build:end`) and `build:pubs-jsonld`. `page-template.html` contains the slot for a new page.
+
+A page for search engines is every page without `<meta name="robots" content="noindex">` and outside the folders of `kept_as_written`. The build stops with a message when such a page lacks the slot, a title, a description or the `lang` attribute, or when it contains a canonical link, a `hreflang` link, a share tag or structured data written by hand. So these tags have one source.
+
+### The tests of the built site
+
+`python3 scripts/check_site.py --built _site` runs ten tests. Each one passes or fails, without limits:
+
+1. `build.json` states the commit, the address and the counts, and the files that are not for the published site are left out.
+2. No page contains an unfilled slot.
+3. Every page for search engines has exactly one canonical address under `base_url`, a title, a description and the share tags, and is smaller than 1 MB.
+4. The three share images are PNG files of 1200 x 630 px below 300 KB.
+5. The three versions of a translated page list the same four `hreflang` addresses, and each address is the canonical address of its page.
+6. `sitemap.xml` lists exactly the canonical addresses, and `robots.txt` states the sitemap.
+7. Every block of structured data parses, the `Person` node is the same on the six home and profile pages, and the publications page has one node per entry with the right type, title, year and DOI.
+8. The plain publication list has every entry of `assets/publications.json` with its title, authors, venue and link addresses.
+9. No page links to a file that the build leaves out.
+10. `feed.xml`, the BibTeX code and every generated tag use the address of `build.json`.
+
+The counter `jsonld_authors_unsplit` of the source check counts the author lines that the build cannot split into names (a line with a bracket, a slash, "et al." or "with"). For such an entry, the structured data states the whole line as one name.
+
+### The share images
+
+`images/share/share-en.png`, `share-ja.png` and `share-pl.png` are stored in the repository. To draw them again, for example after a change of the portrait or the position, serve the repository and run the program (it needs Node.js with Playwright):
+
+```bash
+python3 -m http.server 8000 &
+node scripts/share_images.js http://localhost:8000
+```
+
+The texts of the card are in `scripts/share-card.html`.
+
+### The workflow publish.yml
+
+| Job | What it does | When |
+|---|---|---|
+| `check` | `check_site.py`, `bibtex_check.js` and `validate_html.sh` on the source files, with Python 3.9 and with the newest Python | Every pull request, every push to `improvement` and `main`, and a start by hand |
+| `build` | `build.py`, `check_site.py --built _site`, and the HTML validation of the built pages | As above |
+| `deploy` | Publishes `_site/` to GitHub Pages | Only on `main`, only after `check` and `build` passed, and only when the source of GitHub Pages is "GitHub Actions" |
+| `verify` | Waits until `build.json` of the live site shows the commit of the run, then reads `sitemap.xml`, `robots.txt` and the three home pages | After `deploy` |
+
+The workflow reads no secret and uses only actions of GitHub itself. Its default permission is `contents: read`. Only the job `deploy` can write, and only to GitHub Pages. `README.md`, part "Publication", describes the setting of the source and the way back.
 
 ## The publication list
 
@@ -118,7 +201,7 @@ The script needs Python 3.9 or later and no extra package. It changes no file un
 python3 scripts/check_site.py
 ```
 
-The script prints every test with its result. The last line starts with `RESULT: pass` or `RESULT: FAIL`. The exit code is 0 for a pass and 1 for a failure. A wrong option or an unknown counter name ends the script with the exit code 2. GitHub runs the same script on every pull request and on every push to `main` and `improvement` (see `.github/workflows/check.yml`).
+The script prints every test with its result. The last line starts with `RESULT: pass` or `RESULT: FAIL`. The exit code is 0 for a pass and 1 for a failure. A wrong option or an unknown counter name ends the script with the exit code 2. GitHub runs the same script on every pull request and on every push to `main` and `improvement` (see `.github/workflows/publish.yml`).
 
 | Option | Effect |
 |---|---|
@@ -128,6 +211,7 @@ The script prints every test with its result. The last line starts with `RESULT:
 | `--lower-limits` | Stores the present value of every counter that is below its limit. |
 | `--add-limit NAME` | Stores the present value as the first limit of the counter `NAME`, which has no limit yet. `--add-limit all` does this for every such counter. |
 | `--root DIR` | Checks the copy of the site in the folder `DIR`. |
+| `--built DIR` | Tests the built site in the folder `DIR` in place of the source files (see "The build"). |
 | `--test-run` | For the test of a workflow on a work branch: skips the test of the push triggers, and allows `links.yml` and `open-pdfs.yml` the temporary trigger `push`. |
 
 The script reads the list of files from git (tracked files and new files outside the patterns of `.gitignore`). Outside a git clone, the script reads the folder itself and skips the test of the unpublished folders.
@@ -153,7 +237,8 @@ A hard test must always pass.
 - A push starts a workflow only for the branches `improvement` and `main`. A workflow may be tested through a temporary push trigger for one work branch. That trigger is removed before the merge, and this test fails while the trigger exists. The option `--test-run` skips this one test.
 - No file contains a string in the form of a GitHub token (`ghp_` and the related prefixes with 36 characters, or `github_pat_` with 22 or more characters). The test reads the files that git tracks and the files of `.github/workflows`. In a folder that is not a git clone, it reads only the workflow files.
 - `publications.htm` contains the block of the link check (`id="link-check"`, with the places for the date, the link to the report and the link to the history), and `assets/site.js` contains the four strings of the block once per language and calls `bindLinkCheck()`. A block inside an HTML comment does not count.
-- `.github/workflows/impact-factors.yml` has the trigger `workflow_dispatch` alone and exactly the permissions `contents: write`, `issues: write` and `pages: write` at the top level. A job or a step sets no permissions of its own, and the word `secrets` does not appear outside a comment. The push of the table goes to the branch of the run, no push names a fixed branch of the site, and the steps that commit, ask for a build and open an issue have the condition that the run is on `main`.
+- `.github/workflows/impact-factors.yml` has the trigger `workflow_dispatch` alone and exactly the permissions `contents: write`, `issues: write`, `pages: write` and `actions: write` at the top level. A job or a step sets no permissions of its own, and the word `secrets` does not appear outside a comment. The push of the table goes to the branch of the run, no push names a fixed branch of the site, and the steps that commit, ask for a build and open an issue have the condition that the run is on `main`.
+- `.github/workflows/publish.yml` has the triggers `pull_request`, `push` and `workflow_dispatch`, the permission `contents: read` alone at the top level, and write permissions only for `pages` and `id-token` (job `deploy`). It uses only actions of GitHub itself with a version, the word `secrets` does not appear outside a comment, the job `deploy` runs only on `main` and only when GitHub Pages takes the site from the workflow, and its steps run the three source checks, the build and the tests of the built site.
 - The table `assets/impact_factors.json` is well formed: every journal has the keys of the schema, every value has its year, its source address and the date of its check, and a value stands only on a journal with `in_jcr` `yes`. No venue contains impact factor text, an entry has no value of its own, and the field `journal` of an entry is written as the table writes the name. These are the tests of `impact_factors.py check`. Its warnings appear as notes.
 - The three profile pages (`profile.htm`, `ja/profile.htm`, `pl/profile.htm`) have the same number of entries in every section, and in every year of the Professional Activities.
 - No page (`.htm`, `.html`, `.xml`) and no `.json`, `.js` or `.css` file of `assets/` contains a damaged character: U+0080 to U+009F, an Arabic letter, or the replacement character U+FFFD. Such characters were left in the English profile by a faulty conversion of Japanese text.
@@ -172,6 +257,7 @@ Counters over `assets/publications.json`:
 | `shared_url` | an address that more than one entry uses and that is absent from `shared_links_allow.txt` |
 | `shared_image` | a cover that more than one entry uses and that is absent from `shared_links_allow.txt` |
 | `link_twice_in_entry` | an address that one entry lists more than once |
+| `jsonld_authors_unsplit` | an entry whose author line the build cannot split into names (see "The build") |
 | `label_twice_in_entry` | a label that one entry gives to more than one link, so that the reader cannot tell the links apart |
 | `venue_double_pipe` | an entry with `\|\|` in its venue |
 | `venue_space_before_comma` | an entry with a space before a comma in its venue |
@@ -453,7 +539,7 @@ The function `judge()` of `impact_factors.py` contains the rule, and the command
 
 `.github/workflows/impact-factors.yml` ("Update impact factors") runs `update` on GitHub's network. The workflow has no schedule. Once a year, open the tab "Actions", choose "Update impact factors" and press "Run workflow". GitHub shows this button only to an account with write access to the repository.
 
-A run on the branch `main` commits the changed table with a message that starts with `data:`, asks GitHub for a build of the pages, and opens an issue with the changed values and the journals that need a look. Before the commit, the workflow runs `selftest` and `check_site.py`. A run on another branch changes no file.
+A run on the branch `main` commits the changed table with a message that starts with `data:`, publishes it, and opens an issue with the changed values and the journals that need a look. Before the commit, the workflow runs `selftest` and `check_site.py`. A push by a workflow starts no publication by itself. So the workflow reads the source of GitHub Pages: with "Deploy from a branch" it asks GitHub for a build of the pages, and with "GitHub Actions" it starts `publish.yml`. A run on another branch changes no file.
 
 | Field | Use |
 |---|---|
@@ -533,7 +619,7 @@ A link in the HTML of a page (`<a href>`) needs no line, because the browser con
 
 ## HTML validation
 
-`sh scripts/validate_html.sh` validates every page with html-validate (version 11.30.0, fetched with `npx`) against the rules of the HTML standard (`htmlvalidate.json`). The old demo under `repository/demo/` is left out. The validation reads the files as they are stored, so it does not cover the parts that `assets/site.js` writes into a page.
+`sh scripts/validate_html.sh` validates every page of the repository, and `sh scripts/validate_html.sh _site` every page of a built site, with html-validate (version 11.30.0, fetched with `npx`) against the rules of the HTML standard (`htmlvalidate.json`). The old demo under `repository/demo/` is left out. The validation reads the files as they are stored, so it does not cover the parts that `assets/site.js` writes into a page.
 
 ## The migration scripts
 

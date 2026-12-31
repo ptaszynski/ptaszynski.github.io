@@ -2,6 +2,49 @@
 
 All notable changes to the personal homepage.
 
+## 2026-12-31: Generator, publishing workflow and search engines
+
+- Build: `scripts/build.py` copies the hand-written site to `_site/` and
+  adds what a program can derive from it. The source files stay the place
+  of every edit, and they still work without the build. `_site/` is never
+  committed. Two builds of one commit are identical.
+- Search engines: every page has a canonical address and tags for shared
+  links (Open Graph and Twitter), written by the build from the title and
+  the description of the page. Before, only the three home pages had share
+  tags. The translated pages name their three language versions with
+  absolute addresses. The build also writes `sitemap.xml`, `robots.txt`
+  and `build.json`.
+- Structured data: the six home and profile pages describe the same
+  person (`ProfilePage` and `Person`), and the publications page has one
+  node for each of the 440 publications.
+- Publications page: the built page contains the whole list as plain
+  HTML, so a search engine or a visitor without JavaScript reads all 440
+  entries. With JavaScript, the page works as before.
+- Share images: one image of 1200 x 630 px per language in
+  `images/share/`, with the name, the position, the university and the
+  portrait.
+- One source for the address of the site: `base_url` in
+  `assets/site.json`. The head tags that were written by hand are
+  removed from the pages (the links between the language versions on 17
+  pages, the share tags and the structured data on the three home pages,
+  the canonical links of the nine forwarding pages). The language switch
+  computes its three addresses from the address of the page.
+- Workflow: `publish.yml` replaces `check.yml`. The jobs `check` and
+  `build` test the source files and the built site on every pull request
+  and every push to `improvement` and `main`. The jobs `deploy` and
+  `verify` publish and verify the built site from `main`, once the source
+  of GitHub Pages is set to "GitHub Actions". Until then GitHub publishes
+  the branch as before. `README.md`, part "Publication", describes the
+  setting and the way back.
+- Checks: `check_site.py --built _site` runs ten tests on the built site.
+  The source check has one more hard test (the publishing workflow) and
+  one more counter (`jsonld_authors_unsplit`).
+- Admin page: after a save to `main`, the page waits until the live site
+  shows the saved commit and then reports "Published". After five
+  minutes without that, it links to the runs of the workflow.
+- Impact factor workflow: after its commit it asks for a build of the
+  pages or starts `publish.yml`, according to the source of GitHub Pages.
+
 ## 2026-12-31: Code and accessibility
 
 - Phones: the header has two rows (89 px, before 135 px), and the menu can

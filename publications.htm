@@ -7,9 +7,8 @@
 
 	<meta name="author" content="Michal Ptaszynski">
 	<meta name="description" content="Publications by Michal Ptaszynski — books, journals, conference and workshop papers. Searchable and filterable.">
+	<!-- build:head  scripts/build.py writes the canonical address, the links between the language versions, the tags for shared links and the structured data here. -->
 
-	<link rel="alternate" hreflang="en" href="publications.htm">
-	<link rel="alternate" hreflang="x-default" href="publications.htm">
 	<link rel="icon" href="images/favico.ico" type="image/x-icon">
 	<script>/* The theme, before the page is drawn: the stored choice of the visitor, or the system setting. */(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
 	<link rel="stylesheet" href="assets/site.css">
@@ -273,6 +272,8 @@
 			position: relative;
 			display: inline-block;
 		}
+		/* In the list that the build writes as plain HTML: the place of the button, not shown. */
+		.pub__bib-space { visibility: hidden; }
 		.pub__bib-btn {
 			font-family: var(--font-sans);
 			font-size: .7rem;
@@ -409,6 +410,7 @@
 	</div>
 
 	<div id="pubs-list">
+		<!-- build:pubs-list  scripts/build.py replaces the lines down to "build:end" with the whole list as plain HTML. The script below then draws the interactive list in its place. -->
 		<p class="pubs-empty" id="pubs-loading">Loading publications…</p>
 		<noscript>
 			<p class="pubs-empty">This page draws the list with JavaScript. Without it, the publications are listed on
@@ -416,6 +418,7 @@
 			<a href="https://orcid.org/0000-0002-1910-9183">ORCID</a>, and the data of this list is the file
 			<a href="assets/publications.json">assets/publications.json</a>.</p>
 		</noscript>
+		<!-- build:end -->
 	</div>
 	<!-- A screen reader hears a copied record here, and not the whole list at every key. -->
 	<p class="visually-hidden" id="pubs-announce" role="status"></p>
@@ -432,6 +435,7 @@
 
 <div data-include="footer"></div>
 
+<!-- build:pubs-jsonld  scripts/build.py writes the structured data of the entries here. -->
 <script src="assets/bibtex.js"></script>
 <script>
 (function () {
@@ -950,11 +954,13 @@
 			const local = location.protocol === "file:"
 				? ` This page was opened as a file. Run a local server in the folder of the site: <code>python3 -m http.server</code>.`
 				: "";
+			console.error(e);
+			// The published page already contains the list as plain HTML. It stays.
+			if (el("#pubs-list .pub")) return;
 			el("#pubs-list").innerHTML =
 				`<p class="pubs-empty" role="alert">The list of publications could not be loaded. Please load the page again. ` +
 				`The publications are also listed on <a href="https://scholar.google.com/citations?hl=en&amp;user=LX94fE4AAAAJ">Google Scholar</a> ` +
 				`and <a href="https://orcid.org/0000-0002-1910-9183">ORCID</a>.${local}</p>`;
-			console.error(e);
 		}
 	}
 

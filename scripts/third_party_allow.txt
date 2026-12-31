@@ -32,3 +32,4 @@ doi.org                    link  the admin page strips this address from a paste
 orcid.org                  link  the publications page links to ORCID when the list cannot load
 scholar.google.com         link  the publications page links to Google Scholar when the list cannot load
 ptaszynski.github.io       link  the address of the site itself in a BibTeX record
+github.com                 link  the admin page links to the runs of the publishing workflow when a publication takes more than five minutes

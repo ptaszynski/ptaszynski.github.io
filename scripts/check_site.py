@@ -1093,6 +1093,11 @@ def check_site(site, res, entries):
     check_news(site, res, pages)
 
 
+# Files that only scripts/build.py writes. They exist in the built site and not in
+# the repository, so a script may name them.
+BUILT_ONLY_FILES = {"build.json", "sitemap.xml", "robots.txt"}
+
+
 def check_js_literals(source, rel, site, missing, data_links, photos_links, where):
     """Local files named in a string of a script."""
     basenames = {}
@@ -1119,7 +1124,7 @@ def check_js_literals(source, rel, site, missing, data_links, photos_links, wher
             data_links.append("%s: '%s'" % (where, value))
         elif first == "photos":
             photos_links.append("%s: '%s'" % (where, value))
-        elif not any(c in site.files or c in site.dirs for c in candidates):
+        elif not any(c in site.files or c in site.dirs or c in BUILT_ONLY_FILES for c in candidates):
             missing.append("%s: '%s'" % (where, value))
 
 
@@ -1389,6 +1394,7 @@ WORKFLOW_DIR = ".github/workflows"
 LINKS_WORKFLOW = WORKFLOW_DIR + "/links.yml"
 PDFS_WORKFLOW = WORKFLOW_DIR + "/open-pdfs.yml"
 IMPACT_WORKFLOW = WORKFLOW_DIR + "/impact-factors.yml"
+PUBLISH_WORKFLOW = WORKFLOW_DIR + "/publish.yml"
 IMPACT_TABLE = "assets/impact_factors.json"
 # The branches whose pushes may start a workflow. A workflow is tested through a
 # temporary push trigger for one work branch, which is removed before the merge.
@@ -1598,8 +1604,8 @@ def check_workflows(site, res, test_run):
         if any(re.search(r"\bsecrets\b", line, re.I) for _, line in yaml_lines(text)):
             problems.append("the file names the context 'secrets' outside a comment")
         permissions = workflow_permissions(text)
-        if permissions != {"contents": "write", "issues": "write", "pages": "write"}:
-            problems.append("the permissions are %s, expected contents, issues and pages: write only"
+        if permissions != {"contents": "write", "issues": "write", "pages": "write", "actions": "write"}:
+            problems.append("the permissions are %s, expected contents, issues, pages and actions: write only"
                             % (json.dumps(permissions, sort_keys=True)))
         if workflow_inner_permissions(text):
             problems.append("a job or a step sets permissions of its own, and only the top level may set them")
@@ -1612,8 +1618,44 @@ def check_workflows(site, res, test_run):
         if sum("github.ref == 'refs/heads/main'" in line for line in lines) < 3:
             problems.append("the steps that commit, ask for a build and open an issue do not all have "
                             "the condition github.ref == 'refs/heads/main'")
-    res.hard_test("%s has the trigger workflow_dispatch only, the permissions contents, issues and pages: "
-                  "write only, reads no secret, and commits only in a run on main" % IMPACT_WORKFLOW, problems)
+    res.hard_test("%s has the trigger workflow_dispatch only, the permissions contents, issues, pages and "
+                  "actions: write only, reads no secret, and commits only in a run on main" % IMPACT_WORKFLOW, problems)
+
+    # The publishing workflow. It checks every pull request, and it publishes only
+    # from the live branch. Only the job deploy may write, and only to GitHub Pages.
+    problems = []
+    if PUBLISH_WORKFLOW not in triggers:
+        problems.append("%s is missing" % PUBLISH_WORKFLOW)
+    else:
+        found, text = triggers[PUBLISH_WORKFLOW]
+        if set(found) != {"pull_request", "push", "workflow_dispatch"}:
+            problems.append("the triggers are %s, expected pull_request, push and workflow_dispatch"
+                            % (", ".join(sorted(found)) or "(not found)"))
+        if any(re.search(r"\bsecrets\b", line, re.I) for _, line in yaml_lines(text)):
+            problems.append("the file names the context 'secrets' outside a comment")
+        if workflow_permissions(text) != {"contents": "read"}:
+            problems.append("the permissions of the top level are %s, expected contents: read only"
+                            % json.dumps(workflow_permissions(text), sort_keys=True))
+        lines = [line for _, line in yaml_lines(text)]
+        writes = sorted(set(m.group(1) for line in lines
+                            for m in [re.match(r"\s*([a-z-]+):\s*write\s*$", line)] if m))
+        if writes != ["id-token", "pages"]:
+            problems.append("the jobs have the write permissions %s, expected pages and id-token (job deploy) only"
+                            % (", ".join(writes) or "(none)"))
+        used = sorted(set(m.group(1) for line in lines for m in [re.search(r"\buses:\s*(\S+)", line)] if m))
+        for action in used:
+            if not re.fullmatch(r"actions/[a-z-]+@v\d+", action):
+                problems.append("the action %s is not one of GitHub's own actions with a version" % action)
+        if not any("github.ref == 'refs/heads/main'" in line and "needs.build.outputs.deploy == 'yes'" in line
+                   for line in lines):
+            problems.append("the job deploy lacks the condition that it runs only on main and only when "
+                            "GitHub Pages takes the site from the workflow")
+        for name in ("check_site.py", "bibtex_check.js", "validate_html.sh", "build.py", "check_site.py --built"):
+            if not any(name in line for line in lines):
+                problems.append("no step runs %s" % name)
+    res.hard_test("%s has the triggers pull_request, push and workflow_dispatch, reads no secret, uses only "
+                  "GitHub's own actions, and only its job deploy can write, on main only" % PUBLISH_WORKFLOW,
+                  problems)
 
     # A push trigger starts a workflow only for the work branch and the live branch.
     if test_run:
@@ -1932,6 +1974,7 @@ def run(root, test_run=False):
     check_profile(site, res)
     check_link_check_block(site, res)
     check_third_party(site, res, entries)
+    check_author_lines(res, entries)
     summary = {"pages": len(site.pages()), "entries": len(entries),
                "links": sum(len(links_of(e)) for e in entries), "protected_strings": total,
                "files": len(site.files), "files_from_git": site.from_git}
@@ -1963,6 +2006,47 @@ def store_limits(root, args, res, limits):
     return new
 
 
+def check_author_lines(res, entries):
+    """The author lines that scripts/build.py cannot split into names. For such an
+    entry the structured data of the publications page states the line as one name."""
+    import build                          # here, because build.py imports this file
+    items = ["%s: %s" % (e.get("id"), collapse(str(e.get("authors"))))
+             for e in entries if build.split_authors(e.get("authors")) is None]
+    res.counter("jsonld_authors_unsplit", "author line that the build cannot split into names", items)
+
+
+def main_built(folder, root):
+    """The tests of a folder that scripts/build.py wrote. These tests have no limits:
+    every one of them passes or fails."""
+    import check_built                    # here, because check_built.py imports this file
+    res = Results()
+    try:
+        check_built.run_built(folder, res, source_root=root)
+    except Stop as exc:
+        print("check_site.py --built stopped: %s" % exc)
+        print("\nRESULT: FAIL (the check could not read the built site)")
+        return 1
+    except Exception:
+        traceback.print_exc()
+        print("\nRESULT: FAIL (an error inside the check, see the lines above)")
+        return 1
+    print("check_site.py --built %s" % folder)
+    failed = 0
+    print("\nHard tests")
+    for name, ok, details in res.hard:
+        print("  %-4s %s" % ("ok" if ok else "FAIL", name))
+        if not ok:
+            failed += 1
+            for d in details[:60]:
+                print("         - %s" % d)
+            if len(details) > 60:
+                print("         - ... and %d more" % (len(details) - 60))
+    for note in res.notes:
+        print("\nNote: %s" % note)
+    print("\nRESULT: %s (%d hard test(s) failed)" % ("pass" if not failed else "FAIL", failed))
+    return 0 if not failed else 1
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Checks of the site. See scripts/README.md.")
     ap.add_argument("--root", default=ROOT, help="folder of the site (default: the folder above scripts/)")
@@ -1976,6 +2060,9 @@ def main(argv=None):
                          "('all' for every such counter)")
     ap.add_argument("--test-run", action="store_true",
                     help="for the test of a workflow on a work branch: skip the test of the push triggers")
+    ap.add_argument("--built", metavar="FOLDER",
+                    help="test a folder that scripts/build.py wrote (for example _site), "
+                         "in place of the source files")
     args = ap.parse_args(argv)
     root = os.path.abspath(args.root)
     for stream in (sys.stdout, sys.stderr):
@@ -1984,6 +2071,9 @@ def main(argv=None):
     if args.json and not os.path.isdir(os.path.dirname(os.path.abspath(args.json))):
         print("The folder of %s does not exist." % args.json)
         return 2
+
+    if args.built:
+        return main_built(os.path.abspath(args.built), root)
 
     try:
         res, summary = run(root, args.test_run)
