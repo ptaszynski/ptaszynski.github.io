@@ -38,7 +38,7 @@ python3 -m http.server 8000
 ├── research.htm             # projects
 ├── publications.htm         # JSON-driven; renders assets/publications.json
 ├── demos.htm                # live demos, datasets and code
-├── photos.htm               # event index; per-event galleries are not in repo
+├── photos.htm               # photo galleries, drawn from assets/galleries.json
 ├── contact.htm
 ├── ja/, pl/                 # Japanese and Polish versions of the home, profile,
 │                            #   research, demos and contact pages

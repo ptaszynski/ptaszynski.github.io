@@ -2,6 +2,20 @@
 
 All notable changes to the personal homepage.
 
+## 2026-12-31: Photo galleries
+
+- Photos page: one card per gallery under the year headings, with the
+  event, the place, the dates and the number of photos. A card opens the
+  thumbnails of the gallery (`photos.htm?g=<id>`), and a thumbnail opens
+  the photo in a viewer (`photos.htm?g=<id>&p=<number>`) with buttons,
+  arrow keys, swipe and a counter. The 25 links into the old gallery
+  folders, which never worked on this site, are gone.
+- `assets/galleries.json` is the only source of the galleries (25
+  galleries, 1,373 photos), and `scripts/galleries.py` writes the photo
+  lists, the gallery list of the page and the lines of the site search.
+- The image files have no metadata, and search engines are asked not to
+  index them. The page offers the removal of a photo on request.
+
 ## 2026-12-27: Michal's answers after Sessions 6, 7 and 9
 
 - Publications: four new entries (the book of 2027 with CRC Press, in
