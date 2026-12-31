@@ -2,1702 +2,3148 @@
  "_comment": "Ties each entry of assets/publications.json to its records at the citation sources. Written by scripts/fetch_data.py. A row with how 'doi' or 'title' was matched by rule, a row with how 'approved' was approved by hand and is never changed by the program. 'sources' lists the sources that a run asks, and 'main' is the one whose count the page shows first. See scripts/README.md, part 'Citation counts'.",
  "entries": {
   "p0005": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.1007/978-3-030-66527-2_10",
-     "how": "doi",
-     "id": "cb936f0740f5dc7c69c5229d52342b83f5bc34cc",
-     "title": "Towards Better Text Processing Tools for the Ainu Language",
+     "doi": "",
+     "how": "approved",
+     "id": "EYYDruWGBe4C",
+     "title": "Towards better text processing tools for the Ainu language",
+     "venue": "Language and Technology Conference, 131-145, 2017",
      "year": 2017
     }
    ]
   },
   "p0006": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.1007/978-3-031-05328-3_20",
-     "how": "doi",
-     "id": "13386295f13d54f4bb4d4096576c6a236d09eca9",
+     "doi": "",
+     "how": "approved",
+     "id": "FPJr55Dyh1AC",
      "title": "Evaluating Natural Language Processing tools for Polish during PolEval 2019",
+     "venue": "Language and Technology Conference, 303-321, 2019",
      "year": 2019
     }
    ]
   },
   "p0007": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.1007/978-3-030-25719-4_54",
-     "how": "doi",
-     "id": "28d1eaf86ed62c7aafcd695c4a318c0a99a169c5",
-     "title": "Automatically Estimating Meaning Ambiguity of Emoticons",
+     "doi": "",
+     "how": "approved",
+     "id": "Fu2w8maKXqMC",
+     "title": "Automatically estimating meaning ambiguity of emoticons",
+     "venue": "Biologically Inspired Cognitive Architectures Meeting, 411-416, 2019",
      "year": 2019
     }
    ]
   },
   "p0008": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.1007/978-3-030-25719-4_50",
-     "how": "doi",
-     "id": "f2d76e5d70da16752134509331236282bc3717fb",
+     "doi": "",
+     "how": "approved",
+     "id": "kzcrU_BdoSEC",
      "title": "Emotional and Moral Impressions Associated with Buddhist Religious Terms in Japanese Blogs-Preliminary Analysis",
+     "venue": "Biologically Inspired Cognitive Architectures Meeting, 387-392, 2019",
      "year": 2019
     }
    ]
   },
   "p0009": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
-     "how": "title",
-     "id": "c06b87655d85725cc75741fae22732bff4e8fa0d",
-     "title": "Automatic Cyberbullying Detection: Emerging Research and Opportunities",
+     "how": "approved",
+     "id": "_Ybze24A_UAC",
+     "title": "Automatic cyberbullying detection: Emerging research and opportunities: Emerging research and opportunities",
+     "venue": "IGI Global, 2018",
      "year": 2018
     }
    ]
   },
   "p0011": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.1007/978-3-662-47227-9_8",
-     "how": "doi",
-     "id": "8bc4dd2c931f40a3958ce1b8eedbdbe83bd76cf8",
+     "doi": "",
+     "how": "title",
+     "id": "a0OBvERweLwC",
      "title": "A System for Recommendation of Accommodation Facilities Adaptable to User Interest",
+     "venue": "Tourism Informatics: Towards Novel Knowledge Based Approaches, 107-118, 2015",
      "year": 2015
     }
    ]
   },
   "p0012": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.1201/b16413-19",
-     "how": "doi",
-     "id": "ab54721369cf66f44f2a798f3d0065096a12f8d9",
-     "title": "Mining User Generated Content: Index",
+     "doi": "",
+     "how": "approved",
+     "id": "CHSYGLWDkRkC",
+     "title": "189 Annotating Japanese Blogs with Syntactic and Affective Information",
+     "venue": "Mining User Generated Content, 189-221, 2014",
+     "year": 2014
+    },
+    {
+     "doi": "",
+     "how": "title",
+     "id": "4MWp96NkSFoC",
+     "title": "Annotating Japanese blogs with syntactic and affective information",
+     "venue": "",
      "year": 2014
     }
    ]
   },
   "p0014": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.3233/978-1-61499-050-5-289",
-     "how": "doi",
-     "id": "485b81c79da942f7a334ac56becf97724309599f",
-     "title": "A Step Towards Emotion Aware Joking AI: Multiagent Humor-Equipped Conversational System",
+     "doi": "",
+     "how": "approved",
+     "id": "isC4tDSrTZIC",
+     "title": "A Step Towards Emotion Aware Joking AI: Multiagent HumorYEquipped Conversational System",
+     "venue": "Agents and Ambient Intelligence: Achievements and Challenges in the …, 2012",
      "year": 2012
     }
    ]
   },
   "p0015": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.4018/978-1-4666-0954-9.ch012",
-     "how": "doi",
-     "id": "7552a85564910f026189a74cc3eab564233743bf",
+     "doi": "",
+     "how": "title",
+     "id": "mB3voiENLucC",
      "title": "Science of Emoticons: Research Framework and State of the Art in Analysis of kaomoji-type Emoticons",
+     "venue": "Speech, Image, and Language Processing for Human Computer Interaction: Multi …, 2012",
      "year": 2012
     }
    ]
   },
   "p0016": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
      "how": "title",
-     "id": "48d045ac944ced3fdcba26fd3170f14da87ffd17",
+     "id": "HoB7MX3m0LUC",
      "title": "Emotion Awareness in Dialog Agents: Affect Analysis of Textual Input Utterance and its Application in Human-Computer Interaction",
+     "venue": "(No Title), 2011",
      "year": 2011
     }
    ]
   },
   "p0017": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.5772/8384",
-     "how": "doi",
-     "id": "e2ad588bead317613744b4dc8c25af8180c1919f",
-     "title": "Towards Socialized Machines: Emotions and Sense of Humour in Conversational Agents",
+     "doi": "",
+     "how": "approved",
+     "id": "GtLg2Ama23sC",
+     "title": "T “wards S “cialized Machines: Em “ti “ns and Sense “f Hum “ur in C “nversati “nal Agents",
+     "venue": "",
+     "year": null
+    },
+    {
+     "doi": "",
+     "how": "title",
+     "id": "9ZlFYXVOiuMC",
+     "title": "Towards socialized machines: Emotions and sense of humour in conversational agents",
+     "venue": "Web intelligence and intelligent agents 173, 2010",
      "year": 2010
     }
    ]
   },
   "p0018": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.1007/978-3-030-14526-2_9",
-     "how": "doi",
-     "id": "e2c6ad392749ac61de076908f050da2f29f9ed4e",
-     "title": "Study on Game Information Analysis for Support to Tactics and Strategies in Curling",
+     "doi": "",
+     "how": "approved",
+     "id": "1yQoGdGgb4wC",
+     "title": "Study on game information analysis for support to tactics and strategies in curling",
+     "venue": "International Congress on Sports Science Research and Technology Support …, 2016",
      "year": 2016
     }
    ]
   },
   "p0019": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.1007/978-3-319-41661-8_64",
-     "how": "doi",
-     "id": "4b1dd17dbe1a7cc8e9cea5ed046419cfa05733f7",
-     "title": "Towards Joking, Humor Sense Equipped and Emotion Aware Conversational Systems",
-     "year": 2017
+     "doi": "",
+     "how": "approved",
+     "id": "SP6oXDckpogC",
+     "title": "Towards joking, humor sense equipped and emotion aware conversational Systems",
+     "venue": "Advances in Affective and Pleasurable Design: Proceedings of the AHFE 2016 …, 2016",
+     "year": 2016
     }
    ]
   },
-  "p0032": {
-   "s2": [
+  "p0020": {
+   "scholar": [
     {
-     "doi": "10.3390/app14135912",
-     "how": "doi",
-     "id": "d760d2e1cc88b713affcf4943c4fe326764b27fc",
-     "title": "Application of Artificial Intelligence Methods in Processing of Emotions, Decisions, and Opinions",
+     "doi": "",
+     "how": "title",
+     "id": "uDGL6kOW6j0C",
+     "title": "Language Models Are Polyglots: Language Similarity Predicts Cross-Lingual Transfer Learning Performance",
+     "venue": "Machine Learning and Knowledge Extraction 8 (3), 65, 2026",
+     "year": 2026
+    }
+   ]
+  },
+  "p0021": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "4X0JR2_MtJMC",
+     "title": "Why So Meme? A Comparative and Explainable Analysis of Multimodal Hateful Meme Detection",
+     "venue": "Machine Learning and Knowledge Extraction 8 (2), 50, 2026",
+     "year": 2026
+    }
+   ]
+  },
+  "p0022": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "vDZJ-YLwNdEC",
+     "title": "Whom to pity, whom to scold? Effects of empathetic and normative AI-assisted interventions on aggressive Reddit users with different activity profiles",
+     "venue": "Information Processing & Management 63 (2), 104316, 2026",
+     "year": 2026
+    }
+   ]
+  },
+  "p0023": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "gKiMpY-AVTkC",
+     "title": "Automated evaluation of tourism motivation from Chinese tourists in Japan using transformers",
+     "venue": "Current Issues in Tourism, 1-21, 2025",
+     "year": 2025
+    }
+   ]
+  },
+  "p0024": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "Ak0FvsSvgGUC",
+     "title": "Svm, bert, or llm? a comparative study on multilingual instructed deception detection",
+     "venue": "AI 6 (9), 239, 2025",
+     "year": 2025
+    }
+   ]
+  },
+  "p0025": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "5icHVeHT4IsC",
+     "title": "Chinese Tourist Motivations for Hokkaido, Japan: A Hybrid Approach Using Transformer Models and Statistical Methods",
+     "venue": "Tourism and Hospitality 6 (3), 133, 2025",
+     "year": 2025
+    }
+   ]
+  },
+  "p0026": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "ZzlSgRqYykMC",
+     "title": "Big five personality trait prediction based on user comments",
+     "venue": "Information 16 (5), 418, 2025",
+     "year": 2025
+    }
+   ]
+  },
+  "p0027": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "OP4eGU-M3BUC",
+     "title": "Token and part-of-speech fusion for pretraining of transformers with application in automatic cyberbullying detection",
+     "venue": "Natural Language Processing Journal 10, 100132, 2025",
+     "year": 2025
+    }
+   ]
+  },
+  "p0028": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "HeT0ZceujKMC",
+     "title": "Comparative investigation of traditional machine-learning models and transformer models for phishing email detection",
+     "venue": "Electronics 13 (24), 4877, 2024",
      "year": 2024
     }
    ]
   },
-  "p0039": {
-   "s2": [
+  "p0029": {
+   "scholar": [
     {
-     "doi": "10.1016/j.ipm.2023.103454",
-     "how": "doi",
-     "id": "1cfc8cb1b0ae486f8b69298b4b6cae940ae7e0f2",
-     "title": "Cyberbullying Detection for Low-resource Languages and Dialects: Review of the State of the Art",
+     "doi": "",
+     "how": "title",
+     "id": "fFSKOagxvKUC",
+     "title": "Emotional Text-To-Speech in Japanese Using Artificially Augmented Dataset",
+     "venue": "IEEE Access 12, 167724-167777, 2024",
+     "year": 2024
+    }
+   ]
+  },
+  "p0030": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "3htObqc8RwsC",
+     "title": "Initial exploration into sarcasm and irony through machine translation",
+     "venue": "Natural Language Processing Journal 9, 100106, 2024",
+     "year": 2024
+    }
+   ]
+  },
+  "p0031": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "OR75R8vi5nAC",
+     "title": "Are strong baselines enough? false news detection with machine learning",
+     "venue": "Future Internet 16 (9), 322, 2024",
+     "year": 2024
+    }
+   ]
+  },
+  "p0032": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "approved",
+     "id": "yFnVuubrUp4C",
+     "title": "Application of artificial intelligence methods in processing of emotions, decisions, and opinions",
+     "venue": "",
+     "year": 2024
+    }
+   ]
+  },
+  "p0033": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "DJbcl8HfkQkC",
+     "title": "Augmenting web-based tourist support system with microblog analyzed data",
+     "venue": "International Journal of Machine Learning and Cybernetics 16 (10), 7201-7222, 2025",
+     "year": 2025
+    }
+   ]
+  },
+  "p0034": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "approved",
+     "id": "mNrWkgRL2YcC",
+     "title": "The limits of words: expanding a word-based emotion analysis system with multiple emotion dictionaries and the automatic extraction of emotive expressions",
+     "venue": "Applied Sciences 14 (11), 4439, 2024",
+     "year": 2024
+    }
+   ]
+  },
+  "p0035": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "4vMrXwiscB8C",
+     "title": "Exhaustive study into machine learning and deep learning methods for multilingual cyberbullying detection in bangla and chittagonian texts",
+     "venue": "Electronics 13 (9), 1677, 2024",
+     "year": 2024
+    }
+   ]
+  },
+  "p0036": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "mlAyqtXpCwEC",
+     "title": "Expert-annotated dataset to study cyberbullying in polish language",
+     "venue": "Data 9 (1), 1, 2023",
+     "year": 2023
+    }
+   ]
+  },
+  "p0037": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "2VqYfGB8ITEC",
+     "title": "Automatic vulgar word extraction method with application to vulgar remark detection in chittagonian dialect of bangla",
+     "venue": "Applied Sciences 13 (21), 11875, 2023",
+     "year": 2023
+    }
+   ]
+  },
+  "p0038": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "ODE9OILHJdcC",
+     "title": "有害情報検出研究の始まり・今・未来",
+     "venue": "知能と情報 (日本知能情報ファジィ学会誌) 35 (3), 38-47, 2023",
+     "year": 2023
+    }
+   ]
+  },
+  "p0039": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "_5tno0g5mFcC",
+     "title": "Cyberbullying detection for low-resource languages and dialects: Review of the state of the art",
+     "venue": "Information Processing & Management 60 (5), 103454, 2023",
+     "year": 2023
+    }
+   ]
+  },
+  "p0040": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "HtEfBTGE9r8C",
+     "title": "A new approach to extracting tourism focus points from Chinese inbound tourist reviews after COVID-19",
+     "venue": "Sustainability 15 (11), 8748, 2023",
      "year": 2023
     }
    ]
   },
   "p0041": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.1016/j.sctalk.2023.100249",
-     "how": "doi",
-     "id": "6ebd2d35fcf326d56483b960e7c61e33789883bf",
+     "doi": "",
+     "how": "title",
+     "id": "4hFrxpcac9AC",
      "title": "Adaptation of a multilingual speech representation model for a new, underresourced language via multilingual fine-tuning and continued pretraining",
+     "venue": "Science Talks 8, 100249, 2023",
      "year": 2023
     }
    ]
   },
   "p0042": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.1016/j.sctalk.2023.100226",
-     "how": "doi",
-     "id": "f6ea7de0fbdc179d58b8f38d1398eb21d430b167",
+     "doi": "",
+     "how": "title",
+     "id": "NXb4pA-qfm4C",
      "title": "Enhancing cross-lingual learning: Optimal transfer language selection with linguistic similarity",
+     "venue": "Science Talks 6, 2023",
      "year": 2023
     }
    ]
   },
   "p0043": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.1016/j.ipm.2022.103250",
-     "how": "doi",
-     "id": "55feee6e57672a90f7c85ff854d6ef014c273f3b",
+     "doi": "",
+     "how": "title",
+     "id": "9pM33mqn1YgC",
      "title": "Zero-shot cross-lingual transfer language selection using linguistic similarity",
+     "venue": "Information Processing & Management 60 (3), 103250, 2023",
      "year": 2023
     }
    ]
   },
   "p0044": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.1016/j.ipm.2022.103148",
-     "how": "doi",
-     "id": "4ad93fed89e550aafbbaf33a4e040467ec7377ca",
-     "title": "Adapting Multilingual Speech Representation Model for a New, Underresourced Language through Multilingual Fine-tuning and Continued Pretraining",
+     "doi": "",
+     "how": "title",
+     "id": "bz8QjSJIRt4C",
+     "title": "Adapting multilingual speech representation model for a new, underresourced language through multilingual fine-tuning and continued pretraining",
+     "venue": "Information Processing & Management 60 (2), 103148, 2023",
      "year": 2023
     }
    ]
   },
   "p0045": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.1016/j.chb.2022.107371",
-     "how": "doi",
-     "id": "e15c00b648d59bb2499049ad26f100727ab223da",
+     "doi": "",
+     "how": "approved",
+     "id": "QD3KBmkZPeQC",
+     "title": "Gniewosz Leliwa, Kamil Soliwoda, Ida Dziublewska, Nataliya Sulzhytskaya, Aleksandra Karnicka, Paweł Skrzek, Paula Karbowska, Maciej Brochocki, and Michał Wroczyński. 2022 …",
+     "venue": "Computers in Human Behavior 136, 107371, 2022",
+     "year": 2022
+    },
+    {
+     "doi": "",
+     "how": "title",
+     "id": "5qfkUJPXOUwC",
      "title": "Namespotting: Username toxicity and actual toxic behavior on Reddit",
+     "venue": "Computers in Human Behavior 136, 107371, 2022",
      "year": 2022
     }
    ]
   },
   "p0046": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.1016/j.ipm.2022.102981",
-     "how": "doi",
-     "id": "98c597ff7c444f3850cfd7304ca3529a37e3639e",
-     "title": "Transfer Language Selection for Zero-Shot Cross-Lingual Abusive Language Detection",
+     "doi": "",
+     "how": "title",
+     "id": "0N-VGjzr574C",
+     "title": "Transfer language selection for zero-shot cross-lingual abusive language detection",
+     "venue": "Information Processing & Management 59 (4), 102981, 2022",
      "year": 2022
     }
    ]
   },
   "p0047": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.3390/app12052321",
-     "how": "doi",
-     "id": "aa31ad28afa9797794df1076baee103ff227c113",
-     "title": "A Method of Supplementing Reviews to Less-Known Tourist Spots Using Geotagged Tweets",
+     "doi": "",
+     "how": "title",
+     "id": "ruyezt5ZtCIC",
+     "title": "A method of supplementing reviews to less-known tourist spots using geotagged tweets",
+     "venue": "Applied sciences 12 (5), 2321, 2022",
      "year": 2022
     }
    ]
   },
   "p0048": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.1016/j.chb.2021.106972",
-     "how": "doi",
-     "id": "d49664825b99f498a3cf8801489dde227c8a29ac",
+     "doi": "",
+     "how": "title",
+     "id": "kz9GbA2Ns4gC",
      "title": "Personal attacks decrease user activity in social networking platforms",
+     "venue": "Computers in Human Behavior 126, 106972, 2022",
      "year": 2022
     }
    ]
   },
   "p0049": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.3390/ijerph182211759",
-     "how": "doi",
-     "id": "de86eb3287099aa0769dc33de0a36d8931f8c7e5",
-     "title": "Looking for Razors and Needles in a Haystack: Multifaceted Analysis of Suicidal Declarations on Social Media—A Pragmalinguistic Approach",
+     "doi": "",
+     "how": "title",
+     "id": "Dip1O2bNi0gC",
+     "title": "Looking for razors and needles in a haystack: Multifaceted analysis of suicidal declarations on social media—A pragmalinguistic approach",
+     "venue": "International journal of environmental research and public health 18 (22), 11759, 2021",
      "year": 2021
     }
    ]
   },
   "p0050": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.3390/app11146340",
-     "how": "doi",
-     "id": "9fe8ae46e47db683a4e8e8d7f490a9608f93ce61",
-     "title": "Deep Learning for Information Triage on Twitter",
+     "doi": "",
+     "how": "title",
+     "id": "k8Z6L05lTy4C",
+     "title": "Deep learning for information triage on twitter",
+     "venue": "Applied Sciences 11 (14), 6340, 2021",
      "year": 2021
     }
    ]
   },
   "p0051": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.1016/j.ipm.2021.102644",
-     "how": "doi",
-     "id": "81d00e5707740ee354667171f8ddcbe6443a1dbc",
-     "title": "Can you fool AI by doing a 180? - A case study on authorship analysis of texts by Arata Osada",
+     "doi": "",
+     "how": "title",
+     "id": "LI9QrySNdTsC",
+     "title": "Can you fool AI by doing a 180?—A case study on authorship analysis of texts by Arata Osada",
+     "venue": "Information Processing & Management 58 (5), 102644, 2021",
      "year": 2021
     }
    ]
   },
   "p0052": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.1016/j.ipm.2021.102616",
-     "how": "doi",
-     "id": "1c638d6334b8e8a4c799c70da45cec4070d85adf",
-     "title": "Improving classifier training efficiency for automatic cyberbullying detection with Feature Density",
+     "doi": "",
+     "how": "title",
+     "id": "b1wdh0AR-JQC",
+     "title": "Improving classifier training efficiency for automatic cyberbullying detection with feature density",
+     "venue": "Information Processing & Management 58 (5), 102616, 2021",
+     "year": 2021
+    }
+   ]
+  },
+  "p0053": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "kuK5TVdYjLIC",
+     "title": "Predicting Increase in Demand for Public Buses in University Students Daily Life Needs: Case Study Based on a City in Japan",
+     "venue": "Sustainability 13 (9), 5137, 2021",
      "year": 2021
     }
    ]
   },
   "p0054": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.1016/j.ipm.2021.102600",
-     "how": "doi",
-     "id": "b23bf7cfe4d05af202455cf65345853879c6d177",
+     "doi": "",
+     "how": "title",
+     "id": "gsN89kCJA0AC",
      "title": "Machine Learning and feature engineering-based study into sarcasm and irony classification with application to cyberbullying detection",
+     "venue": "Information Processing & Management 58 (4), 102600, 2021",
      "year": 2021
     }
    ]
   },
   "p0055": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.1016/j.ipm.2021.102542",
-     "how": "doi",
-     "id": "1cac3afef1889c5a4eace259569a075021910fbf",
+     "doi": "",
+     "how": "title",
+     "id": "g3aElNc5_aQC",
      "title": "Development of a dialogue-based guidance system for narrow area navigation",
-     "year": 2021
-    }
-   ]
-  },
-  "p0056": {
-   "s2": [
-    {
-     "doi": "10.1016/j.cogsys.2020.10.011",
-     "how": "doi",
-     "id": "18b54765478187b7749915e574bac57c3794a65d",
-     "title": "Does change in ethical education influence core moral values? Towards history- and culture-aware morality model with application in automatic moral reasoning",
+     "venue": "Information Processing & Management 58 (4), 102542, 2021",
      "year": 2021
     }
    ]
   },
   "p0057": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.1016/j.ipm.2020.102290",
-     "how": "doi",
-     "id": "abc3572333ec16dd6cb2420271d3fe64dae1c296",
+     "doi": "",
+     "how": "title",
+     "id": "uc_IGeMz5qoC",
      "title": "HEMOS: A novel deep learning-based fine-grained humor detecting method for sentiment analysis of social media",
+     "venue": "Information Processing & Management 57 (6), 102290, 2020",
      "year": 2020
     }
    ]
   },
   "p0058": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.1016/j.cogsys.2019.09.026",
-     "how": "doi",
-     "id": "93e4b82143077dabce4b9624ff16998b71e4bbbd",
+     "doi": "",
+     "how": "title",
+     "id": "_Re3VWB3Y0AC",
      "title": "How religion and morality correlate in age of society 5.0: Statistical analysis of emotional and moral associations with Buddhist religious terms appearing on Japanese blogs",
+     "venue": "Cognitive Systems Research 59, 329-344, 2020",
      "year": 2020
     }
    ]
   },
   "p0059": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.1016/j.cogsys.2019.09.022",
-     "how": "doi",
-     "id": "0ce01c1f4a8f6556572afddb9e264b3b831c1636",
+     "doi": "",
+     "how": "title",
+     "id": "ZfRJV9d4-WMC",
      "title": "A method for automatic estimation of meaning ambiguity of emoticons based on their linguistic expressibility",
+     "venue": "Cognitive Systems Research 59, 103-113, 2020",
      "year": 2020
     }
    ]
   },
   "p0060": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.1016/j.cogsys.2019.09.004",
-     "how": "doi",
-     "id": "935494e69c7464535d1bf07be377a7b195125ca5",
+     "doi": "",
+     "how": "title",
+     "id": "7T2F9Uy0os0C",
      "title": "Future prediction with automatically extracted morphosemantic patterns",
+     "venue": "Cognitive Systems Research 59, 37-62, 2020",
      "year": 2020
     }
    ]
   },
   "p0061": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.3390/info10110329",
-     "how": "doi",
-     "id": "78daa6eef053780c2fd591bf4d970ae1ca47d7cd",
-     "title": "Improving Basic Natural Language Processing Tools for the Ainu Language",
+     "doi": "",
+     "how": "title",
+     "id": "evX43VCCuoAC",
+     "title": "Improving basic natural language processing tools for the Ainu language",
+     "venue": "Information 10 (11), 329, 2019",
      "year": 2019
     }
    ]
   },
   "p0062": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.3390/info10100317",
-     "how": "doi",
-     "id": "97d3fd3684a324ed82e1d4a44cd5b45f577cdbcc",
-     "title": "MiNgMatch - A Fast N-gram Model for Word Segmentation of the Ainu Language",
+     "doi": "",
+     "how": "title",
+     "id": "2KloaMYe4IUC",
+     "title": "Mingmatch—a fast n-gram model for word segmentation of the Ainu language",
+     "venue": "Information 10 (10), 317, 2019",
+     "year": 2019
+    }
+   ]
+  },
+  "p0063": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "tzM49s52ZIMC",
+     "title": "Quality improvement of a gear transmission by means of genetic algorithm",
+     "venue": "Conference Quality Production Improvement–CQPI 1 (1), 386-393, 2019",
      "year": 2019
     }
    ]
   },
   "p0064": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.17705/1jais.00562",
-     "how": "doi",
-     "id": "7c0fcc9e0c913046966196ee40ed006d16f9c7e5",
-     "title": "Brute - Force Sentence Pattern Extortion from Harmful Messages for Cyberbullying Detection",
+     "doi": "",
+     "how": "title",
+     "id": "NJ774b8OgUMC",
+     "title": "Brute-force sentence pattern extortion from harmful messages for cyberbullying detection",
+     "venue": "Journal of the Association for Information Systems 20 (8), 1075-1127, 2019",
      "year": 2019
     }
    ]
   },
   "p0065": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.1155/2019/3081602",
-     "how": "doi",
-     "id": "0afcde1de15bd512839d86c83a1a8a9bdec91c57",
+     "doi": "",
+     "how": "title",
+     "id": "dQ2og3OwTAUC",
      "title": "Language Sense and Communication on Computer",
+     "venue": "Advances in Human-Computer Interaction 2019, 1-2, 2019",
      "year": 2019
     }
    ]
   },
   "p0066": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.1007/978-3-319-93782-3_25",
-     "how": "doi",
-     "id": "c16967b236b69f5fa2e58c2a93bb0308112bc0a0",
-     "title": "Automatic Extraction of Harmful Sentence Patterns with Application in Cyberbullying Detection",
+     "doi": "",
+     "how": "approved",
+     "id": "9vf0nzSNQJEC",
+     "title": "Automatic extraction of harmful sentence patterns with application in cyberbullying detection",
+     "venue": "Language and Technology Conference, 349-362, 2015",
      "year": 2015
+    },
+    {
+     "doi": "",
+     "how": "title",
+     "id": "r_AWSJRzSzQC",
+     "title": "Automatic Extraction of Harmful Sentence Patterns with Application in Cyberbullying Detection",
+     "venue": "(No Title), 2018",
+     "year": 2018
     }
    ]
   },
   "p0067": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.1051/matecconf/201816901008",
-     "how": "doi",
-     "id": "a0b5b33b650453a6ee31a6aad8119af65a0e6867",
-     "title": "Big data analytics - towards the enrichment of content tourism for revitalization of Japanese rural area",
+     "doi": "",
+     "how": "title",
+     "id": "JoZmwDi-zQgC",
+     "title": "Big data analytics-towards the enrichment of content tourism for revitalization of Japanese rural area",
+     "venue": "MATEC Web of Conferences 169, 01008, 2018",
      "year": 2018
     }
    ]
   },
   "p0068": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.4467/2353737xct.18.066.8378",
-     "how": "doi",
-     "id": "6a5b1cdfdbe2af7d28486ba14843fd90a55dfb50",
+     "doi": "",
+     "how": "title",
+     "id": "_B80troHkn4C",
      "title": "The Use of Genetic Algorithm to Optimize Quantitative Learner’s Motivation Model",
+     "venue": "Technical Transactions 115 (4), 189-194, 2018",
      "year": 2018
     }
    ]
   },
   "p0069": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
      "how": "title",
-     "id": "d4e355f3cc74d3397241d9f62602be116fa57099",
+     "id": "Y5dfb0dijaUC",
      "title": "FromWords to Emoticons: Deep Emotion Recognition in Text and Its Wider Implications",
+     "venue": "International Journal of Computational Linguistics Research 9 (1), 10-26, 2018",
      "year": 2018
     }
    ]
   },
   "p0070": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
      "how": "title",
-     "id": "8dc564295965c8327474bb3afe701791fd98ae83",
-     "title": "Future Reference Sentence Extraction in Support of Future Event Prediction",
+     "id": "tkaPQYYpVKoC",
+     "title": "Future reference sentence extraction in support of future event prediction",
+     "venue": "International Journal of Computational Linguistics Research 9 (1), 27-41, 2018",
      "year": 2018
     }
    ]
   },
-  "p0072": {
-   "s2": [
+  "p0071": {
+   "scholar": [
     {
-     "doi": "10.4467/2353737xct.17.200.7429",
-     "how": "doi",
-     "id": "da9f65890cb9fec58060021ac98589389761018c",
+     "doi": "",
+     "how": "title",
+     "id": "V3AGJWp-ZtQC",
+     "title": "A method for detecting harmful entries on informal school websites using morphosemantic patterns",
+     "venue": "Journal of Advanced Computational Intelligence and Intelligent Informatics …, 2017",
+     "year": 2017
+    }
+   ]
+  },
+  "p0072": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "J-pR_7NvFogC",
      "title": "Experiments with language combinatorics in text classification: lessons learned and future implications",
+     "venue": "Technical Transactions 114 (11), 183-197, 2017",
      "year": 2017
     }
    ]
   },
   "p0073": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.5334/jors.149",
-     "how": "doi",
-     "id": "5946e45a5e8311724a2252a7af531611abf732d5",
-     "title": "ML-Ask: Open Source Affect Analysis Software for Textual Input in Japanese",
+     "doi": "",
+     "how": "title",
+     "id": "BrmTIyaxlBUC",
+     "title": "ML-Ask: Open source affect analysis software for textual input in Japanese",
+     "venue": "Journal of Open Research Software 5 (1), 16-16, 2017",
      "year": 2017
     }
    ]
   },
   "p0074": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.13189/lls.2017.050103",
-     "how": "doi",
-     "id": "099f965e72dfc51071fd835a21cb94512b0633f1",
-     "title": "Subjective? Emotional? Emotive?: Language Combinatorics based Automatic Detection of Emotionally Loaded Sentences",
+     "doi": "",
+     "how": "title",
+     "id": "08ZZubdj9fEC",
+     "title": "Subjective? emotional? emotive?: Language combinatorics based automatic detection of emotionally loaded sentences",
+     "venue": "Linguistics and Literature Studies 5 (1), 36-50, 2017",
      "year": 2017
     }
    ]
   },
   "p0075": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.1016/j.ijcci.2016.07.002",
-     "how": "doi",
-     "id": "a2b4f19d897f27e384ac9fd95f7d3a73afed3fd2",
+     "doi": "",
+     "how": "title",
+     "id": "u9iWguZQMMsC",
      "title": "Sustainable cyberbullying detection with category-maximized relevance of harmful phrases and double-filtered automatic optimization",
+     "venue": "International Journal of Child-Computer Interaction 8, 15-30, 2016",
      "year": 2016
     }
    ]
   },
   "p0076": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
      "how": "title",
-     "id": "4b9bcbffbe274b36255b091dff0b261b5117d45e",
-     "title": "Statistical Analysis of Automatic Seed Word Acquisition to Improve Harmful Expression Extraction in Cyberbullying Detection",
+     "id": "dshw04ExmUIC",
+     "title": "Statistical analysis of automatic seed word acquisition to improve harmful expression extraction in cyberbullying detection",
+     "venue": "International Journal of Engineering and Technology Innovation 6 (2), 165-172, 2016",
      "year": 2016
     }
    ]
   },
   "p0077": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.20965/ijat.2016.p0244",
-     "how": "doi",
-     "id": "3da2aead4b0e768896ac763e0a99265ff69f6d66",
-     "title": "Informatics to Support Tactics and Strategies in Curling",
+     "doi": "",
+     "how": "title",
+     "id": "P5F9QuxV20EC",
+     "title": "Informatics to support tactics and strategies in curling",
+     "venue": "International journal of automation technology 10 (2), 244-252, 2016",
      "year": 2016
     }
    ]
   },
   "p0078": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.1587/transinf.2015edp7115",
-     "how": "doi",
-     "id": "09f0b4322e9fdd75df1209d397e14784656b694b",
-     "title": "A Method for Extraction of Future Reference Sentences Based on Semantic Role Labeling",
+     "doi": "",
+     "how": "title",
+     "id": "_xSYboBqXhAC",
+     "title": "A method for extraction of future reference sentences based on semantic role labeling",
+     "venue": "IEICE TRANSACTIONS on Information and Systems 99 (2), 514-524, 2016",
      "year": 2016
     }
    ]
   },
   "p0079": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
      "how": "title",
-     "id": "f713c83e9685c8e3f4a5e60fb82df4a879ae425a",
+     "id": "dfsIfKJdRG4C",
      "title": "A modular system for support of experiments in text classification",
-     "year": 2015
+     "venue": "Technical Transactions, 230-243, 2016",
+     "year": 2016
     }
    ]
   },
   "p0080": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
      "how": "title",
-     "id": "2180769d16f4e4167de491157ec0a9e7a137a823",
+     "id": "yD5IFk8b50cC",
      "title": "Modeling Learning motivation of students based on analysis of class evaluation questionnaire",
+     "venue": "Technical Transactions, 193-201, 2016",
      "year": 2016
     }
    ]
   },
   "p0082": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.11185/imt.9.429",
-     "how": "doi",
-     "id": "b9d207a407a58a3671e6fcf1c645472c1892c740",
+     "doi": "",
+     "how": "title",
+     "id": "RYcK_YlVTxYC",
      "title": "A Survey on Large Scale Corpora and Emotion Corpora",
+     "venue": "Information and Media Technologies 9 (4), 429-445, 2014",
      "year": 2014
     }
    ]
   },
   "p0084": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.1016/j.csl.2013.04.010",
-     "how": "doi",
-     "id": "cd929bb012d59a338a0e4eed3c6916ba537e8096",
-     "title": "Automatically Annotating A Five-Billion-Word Corpus of Japanese Blogs for Affect and Sentiment Analysis",
-     "year": 2012
+     "doi": "",
+     "how": "title",
+     "id": "iH-uZ7U-co4C",
+     "title": "Automatically annotating a five-billion-word corpus of Japanese blogs for sentiment and affect analysis",
+     "venue": "Computer Speech & Language 28 (1), 38-55, 2014",
+     "year": 2014
     }
    ]
   },
   "p0085": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.4018/jdet.2013040102",
-     "how": "doi",
-     "id": "ba82e2bb40b46c700576c1dfdcf49902b743909b",
-     "title": "Towards Computational Fronesis: Verifying Contextual Appropriateness of Emotions",
+     "doi": "",
+     "how": "title",
+     "id": "NMxIlDl6LWMC",
+     "title": "Towards computational fronesis: verifying contextual appropriateness of emotions",
+     "venue": "International Journal of Distance Education Technologies (IJDET) 11 (2), 16-47, 2013",
+     "year": 2013
+    },
+    {
+     "doi": "",
+     "how": "title",
+     "id": "nZcligLrVowC",
+     "title": "Towards computational fronesis: verifying contextual appropriateness of emotions",
+     "venue": "",
      "year": 2013
     }
    ]
   },
   "p0086": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
      "how": "title",
-     "id": "ae76b5388d1708ec31c2b42ad20227b210a153ee",
-     "title": "Metaphor, Humor and Emotion Processing in Human-Computer Interaction",
+     "id": "4OULZ7Gr8RgC",
+     "title": "Metaphor, humor and emotion processing in human-computer interaction",
+     "venue": "International Journal of Computational Linguistics Research 4 (1), 1-13, 2013",
      "year": 2013
     }
    ]
   },
   "p0087": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.1016/j.eswa.2012.07.025",
-     "how": "doi",
-     "id": "40d851768f23cb82baa3bf5c27d985d1942032ec",
+     "doi": "",
+     "how": "approved",
+     "id": "TFP_iSt0sucC",
      "title": "Affect analysis in context of characters in narratives",
+     "venue": "Expert Systems with Applications 40 (1), 168-176, 2013",
      "year": 2013
     }
    ]
   },
   "p0088": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.1016/j.eswa.2012.04.031",
-     "how": "doi",
-     "id": "2591f81473d1a2b4e2cc6f9d17b7e87ab150e902",
+     "doi": "",
+     "how": "title",
+     "id": "RHpTSmoSYBkC",
      "title": "Part-of-speech tagger for Ainu language based on higher order Hidden Markov Model",
+     "venue": "Expert Systems with Applications 39 (14), 11576-11582, 2012",
      "year": 2012
     }
    ]
   },
   "p0089": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.1155/2011/107310",
-     "how": "doi",
-     "id": "bb99766e3d41b15c65934adb1e77817203fc9efb",
-     "title": "Reducing Excessive Amounts of Data: Multiple Web Queries for Generation of Pun Candidates",
+     "doi": "",
+     "how": "title",
+     "id": "L8Ckcad2t8MC",
+     "title": "Reducing excessive amounts of data: multiple web queries for generation of pun candidates",
+     "venue": "Advances in Artificial Intelligence 2011 (1), 107310, 2011",
      "year": 2011
     }
    ]
   },
   "p0090": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
      "how": "title",
-     "id": "c45dd0497ca3e929b48f3255855be2bb1fada469",
-     "title": "Language Combinatorics: A Sentence Pattern Extraction Architecture Based on Combinatorial Explosion",
+     "id": "QIV2ME_5wuYC",
+     "title": "Language combinatorics: A sentence pattern extraction architecture based on combinatorial explosion",
+     "venue": "International Journal of Computational Linguistics (IJCL), 2011",
      "year": 2011
     }
    ]
   },
   "p0091": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.48550/arxiv.2203.02116",
+     "doi": "",
      "how": "title",
-     "id": "aed4bd5d80c6fa3458f13841f0fbc5379e3c6432",
-     "title": "In the Service of Online Order: Tackling Cyber-Bullying with Machine Learning and Affect Analysis",
+     "id": "3fE2CSJIrl8C",
+     "title": "In the service of online order: Tackling cyber-bullying with machine learning and affect analysis",
+     "venue": "International Journal of Computational Linguistics Research 1 (3), 135-154, 2010",
      "year": 2010
     }
    ]
   },
   "p0092": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
      "how": "title",
-     "id": "46f42231dedab3377e7ec6abe512b7236bcc22f2",
-     "title": "Extending the Chain: Humor and Emotions in Human Computer Interaction",
+     "id": "fPk4N6BV_jEC",
+     "title": "Extending the chain: humor and emotions in human computer interaction",
+     "venue": "International Journal of Computational Linguistics Research 1 (3), 116-125, 2010",
      "year": 2010
     }
    ]
   },
   "p0093": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
      "how": "title",
-     "id": "5adfd4797c0978bc26f2a20cf966d2e7f74b27ba",
-     "title": "Machine Moral Development: Moral Reasoning Agent Based on Wisdom of Web- Crowd and Emotions",
+     "id": "k_IJM867U9cC",
+     "title": "Machine moral development: Moral reasoning agent based on wisdom of web-crowd and emotions",
+     "venue": "International Journal of Computational Linguistics Research 1 (3), 155-163, 2010",
      "year": 2010
     }
    ]
   },
   "p0094": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.1142/s0218213010000431",
-     "how": "doi",
-     "id": "a84b69205ee474a980211c6119599726d13a4fb5",
-     "title": "Evaluating Subjective Aspects of HCI on an Example of a Non-Task Oriented Conversational System",
+     "doi": "",
+     "how": "title",
+     "id": "mVmsd5A6BfQC",
+     "title": "Evaluating subjective aspects of HCI on an example of a non-task oriented conversational system",
+     "venue": "International journal on artificial intelligence tools 19 (06), 819-856, 2010",
      "year": 2010
     }
    ]
   },
   "p0095": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.1109/t-affc.2010.3",
-     "how": "doi",
-     "id": "19e352fb55b158fc003022cec6950e85b3370851",
-     "title": "CAO: A Fully Automatic Emoticon Analysis System Based on Theory of Kinesics",
+     "doi": "",
+     "how": "title",
+     "id": "hqOjcs7Dif8C",
+     "title": "CAO: A fully automatic emoticon analysis system based on theory of kinesics",
+     "venue": "IEEE Transactions on Affective Computing 1 (1), 46-59, 2010",
      "year": 2010
     }
    ]
   },
   "p0096": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.3156/jsoft.22.73",
-     "how": "doi",
-     "id": "5ce44912fc90b28d29ca48997372e607787d1735",
-     "title": "An Automatic Evaluation Method for Conversational Agents Based on Affect-as-Information Theory",
+     "doi": "",
+     "how": "title",
+     "id": "8k81kl-MbHgC",
+     "title": "An automatic evaluation method for conversational agents based on affect-as-information theory",
+     "venue": "Journal of Japan Society for Fuzzy Theory and Intelligent Informatics 22 (1 …, 2010",
+     "year": 2010
+    }
+   ]
+  },
+  "p0097": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "YOwf2qJgpHMC",
+     "title": "When Your Users Are Not Serious Using Web-based Associations, Affect and Humor for Generating Appropriate Utterances for Inappropriate Input",
+     "venue": "Information and Media Technologies 5 (1), 216-223, 2010",
      "year": 2010
     }
    ]
   },
   "p0098": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.1527/tjsai.25.114",
-     "how": "doi",
-     "id": "387b2f3dbae48eea17d17f2e650a275c7032e7c1",
-     "title": "When Your Users Are Not Serious: Using Web-based Associations, Affect and Humor for Generating Appropriate Utterances for Inappropriate Input",
+     "doi": "",
+     "how": "title",
+     "id": "6ZxmRoH8BuwC",
+     "title": "When Your Users Are Not Serious Using Web-based Associations, Affect and Humor for Generating Appropriate Utterances for Inappropriate Input",
+     "venue": "人工知能学会論文誌 25 (1), 114-121, 2010",
      "year": 2010
     }
    ]
   },
   "p0099": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.1504/ijbm.2010.031793",
-     "how": "doi",
-     "id": "33826433adcfc1aff8b2c5f73be92a5939a21e39",
+     "doi": "",
+     "how": "title",
+     "id": "W7OEmFMy1HYC",
      "title": "Contextual affect analysis: a system for verification of emotion appropriateness supported with Contextual Valence Shifters",
+     "venue": "International Journal of Biometrics 2 (2), 134-154, 2010",
      "year": 2010
     }
    ]
   },
   "p0100": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.3233/ais-2010-0053",
-     "how": "doi",
-     "id": "220c37229d06ca104534247284cee3ec472f81d8",
+     "doi": "",
+     "how": "title",
+     "id": "LkGwnXOMwfcC",
      "title": "Multiagent system for joke generation: Humor and emotions combined in human-agent conversation",
+     "venue": "Journal of Ambient Intelligence and Smart Environments 2 (1), 31-48, 2010",
      "year": 2010
     }
    ]
   },
-  "p0102": {
-   "s2": [
+  "p0101": {
+   "scholar": [
     {
-     "doi": "10.3156/jsoft.21.194",
-     "how": "doi",
-     "id": "6ad60092e069bafe33b396ea5f7adb5affcba582",
-     "title": "A System for Affect Analysis of Utterances in Japanese Supported with Web Mining",
+     "doi": "",
+     "how": "title",
+     "id": "WF5omc3nYNoC",
+     "title": "Activating Humans with Humor--A Dialogue System That Users Want to Interact with",
+     "venue": "IEICE TRANSACTIONS on Information and Systems 92 (12), 2394-2401, 2009",
      "year": 2009
     }
    ]
   },
-  "p0128": {
-   "s2": [
+  "p0102": {
+   "scholar": [
     {
-     "doi": "10.48550/arxiv.2306.00660",
+     "doi": "",
      "how": "title",
-     "id": "1ffdf3bbb9417c642d1943ce657be33720a95226",
-     "title": "Improving Polish to English Neural Machine Translation with Transfer Learning: Effects of Data Volume and Language Similarity",
+     "id": "ufrVoPGSRksC",
+     "title": "A system for affect analysis of utterances in Japanese supported with web mining",
+     "venue": "Journal of Japan Society for Fuzzy Theory and Intelligent Informatics 21 (2 …, 2009",
+     "year": 2009
+    }
+   ]
+  },
+  "p0103": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "eMMeJKvmdy0C",
+     "title": "ID 交換掲示板における書きこみの隠語表記揺れを考慮した有害性評価",
+     "venue": "情報システム学会誌 13 (2), 41-58, 2018",
+     "year": 2018
+    }
+   ]
+  },
+  "p0104": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "0CzhzZyukY4C",
+     "title": "PhishLLM: Generating Japanese Phishing Emails to Test Cross-Lingual Generalization in English-Trained Models.",
+     "venue": "LaCATODA@ AAAI, 71-81, 2026",
+     "year": 2026
+    }
+   ]
+  },
+  "p0105": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "NyGDZy8z5eUC",
+     "title": "End-to-End Assessment of Product Review Helpfulness Using Subjective and Objective Information.",
+     "venue": "LaCATODA@ AAAI, 82-93, 2026",
+     "year": 2026
+    }
+   ]
+  },
+  "p0106": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "6yz0xqPARnAC",
+     "title": "A Novel Neuro-symbolic Approach to Irony Detection Based on Structural Components of Ironic Statements.",
+     "venue": "LaCATODA@ AAAI, 172-183, 2026",
+     "year": 2026
+    }
+   ]
+  },
+  "p0107": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "LgRImbQfgY4C",
+     "title": "RBG-AI: Benefits of Multilingual Language Models for Low-Resource Languages",
+     "venue": "Proceedings of the Tenth Conference on Machine Translation, 1233-1239, 2025",
+     "year": 2025
+    }
+   ]
+  },
+  "p0108": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "AHdEip9mkN0C",
+     "title": "Rotational Dynamics and Trajectory Prediction of Curling Stones Using Machine Learning Techniques",
+     "venue": "2025 IEEE International Workshop on Sport, Technology and Research (STAR …, 2025",
+     "year": 2025
+    }
+   ]
+  },
+  "p0109": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "ALROH1vI_8AC",
+     "title": "Causal Analysis of Machine Deviations on Espresso Sensory Quality",
+     "venue": "IFIP International Workshop on Artificial Intelligence for Knowledge …, 2025",
+     "year": 2025
+    }
+   ]
+  },
+  "p0110": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "_OXeSy2IsFwC",
+     "title": "Language-Aware and Language-Agnostic Multilingual Speech Recognition with a Single Model.",
+     "venue": "ICPRAM, 808-813, 2025",
+     "year": 2025
+    }
+   ]
+  },
+  "p0112": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "nVrZBo8bIpAC",
+     "title": "Predicting Pronunciation of “Kirakira-Names” Using Language Models",
+     "venue": "2024 RIVF International Conference on Computing and Communication …, 2024",
+     "year": 2024
+    }
+   ]
+  },
+  "p0113": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "fbc8zXXH2BUC",
+     "title": "Phonetic to Morphemic Text Conversion of a Very Low Resource Language Using the ByT5-Small Transformer Model",
+     "venue": "2024 RIVF International Conference on Computing and Communication …, 2024",
+     "year": 2024
+    }
+   ]
+  },
+  "p0114": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "lvd772isFD0C",
+     "title": "Preliminary Research on Automatic Data Augmentation for Irony Detection",
+     "venue": "2024 RIVF International Conference on Computing and Communication …, 2024",
+     "year": 2024
+    }
+   ]
+  },
+  "p0115": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "u-coK7KVo8oC",
+     "title": "Towards Optimizing Espresso Extraction: Which Perceived Espresso Features Correlate with Overall Subjective Satisfaction?",
+     "venue": "2024 RIVF International Conference on Computing and Communication …, 2024",
+     "year": 2024
+    }
+   ]
+  },
+  "p0116": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "approved",
+     "id": "5MTHONV0fEkC",
+     "title": "Stixu: An Open-Source Idea for Planning Integrated Circuit Layouts Efficiently",
+     "venue": "TENCON 2024-2024 IEEE Region 10 Conference (TENCON), 782-785, 2024",
+     "year": 2024
+    }
+   ]
+  },
+  "p0117": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "approved",
+     "id": "Bg7qf7VwUHIC",
+     "title": "Japanese dialect-aware chatbot: Adapting NLP Models for Japanese Dialect Variation.",
+     "venue": "LaCATODA@ PRICAI, 30-44, 2024",
+     "year": 2024
+    },
+    {
+     "doi": "",
+     "how": "title",
+     "id": "F9fV5C73w3QC",
+     "title": "Towards Japanese Dialect-aware Chatbot: Adapting NLP Models for Japanese Dialect Variation",
+     "venue": "Proceedings of the 9th Linguistic and Cognitive Approaches To Dialog Agents …, 2024",
+     "year": 2024
+    }
+   ]
+  },
+  "p0118": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "a3BOlSfXSfwC",
+     "title": "Leveraging explainable ai and sarcasm features for improved cyberbullying detection in multilingual settings",
+     "venue": "2024 IEEE Digital Platforms and Societal Harms (DPSH), 1-8, 2024",
+     "year": 2024
+    }
+   ]
+  },
+  "p0120": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "bKqednn6t2AC",
+     "title": "nowhash at semeval-2024 task 4: Exploiting fusion of transformers for detecting persuasion techniques in multilingual memes",
+     "venue": "Proceedings of the 18th International Workshop on Semantic Evaluation …, 2024",
+     "year": 2024
+    }
+   ]
+  },
+  "p0122": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "GFxP56DSvIMC",
+     "title": "Proposal for the Support Method Presentation Model Utilizing Nursing Home Insights",
+     "venue": "2024 9th International Conference on Business and Industrial Research (ICBIR …, 2024",
+     "year": 2024
+    }
+   ]
+  },
+  "p0123": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "9c2xU6iGI7YC",
+     "title": "Deep learning hybrid models for multilingual cyberbullying detection: Insights from bangla and chittagonian languages",
+     "venue": "2023 26th International Conference on Computer and Information Technology …, 2023",
+     "year": 2023
+    }
+   ]
+  },
+  "p0125": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "dBIO0h50nwkC",
+     "title": "Development of a Method for Reproducing Measured Orbital Data of Curling Stone by VR Technology.",
+     "venue": "icSPORTS, 61-69, 2023",
+     "year": 2023
+    }
+   ]
+  },
+  "p0126": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "HIFyuExEbWQC",
+     "title": "Statistical Analysis of Recent Rule Revision Effects for Tactical and Strategic Elements in Curling.",
+     "venue": "icSPORTS, 70-81, 2023",
+     "year": 2023
+    }
+   ]
+  },
+  "p0127": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "OTTXONDVkokC",
+     "title": "Improving Low-Resource Speech Recognition through Multilingual Fine-Tuning with Language Identifiers and Self-Training",
+     "venue": "Proceedings of the 35th Conference on Computational Linguistics and Speech …, 2023",
+     "year": 2023
+    }
+   ]
+  },
+  "p0128": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "a9-T7VOCCH8C",
+     "title": "Improving polish to english neural machine translation with transfer learning: Effects of data volume and language similarity",
+     "venue": "Proceedings of the 1st International Workshop on Multilingual, Multimodal …, 2023",
+     "year": 2023
+    }
+   ]
+  },
+  "p0130": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "U4n9YNQMCAIC",
+     "title": "Vulgar remarks detection in chittagonian dialect of bangla",
+     "venue": "arXiv preprint arXiv:2308.15448, 2023",
      "year": 2023
     }
    ]
   },
   "p0132": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
      "how": "title",
-     "id": "0ae69ec92fdfe1238864bd86759d70bc4c795b9d",
+     "id": "cWzG1nlazyYC",
      "title": "Improving performance of affect analysis system by expanding affect lexicon",
+     "venue": "Wydawnictwo Naukowe Uniwersytetu Adama Mickiewicza, 2023",
      "year": 2023
     }
    ]
   },
   "p0134": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.1007/978-3-031-19958-5_46",
-     "how": "doi",
-     "id": "84229e918b7e1bdb003e34ec7628c767173ff101",
-     "title": "Reason Based Machine Learning Approach to Detect Bangla Abusive Social Media Comments",
+     "doi": "",
+     "how": "title",
+     "id": "kh2fBNsKQNwC",
+     "title": "Reason based machine learning approach to detect bangla abusive social media comments",
+     "venue": "International Conference on Intelligent Computing & Optimization, 489-498, 2022",
      "year": 2022
     }
    ]
   },
   "p0138": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.1109/aciiw57231.2022.10086020",
-     "how": "doi",
-     "id": "e703b583c79c887c0fc22735632ea84b2cd1e8b0",
-     "title": "AI Training for Thunderstorm Training: Better Situational Awareness for Disaster Tweets Using Context and Emotions",
+     "doi": "",
+     "how": "title",
+     "id": "anf4URPfarAC",
+     "title": "Ai training for thunderstorm training: Better situational awareness for disaster tweets using context and emotions",
+     "venue": "2022 10th International Conference on Affective Computing and Intelligent …, 2022",
      "year": 2022
     }
    ]
   },
-  "p0141": {
-   "s2": [
+  "p0140": {
+   "scholar": [
     {
-     "doi": "10.19000/0002000095",
+     "doi": "",
      "how": "title",
-     "id": "be761f1fb7596cce5e7b837efbf608143615df58",
-     "title": "Comparing Performance of Different Linguistically-Backed Word Embeddings for Cyberbullying Detection",
+     "id": "e_rmSamDkqQC",
+     "title": "DISASTER TWEET CLASSIFICATION FOR DAMAGE ASSESSMENT AND ITS IMPROVEMENT WITH FEATURE ANALYSIS",
+     "venue": "Proceedings of the 2021 International Workshop on Modern Science and …, 2021",
      "year": 2021
     }
    ]
   },
-  "p0142": {
-   "s2": [
+  "p0141": {
+   "scholar": [
     {
-     "doi": "10.19000/0002000095",
+     "doi": "",
      "how": "title",
-     "id": "882d3a6608c2e264ab7f9d36169047a7cc3e5d83",
+     "id": "oNZyr7d5Mn4C",
+     "title": "Comparing performance of different linguistically-backed word embeddings for cyberbullying detection",
+     "venue": "arXiv preprint arXiv:2206.01950, 2022",
+     "year": 2022
+    }
+   ]
+  },
+  "p0142": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "-FonjvnnhkoC",
      "title": "IMPROVEMENT OF QUANTITATIVE LEARNER'S MOTIVATION METHOD BY OPTIMIZING THE COMBINATION OF THE ELEMENTS",
+     "venue": "Proceedings of the 2021 International Workshop on Modern Science and …, 2021",
+     "year": 2021
+    }
+   ]
+  },
+  "p0143": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "WZBGuue-350C",
+     "title": "Supporting Inbound Tourism in Hokkaido: Keyword Extraction and Focus Point Analysis from Spot Reviews",
+     "venue": "Proceedings of the 2021 International Workshop on Modern Science and …, 2021",
      "year": 2021
     }
    ]
   },
   "p0144": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.19000/0002000095",
+     "doi": "",
      "how": "title",
-     "id": "d194195894d67d93bf79fb3399c1e875c3002273",
-     "title": "AUTOMATIC SENTIMENT SCORE GENERATION METHOD FOR SIGHTSPOTS REVIEW SYSTEM",
+     "id": "S16KYo8Pm5AC",
+     "title": "Automatic sentiment score generation method for sightspots review system",
+     "venue": "Proceedings of the 2021 International Workshop on Modern Science and …, 2021",
      "year": 2021
     }
    ]
   },
   "p0145": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.48550/arxiv.2206.01949",
+     "doi": "",
      "how": "title",
-     "id": "e6ccd233adbe746380f901687620c9a37bc8d69b",
-     "title": "Exploring the Potential of Feature Density in Estimating Machine Learning Classifier Performance with Application to Cyberbullying Detection",
+     "id": "M7yex6snE4oC",
+     "title": "Exploring the potential of feature density in estimating machine learning classifier performance with application to cyberbullying detection",
+     "venue": "arXiv preprint arXiv:2206.01949, 2022",
+     "year": 2022
+    }
+   ]
+  },
+  "p0146": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "hMsQuOkrut0C",
+     "title": "Spicing up the game for underresourced language learning: Preliminary experiments with Ainu language-speaking Pepper robot",
+     "venue": "The 6st workshop on linguistic and cognitive approaches to dialog agents, 2020",
+     "year": 2020
+    }
+   ]
+  },
+  "p0147": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "approved",
+     "id": "ILKRHgRFtOwC",
+     "title": "Initial study into application of feature density and linguistically-backed embedding to improve machine learning-based cyberbullying detection",
+     "venue": "arXiv preprint arXiv:2206.01889, 2022",
      "year": 2022
     }
    ]
   },
   "p0148": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.18653/v1/2020.coling-demos.16",
-     "how": "doi",
-     "id": "c6d328038ca0865008ab15a8317363705fca6885",
+     "doi": "",
+     "how": "title",
+     "id": "p__nRnzSRKYC",
      "title": "Epistolary Education in 21st Century: A System to Support Composition of E-mails by Students to Superiors in Japanese",
+     "venue": "Proceedings of the 28th International Conference on Computational …, 2020",
+     "year": 2020
+    }
+   ]
+  },
+  "p0149": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "4fGpz3EwCPoC",
+     "title": "Does change in ethical education influence core moral values? Towards culture-aware morality model",
+     "venue": "Cognitive Systems Research, 2020",
      "year": 2020
     }
    ]
   },
   "p0150": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.1007/978-3-030-55187-2_29",
-     "how": "doi",
-     "id": "02a6295659430a381471d3b58c82accd320439ae",
-     "title": "Predicting University Students' Public Transport Preferences for Sustainability Improvement",
+     "doi": "",
+     "how": "approved",
+     "id": "8xutWZnSdmoC",
+     "title": "Predicting University Students' Public Transport Preferences for Sustainability",
+     "venue": "Intelligent Systems and Applications: Proceedings of the 2020 Intelligent …, 2020",
+     "year": 2020
+    },
+    {
+     "doi": "",
+     "how": "title",
+     "id": "EkHepimYqZsC",
+     "title": "Predicting University Students’ Public Transport Preferences for Sustainability Improvement",
+     "venue": "Proceedings of SAI Intelligent Systems Conference, 362-376, 2020",
      "year": 2020
     }
    ]
   },
   "p0151": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
      "how": "title",
-     "id": "2f44dfe678af36c014f5770d6c7d05ddcb31edd4",
-     "title": "A Study in Practical Solutions to Sarcasm Detection with Machine Learning and Knowledge Engineering Techniques",
+     "id": "0KyAp5RtaNEC",
+     "title": "A Study in Practical Solutions to Sarcasm Detection with Machine Learning and Knowledge Engineering Techniques.",
+     "venue": "AAAI Spring Symposium: Combining Machine Learning with Knowledge Engineering (1), 2020",
      "year": 2020
     }
    ]
   },
   "p0153": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.1109/icaicta.2019.8904426",
-     "how": "doi",
-     "id": "558377affbaf85b04d33e9e4b6ee520426ebda36",
+     "doi": "",
+     "how": "title",
+     "id": "yB1At4FlUx8C",
      "title": "A Proposal of Prediction Method Using Word Polarity Information for Future Event Prediction Support System",
+     "venue": "2019 International Conference of Advanced Informatics: Concepts, Theory and …, 2019",
      "year": 2019
     }
    ]
   },
   "p0154": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.1007/978-3-030-25719-4_54",
-     "how": "doi",
-     "id": "28d1eaf86ed62c7aafcd695c4a318c0a99a169c5",
-     "title": "Automatically Estimating Meaning Ambiguity of Emoticons",
+     "doi": "",
+     "how": "approved",
+     "id": "Fu2w8maKXqMC",
+     "title": "Automatically estimating meaning ambiguity of emoticons",
+     "venue": "Biologically Inspired Cognitive Architectures Meeting, 411-416, 2019",
      "year": 2019
     }
    ]
   },
   "p0155": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.1007/978-3-030-25719-4_50",
-     "how": "doi",
-     "id": "f2d76e5d70da16752134509331236282bc3717fb",
+     "doi": "",
+     "how": "approved",
+     "id": "kzcrU_BdoSEC",
      "title": "Emotional and Moral Impressions Associated with Buddhist Religious Terms in Japanese Blogs-Preliminary Analysis",
+     "venue": "Biologically Inspired Cognitive Architectures Meeting, 387-392, 2019",
      "year": 2019
     }
    ]
   },
   "p0156": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
      "how": "title",
-     "id": "a7c82caa7bac96302c5b8f67a4b8654ccb88f3ff",
-     "title": "Emoji-Aware Attention-based Bi-directional GRU Network Model for Chinese Sentiment Analysis",
+     "id": "tKAzc9rXhukC",
+     "title": "Emoji-Aware Attention-based Bi-directional GRU Network Model for Chinese Sentiment Analysis.",
+     "venue": "LaCATODA/BtG@ IJCAI, 11-18, 2019",
+     "year": 2019
+    }
+   ]
+  },
+  "p0157": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "JQOojiI6XY0C",
+     "title": "Results of the poleval 2019 shared task 6: First dataset and open shared task for automatic cyberbullying detection in polish twitter",
+     "venue": "",
      "year": 2019
     }
    ]
   },
   "p0158": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
      "how": "title",
-     "id": "ddddba4bc1efb28cb319df55b548d1eaa60fc2c3",
-     "title": "PolEval 2019 — the next chapter in evaluating Natural Language Processing tools for Polish",
+     "id": "W5xh706n7nkC",
+     "title": "PolEval 2019—the next chapter in evaluating Natural Language Processing tools for Polish",
+     "venue": "",
      "year": 2019
     }
    ]
   },
   "p0159": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.33011/computel.v2i.449",
-     "how": "doi",
-     "id": "b65887a8fc114ef808fb85a7780bd02bf80eeb5e",
-     "title": "Applying Support Vector Machines to POS tagging of the Ainu Language",
+     "doi": "",
+     "how": "title",
+     "id": "N5tVd3kTz84C",
+     "title": "Applying support vector machines to pos tagging of the ainu language",
+     "venue": "Proceedings of the Workshop on Computational Methods for Endangered Languages, 2019",
+     "year": 2019
+    }
+   ]
+  },
+  "p0160": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "approved",
+     "id": "ZuybSZzF8UAC",
+     "title": "A Novel Machine Learning-based Sentiment Analysis Method for Chinese Social Media Considering Chinese Slang Lexicon and Emoticons.",
+     "venue": "AffCon@ AAAI 2328, 2019",
      "year": 2019
     }
    ]
   },
   "p0165": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.1109/icawst.2018.8517232",
-     "how": "doi",
-     "id": "a29c264a8f6277b12264acff611179e34c47cdcb",
-     "title": "Emoticon-Aware Recurrent Neural Network Model for Chinese Sentiment Analysis",
+     "doi": "",
+     "how": "title",
+     "id": "SdhP9T11ey4C",
+     "title": "Emoticon-aware recurrent neural network model for Chinese sentiment analysis",
+     "venue": "2018 9th International Conference on Awareness Science and Technology (iCAST …, 2018",
      "year": 2018
     }
    ]
   },
-  "p0171": {
-   "s2": [
+  "p0168": {
+   "scholar": [
     {
-     "doi": "10.5220/0006498800890095",
-     "how": "doi",
-     "id": "bcefb041d660e146323cd1b4a9bf375038ca77c0",
-     "title": "Advances in Curling Game Information Analysis by Considering Starting Position",
+     "doi": "",
+     "how": "title",
+     "id": "LjlpjdlvIbIC",
+     "title": "Three attempts in PolEval 2017 sentiment analysis task",
+     "venue": "",
+     "year": 2017
+    }
+   ]
+  },
+  "p0169": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "9Nmd_mFXekcC",
+     "title": "Improving tokenization, transcription normalization and part-of-speech tagging of ainu language through merging multiple dictionaries",
+     "venue": "Proceedings of 8th Language & Technology Conference: Human Language …, 2017",
+     "year": 2017
+    }
+   ]
+  },
+  "p0171": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "35r97b3x0nAC",
+     "title": "Advances in Curling Game Information Analysis by Considering Starting Position.",
+     "venue": "icSPORTS, 89-95, 2017",
      "year": 2017
     }
    ]
   },
   "p0172": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
      "how": "title",
-     "id": "caba891321c5f1ac800bdf402d29ffce6d8806d1",
-     "title": "Learning Deep on Cyberbullying is Always Better Than Brute Force",
+     "id": "mvPsJ3kp5DgC",
+     "title": "Learning Deep on Cyberbullying is Always Better Than Brute Force.",
+     "venue": "LaCATODA@ IJCAI, 3-10, 2017",
      "year": 2017
     }
    ]
   },
   "p0173": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
      "how": "title",
-     "id": "6fffeeaf98a220182b68791a30d656f572ef43c3",
-     "title": "A Prototype Method for Future Event Prediction Based on Future Reference Sentence Extraction",
+     "id": "kRWSkSYxWN8C",
+     "title": "A prototype method for future event prediction based on future reference sentence extraction",
+     "venue": "Proceedings of the Workshop on Linguistic and Cognitive Approaches to …, 2017",
      "year": 2017
     }
    ]
   },
   "p0176": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.5220/0006044601820187",
-     "how": "doi",
-     "id": "9b5172c174214569e320cb1702cf34266368eb33",
-     "title": "Analysis of Curling Team Strategy and Tactics using Curling Informatics",
+     "doi": "",
+     "how": "title",
+     "id": "bnK-pcrLprsC",
+     "title": "Analysis of curling team strategy and tactics using curling informatics",
+     "venue": "International Congress on Sport Sciences Research and Technology Support 2 …, 2016",
+     "year": 2016
+    }
+   ]
+  },
+  "p0177": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "tH6gc1N1XXoC",
+     "title": "Detecting spam reviews on the chinese online shopping site Taobao",
+     "venue": "Proc. of the Int. Workshop on Modern Science and Technology, 1-2, 2016",
+     "year": 2016
+    }
+   ]
+  },
+  "p0178": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "uLbwQdceFCQC",
+     "title": "Detecting cyberbullying with morphosemantic patterns",
+     "venue": "Proceedings of the Joint 8th International Conference on Soft Computing and …, 2016",
      "year": 2016
     }
    ]
   },
   "p0179": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.1007/978-3-319-41661-8_64",
-     "how": "doi",
-     "id": "4b1dd17dbe1a7cc8e9cea5ed046419cfa05733f7",
-     "title": "Towards Joking, Humor Sense Equipped and Emotion Aware Conversational Systems",
-     "year": 2017
+     "doi": "",
+     "how": "approved",
+     "id": "SP6oXDckpogC",
+     "title": "Towards joking, humor sense equipped and emotion aware conversational Systems",
+     "venue": "Advances in Affective and Pleasurable Design: Proceedings of the AHFE 2016 …, 2016",
+     "year": 2016
+    }
+   ]
+  },
+  "p0180": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "Tiz5es2fbqcC",
+     "title": "ANALYSING ROLES OF POSITION IN CURLING BASED ON SHOTSCORES",
+     "venue": "ISBS-Conference Proceedings Archive, 2016",
+     "year": 2016
     }
    ]
   },
   "p0181": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
      "how": "title",
-     "id": "7235b95f59293f936476c9b872c79260fa3fba17",
-     "title": "Recognizing and Converting Cockney Rhyming Slang for Cyberbullying and Crime Detection",
+     "id": "uWQEDVKXjbEC",
+     "title": "Recognizing and converting cockney rhyming slang for cyberbullying and crime detection",
+     "venue": "International Joint Conference on Artificial Intelligence, 2016",
+     "year": 2016
+    }
+   ]
+  },
+  "p0182": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "XD-gHx7UXLsC",
+     "title": "Application of future sentence reference extraction in support of future event prediction",
+     "venue": "Proceedings of Workshop on Language Sense on Computer (IJCA 2016), 81-88, 2016",
      "year": 2016
     }
    ]
   },
   "p0184": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
      "how": "title",
-     "id": "ccf2876efd7f36d24254aba92e25cd1c85f14e43",
-     "title": "Cyberbullying Blocker Application for Android",
+     "id": "b0M2c_1WBrUC",
+     "title": "Cyberbullying blocker application for android",
+     "venue": "7th Language & Technology Conference, December, 408-412, 2015",
      "year": 2015
     }
    ]
   },
   "p0185": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
      "how": "title",
-     "id": "def19aa79336e313a6bdf2a8c870323fbde04e09",
-     "title": "Extracting Patterns of Harmful Expressions for Cyberbullying Detection",
+     "id": "EUQCXRtRnyEC",
+     "title": "Extracting patterns of harmful expressions for cyberbullying detection",
+     "venue": "Proceedings of 7th Language & Technology Conference: Human Language …, 2015",
+     "year": 2015
+    }
+   ]
+  },
+  "p0186": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "p2g8aNsByqUC",
+     "title": "Improving performance of cyberbullying detection method with double filtered point-wise mutual information",
+     "venue": "Demo Session of The 2015 ACM Symposium on Cloud Computing, 27-29, 2015",
      "year": 2015
     }
    ]
   },
   "p0187": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.1109/cig.2015.7317911",
-     "how": "doi",
-     "id": "c123cfb6065da11201ff0409bc0eec444d959182",
-     "title": "Toward curling informatics — Digital scorebook development and game information analysis",
+     "doi": "",
+     "how": "title",
+     "id": "bFI3QPDXJZMC",
+     "title": "Toward curling informatics—Digital scorebook development and game information analysis",
+     "venue": "2015 IEEE Conference on Computational Intelligence and Games (CIG), 481-488, 2015",
      "year": 2015
     }
    ]
   },
   "p0188": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
      "how": "title",
-     "id": "390b492f033a92e810cdec1775dc89a626e790eb",
-     "title": "Brute Force Works Best Against Bullying",
+     "id": "pyW8ca7W8N0C",
+     "title": "Brute Force Works Best Against Bullying.",
+     "venue": "CPCR+ ITWP@ IJCAI, 2015",
+     "year": 2015
+    }
+   ]
+  },
+  "p0189": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "f2IySw72cVMC",
+     "title": "Extracting References to the Future from News using Morphosemantic Patterns",
+     "venue": "",
+     "year": null
+    }
+   ]
+  },
+  "p0190": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "cFHS6HbyZ2cC",
+     "title": "Automatic Extraction of References to Future Events from News Articles Using Semantic and Morphological Information.",
+     "venue": "IJCAI, 4385-4386, 2015",
      "year": 2015
     }
    ]
   },
   "p0193": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
      "how": "title",
-     "id": "8af6c8bfc358580a64fad830214f78517d2a228d",
-     "title": "Using Time Periods Comparison for Eliminating Chronological Discrepancies between Question and Answer Candidates at QALab NTCIR11 Task",
+     "id": "SeFeTyx0c_EC",
+     "title": "Using Time Periods Comparison for Eliminating Chronological Discrepancies between Question and Answer Candidates at QALab NTCIR11 Task.",
+     "venue": "NTCIR, 2014",
+     "year": 2014
+    }
+   ]
+  },
+  "p0194": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "pqnbT2bcN3wC",
+     "title": "Explaining Japanese onomatopoeia in Chinese using translated paraphrases",
+     "venue": "Proceedings of the International Workshop of Science and Technology, 30-31, 2014",
      "year": 2014
     }
    ]
   },
   "p0195": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
      "how": "title",
-     "id": "6c41b9b15b9fef5e12c48811ecd112c130233fc6",
-     "title": "SPASS: A Scientific Paper Writing Support System",
+     "id": "g5m5HwL7SMYC",
+     "title": "Spass: A scientific paper writing support system",
+     "venue": "The Third International Conference on Informatics Engineering and …, 2014",
      "year": 2014
     }
    ]
   },
   "p0196": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
-     "how": "title",
-     "id": "60a16a763e7f24a67edebd47993dc138871dbe4c",
-     "title": "Women Like Backchannel , But Men Finish Earlier : Pattern Based Language Modeling of Conversations Reveals Gender and Social Distance Differences",
+     "how": "approved",
+     "id": "M05iB0D1s5AC",
+     "title": "Women Like Backchannel, But Men Finish Earlier: Pattern Based Language Modeling of Conversations Reveals Gender and Social Distance Differences,[in:] Samsung HLT Young …",
+     "venue": "9th International Conference on Natural Language Processing (PolTAL 2014 …, 2014",
      "year": 2014
     }
    ]
   },
   "p0197": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.1016/j.procs.2014.08.129",
-     "how": "doi",
-     "id": "edc819a78b367997788d6394e3c23de14bcce249",
-     "title": "Detecting Emotive Sentences with Pattern-based Language Modelling",
+     "doi": "",
+     "how": "title",
+     "id": "ldfaerwXgEUC",
+     "title": "Detecting emotive sentences with pattern-based language modelling",
+     "venue": "Procedia Computer Science 35, 484-493, 2014",
      "year": 2014
     }
    ]
   },
   "p0198": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.3115/v1/w14-2610",
-     "how": "doi",
-     "id": "5e25116ba5eb7a1e79ef13cdebab11e24f9c9da9",
-     "title": "Emotive or Non-emotive: That is The Question",
+     "doi": "",
+     "how": "title",
+     "id": "lSLTfruPkqcC",
+     "title": "Emotive or non-emotive: that is the question",
+     "venue": "Proceedings of the 5th Workshop on Computational Approaches to Subjectivity …, 2014",
      "year": 2014
     }
    ]
   },
   "p0200": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
      "how": "title",
-     "id": "476fb74e910318304d6e89486f04f708a9d238d7",
-     "title": "Investigation of Future Reference Expressions in Trend Information",
+     "id": "RGFaLdJalmkC",
+     "title": "Investigation of Future Reference Expressions in Trend Information.",
+     "venue": "AAAI Spring Symposia, 2014",
      "year": 2014
     }
    ]
   },
   "p0201": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
      "how": "title",
-     "id": "6a057cb6972c7f49897e5653d4eddcefd5bbcfe8",
-     "title": "Macroanalysis of Microblogs: An Empirical Study of Communication Strategies on Twitter During Disasters and Elections",
+     "id": "NaGl4SEjCO4C",
+     "title": "Macroanalysis of Microblogs: An Empirical Study of Communication Strategies on Twitter During Disasters and Elections.",
+     "venue": "AAAI Spring Symposia, 2014",
      "year": 2014
     }
    ]
   },
   "p0202": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
      "how": "title",
-     "id": "cc4ed3043ae66453797c029e06199025bf17ead1",
-     "title": "Detecting Cyberbullying Entries on Informal School Websites Based on Category Relevance Maximization",
+     "id": "O3NaXMp0MMsC",
+     "title": "Detecting cyberbullying entries on informal school websites based on category relevance maximization",
+     "venue": "Proceedings of the Sixth International Joint Conference on Natural Language …, 2013",
      "year": 2013
     }
    ]
   },
   "p0203": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
      "how": "title",
-     "id": "93277967465a590f7e97a908f2b3493c22be7453",
-     "title": "Open Source Affect Analysis System with Extensions",
+     "id": "GnPB-g6toBAC",
+     "title": "Open source affect analysis system with extensions",
+     "venue": "",
+     "year": 2013
+    }
+   ]
+  },
+  "p0204": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "YFjsv_pBGBYC",
+     "title": "Cyberbullying detection based on category relevance maximization",
+     "venue": "Proceedings of the Demo Session of 20th International Conference on Language …, 2013",
+     "year": 2013
+    }
+   ]
+  },
+  "p0205": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "tOudhMTPpwUC",
+     "title": "A Toolkit for Analysis of Ainu Language",
+     "venue": "Demo Session of 20th International Conference on Language Processing and …, 2013",
      "year": 2013
     }
    ]
   },
   "p0208": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
      "how": "title",
-     "id": "86b58f3c1263476a278df8a894d490bc9f285595",
-     "title": "YACIS: A Five-Billion-Word Corpus of Japanese Blogs Fully Annotated with Syntactic and Affective Information",
+     "id": "bEWYMUwI8FkC",
+     "title": "YACIS: A five-billion-word corpus of Japanese blogs fully annotated with syntactic and affective information",
+     "venue": "Proceedings of the AISB/IACAP world congress, 40-49, 2012",
      "year": 2012
     }
    ]
   },
   "p0209": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
      "how": "title",
-     "id": "f1133807a092dc834bb8c8396bbef8b6d630ba95",
+     "id": "r0BpntZqJG4C",
      "title": "Emotion Valence Shifts in Humorous Metaphor Misunderstandings Generation",
+     "venue": "LINGUISTIC AND COGNITIVE APPROACHES TO DIALOGUE AGENTS, 50, 2012",
      "year": 2012
     }
    ]
   },
   "p0210": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
      "how": "title",
-     "id": "ebcf9aa58c9dc0836451ed0091f54cd23d44d4ff",
+     "id": "2tRrZ1ZAMYUC",
      "title": "Beyond Conventional Recognition: Concept of a Conversational System Utilizing Metaphor Misunderstanding as a Source of Humor",
+     "venue": "人工知能学会全国大会論文集, 3P1IOS2a5-3P1IOS2a5, 2012",
+     "year": 2012
+    },
+    {
+     "doi": "",
+     "how": "title",
+     "id": "4JMBOYKVnBMC",
+     "title": "Beyond Conventional Recognition: Concept of a Conversational System Utilizing Metaphor Misunderstanding as a Source of Humor",
+     "venue": "人工知能学会全国大会論文集 第 26 回 (2012), 3P1IOS2a5-3P1IOS2a5, 2012",
      "year": 2012
     }
    ]
   },
   "p0212": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
      "how": "title",
-     "id": "d3b88efeef5bfd68ad160f598d0f9fbc23ef1c1b",
-     "title": "Developing a Large-Scale Corpus for Natural Language Processing and Emotion Processing Research in Japanese",
+     "id": "j3f4tGmQtD8C",
+     "title": "Developing a large-scale corpus for natural language processing and emotion processing research in Japanese",
+     "venue": "Proceedings of the International Workshop on Modern Science and Technology …, 2010",
+     "year": 2010
+    }
+   ]
+  },
+  "p0213": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "q3CdL3IzO_QC",
+     "title": "CAO: A fully automatic emoticon analysis system",
+     "venue": "Proceedings of the AAAI Conference on Artificial Intelligence 24 (1), 1026-1032, 2010",
      "year": 2010
     }
    ]
   },
   "p0214": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.1145/1838206.1838418",
+     "doi": "",
      "how": "title",
-     "id": "22609c8e29b2366e83065f2525afd8ca2b318c79",
+     "id": "4DMP91E08xMC",
      "title": "Multi-humoroid: joking system that reacts with humor to humans' bad moods",
+     "venue": "",
      "year": 2010
     }
    ]
   },
   "p0215": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
      "how": "title",
-     "id": "c2cfeeacca77fd6056279e0ab6bc04ba2834a4d8",
-     "title": "Machine Learning and Affect Analysis Against Cyber-Bullying",
+     "id": "-f6ydRqryjwC",
+     "title": "Machine learning and affect analysis against cyber-bullying",
+     "venue": "Proceedings of the linguistic and cognitive approaches to dialog agents …, 2010",
+     "year": 2010
+    },
+    {
+     "doi": "",
+     "how": "title",
+     "id": "Se3iqnhoufwC",
+     "title": "Machine learning and affect analysis against cyber-bullying",
+     "venue": "the 36th AISB, 7-16, 2010",
      "year": 2010
     }
    ]
   },
   "p0216": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
      "how": "title",
-     "id": "4198088fa2a3726e2c03e173ed4feaade1abc25e",
-     "title": "Forgetful andEmotional: Recent Progress in Development of Dynamic Memory Management System for Conversational Agents",
+     "id": "hFOr9nPyWt4C",
+     "title": "Forgetful and Emotional: Recent Progress in Development of Dynamic Memory Management System for Conversational Agents",
+     "venue": "",
+     "year": null
+    },
+    {
+     "doi": "",
+     "how": "title",
+     "id": "z_wVstp3MssC",
+     "title": "Forgetful and emotional: Recent progress in development of dynamic memory management system for conversational agents",
+     "venue": "Proceedings of the Linguistic And Cognitive Approaches To Dialog Agents …, 2010",
+     "year": 2010
+    }
+   ]
+  },
+  "p0217": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "IWHjjKOFINEC",
+     "title": "An idea of a web-crowd based moral reasoning agent",
+     "venue": "Proceedings of the Linguistic and Cognitive Approaches to Dialog Agents …, 2010",
      "year": 2010
     }
    ]
   },
   "p0218": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
      "how": "title",
-     "id": "33aebf7629eedad34278b9c86888cf734c943ded",
+     "id": "qUcmZB5y_30C",
      "title": "Chain of Events: Multi-stage Approach to Humor and Emotions in HCI",
-     "year": 2010
+     "venue": "",
+     "year": null
     }
    ]
   },
   "p0219": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
      "how": "title",
-     "id": "2371d20af2897143ed39856732724c16d0bb6025",
-     "title": "Development of Emoticon Database for Affect Analysis in Japanese",
+     "id": "ZeXyd9-uunAC",
+     "title": "Development of emoticon database for affect analysis in Japanese",
+     "venue": "Proceedings of the 4th International Symposium on Global COE Program of the …, 2010",
      "year": 2010
     }
    ]
   },
   "p0221": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
      "how": "title",
-     "id": "566710d29536e65ec909c5f20b58303ef05fa43e",
+     "id": "BJbdYPG6LGMC",
      "title": "A Pragmatic Approach to Implementation of Emotional Intelligence in Machines",
+     "venue": "Biologically Inspired Cognitive Architectures, Papers from the 2009 AAAI …, 2009",
+     "year": 2009
+    }
+   ]
+  },
+  "p0222": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "2osOgNQ5qMEC",
+     "title": "Affecting corpora: Experiments with automatic affect annotation system-a case study of the 2channel forum",
+     "venue": "Proceedings of the Conference of the…, 2009",
+     "year": 2009
+    }
+   ]
+  },
+  "p0224": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "_FxGoFyzp5QC",
+     "title": "Conscience of blogs: Verifying contextual appropriateness of emotions basing on blog contents",
+     "venue": "The Fourth International Conference on Computational Intelligence (CI 2009 …, 2009",
      "year": 2009
     }
    ]
   },
   "p0225": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
      "how": "title",
-     "id": "a14894b1af86dc057c9bd622b048861da37d9de6",
-     "title": "GETTING CLOSER TO HUMAN LEVEL HUMAN-LIKENESS AND ITS RELATION TO HUMOR IN NON-TASK ORIENTED DIALOGUE SYSTEMS",
+     "id": "7PzlFSSx8tAC",
+     "title": "Getting Closer to Human Level Human-Likeness and its Relation to Humor in Non-Task Oriented Dialogue Systems",
+     "venue": "Proceedings of the IASTED International Conference on Computational Intelligence, 2009",
      "year": 2009
     }
    ]
   },
   "p0226": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
      "how": "title",
-     "id": "5e94134f1c6e70c43b5315cfde036069ebd5ee20",
-     "title": "Shifting Valence Helps Verify Contextual Appropriateness of Emotions",
+     "id": "0EnyYjriUFMC",
+     "title": "Shifting valence helps verify contextual appropriateness of emotions",
+     "venue": "",
+     "year": 2009
+    }
+   ]
+  },
+  "p0227": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "JV2RwH3_ST0C",
+     "title": "Towards context aware emotional intelligence in machines: computing contextual appropriateness of affective states",
+     "venue": "Proceedings of the Twenty-First International Joint Conference on Artificial …, 2009",
+     "year": 2009
+    }
+   ]
+  },
+  "p0228": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "approved",
+     "id": "Zph67rFs4hoC",
+     "title": "Subjective, but ot worthless-on-linguistic features of chatterbot evaluations",
+     "venue": "6th IJCAI Workshop on Knowledge and Reasoning in Practical Dialogue Systems, 87, 2009",
      "year": 2009
     }
    ]
   },
   "p0229": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.1145/1558109.1558196",
+     "doi": "",
      "how": "title",
-     "id": "2fe35f03340612bd7ec637322c76cccb74650270",
+     "id": "LdasjJ6CEcoC",
      "title": "Humoroids: conversational agents that induce positive emotions with humor",
+     "venue": "",
+     "year": 2009
+    },
+    {
+     "doi": "",
+     "how": "title",
+     "id": "d1gkVwhDpl0C",
+     "title": "Humoroids: conversational agents that induce positive emotions with humor",
+     "venue": "Proceedings of The 8th…, 2009",
      "year": 2009
     }
    ]
   },
   "p0230": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.1007/978-3-642-01129-0_51",
-     "how": "doi",
-     "id": "e8972c4a381933a705401198fa5744d3aa13fdda",
+     "doi": "",
+     "how": "title",
+     "id": "UeHWp8X0CEIC",
+     "title": "Humorized computational intelligence towards user-adapted systems with a sense of humor",
+     "venue": "Workshops on Applications of Evolutionary Computation, 452-461, 2009",
+     "year": 2009
+    },
+    {
+     "doi": "",
+     "how": "title",
+     "id": "yqoGN6RLRZoC",
      "title": "Humorized Computational Intelligence towards User-Adapted Systems with a Sense of Humor",
+     "venue": "(No Title), 2009",
      "year": 2009
     }
    ]
   },
   "p0231": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
      "how": "title",
-     "id": "afd9f8664f232c5c9edc5c611c83ae1e4045ccc0",
+     "id": "hC7cP41nSMkC",
      "title": "Development of Corpus for Affect Analysis in Japanese",
+     "venue": "",
+     "year": null
+    }
+   ]
+  },
+  "p0233": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "Y0pCki6q_DkC",
+     "title": "How to find love in the Internet? Applying Web mining to affect recognition from textual input",
+     "venue": "Proc. EMALP'08 (PRICAI'08), Hanoi, Vietnam, 67-79, 2008",
      "year": 2008
     }
    ]
   },
   "p0234": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.1109/cimca.2008.122",
-     "how": "doi",
-     "id": "9c4e5815dfe838d81a5f2f7f8e88361c15abd21f",
+     "doi": "",
+     "how": "title",
+     "id": "MXK_kJrjxJIC",
      "title": "Affect-as-Information Approach to a Sentiment Analysis Based Evaluation of Conversational Agents",
+     "venue": "2008 International Conference on Computational Intelligence for Modelling …, 2008",
+     "year": 2008
+    }
+   ]
+  },
+  "p0235": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "eQOLeE2rZwMC",
+     "title": "Affect as Information about Users' Attitudes to Conversational Agents",
+     "venue": "2008 IEEE/WIC/ACM International Conference on Web Intelligence and …, 2008",
+     "year": 2008
+    }
+   ]
+  },
+  "p0236": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "approved",
+     "id": "YsMSGLbcyi4C",
+     "title": "Disentangling emotions from the Web",
+     "venue": "Internet in the service of affect analysis. KEAS 8, 51-56, 2008",
      "year": 2008
     }
    ]
   },
   "p0237": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.1007/978-3-540-89378-3_21",
-     "how": "doi",
-     "id": "b34945a9297f294b53b72d9983195ca205366c63",
-     "title": "Humor Prevails! - Implementing a Joke Generator into a Conversational System",
+     "doi": "",
+     "how": "title",
+     "id": "u5HHmVD_uO8C",
+     "title": "Humor prevails!-implementing a joke generator into a conversational system",
+     "venue": "Australasian Joint Conference on Artificial Intelligence, 214-225, 2008",
      "year": 2008
     }
    ]
   },
   "p0238": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.1109/icsmc.2008.4811614",
-     "how": "doi",
-     "id": "10845ff0c0b042b29de7fc941139e151ab3c9e0f",
-     "title": "Straight thinking straight from the net - on the web-based intelligent talking toy development",
+     "doi": "",
+     "how": "title",
+     "id": "kVjdVfd2voEC",
+     "title": "Straight thinking straight from the net-on the web-based intelligent talking toy development",
+     "venue": "",
+     "year": 2008
+    },
+    {
+     "doi": "",
+     "how": "title",
+     "id": "roLk4NBRz8UC",
+     "title": "Straight thinking straight from the net-on the web-based intelligent talking toy development.",
+     "venue": "SMC, 2172-2176, 2008",
+     "year": 2008
+    }
+   ]
+  },
+  "p0239": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "qjMakFHDy7sC",
+     "title": "Extracting Dajare Candidates from the Web-Japanese Puns Generating System as a Part of Humor Processing Research",
+     "venue": "Proceedings of the First International Workshop on Laughter in Interaction …, 2008",
      "year": 2008
     }
    ]
   },
   "p0240": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.1145/1502650.1502728",
-     "how": "doi",
-     "id": "e5bf7d9cc99ead7fdf8ddadd1c232b418e2e78fe",
+     "doi": "",
+     "how": "title",
+     "id": "Tyk-4Ss8FVUC",
      "title": "Serious processing for frivolous purpose: a chatbot using web-mining supported affect analysis and pun generation",
+     "venue": "Proceedings of the 14th international conference on Intelligent user …, 2009",
      "year": 2009
     }
    ]
   },
-  "p0300": {
-   "s2": [
+  "p0290": {
+   "scholar": [
     {
-     "doi": "10.11517/pjsai.jsai2019.0_2e4os904",
-     "how": "doi",
-     "id": "a7d84200965dca419f00a5110d8f54d804ebfc2f",
-     "title": "Convolutional Neural Network for Chinese Sentiment Analysis Considering Chinese Slang Lexicon and Emoticons",
+     "doi": "",
+     "how": "approved",
+     "id": "Ug5p-4gJ2f0C",
+     "title": "日本語大規模ブログコーパス YACIS に基づいた ELECTRA 事前学習済み言語モデルの作成及び性能評価",
+     "venue": "Small 12, 256, 0",
+     "year": null
+    }
+   ]
+  },
+  "p0297": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "UHK10RUVsp4C",
+     "title": "Exploring machine learning techniques for irony detection",
+     "venue": "Proceedings of the Annual Conference of JSAI 33rd (2019), 2A4E203-2A4E203, 2019",
      "year": 2019
     }
    ]
   },
   "p0301": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
      "how": "title",
-     "id": "7f7c4eb6ad6345b5b0073de5d172e38788c48a82",
-     "title": "Comparison of Machine Learning Techniques for Classiﬁcation of Information Types on Twitter",
+     "id": "hkOj_22Ku90C",
+     "title": "Comparison of Machine Learning Techniques for Classification of Information Types on Twitter",
+     "venue": "",
      "year": 2019
     }
    ]
   },
-  "p0313": {
-   "s2": [
+  "p0305": {
+   "scholar": [
     {
      "doi": "",
      "how": "title",
-     "id": "3b7b806f5a068d9b6a15d3d55a987127a4b72b27",
+     "id": "vbGhcppDl1QC",
+     "title": "A proposal for a unified corpus of the Ainu language",
+     "venue": "Tech. Rep. 2, Kitami Institute of Technology, Kitami Institute of Technology …, 2018",
+     "year": 2018
+    }
+   ]
+  },
+  "p0311": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "VLnqNzywnoUC",
+     "title": "Combining multiple dictionaries to improve tokenization of Ainu language",
+     "venue": "Proceedings of the 31st Annual Conference of the Japanese Society for …, 2017",
+     "year": 2017
+    },
+    {
+     "doi": "",
+     "how": "title",
+     "id": "eflP2zaiRacC",
+     "title": "Combining Multiple Dictionaries to Improve Tokenization of Ainu Language",
+     "venue": "人工知能学会全国大会論文集 第 31 回 (2017), 1L15-1L15, 2017",
+     "year": 2017
+    }
+   ]
+  },
+  "p0313": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "l7t_Zn2s7bgC",
      "title": "Crime Detection in Text for a Better Moral Reasoning System",
+     "venue": "",
+     "year": null
+    }
+   ]
+  },
+  "p0316": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "UxriW0iASnsC",
+     "title": "中文スパムレビュー検出のためのショッピングサイトレビュー分析",
+     "venue": "人工知能学会全国大会論文集 第 30 回 (2016), 2P112in1-2P112in1, 2016",
      "year": 2016
     }
    ]
   },
   "p0317": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
      "how": "title",
-     "id": "7ac9444b20f7d2b634199c6598c86390ba0d7fb5",
-     "title": "Comparing Multiple Dictionaries to Improve Part-of-Speech Tagging of Ainu Language",
+     "id": "1sJd4Hv_s6UC",
+     "title": "Comparing multiple dictionaries to improve part-of-speech tagging of Ainu language",
+     "venue": "Proceedings of the 22nd Annual Meeting of The Association for Natural …, 2016",
      "year": 2016
     }
    ]
   },
   "p0318": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
-     "how": "title",
-     "id": "97eed08ba18985b6c4431460c8ab5d8e9ab689fe",
-     "title": "A Survey on the Use of Genetic Algorithms in Natural Language Processing",
-     "year": 2016
+     "how": "approved",
+     "id": "xtRiw3GOFMkC",
+     "title": "A survey on the use of genetic algorithms in natural language processing",
+     "venue": "Advanced Robotics 24 (5-6), 739761, 2010",
+     "year": 2010
+    }
+   ]
+  },
+  "p0326": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "approved",
+     "id": "abG-DnoFyZgC",
+     "title": "FAN-14-029 Extraction of Future Reference Expressions in Trend Information",
+     "venue": "インテリジェントシステム・シンポジウム講演論文集 2014, 129-134, 2014",
+     "year": 2014
     }
    ]
   },
   "p0328": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
      "how": "title",
-     "id": "fceb5988cf8b7cde44534c52adf296ce40a92cc4",
-     "title": "First Glance on Pattern-based Language Modeling",
+     "id": "35N4QoGY0k4C",
+     "title": "First glance on pattern-based language modeling",
+     "venue": "Language Acquisition and Understanding Research Group Technical Reports, 2014",
      "year": 2014
     }
    ]
   },
   "p0331": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
      "how": "title",
-     "id": "c50adb13f15a00371064b2ff758fe9b735bb9217",
+     "id": "J_g5lzvAfSwC",
      "title": "Automatic Extraction of Emotive and Non-emotive Sentence Patterns",
+     "venue": "Proceedings of The Twentieth Annual Meeting of The Association for Natural …, 2014",
      "year": 2014
     }
    ]
   },
   "p0337": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
      "how": "title",
-     "id": "d1e3c6329dad13bb55966615804f138a074cc67c",
+     "id": "blknAaTinKkC",
      "title": "NLP for Endangered Languages: Morphology Analysis, Translation Support and Shallow Parsing of Ainu Language",
+     "venue": "Proceedings of the 19th Annual Meeting of The Association for Natural …, 2013",
      "year": 2013
     }
    ]
   },
   "p0338": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
      "how": "title",
-     "id": "36d451332b8952565a83219cf5169b370a80f7be",
-     "title": "Taking Affect Analysis One Step Higher : The Idea of Contextual Appropriateness of Emotions and Its Perspectives",
-     "year": 2013
+     "id": "maZDTaKrznsC",
+     "title": "Taking Affect Analysis One Step Higher: The Idea of Contextual Appropriateness of Emotions and Its Perspectives",
+     "venue": "",
+     "year": null
     }
    ]
   },
   "p0339": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
-     "how": "title",
-     "id": "dc0e225f3328c63774a5c0906608a973fdf640ef",
-     "title": "Annotating Syntactic Information on 5 . 5 Billion Word Corpus of Japanese Blogs",
-     "year": 2012
-    }
-   ]
-  },
-  "p0340": {
-   "s2": [
-    {
-     "doi": "",
-     "how": "title",
-     "id": "379f3eff39b2e0f02fb919254b1294405ee96051",
-     "title": "Annotating Affective Inf ormation on 5.5 Billion Word Corpus of Japanese Blogs",
+     "how": "approved",
+     "id": "HDshCWvjkbEC",
+     "title": "Annotating syntactic information on 5 billion word corpus of Japanese blogs",
+     "venue": "",
      "year": 2012
     }
    ]
   },
   "p0341": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
      "how": "title",
-     "id": "2aec313ac722d7aef9e07481104d0cddd34fb7e0",
-     "title": "A Robust Ontology of Emotion Objects",
+     "id": "e5wmG9Sq2KIC",
+     "title": "A robust ontology of emotion objects",
+     "venue": "Proceedings of the eighteenth annual meeting of the association for natural …, 2012",
      "year": 2012
     }
    ]
   },
   "p0342": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
      "how": "title",
-     "id": "7a6fab1a2e8933d5b7f1fe9310fb3a8b438417c8",
-     "title": "POST-AL: Part-of-Speech T agger for Ainu Language",
+     "id": "_Qo2XoVZTnwC",
+     "title": "POST-AL: Part-of-Speech Tagger for Ainu Language",
+     "venue": "Proceedings of The 18th Annual Meeting of The Association for Natural …, 2012",
      "year": 2012
     }
    ]
   },
   "p0343": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
      "how": "title",
-     "id": "07586f3c9bc1ab2922458c2ebe9471b3ed5dcc6f",
+     "id": "TQgYirikUcIC",
      "title": "A Survey on Large Scale Web Based Corpora",
-     "year": 2012
+     "venue": "",
+     "year": null
     }
    ]
   },
   "p0345": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
      "how": "title",
-     "id": "026636fb8b9f4f2ce551c89ad31a24046330901e",
-     "title": "SPEC - Sentence Pattern Extraction and Analysis Architecture",
+     "id": "_kc_bZDykSQC",
+     "title": "SPEC-Sentence Pattern Extraction and Analysis Architecture",
+     "venue": "Proceedings of the Seventeenth Annual Meeting of the Association for Natural …, 2011",
      "year": 2011
     }
    ]
   },
   "p0346": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
      "how": "title",
-     "id": "d0ace3f3bdaa6aedc6e22d360b1677830696141c",
-     "title": "Research on Emoticons: Re view of the Field and Proposal of Research Framework",
+     "id": "M3ejUd6NZC8C",
+     "title": "Research on emoticons: review of the field and proposal of research framework",
+     "venue": "Proceedings of 17th Association for Natural Language Processing, 1159-1162, 2011",
      "year": 2011
     }
    ]
   },
   "p0348": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.14864/fss.26.0.212.0",
+     "doi": "",
      "how": "title",
-     "id": "6c8f29c6216ad894b01ddd0a25b4a7f3583e525f",
-     "title": "On the Need for Context Processing in Affective Computing",
+     "id": "aqlVkmm33-oC",
+     "title": "On the need for context processing in affective computing",
+     "venue": "ファジィシステムシンポジウム講演論文集 26, 920-924, 2010",
      "year": 2010
     }
    ]
   },
   "p0349": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
      "how": "title",
-     "id": "2ca749ca04bed5c06c1a3f3c4749d0d7a97b9b7b",
-     "title": "Towards Fully Automatic Emoticon Analysis System ( ^ o ^ )",
+     "id": "WA5NYHcadZ8C",
+     "title": "Towards fully automatic emoticon analysis system (^ o^)",
+     "venue": "Proceedings of The Fifteenth Annual Meeting of The Association for Natural …, 2010",
      "year": 2010
     }
    ]
   },
+  "p0350": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "approved",
+     "id": "dhFuZR0502QC",
+     "title": "PU DA umbears: Proposal of Goroawase Generating System for Japanese",
+     "venue": "",
+     "year": null
+    }
+   ]
+  },
   "p0351": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
      "how": "title",
-     "id": "9912921a3014c7b477aaf1e14affca508ed9ae91",
+     "id": "kNdYIx-mwKoC",
      "title": "Ideas for Using Large-Scale Corpora to Improve Verification of Emotion Appropriateness in Japanese",
+     "venue": "Proceedings of The Joint GCOE Symposium for Cultivating Young Researchers, 2009",
      "year": 2009
     }
    ]
   },
-  "p0354": {
-   "s2": [
+  "p0353": {
+   "scholar": [
     {
      "doi": "",
      "how": "title",
-     "id": "698082d555db5a153a178e04ab8621217b672db3",
+     "id": "Wp0gIr-vW9MC",
+     "title": "Processing the Contextual Appropriateness of Emotions",
+     "venue": "",
+     "year": null
+    }
+   ]
+  },
+  "p0354": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "70eg2SAEIzsC",
      "title": "Contextual Valence Shifters Supporting Affect Analysis of Utterances in Japanese",
+     "venue": "",
      "year": 2009
     }
    ]
   },
   "p0355": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
-     "how": "title",
-     "id": "10e15f09d8363885ac137cdf424905a0ad254321",
-     "title": "When Should Computers Joke? - Concept of Emotiveness Analysis Based Timing Algorithm for Humor-Equipped Conversational Systems",
+     "how": "approved",
+     "id": "ULOm3_A8WrAC",
+     "title": "When Should Computers JoNe",
+     "venue": "Concept of Emotiveness Analysis Based Timing Algorithm for HumorYEquipped …, 2009",
      "year": 2009
     }
    ]
   },
-  "p0357": {
-   "s2": [
+  "p0356": {
+   "scholar": [
     {
      "doi": "",
      "how": "title",
-     "id": "ada522d9a61ca55594e320f87104101fd6ce7afa",
-     "title": "Double Standpoint Evaluation Method for Affect Analysis Systems",
+     "id": "XvxMoLDsR5gC",
+     "title": "Emotive Information Discovery from User Textual Input Using Emotion Expression Element and Web Mining",
+     "venue": "IEICE Technical Report; IEICE Tech. Rep. 108 (353), 31-34, 2008",
+     "year": 2008
+    }
+   ]
+  },
+  "p0357": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "approved",
+     "id": "5nxA0vEk-isC",
+     "title": "Double Standpoint Evaluation Method for Affect Analysis System",
+     "venue": "The 22nd Annual Conference of Japanese Society for Artificial Intelligence …, 2008",
      "year": 2008
     }
    ]
   },
   "p0358": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
-     "how": "title",
-     "id": "0909ef2400f915be882dc4ad1137300f65653ed2",
-     "title": "Effective Analysis of Emotiveness in Utterances Based on Features of Lexical and Non-Lexical Layer of Speech",
+     "how": "approved",
+     "id": "u-x6o8ySG0sC",
+     "title": "Effective analysis of emotiveness in utterances based on features of lexical and non-lexical layers of speech",
+     "venue": "Proceedings of NLP2008, 171-174, 2008",
      "year": 2008
     }
    ]
   },
   "p0359": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
      "how": "title",
-     "id": "b6fef756876b6e913bc6e6d7dd9a3aae09ef79e2",
+     "id": "UebtZRa9Y70C",
      "title": "A dynamic memory management system based on forgetting and recalling",
+     "venue": "",
+     "year": 2007
+    }
+   ]
+  },
+  "p0360": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "approved",
+     "id": "zYLM7Y9cAGgC",
+     "title": "Lexical analisis of emotiveness in utterances for automatic joke generation",
+     "venue": "映像情報メディア学会技術報告= ITE technical report 31 (47), 39-42, 2007",
+     "year": 2007
+    }
+   ]
+  },
+  "p0361": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "4fKUyHm3Qg0C",
+     "title": "The idea of dynamic memory management system based on a forgetting-recalling algorithm with emotive analysis",
+     "venue": "Language Acquisition and Understanding (LAU) Technical Report, Hokkaido …, 2007",
      "year": 2007
     }
    ]
   },
   "p0374": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
      "how": "title",
-     "id": "d838109628a4e4e851e1c62321f1aba89ee4a3ae",
+     "id": "nb7KW1ujOQ8C",
      "title": "Affect analysis of textual input utterance in Japanese and its application in human-computer interaction",
-     "year": 2010
+     "venue": "(No Title), 0",
+     "year": null
+    }
+   ]
+  },
+  "p0375": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "approved",
+     "id": "2P1L_qKh6hAC",
+     "title": "Moeru gengo-Intānetto keijiban no ue no nihongo kaiwa ni okeru kanjōhyōgen no kōzō to kigōrontekikinō no bunseki-\" 2channeru\" denshikeijiban o rei toshite-(Boisterous language …",
+     "venue": "UAM, Poznań, 2006",
+     "year": 2006
+    },
+    {
+     "doi": "",
+     "how": "approved",
+     "id": "AXPGKjj_ei8C",
+     "title": "Moeru gengo-Int a netto kei-jiban no ue no nihongo kaiwa ni okeru kanj o hy o gen no k o z o to kig o rontekikin o no bunseki",
+     "venue": "2channeru” denshikeijiban o rei toshite-”(Boisterous language. Analysis of …, 2006",
+     "year": 2006
+    },
+    {
+     "doi": "",
+     "how": "title",
+     "id": "9yKSN-GCB0IC",
+     "title": "Boisterous language. Analysis of structures and semiotic functions of emotive expressions in conversation on Japanese Internet bulletin board forum-2channel",
+     "venue": "MA Dissertation, UAM, 2006",
+     "year": 2006
+    },
+    {
+     "doi": "",
+     "how": "title",
+     "id": "DUooU5lO8OsC",
+     "title": "Boisterous language. Analysis of structures and semiotic functions of emotive expressions in conversation on Japanese Internet bulletin board forum-2channel",
+     "venue": "MA Dissertation, UAM, 2006",
+     "year": 2006
+    }
+   ]
+  },
+  "p0384": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "TIZ-Mc8IlK0C",
+     "title": "テキストの形態パターン情報を活用した汎用型将来動向予測支援システムの開発",
+     "venue": "",
+     "year": 2021
+    }
+   ]
+  },
+  "p0387": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "nrtMV_XWKgEC",
+     "title": "将来言及文の分類精度向上を目的とした汎用型分類モデルの構築",
+     "venue": "",
+     "year": 2020
     }
    ]
   },
   "p0389": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.48550/arxiv.1808.00926",
+     "doi": "",
      "how": "title",
-     "id": "12d161644f72998fdb192b2334a18c88ad1b964d",
-     "title": "Cyberbullying Detection - Technical Report 2/2018, Department of Computer Science AGH, University of Science and Technology",
+     "id": "ML0RJ9NH7IQC",
+     "title": "Cyberbullying Detection--Technical Report 2/2018, Department of Computer Science AGH, University of Science and Technology",
+     "venue": "arXiv preprint arXiv:1808.00926, 2018",
      "year": 2018
     }
    ]
   },
   "p0395": {
-   "s2": [
+   "scholar": [
     {
-     "doi": "10.1145/3008665.3008671",
-     "how": "doi",
-     "id": "42c263b5c71f2d4166a9f5b7a00ea9d20d54d789",
+     "doi": "",
+     "how": "title",
+     "id": "738O_yMBCRsC",
      "title": "Automatic extraction of future references from news using morphosemantic patterns with application to future trend prediction",
+     "venue": "AI Matters 2 (4), 13-15, 2016",
+     "year": 2016
+    }
+   ]
+  },
+  "p0396": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "NhqRSupF_l8C",
+     "title": "An Extraction Method for Future Reference Expressions Using Morphological and Semantic Patterns",
+     "venue": "釧路工業高等専門学校紀要 49, 42-49, 2016",
+     "year": 2016
+    },
+    {
+     "doi": "",
+     "how": "title",
+     "id": "t6usbXjVLHcC",
+     "title": "An Extraction Method for Future Reference Expressions Using Morphological and Semantic Patterns",
+     "venue": "釧路工業高等専門学校紀要 49, 2016",
      "year": 2016
     }
    ]
   },
   "p0398": {
-   "s2": [
+   "scholar": [
     {
      "doi": "",
      "how": "title",
-     "id": "0d0044eea1a0fdf2d7cfe3f1cdab38732fce690f",
-     "title": "Robust NLP for Real-world Data : 1. Emoticon Processing - How to Non-trivially Make a Computer Understand Trivial Expressions -",
+     "id": "sSrBHYA8nusC",
+     "title": "不自然言語処理-枠に収まらない 「リアルな」 言語処理-: 1. 顔文字処理-取るに足らない表現をコンピュータに理解させるに足るには",
+     "venue": "情報処理 53 (3), 204-210, 2012",
      "year": 2012
+    }
+   ]
+  },
+  "p0407": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "j7_hQOaDUrUC",
+     "title": "Retrieval-Augmented Attention Focused Multimodal Learning for Propaganda Detection in Memes",
+     "venue": "Natural Language Processing Journal, 100246, 2026",
+     "year": 2026
+    }
+   ]
+  },
+  "p0408": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "1lhNe0rCu4AC",
+     "title": "Exploring the Effects of Data Volume and Transfer-Language Choice on Transfer Learning with Application to Polish",
+     "venue": "Electronics 15 (11), 2254, 2026",
+     "year": 2026
+    }
+   ]
+  },
+  "p0409": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "wMgC3FpKEyYC",
+     "title": "Mapping Dialectal Landscape: A Sequence-to-Sequence Approach to Japanese Dialect-to-Standard Normalization",
+     "venue": "Machine Learning and Knowledge Extraction 8 (5), 115, 2026",
+     "year": 2026
+    }
+   ]
+  },
+  "p0410": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "IaI1MmNe2tcC",
+     "title": "Persona and Few-Shot Prompting for Large Language Model-Based Cyber-Social Analysis of Tourism Motivation",
+     "venue": "2026 IEEE Cyber Science and Technology Congress (CyberSciTech), 274-281, 2026",
+     "year": 2026
+    }
+   ]
+  },
+  "p0412": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "PaBasH6fAo0C",
+     "title": "Low-resource machine translation using a general-purpose LLM informed by a dedicated NMT model and lexical resources: A case study on Ainu–Japanese translation",
+     "venue": "Proceedings of the Eleventh Conference on Machine Translation, 220-238, 2026",
+     "year": 2026
+    }
+   ]
+  },
+  "p0413": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "MpfHP-DdYjUC",
+     "title": "TIP-RBG-AI: Overcoming Orthographic Discrepancies via Algorithmic Translinear Pipelines and Phylogenetic Script Mapping",
+     "venue": "Proceedings of the Eleventh Conference on Machine Translation, 2135-2145, 2026",
+     "year": 2026
+    }
+   ]
+  },
+  "p0414": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "BzfGm06jWhQC",
+     "title": "AURA-ST: Acoustic-Unconstrained Residual Architecture for Speech Translation",
+     "venue": "Proceedings of the 23rd International Conference on Spoken Language …, 2026",
+     "year": 2026
+    }
+   ]
+  },
+  "p0415": {
+   "scholar": [
+    {
+     "doi": "",
+     "how": "title",
+     "id": "43bX7VzcjpAC",
+     "title": "KIT-TIP-NLP at MultiPride: Continual Learning with Multilingual Foundation Model",
+     "venue": "arXiv preprint arXiv:2605.13415, 2026",
+     "year": 2026
+    },
+    {
+     "doi": "",
+     "how": "title",
+     "id": "4xDN1ZYqzskC",
+     "title": "KIT-TIP-NLP at MultiPride: Continual Learning with Multilingual Foundation Model",
+     "venue": "",
+     "year": 2026
     }
    ]
   }
  },
- "main": "s2",
+ "main": "scholar",
  "sources": [
-  "s2"
+  "scholar"
  ]
 }

@@ -1,26 +1,34 @@
 #!/usr/bin/env python3
 """Data that the site takes from open services. Standard library only.
 
-Part "citations": how often other works cite each publication of the list,
-from OpenAlex and Semantic Scholar.
+Part "citations": how often other works cite each publication of the list.
+The source in use is the Google Scholar profile of the owner of the site, read
+from the profile page that the owner saves in a browser. The readers of OpenAlex
+and Semantic Scholar are kept for a later use and are switched off in the map.
+
+    python3 scripts/fetch_data.py citations --mode import --scholar-page FILE
+        reads the saved profile page and writes scripts/scholar_profile.json
 
     python3 scripts/fetch_data.py citations --mode report
-        asks the sources, prints matches, near matches and coverage, and
-        changes no file of the site
+        reads the sources of the map, prints matches, near matches and
+        coverage, and changes no file of the site
     python3 scripts/fetch_data.py citations --mode update
-        asks the sources, adds new automatic rows to scripts/citation_map.json
-        and writes assets/citations.json
+        adds new automatic rows to scripts/citation_map.json and writes
+        assets/citations.json
     python3 scripts/fetch_data.py citations --mode selftest
-        tests the rules against the saved answers in scripts/fixtures/
+        tests the rules, the reading of a saved page, and an update on the
+        stored profile
 
-Options: --fixtures FOLDER reads saved answers in place of the network,
---save FOLDER stores the answers of the run in the short form of the fixtures,
---report FOLDER writes the report as citations_report.md and .json,
+Options: --report FOLDER writes the report as citations_report.md and .json,
 --map FILE and --out FILE name other files than the two of the site,
---sources NAMES asks only these sources (report mode).
+--date YYYY-MM-DD sets the date of an import, --sources NAMES reads only these
+sources (report mode). For OpenAlex and Semantic Scholar, --fixtures FOLDER
+reads saved answers in place of the network, and --save FOLDER stores the
+answers of a run.
 
-The requests contain only public identifiers: the ORCID and the Semantic
-Scholar author id that the home page prints. They contain no e-mail address.
+This program sends no request to Google Scholar. A request to OpenAlex or to
+Semantic Scholar contains only public identifiers: the ORCID and the Semantic
+Scholar author id that the home page prints. It contains no e-mail address.
 A key is optional. The program reads it from the environment (OPENALEX_API_KEY,
 S2_API_KEY) and never prints it. See scripts/README.md, part "Citation counts".
 """
@@ -48,8 +56,12 @@ FIXTURES = "scripts/fixtures"
 HOME_PAGE = "index.html"
 
 CLIENT = "site-citation-counts/1.0"
-SOURCES = ("openalex", "s2")
-SOURCE_NAMES = {"openalex": "OpenAlex", "s2": "Semantic Scholar"}
+SCHOLAR_PROFILE = "scripts/scholar_profile.json"
+SOURCES = ("scholar", "openalex", "s2")
+SOURCE_NAMES = {"scholar": "Google Scholar", "openalex": "OpenAlex", "s2": "Semantic Scholar"}
+ID_FORMS = {"scholar": r"[\w-]{6,40}", "openalex": r"W\d+", "s2": r"[0-9a-f]{40}"}
+URL_STARTS = {"scholar": "https://scholar.google.com/citations?view_op=view_citation&",
+              "openalex": "https://openalex.org/W", "s2": "https://www.semanticscholar.org/paper/"}
 KEY_VARIABLES = {"openalex": "OPENALEX_API_KEY", "s2": "S2_API_KEY"}
 
 # OpenAlex lists the works of the ORCID in these ranges of years.
@@ -113,10 +125,12 @@ def public_ids(root):
     orcid = re.search(r"https://orcid\.org/(\d{4}-\d{4}-\d{4}-\d{3}[\dX])", page)
     author = re.search(r"https://www\.semanticscholar\.org/author/(?:[^/\"]+/)?(\d+)", page)
     scholar = re.search(r"https://scholar\.google\.com/citations\?[^\"]*", page)
+    user = re.search(r"[?&;]user=([\w-]+)", scholar.group(0)) if scholar else None
     if not orcid or not author:
         raise SystemExit("%s does not print the ORCID and the Semantic Scholar author id" % HOME_PAGE)
     return {"orcid": orcid.group(1), "s2_author": author.group(1),
-            "scholar": scholar.group(0).replace("&amp;", "&") if scholar else ""}
+            "scholar": scholar.group(0).replace("&amp;", "&") if scholar else "",
+            "scholar_user": user.group(1) if user else ""}
 
 
 # ---- Requests --------------------------------------------------------------
@@ -284,7 +298,106 @@ def read_s2(fetcher, ids):
     return works, author
 
 
-READERS = {"openalex": read_openalex, "s2": read_s2}
+# ---- Google Scholar: the profile page that the owner saves in a browser -----
+# Google Scholar has no interface for programs, and it refuses requests from
+# the network of GitHub. Its robots file forbids a program to page through the
+# list of a profile. So the owner of the profile opens the page in a browser,
+# shows the whole list, and saves the page. The command "import" reads that
+# file and stores the public part (titles, years, counts, totals) as
+# scripts/scholar_profile.json. The saved page itself is never stored in the
+# repository, because it contains the addresses of the signed-in account.
+
+def text_of(markup):
+    import html as html_module
+    return re.sub(r"\s+", " ", html_module.unescape(re.sub(r"<[^>]+>", "", markup))).strip()
+
+
+def parse_scholar_page(page, user):
+    """The public data of a saved profile page. Raises SourceError when the page is not complete."""
+    saved = re.search(r"saved from url=\(\d+\)(\S+)", page)
+    if f"user={user}" not in (saved.group(1) if saved else page[:200000]):
+        raise SourceError("the saved page is not the profile %s that the home page links" % user)
+    articles = []
+    for row in re.findall(r'<tr class="gsc_a_tr">(.*?)</tr>', page, flags=re.S):
+        link = re.search(r'citation_for_view=([\w-]+):([\w-]+)"[^>]*class="gsc_a_at">(.*?)</a>', row, flags=re.S)
+        if not link or link.group(1) != user:
+            continue
+        gray = re.findall(r'<div class="gs_gray">(.*?)</div>', row, flags=re.S)
+        count = re.search(r'class="gsc_a_ac[^"]*">(\d*)</a>', row)
+        year = re.search(r'class="gsc_a_h[^"]*">(\d*)</span>', row)
+        articles.append({"id": link.group(2), "title": text_of(link.group(3)),
+                         "authors": text_of(gray[0]) if gray else "",
+                         "venue": text_of(gray[1]) if len(gray) > 1 else "",
+                         "year": int(year.group(1)) if year and year.group(1) else None,
+                         "n": int(count.group(1)) if count and count.group(1) else 0})
+    shown = re.search(r'id="gsc_a_nn"[^>]*>[^<]*?(\d+)\s*[–-]\s*(\d+)<', page)
+    more = re.search(r'<button[^>]*id="gsc_bpf_more"[^>]*>', page)
+    if not articles:
+        raise SourceError("the saved page contains no article")
+    if not shown or int(shown.group(2)) != len(articles):
+        raise SourceError("the saved page states another number of articles than it contains")
+    if not more or "disabled" not in more.group(0):
+        raise SourceError("the saved page does not show the whole list: press 'Show more' until the button "
+                          "turns grey, and save the page as 'Webpage, Complete'")
+    numbers = [int(n) for n in re.findall(r'class="gsc_rsb_std">(\d+)<', page)]
+    if len(numbers) < 6:
+        raise SourceError("the saved page does not contain the table of the totals")
+    if sum(a["n"] for a in articles) < 0.8 * numbers[0]:
+        raise SourceError("the counts of the articles are far below the total of the profile")
+    return {"user": user, "articles": articles,
+            "totals": {"citations": numbers[0], "h_index": numbers[2], "i10_index": numbers[4]}}
+
+
+def scholar_url(user, ident):
+    return ("https://scholar.google.com/citations?view_op=view_citation&hl=en&user=%s&citation_for_view=%s:%s"
+            % (user, user, ident))
+
+
+def read_scholar(fetcher, ids, root=ROOT):
+    path = os.path.join(fetcher.fixtures, "scholar_profile.json") if fetcher.fixtures \
+        else os.path.join(root, SCHOLAR_PROFILE)
+    if not os.path.isfile(path):
+        raise SourceError("Google Scholar: %s is missing. Save the profile page and run the mode import"
+                          % SCHOLAR_PROFILE)
+    with open(path, encoding="utf-8") as fh:
+        profile = json.load(fh)
+    works = {}
+    for a in profile.get("articles") or []:
+        works[a["id"]] = {"id": a["id"], "doi": "", "title": a.get("title") or "", "year": year_of(a.get("year")),
+                          "n": int(a.get("n") or 0), "authors": [a.get("authors") or ""],
+                          "venue": a.get("venue") or "", "url": scholar_url(profile.get("user"), a["id"])}
+    totals = profile.get("totals") or {}
+    author = {"works": len(works), "citations": totals.get("citations"), "h_index": totals.get("h_index"),
+              "i10_index": totals.get("i10_index"), "date": profile.get("date")}
+    return works, author
+
+
+def run_import(args):
+    ids = public_ids(args.root)
+    if not args.scholar_page:
+        raise SystemExit("The mode import needs --scholar-page FILE.")
+    with open(args.scholar_page, encoding="utf-8", errors="replace") as fh:
+        page = fh.read()
+    try:
+        profile = parse_scholar_page(page, ids["scholar_user"])
+    except SourceError as error:
+        print("ERROR: %s" % error, file=sys.stderr)
+        return 1
+    date = args.date or datetime.date.fromtimestamp(os.path.getmtime(args.scholar_page)).isoformat()
+    out = {"_comment": "The public data of the Google Scholar profile of the owner of the site, read from the "
+                       "profile page that the owner saved in a browser. Written by scripts/fetch_data.py "
+                       "citations --mode import. See scripts/README.md, part 'Citation counts'.",
+           "date": date, "user": profile["user"], "totals": profile["totals"], "articles": profile["articles"]}
+    path = os.path.join(args.root, SCHOLAR_PROFILE)
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(dump(out))
+    print("Written: %s (%d articles, %d citations, h-index %d, i10-index %d, page of %s)"
+          % (SCHOLAR_PROFILE, len(out["articles"]), out["totals"]["citations"], out["totals"]["h_index"],
+             out["totals"]["i10_index"], date))
+    return 0
+
+
+READERS = {"scholar": read_scholar, "openalex": read_openalex, "s2": read_s2}
 
 
 # ---- Matching --------------------------------------------------------------
@@ -302,6 +415,8 @@ def auto_rule(entry, work):
     if len(title) < MIN_TITLE or title not in entry_titles(entry):
         return ""
     ey, wy = year_of(entry.get("year")), year_of(work.get("year"))
+    if wy is None and ey is not None and not wdoi:
+        return "title"      # a record without a year (Google Scholar has them): the whole title decides
     if ey is None or wy is None or abs(ey - wy) > 1:
         return ""
     return "title"
@@ -348,17 +463,27 @@ def match_source(entries, works, approved):
             for e, how in candidates:
                 found.setdefault(e["id"], []).append((wid, how))
         elif len(candidates) > 1:
-            cases.append({"kind": "two entries", "work": wid, "entries": [e["id"] for e, _ in candidates]})
+            # One title on two entries, for example a journal paper and the conference paper before it.
+            # The year of the work decides, and after it the page numbers in the venue of the work.
+            same_year = [c for c in candidates if year_of(c[0].get("year")) == work["year"]]
+            pages = re.search(r"\b(\d+)\s*[-–]\s*(\d+)\b", work.get("venue") or "")
+            same_pages = [c for c in candidates if pages and re.search(
+                r"\b%s\s*[-–]\s*%s\b" % pages.groups(), str(c[0].get("venue") or ""))]
+            one = same_year if len(same_year) == 1 else same_pages if len(same_pages) == 1 else None
+            if one:
+                found.setdefault(one[0][0]["id"], []).append((wid, one[0][1]))
+            else:
+                cases.append({"kind": "two entries", "work": wid, "entries": [e["id"] for e, _ in candidates]})
         else:
             loose.append(wid)
 
-    rows = {}
-    for eid, items in found.items():
-        if len(items) == 1:
-            rows[eid] = items
-        else:
-            cases.append({"kind": "two works", "entry": eid, "works": [w for w, _ in items]})
+    # An entry with a number of records: the source lists the same paper more than once
+    # (Google Scholar does this often). All records are kept, and the counts are added.
+    rows = {eid: items for eid, items in found.items()}
     for eid, ids in approved.items():
+        ids = [w for w in ids if w in works]
+        if not ids:
+            continue
         rows.setdefault(eid, [])
         rows[eid] = [(w, "approved") for w in ids] + [r for r in rows[eid] if r[0] not in ids]
 
@@ -393,7 +518,10 @@ def match_source(entries, works, approved):
 
 
 def row_record(work, how):
-    return {"id": work["id"], "how": how, "title": work["title"], "year": work["year"], "doi": work["doi"]}
+    record = {"id": work["id"], "how": how, "title": work["title"], "year": work["year"], "doi": work["doi"]}
+    if "venue" in work:
+        record["venue"] = work["venue"]
+    return record
 
 
 def map_problems(table, entries):
@@ -419,8 +547,7 @@ def map_problems(table, entries):
                 continue
             for row in rows:
                 where = "%s: %s, %s %s" % (MAP, eid, source, row.get("id"))
-                pattern = r"W\d+" if source == "openalex" else r"[0-9a-f]{40}"
-                if not re.fullmatch(pattern, str(row.get("id") or "")):
+                if not re.fullmatch(ID_FORMS[source], str(row.get("id") or "")):
                     problems.append(where + ": the id has the wrong form")
                     continue
                 if row.get("how") not in ("doi", "title", "approved"):
@@ -456,8 +583,7 @@ def citations_problems(data, table, entries):
                 continue
             if not isinstance(value.get("n"), int) or value["n"] < 0:
                 problems.append("%s: %s, %s: the count is not a whole number" % (CITATIONS, eid, source))
-            host = "https://openalex.org/W" if source == "openalex" else "https://www.semanticscholar.org/paper/"
-            if not str(value.get("url") or "").startswith(host):
+            if not str(value.get("url") or "").startswith(URL_STARTS[source]):
                 problems.append("%s: %s, %s: the address is not a record of the source" % (CITATIONS, eid, source))
     return problems
 
@@ -481,7 +607,7 @@ def empty_map():
                         "a row with how 'approved' was approved by hand and is never changed by the program. "
                         "'sources' lists the sources that a run asks, and 'main' is the one whose count the "
                         "page shows first. See scripts/README.md, part 'Citation counts'.",
-            "main": "s2", "sources": ["s2"], "entries": {}}
+            "main": "scholar", "sources": ["scholar"], "entries": {}}
 
 
 def collect(args, table, entries, sources, strict):
@@ -491,7 +617,8 @@ def collect(args, table, entries, sources, strict):
     results, failures = {}, []
     for source in sources:
         try:
-            works, author = READERS[source](fetcher, ids)
+            works, author = (read_scholar(fetcher, ids, args.root) if source == "scholar"
+                             else READERS[source](fetcher, ids))
             if not works:
                 raise SourceError("%s returned no work" % SOURCE_NAMES[source])
         except SourceError as error:
@@ -657,6 +784,8 @@ def run_citations(args):
     map_path = args.map or os.path.join(args.root, MAP)
     out_path = args.out or os.path.join(args.root, CITATIONS)
     table = load_json(map_path) or empty_map()
+    if args.mode == "import":
+        return run_import(args)
     update = args.mode == "update"
     sources = [s for s in (args.sources.split(",") if args.sources else table["sources"]) if s in SOURCES]
     date = datetime.date.today().isoformat()
@@ -667,6 +796,9 @@ def run_citations(args):
     if args.save:
         with open(os.path.join(args.save, "meta.json"), "w", encoding="utf-8") as fh:
             fh.write(dump({"date": date}))
+    main = results.get(table["main"])
+    if main and main["author"].get("date"):
+        date = main["author"]["date"]          # the day on which the profile page was saved
     report, text = build_report(entries, results, failures, table, date)
     if args.report:
         os.makedirs(args.report, exist_ok=True)
@@ -710,8 +842,18 @@ def run_citations(args):
 
 def selftest(args):
     """The rules of the acceptance list, against the saved answers."""
-    fixtures = args.fixtures or os.path.join(args.root, FIXTURES)
     failed = []
+    holder = tempfile.TemporaryDirectory()
+    fixtures = args.fixtures
+    if not fixtures:
+        # The saved answers: the stored profile of Google Scholar, and the files of scripts/fixtures/.
+        fixtures = os.path.join(holder.name, "fixtures")
+        if os.path.isdir(os.path.join(args.root, FIXTURES)):
+            shutil.copytree(os.path.join(args.root, FIXTURES), fixtures)
+        else:
+            os.makedirs(fixtures)
+        if os.path.isfile(os.path.join(args.root, SCHOLAR_PROFILE)):
+            shutil.copy(os.path.join(args.root, SCHOLAR_PROFILE), fixtures)
 
     def check(name, ok):
         print("%s  %s" % ("ok  " if ok else "FAIL", name))
@@ -776,6 +918,8 @@ def selftest(args):
                     data["results"] = [w for w in data["results"] if w["id"].rsplit("/", 1)[-1] not in drop]
                 elif source == "s2" and name.startswith("s2_papers"):
                     data["data"] = [p for p in data["data"] if p["paperId"] not in drop]
+                elif source == "scholar" and name == "scholar_profile.json":
+                    data["articles"] = [a for a in data["articles"] if a["id"] not in drop]
                 else:
                     continue
                 with open(path, "w", encoding="utf-8") as fh:
@@ -784,6 +928,30 @@ def selftest(args):
             same = open(out, encoding="utf-8").read() == one and open(table, encoding="utf-8").read() == one_map
             check("%s without 20%% of its works: error, and no file changed" % SOURCE_NAMES[source],
                   code != 0 and same and len(drop) > MAX_LOSS * len(ids))
+    page = ('<!-- saved from url=(0060)https://scholar.google.com/citations?hl=en&user=U1 -->'
+            '<td class="gsc_rsb_std">9</td><td class="gsc_rsb_std">9</td><td class="gsc_rsb_std">1</td>'
+            '<td class="gsc_rsb_std">1</td><td class="gsc_rsb_std">0</td><td class="gsc_rsb_std">0</td>'
+            '<tr class="gsc_a_tr"><td><a href="x?user=U1&amp;citation_for_view=U1:abcdef" class="gsc_a_at">A &amp; B'
+            '</a><div class="gs_gray">X Y</div><div class="gs_gray">Venue<span>, 2020</span></div></td>'
+            '<td><a class="gsc_a_ac gs_ibl">9</a></td><td><span class="gsc_a_h gsc_a_hc gs_ibl">2020</span></td></tr>'
+            '<span id="gsc_a_nn">Articles 1\u20131</span>%s')
+    done = '<button type="button" id="gsc_bpf_more" class="b" disabled="">'
+    try:
+        parsed = parse_scholar_page(page % done, "U1")
+    except SourceError:
+        parsed = None
+    check("a complete saved profile page is read", bool(parsed) and parsed["articles"] == [
+        {"id": "abcdef", "title": "A & B", "authors": "X Y", "venue": "Venue, 2020", "year": 2020, "n": 9}]
+          and parsed["totals"] == {"citations": 9, "h_index": 1, "i10_index": 0})
+    for name, text, user in (("a page with the button 'Show more' still active is refused",
+                              page % '<button type="button" id="gsc_bpf_more" class="b">', "U1"),
+                             ("a page of another profile is refused", page % done, "U2")):
+        try:
+            parse_scholar_page(text, user)
+            check(name, False)
+        except SourceError:
+            check(name, True)
+    holder.cleanup()
     print("RESULT: %s" % ("pass" if not failed else "FAIL (%d)" % len(failed)))
     return 1 if failed else 0
 
@@ -791,7 +959,9 @@ def selftest(args):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("part", choices=["citations"])
-    parser.add_argument("--mode", choices=["report", "update", "selftest"], default="report")
+    parser.add_argument("--mode", choices=["report", "update", "import", "selftest"], default="report")
+    parser.add_argument("--scholar-page", help="mode import: the saved Google Scholar profile page")
+    parser.add_argument("--date", help="mode import: the day on which the page was saved (default: the date of the file)")
     parser.add_argument("--fixtures", help="folder with saved answers, read in place of the network")
     parser.add_argument("--save", help="folder that receives the answers of the run")
     parser.add_argument("--report", help="folder that receives citations_report.md and citations_report.json")

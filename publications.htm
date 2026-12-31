@@ -430,7 +430,9 @@
 
 		@media (max-width: 600px) {
 			.pubs-toolbar { grid-template-columns: 1fr; }
-			.pubs-side { justify-content: space-between; }
+			.pubs-side { justify-content: space-between; flex-wrap: wrap; }
+			.pubs-toolbar > * { min-width: 0; }
+			.pubs-sort { min-width: 0; max-width: 100%; }
 			.pub { grid-template-columns: 36px 1fr; gap: .6rem; }
 			.pub__cover { width: 36px; }
 			.pub__cover--empty { height: 36px; }
@@ -648,7 +650,9 @@
 	// label shows that count and names that source.
 	const strings = () => (window.siteStrings ? window.siteStrings() : {});
 	const fill = (text, values) => String(text || "").replace(/\{(\w+)\}/g, (m, k) => (k in values ? values[k] : m));
-	const CITE_URL = { openalex: /^https:\/\/openalex\.org\/W\d+$/, s2: /^https:\/\/www\.semanticscholar\.org\/paper\/[0-9a-f]{40}$/ };
+	const CITE_URL = {
+		scholar: /^https:\/\/scholar\.google\.com\/citations\?view_op=view_citation&hl=en&user=[\w-]+&citation_for_view=[\w-]+:[\w-]+$/,
+		openalex: /^https:\/\/openalex\.org\/W\d+$/, s2: /^https:\/\/www\.semanticscholar\.org\/paper\/[0-9a-f]{40}$/ };
 
 	function citeOf(p) {
 		const c = state.cites;
@@ -677,20 +681,29 @@
 		return `<a class="pub__cites" href="${esc(c.url)}" rel="noopener" title="${esc(tip)}">${esc(fill(s.citedBy, { n: c.n }))}</a>`;
 	}
 
-	// The line above the list: totals, h-index, coverage, date, and the remark on Google Scholar.
+	// The line above the list. With Google Scholar as the source, the line shows the
+	// numbers of the profile itself (citations, h-index, i10-index), the date, and a
+	// link to the profile. With another source, the line shows the totals of the
+	// entries that have a count, and the remark on Google Scholar.
 	function renderCitesLine() {
 		const line = el("#pubs-cites"), c = state.cites;
 		if (!line || !c) return;
 		const s = strings(), main = c.sources[c.main];
 		const num = (n) => Number(n).toLocaleString(document.documentElement.lang || "en");
-		let html = esc(fill(s.citedLine, { n: num(main.citations), h: main.h_index, found: main.found,
+		const scholar = safeUrl(c.scholar), own = main.author || {};
+		const link = scholar && /^https:\/\/scholar\.google\.com\//.test(scholar)
+			? `<a href="${esc(scholar)}" rel="noopener">${esc(s.citedScholarLink)}</a>` : "";
+		let html;
+		if (c.main === "scholar" && link && [own.citations, own.h_index, own.i10_index].every(Number.isInteger)) {
+			html = esc(fill(s.citedLineScholar, { n: num(own.citations), h: own.h_index, i: own.i10_index, date: c.date }))
+				.replace("{link}", link);
+		} else {
+		html = esc(fill(s.citedLine, { n: num(main.citations), h: main.h_index, found: main.found,
 			all: state.all.length, source: main.name, date: c.date }));
 		Object.keys(c.sources).filter((k) => k !== c.main).forEach((k) => {
 			html += " " + esc(fill(s.citedLineOther, { source: c.sources[k].name, n: num(c.sources[k].citations), found: c.sources[k].found }));
 		});
-		const scholar = safeUrl(c.scholar);
-		if (scholar && /^https:\/\/scholar\.google\.com\//.test(scholar)) {
-			html += " " + esc(s.citedScholar) + ` <a href="${esc(scholar)}" rel="noopener">${esc(s.citedScholarLink)}</a>.`;
+		if (link) html += " " + esc(s.citedScholar) + " " + link + ".";
 		}
 		line.innerHTML = html;
 		line.hidden = false;

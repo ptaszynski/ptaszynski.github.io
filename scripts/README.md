@@ -249,8 +249,7 @@ A hard test must always pass.
 - `publications.htm` contains the block of the link check (`id="link-check"`, with the places for the date, the link to the report and the link to the history), and `assets/site.js` contains the four strings of the block once per language and calls `bindLinkCheck()`. A block inside an HTML comment does not count.
 - `.github/workflows/impact-factors.yml` has the trigger `workflow_dispatch` alone and exactly the permissions `contents: write`, `issues: write`, `pages: write` and `actions: write` at the top level. A job or a step sets no permissions of its own, and the word `secrets` does not appear outside a comment. The push of the table goes to the branch of the run, no push names a fixed branch of the site, and the steps that commit, ask for a build and open an issue have the condition that the run is on `main`.
 - `.github/workflows/publish.yml` has the triggers `pull_request`, `push` and `workflow_dispatch`, the permission `contents: read` alone at the top level, and write permissions only for `pages` and `id-token` (job `deploy`). It uses only actions of GitHub itself with a version, the word `secrets` does not appear outside a comment, the job `deploy` runs only on `main` and only when GitHub Pages takes the site from the workflow, and its steps run the three source checks, the build and the tests of the built site.
-- `.github/workflows/data.yml` has exactly the triggers `schedule` and `workflow_dispatch` and exactly the permissions `contents: write`, `pages: write` and `actions: write` at the top level. A job or a step sets no permissions of its own. The file reads only the secrets `OPENALEX_API_KEY` and `S2_API_KEY`, contains no e-mail address, runs only in the repository of the site, and commits and publishes only in a run on `main`.
-- Every automatic row of `scripts/citation_map.json` holds again: the DOI of the record equals the DOI of the entry, or the titles are equal and the years are at most one apart. `assets/citations.json`, when the file exists, has a count only for an entry and a source with a row in the map, and every address is a record of that source. `scripts/fetch_data.py` contains no e-mail address.
+- Every automatic row of `scripts/citation_map.json` holds again: the DOI of the record equals the DOI of the entry, or the titles are equal and the years are at most one apart (a record without a year needs the equal title only). `assets/citations.json` has a count only for an entry that the map names, and each address is a record of its source. `scripts/fetch_data.py` and `scripts/scholar_profile.json` contain no e-mail address.
 - The table `assets/impact_factors.json` is well formed: every journal has the keys of the schema, every value has its year, its source address and the date of its check, and a value stands only on a journal with `in_jcr` `yes`. No venue contains impact factor text, an entry has no value of its own, and the field `journal` of an entry is written as the table writes the name. These are the tests of `impact_factors.py check`. Its warnings appear as notes.
 - The three profile pages (`profile.htm`, `ja/profile.htm`, `pl/profile.htm`) have the same number of entries in every section, and in every year of the Professional Activities.
 - No page (`.htm`, `.html`, `.xml`) and no `.json`, `.js` or `.css` file of `assets/` contains a damaged character: U+0080 to U+009F, an Arabic letter, or the replacement character U+FFFD. Such characters were left in the English profile by a faulty conversion of Japanese text.
@@ -573,56 +572,55 @@ A value comes only from the page of the publisher, of the society or of the jour
 
 ## Citation counts
 
-`assets/citations.json` contains, for each entry of the publication list, how often other works cite the entry. `publications.htm` reads the file beside the list. An entry with a count shows the label "Cited by N", which is a link to the record of the paper at the source. Above the list, one line shows the total, the h-index, the number of entries with a record, the name of the source and the date of the data. The order "Most cited" lists the entries by their count. When the file is missing or broken, the page shows the list without the labels, the line and the order.
+`assets/citations.json` contains, for each entry of the publication list, how often other works cite the entry. `publications.htm` reads the file beside the list. An entry with a count shows the label "Cited by N", which is a link to the record of the paper at the source. Above the list, one line shows the citations, the h-index and the i10-index of the Google Scholar profile, a link to the profile, and the date of the data. The order "Most cited" lists the entries by their count. When the file is missing or broken, the page shows the list without the labels, the line and the order.
 
-The counts come from open sources. Google Scholar offers no interface for programs, so its numbers cannot be read, and the line above the list links to the Google Scholar profile for comparison.
+### The source
 
-| Source | What the program asks | Key |
-|---|---|---|
-| Semantic Scholar | The papers of the author id that the home page links, with title, year, DOI and citation count | Optional (`S2_API_KEY`). Without a key, the requests share a pool with other users, and the program repeats a refused request after 5, 15, 45, 120 and 300 seconds. |
-| OpenAlex | The works of the ORCID that the home page links | Required since February 2026 (`OPENALEX_API_KEY`). Without a key, OpenAlex refuses the request. |
+The counts come from the Google Scholar profile that the home page links. Google Scholar offers no interface for programs, and it refuses requests from the network of GitHub. Its file `robots.txt` forbids a program to page through the list of a profile. The owner of the profile therefore saves the profile page in a browser, and the program reads the saved file:
 
-On 2026-12-31, only Semantic Scholar was in use, because the site had no key for OpenAlex. The part of the program that reads OpenAlex has therefore not been tested against the service yet.
+1. Open the profile on Google Scholar and press "Show more" at the end of the list until the button turns grey.
+2. Save the page with the browser as "Webpage, Complete".
+3. Run `python3 scripts/fetch_data.py citations --mode import --scholar-page FILE`, with the saved `.htm` or `.html` file as `FILE`.
+4. Run `python3 scripts/fetch_data.py citations --mode update`, then `python3 scripts/check_site.py`, and commit the changed files.
+
+The saved page contains the addresses of the signed-in Google account, so the page itself never enters the repository. Step 3 stores the public part as `scripts/scholar_profile.json`: per record the id, title, authors, venue, year and count, and the three totals of the profile. The date of the data is the date of the saved file, or the value of `--date`. The import refuses a page of another profile, a page whose button "Show more" is still active, and a page that states another number of articles than it contains.
+
+The program can also read Semantic Scholar (`s2`) and OpenAlex (`openalex`). Both are switched off in the map. Semantic Scholar answers without a key (`S2_API_KEY` is optional), and OpenAlex has required a key since February 2026 (`OPENALEX_API_KEY`). The reader of OpenAlex has not been tested against the service. A request to these services contains the ORCID or the Semantic Scholar author id that the home page prints, the client name `site-citation-counts/1.0`, and no e-mail address. The program reads a key from the environment and never prints it.
 
 ### The map
 
-`scripts/citation_map.json` ties each entry to its records at the sources. The profile of an author at these services can contain works of other people, so the page shows a count only for a record that the map ties to an entry.
+`scripts/citation_map.json` ties each entry to its records at the source. A profile can contain works of other people and damaged copies of a record, so the page shows a count only for a record that the map ties to an entry.
 
 | Key | Content |
 |---|---|
-| `sources` | The sources that a run asks: `s2`, `openalex`, or both. |
-| `main` | The source whose count the label shows. The count of the other source is in the tooltip of the label. An entry that only the other source knows shows the count of that source. |
-| `entries` | Per entry id and per source, the list of records. A row has the `id` of the record, `how` it was matched, and the `title`, `year` and `doi` of the record at the time of the match. |
+| `sources` | The sources that a run reads: `scholar`, and after a later decision also `s2` or `openalex`. |
+| `main` | The source whose count the label shows. The count of another source is in the tooltip of the label. |
+| `entries` | Per entry id and per source, the list of records. A row has the `id` of the record, `how` it was matched, and the `title`, `year`, `doi` and `venue` of the record at the time of the match. |
 
-The program accepts a match by itself in two cases. The first case is an equal DOI (`how` is `doi`). The second case is an equal title with the year at most one apart (`how` is `title`). For this comparison, a title loses its capitals, diacritics, punctuation and spaces, and a record whose DOI differs from the DOI of the entry is never matched by title. Two entries with the DOI of one record share that record, for example a conference paper that the list also shows as a chapter of the proceedings. The totals count a shared record once.
+The program accepts a match by itself in these cases:
 
-The report lists every other case for a decision: a similar title, the same title with years further apart, two records for one entry, and two entries for one record without a DOI. To accept such a pair, add a row with `how` set to `approved` to the map by hand. The program never changes or removes an approved row, and it adds the counts of all rows of an entry.
+- The DOI of the record equals the DOI of the entry (`how` is `doi`). Google Scholar shows no DOI, so this rule serves the other sources.
+- The titles are equal and the years are at most one apart (`how` is `title`). For this comparison, a title loses its capitals, diacritics, punctuation and spaces. A record without a year and without a DOI belongs to the entry with the equal title.
+- Where one title stands on two entries, for example a journal paper and the conference paper before it, the record goes to the entry of the same year. If the year does not decide, the record goes to the entry whose venue contains the page numbers of the record.
+
+Google Scholar often lists one paper in a number of records. Each record with the title of an entry is tied to that entry, the label shows the sum of the counts, and the label links to the record with the highest count. The totals count a record once, also when two entries share the record.
+
+The report lists every other case for a decision: a similar title, the same title with years further apart, and one record for two entries that the rules cannot tell apart. To accept such a pair, add a row with `how` set to `approved` to the map by hand. The program never changes or removes an approved row.
 
 ### The commands
 
 | Command | Effect |
 |---|---|
-| `python3 scripts/fetch_data.py citations --mode report` | Asks the sources and prints the coverage report: entries found per source and per type, totals, h-index, the ten most cited entries, and the cases for a decision. No file of the site changes. |
-| `python3 scripts/fetch_data.py citations --mode update` | Asks the sources, adds the new automatic rows to the map, and writes `assets/citations.json`. |
-| `python3 scripts/fetch_data.py citations --mode selftest` | Tests the rules against the saved answers in `scripts/fixtures/`. |
+| `python3 scripts/fetch_data.py citations --mode import --scholar-page FILE` | Reads the saved profile page and writes `scripts/scholar_profile.json`. |
+| `python3 scripts/fetch_data.py citations --mode report` | Prints the coverage report: entries found per type, totals, h-index, the ten most cited entries, and the cases for a decision. No file of the site changes. |
+| `python3 scripts/fetch_data.py citations --mode update` | Adds the new automatic rows to the map and writes `assets/citations.json`. |
+| `python3 scripts/fetch_data.py citations --mode selftest` | Tests the rules, the reading of a saved page, and an update that runs twice on the stored profile. |
 
-Options: `--fixtures FOLDER` reads saved answers in place of the network, `--save FOLDER` stores the answers of a run in the short form of the fixtures, `--report FOLDER` writes the report as `citations_report.md` and `citations_report.json`, and `--sources s2,openalex` limits a report to the named sources.
+Options: `--report FOLDER` writes the report as `citations_report.md` and `citations_report.json`, `--map FILE` and `--out FILE` name another map and another output file, `--date YYYY-MM-DD` sets the date of an import, and `--sources` limits a report to the named sources.
 
-An update changes no file in two cases: a source does not answer, or a source no longer returns more than 10% of the records that the map names. The run then ends with an error, the counts of the last run stay on the page, and the next run tries again.
+An update changes no file when the source no longer contains more than 10% of the records that the map names. The run then ends with an error, and the counts of the last run stay on the page.
 
-The requests contain the ORCID and the Semantic Scholar author id that the home page prints, and the client name `site-citation-counts/1.0`. They contain no e-mail address. The program reads a key from the environment and never prints it.
-
-The terms of Semantic Scholar ask for the name "Semantic Scholar" wherever its data are shown. The line above the list and the tooltip of each label state the name of the source.
-
-### The workflow
-
-`.github/workflows/data.yml` ("Update citation counts") runs `update` on GitHub's network at 04:43 UTC on the 6th day of every month, and on request: open the tab "Actions", choose "Update citation counts" and press "Run workflow". The field `mode` with the value `report` prints the coverage report in the summary of the run and changes no file.
-
-A run on the branch `main` commits two data files, `assets/citations.json` and `scripts/citation_map.json`, with a message that starts with `data:`, and publishes the site in the same way as the workflow of the impact factors. Before the commit, the workflow runs `selftest` and `check_site.py`. A run on another branch never commits to that branch. It stores its report, the answers of the sources and the two data files on the orphan branch `reports-citations-test`.
-
-GitHub switches a scheduled workflow off after 60 days without activity in the repository. Every run therefore switches its own workflow on again. If the schedule has stopped, open "Actions", choose the workflow and press "Enable workflow".
-
-To add a key: create it at the source, open Settings, Secrets and variables, Actions, and save it as a repository secret with the name `OPENALEX_API_KEY` or `S2_API_KEY`. For OpenAlex, also add `openalex` to `sources` in the map, start a run with the mode `report`, and read the cases before the first update.
+No workflow updates the counts, because Google Scholar can only be read from a saved page. The counts are as old as the date in the line above the list.
 
 ## bibtex_check.js and assets/bibtex.js
 
