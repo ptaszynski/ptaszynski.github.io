@@ -8,6 +8,8 @@ This folder contains the two checks of the site, the check of the external addre
 | `check_limits.json` | The highest allowed value of each counter of `check_site.py`. |
 | `protected_strings.txt` | Wording that must stay in the pages. |
 | `shared_links_allow.txt` | Addresses of links and covers that more than one publication may use. |
+| `third_party_allow.txt` | The hosts outside the site that a page loads from or that a script names, each with its reason. |
+| `validate_html.sh`, `htmlvalidate.json` | The validation of the HTML of every page with html-validate. |
 | `bibtex_check.js` | Builds the BibTeX record of every publication with `assets/bibtex.js` and tests the records. |
 | `check_links.py` | Requests every external address of the site and writes a report. It also searches Crossref for missing DOIs. |
 | `open_pdfs.py` | Searches for the free PDF of every paper, tests each candidate against five conditions, and replaces a local link by the official free PDF. |
@@ -515,17 +517,35 @@ The check tests every record, generated or written by hand:
 - The author and editor fields are split into names at `and`. A field ends without a stray separator and contains no `;` and no "et al". A name has letters of any script, is not the word "and", and has at most one comma and no word in capitals. The name of an organisation in double braces (`{{IEEE Standards Association}}`) and the suffixes `II`, `III` and `IV` are allowed. Every record, also a record written by hand, has as many names as the author line of its entry, so two persons that a record divides by a comma (`Michal Ptaszynski, Fumito Masui`) fail. In a generated record, one person has one family name in all records (`Chang, Zi Shen` in one record and `Zi Shen Chang` in another pass, `Shen, Chang Zi` fails). This comparison leaves out diacritics.
 - The `doi` and the notes of the entry are in the record.
 
+## Outside hosts
+
+A visitor's browser should load the site from the site itself. `third_party_allow.txt` lists every exception with its reason. A line has the host, the kind and the reason. The kind `load` means that a page loads something from the host without a click (a script, an image, a style sheet, data, or a request of a script). The kind `link` means that a script only writes an address on this host into a link or into text.
+
+`check_site.py` fails in these cases:
+
+- A page loads a script, an image, a frame, a style sheet, an icon or a font from a host that has no line of the kind `load`. The test reads the attributes `src`, `srcset`, `poster` and `data`, the `<link>` elements that load a file, and `url()` and `@import` in the style sheets and in `style` attributes.
+- A cover in `assets/publications.json` is stored at a host without a line of the kind `load`.
+- A script (a `.js` file outside `scripts/`, or a script inside a page) names an address on a host without a line. Structured data (`application/ld+json`) is left out, since it is text.
+- A host of the list is no longer used.
+- A page with the style sheet of the site lacks the script that sets the theme in its `<head>` before the style sheet, or the script differs between pages. This script applies the stored or the system theme before the page is drawn. `assets/site.js` stores a theme only after a click on the theme button.
+
+A link in the HTML of a page (`<a href>`) needs no line, because the browser contacts its host only after a click.
+
+## HTML validation
+
+`sh scripts/validate_html.sh` validates every page with html-validate (version 11.30.0, fetched with `npx`) against the rules of the HTML standard (`htmlvalidate.json`). The old demo under `repository/demo/` is left out. The validation reads the files as they are stored, so it does not cover the parts that `assets/site.js` writes into a page.
+
 ## The migration scripts
 
 `parse_pubs.py` and `parse_profile.py` converted the old `publications.htm` and `profile_utf.htm` into the present format in May 2026. They are kept as a record and are not needed again.
 
-Both scripts stop with an explanation unless they are called with `--out FILE`. `FILE` must be a new file outside the folder of the site, so a run cannot overwrite a file of the site. `parse_profile.py` also writes the text of the sections to `FILE.dump.txt`, under the same rule.
+Both scripts stop with an explanation unless they are called with `--src OLD_FILE` and `--out FILE`. `OLD_FILE` is the old source page. `FILE` must be a new file outside the folder of the site, so a run cannot overwrite a file of the site. `parse_profile.py` also writes the text of the sections to `FILE.dump.txt`, under the same rule.
 
 The output of a new run lacks every correction made since the migration. `parse_pubs.py` also has a known fault: it copies the links and the cover of the neighbouring entry.
 
-To study the output of a script, install `beautifulsoup4`, set the path of the old source file (`SRC`) in the script, and run:
+To study the output of a script, install `beautifulsoup4` and run:
 
 ```bash
-python3 scripts/parse_pubs.py --out /tmp/publications_from_old_page.json
-python3 scripts/parse_profile.py --out /tmp/profile_from_old_page.htm
+python3 scripts/parse_pubs.py --src ~/old_site/publications.htm --out /tmp/publications_from_old_page.json
+python3 scripts/parse_profile.py --src ~/old_site/profile_utf.htm --out /tmp/profile_from_old_page.htm
 ```

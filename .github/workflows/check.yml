@@ -37,3 +37,7 @@ jobs:
       # Node is part of the runner images. The script needs no package.
       - name: Run scripts/bibtex_check.js
         run: node scripts/bibtex_check.js
+      # The rules of the HTML standard for every page. The script fetches one
+      # fixed version of html-validate from npm.
+      - name: Run scripts/validate_html.sh
+        run: sh scripts/validate_html.sh

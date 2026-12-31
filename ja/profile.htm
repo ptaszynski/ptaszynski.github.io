@@ -11,6 +11,7 @@
 	<link rel="alternate" hreflang="pl" href="../pl/profile.htm">
 	<link rel="alternate" hreflang="x-default" href="../profile.htm">
 	<link rel="icon" href="../images/favico.ico" type="image/x-icon">
+	<script>/* The theme, before the page is drawn: the stored choice of the visitor, or the system setting. */(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
 	<link rel="stylesheet" href="../assets/site.css">
 	<script src="../assets/site.js" defer></script>
 	<style>
@@ -20,12 +21,11 @@
 		.profile-meta dt { color: var(--muted); font-weight: 600; }
 		.profile-meta dd { margin: 0; color: var(--ink); }
 
-		.profile-toc { position: sticky; top: 60px; margin: .75rem 0 1.1rem; padding: .65rem .9rem; background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius-lg); box-shadow: var(--shadow); z-index: 5; }
+		.profile-toc { position: sticky; top: var(--header-h, 58px); margin: .75rem 0 1.1rem; padding: .65rem .9rem; background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius-lg); box-shadow: var(--shadow); z-index: 5; }
 		.profile-toc strong { display: block; font-family: var(--font-sans); font-size: .7rem; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin-bottom: .3rem; }
 		.profile-toc ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .15rem .75rem; font-family: var(--font-sans); font-size: .82rem; }
 		.profile-toc a { border: 0; }
 
-		.profile-section { scroll-margin-top: 7rem; }
 		.profile-section + .profile-section { margin-top: 1.5rem; }
 
 		.profile-bullets { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: .2rem .75rem; }
@@ -54,7 +54,7 @@
 </head>
 <body>
 
-<div data-include="header"></div>
+<div data-include="header"><noscript><nav class="noscript-nav" aria-label="メインメニュー"><a href="index.html">ホーム</a><a href="profile.htm">プロフィール</a><a href="research.htm">研究</a><a href="../publications.htm">業績</a><a href="demos.htm">デモ</a><a href="../photos.htm">写真</a><a href="contact.htm">連絡先</a></nav></noscript></div>
 
 <main id="main" class="page page--wide">
 
@@ -68,7 +68,7 @@
 			<dt>現職</dt><dd>北見工業大学 工学部 教授</dd>
 			<dt>所在地</dt><dd>北海道 北見市</dd>
 		</dl>
-		<img src="../images/ptaszynski.jpg" alt="ミハウ・プタシンスキの肖像">
+		<img src="../images/ptaszynski.jpg" width="128" height="160" alt="ミハウ・プタシンスキの肖像">
 	</div>
 
 	<nav class="profile-toc" aria-label="このページの目次">

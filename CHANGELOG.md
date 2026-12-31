@@ -2,6 +2,54 @@
 
 All notable changes to the personal homepage.
 
+## 2026-12-31: Code and accessibility
+
+- Phones: the header has two rows (89 px, before 135 px), and the menu can
+  be scrolled sideways up to its last item. A section that an address
+  names (`#awards`, `#mlask`, `#t-journal`) stops below the sticky bars.
+- Theme: the page sets the theme in its `<head>`, so a dark page no
+  longer starts with a light flash. The site stores a theme only after a
+  click on the theme button. Until then the pages follow the system.
+- Without JavaScript, every page shows a plain menu, and the publications
+  page names Google Scholar, ORCID and the data file.
+- Search: the search is a modal dialog. It closes after the choice of a
+  result on the same page, shows the results as soon as the index has
+  arrived, and reports when the index cannot be loaded. On a Japanese or
+  Polish page the results lead to the pages of that language.
+- Portrait on the home and profile pages: a button pauses and starts the
+  change of the picture. The pictures are small files now (10 files, 345
+  KB, before 1.87 MB), and the change is paused for visitors who asked
+  their system for reduced motion.
+- Speed: a home page loads about 195 KB on a first visit (before 6.6 MB).
+  The icons have the size in which they are shown (`images/icons/`),
+  every image has its width and height, and images further down the page
+  load when the visitor reaches them.
+- Ko-fi button: the script of Ko-fi no longer blocks the page. When a
+  blocker stops the script, a plain link in the look of the button stays.
+  The text of the button is dark for a readable contrast.
+- Accessibility: darker grey for small text in the light theme, readable
+  primary buttons on the admin page and a readable skip link in the dark
+  theme. The filter buttons of the publications page state which one is
+  selected, and a screen reader hears the number of shown entries, not
+  the whole list. The menu has the name "Main menu" in three languages.
+  Japanese text on the English and Polish pages is marked as Japanese.
+  `404.html` has a main heading. The BibTeX card fits its box.
+- Admin page: the browser keeps the token until the tab is closed, or
+  longer with the tick "Remember on this computer". Before a save, the
+  form checks the required fields, the addresses of the links, and a
+  second entry with the same DOI or title. When the file changed on
+  GitHub in the meantime, the form reads the file again and repeats the
+  save. Messages are written as text. A note beside "Branch" states that
+  a save to `main` changes the live site.
+- Outside hosts: `scripts/third_party_allow.txt` lists every host
+  outside the site from which a page loads something, with the reason.
+  `scripts/check_site.py` fails for a host that is missing in the list.
+- Checks: the workflow also validates the HTML of every page
+  (`scripts/validate_html.sh`).
+- `page-template.html` asks search engines not to index it. `README.md`
+  is a short guide to the files. The two migration scripts take the old
+  source file as the argument `--src`.
+
 ## 2026-12-31: Photo galleries
 
 - Photos page: one card per gallery under the year headings, with the

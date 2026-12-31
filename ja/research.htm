@@ -11,6 +11,7 @@
 	<link rel="alternate" hreflang="pl" href="../pl/research.htm">
 	<link rel="alternate" hreflang="x-default" href="../research.htm">
 	<link rel="icon" href="../images/favico.ico" type="image/x-icon">
+	<script>/* The theme, before the page is drawn: the stored choice of the visitor, or the system setting. */(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
 	<link rel="stylesheet" href="../assets/site.css">
 	<script src="../assets/site.js" defer></script>
 
@@ -22,12 +23,11 @@
 			margin: .85rem 0 1.5rem;
 		}
 		.research-grid .card { padding: .65rem .85rem; }
-		.research-grid .card h3 { margin: 0; font-size: .9rem; color: var(--accent); text-transform: none; letter-spacing: 0; }
+		.research-grid .card .card__name { display: block; font-family: var(--font-sans); font-weight: 600; line-height: 1.25; margin: 0; font-size: .9rem; color: var(--accent); text-transform: none; letter-spacing: 0; }
 		.research-grid .card p { margin: .15rem 0 0; font-size: .8rem; color: var(--ink-soft); line-height: 1.45; }
 
 		.project {
 			margin: 2rem 0;
-			scroll-margin-top: 4rem;
 		}
 		.project__head {
 			display: grid;
@@ -134,7 +134,7 @@
 </head>
 <body>
 
-<div data-include="header"></div>
+<div data-include="header"><noscript><nav class="noscript-nav" aria-label="メインメニュー"><a href="index.html">ホーム</a><a href="profile.htm">プロフィール</a><a href="research.htm">研究</a><a href="../publications.htm">業績</a><a href="demos.htm">デモ</a><a href="../photos.htm">写真</a><a href="contact.htm">連絡先</a></nav></noscript></div>
 
 <main id="main" class="page">
 
@@ -148,52 +148,52 @@
 	<aside class="support" aria-label="活動を応援する">
 		<span class="support__label">研究を気に入っていただけたら、コーヒーで応援を ☕️</span>
 		<span class="support__links">
-			<a href="https://www.buymeacoffee.com/ptaszynski" target="_blank" rel="noopener" title="Buy Me a Coffee"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-violet.png" alt="Buy Me a Coffee"></a>
-			<a rel="me" href="https://suppi.pl/ptaszynski" title="Suppi"><img src="../images/suppi.png" alt="Suppi"></a>
-			<a rel="me" href="https://www.patreon.com/ptaszynski" title="Patreon"><img class="theme-img-light" src="../images/patreon-logo-lite.png" alt="Patreon"><img class="theme-img-dark" src="../images/patreon-logo-dark.png" alt="Patreon"></a>
-			<a rel="me" href="https://gumroad.com/michalptaszynski" title="Gumroad"><img class="theme-img-light" src="../images/gumroad-lite.png" alt="Gumroad"><img class="theme-img-dark" src="../images/gumroad-dark.png" alt="Gumroad"></a>
-			<a rel="me" href="https://patronite.pl/ptaszynski" title="Patronite"><img class="theme-img-light" src="../images/patronite-lite.png" alt="Patronite"><img class="theme-img-dark" src="../images/patronite-dark.png" alt="Patronite"></a>
+			<a href="https://www.buymeacoffee.com/ptaszynski" target="_blank" rel="noopener" title="Buy Me a Coffee"><img width="217" height="60" loading="lazy" decoding="async" src="https://cdn.buymeacoffee.com/buttons/v2/default-violet.png" alt="Buy Me a Coffee"></a>
+			<a rel="me" href="https://suppi.pl/ptaszynski" title="Suppi"><img src="../images/icons/suppi.webp" width="193" height="68" loading="lazy" decoding="async" alt="Suppi"></a>
+			<a rel="me" href="https://www.patreon.com/ptaszynski" title="Patreon"><img class="theme-img-light" src="../images/icons/patreon-logo-lite.webp" width="288" height="68" loading="lazy" decoding="async" alt="Patreon"><img class="theme-img-dark" src="../images/icons/patreon-logo-dark.webp" width="297" height="68" loading="lazy" decoding="async" alt="Patreon"></a>
+			<a rel="me" href="https://gumroad.com/michalptaszynski" title="Gumroad"><img class="theme-img-light" src="../images/icons/gumroad-lite.webp" width="412" height="68" loading="lazy" decoding="async" alt="Gumroad"><img class="theme-img-dark" src="../images/icons/gumroad-dark.webp" width="227" height="68" loading="lazy" decoding="async" alt="Gumroad"></a>
+			<a rel="me" href="https://patronite.pl/ptaszynski" title="Patronite"><img class="theme-img-light" src="../images/icons/patronite-lite.webp" width="206" height="68" loading="lazy" decoding="async" alt="Patronite"><img class="theme-img-dark" src="../images/icons/patronite-dark.webp" width="225" height="68" loading="lazy" decoding="async" alt="Patronite"></a>
 			<!-- Ko-fi inline widget -->
-			<script type='text/javascript' src='https://storage.ko-fi.com/cdn/widget/Widget_2.js'></script><script type='text/javascript'>kofiwidget2.init('Support me on Ko-fi', '#72a4f2', 'X7L61ZU4Q9');kofiwidget2.draw();</script>
+			<span class="kofi-slot" data-kofi><a class="kofi-link" href="https://ko-fi.com/X7L61ZU4Q9" target="_blank" rel="noopener" title="Ko-fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 9h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 2v3M12 2v3"/></svg>Support me on Ko-fi</a></span><script>/* assets/site.js loads the widget of Ko-fi and runs this call. Until then, and when Ko-fi is blocked, the link above stays. */(window.kofiQueue=window.kofiQueue||[]).push(function(){kofiwidget2.init('Support me on Ko-fi', '#72a4f2', 'X7L61ZU4Q9');kofiwidget2.draw();});</script>
 		</span>
 	</aside>
 
 	<!-- ============ HIGHLIGHTS GRID ============ -->
 	<nav class="research-grid" aria-label="プロジェクト一覧">
 		<a class="card" href="#mlask">
-			<h3>ML-Ask</h3>
+			<strong class="card__name">ML-Ask</strong>
 			<p>日本語の感情分析 — キーワード、CVS、二次元感情空間に基づく解析。</p>
 		</a>
 		<a class="card" href="#cao">
-			<h3>CAO</h3>
+			<strong class="card__name">CAO</strong>
 			<p>顔文字解析 — 1 万種以上、目・口への構造分解で感情を推定。</p>
 		</a>
 		<a class="card" href="#cyberbullying">
-			<h3>ネットいじめ検出</h3>
+			<strong class="card__name">ネットいじめ検出</strong>
 			<p>学校裏サイト対応の検出技術 — 特許化された PMI-IR 法。</p>
 		</a>
 		<a class="card" href="#yacis">
-			<h3>YACIS</h3>
+			<strong class="card__name">YACIS</strong>
 			<p>56 億語規模の日本語ブログコーパス — 感情アノテーション付き。</p>
 		</a>
 		<a class="card" href="#spec">
-			<h3>SPEC</h3>
+			<strong class="card__name">SPEC</strong>
 			<p>言語非依存の文パターン抽出アーキテクチャ。</p>
 		</a>
 		<a class="card" href="#postal">
-			<h3>POST-AL · アイヌ語</h3>
+			<strong class="card__name">POST-AL · アイヌ語</strong>
 			<p>消滅危機言語のための品詞タグ付け・NLP。</p>
 		</a>
 		<a class="card" href="#appropriateness">
-			<h3>適切性判定</h3>
+			<strong class="card__name">適切性判定</strong>
 			<p>感情は文脈に対して<em>適切</em>だったか? — 皮肉・嫌がらせの判別。</p>
 		</a>
 		<a class="card" href="#evaluation">
-			<h3>対話エージェント評価</h3>
+			<strong class="card__name">対話エージェント評価</strong>
 			<p>感情分析を用いた対話エージェントの自動評価。</p>
 		</a>
 		<a class="card" href="#current">
-			<h3>現在の研究</h3>
+			<strong class="card__name">現在の研究</strong>
 			<p>2016 年以降：対象言語の拡大、転移元言語の選択、アイヌ語。</p>
 		</a>
 	</nav>
@@ -205,7 +205,7 @@
 				<h2>ML-Ask · 感情分析システム</h2>
 				<p class="project__tagline">感情要素・感情表現・Russell の二次元感情空間に基づく、日本語向け感情分析。</p>
 			</div>
-			<div class="project__cover"><img src="../images/emotionbook.png" alt="ML-Ask 感情辞書"></div>
+			<div class="project__cover"><img src="../images/emotionbook.png" width="79" height="117" loading="lazy" decoding="async" alt="ML-Ask 感情辞書"></div>
 		</header>
 
 		<div class="project__body">
@@ -278,7 +278,7 @@
 				<h2>CAO · 顔文字解析システム</h2>
 				<p class="project__tagline">1 万種を超える日本語顔文字を、目・口・両端の枠に分解し、感情ラベルへと再構成。</p>
 			</div>
-			<div class="project__cover"><img src="../images/cao-logo-mid.gif" alt="CAO ロゴ"></div>
+			<div class="project__cover"><img src="../images/cao-logo-mid.gif" width="320" height="248" loading="lazy" decoding="async" alt="CAO ロゴ"></div>
 		</header>
 
 		<div class="project__body">
@@ -324,7 +324,7 @@
 				<h2>ネットいじめの自動検出</h2>
 				<p class="project__tagline">ML-Ask + SVM から、特許化された PMI-IR 法まで — 日本語の実データに基づくアノテーション付きデータセットを基盤に。</p>
 			</div>
-			<div class="project__cover"><img src="../images/Brown_Bag_Cyberbullying_En_thumb.jpg" alt="ネットいじめプロジェクト ポスター"></div>
+			<div class="project__cover"><img src="../images/Brown_Bag_Cyberbullying_En_thumb.jpg" width="227" height="320" loading="lazy" decoding="async" alt="ネットいじめプロジェクト ポスター"></div>
 		</header>
 
 		<div class="project__body">
@@ -404,7 +404,7 @@
 				<h2>SPEC · 文パターン抽出アーキテクチャ</h2>
 				<p class="project__tagline">言語非依存に、<em>n</em> 要素の順序付き組み合わせを抽出する — n-gram のより柔軟な親戚。</p>
 			</div>
-			<div class="project__cover"><img src="../images/spec_logo.gif" alt="SPEC ロゴ"></div>
+			<div class="project__cover"><img src="../images/spec_logo.gif" width="221" height="95" loading="lazy" decoding="async" alt="SPEC ロゴ"></div>
 		</header>
 
 		<div class="project__body">
@@ -433,7 +433,7 @@
 				<h2>POST-AL · アイヌ語品詞タガー</h2>
 				<p class="project__tagline">北日本の先住民言語であり、消滅危機にあるアイヌ語のための NLP ツール。</p>
 			</div>
-			<div class="project__cover"><img src="../images/karol-ainu-thumb.jpg" alt="アイヌ語研究"></div>
+			<div class="project__cover"><img src="../images/karol-ainu-thumb.jpg" width="227" height="320" loading="lazy" decoding="async" alt="アイヌ語研究"></div>
 		</header>
 
 		<div class="project__body">
@@ -524,23 +524,6 @@
 
 <div data-include="footer"></div>
 
-<script>
-(function () {
-	// Each citation with a data-pub attribute gets a link to its entry
-	// in the publication list (publications.htm?id=...).
-	document.querySelectorAll(".project__cites li[data-pub]").forEach(li => {
-		const id = li.getAttribute("data-pub");
-		if (!/^p\d{4}$/.test(id)) return;
-		const a = document.createElement("a");
-		a.href = "../publications.htm?id=" + id;
-		a.className = "cite-link";
-		a.textContent = "→ 業績一覧で見る";
-		a.title = "業績一覧ページでこの文献を表示";
-		li.appendChild(document.createTextNode(" "));
-		li.appendChild(a);
-	});
-})();
-</script>
 
 </body>
 </html>

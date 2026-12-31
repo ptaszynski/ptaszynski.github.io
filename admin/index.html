@@ -7,6 +7,7 @@
 	<meta name="robots" content="noindex, nofollow">
 
 	<link rel="icon" href="../images/favico.ico" type="image/x-icon">
+	<script>/* The theme, before the page is drawn: the stored choice of the visitor, or the system setting. */(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
 	<link rel="stylesheet" href="../assets/site.css">
 	<script src="../assets/site.js" defer></script>
 
@@ -75,6 +76,9 @@
 		}
 		.btn-primary { background: var(--accent); color: #fff; }
 		.btn-primary:hover { background: var(--accent-soft); }
+		:root[data-theme="dark"] .btn-primary { color: var(--bg); }
+		.admin-check { display: flex; gap: .5rem; align-items: flex-start; font-family: var(--font-sans); font-size: .85rem; color: var(--ink-soft); margin-top: .5rem; }
+		.admin-check input { width: auto; margin-top: .2rem; }
 		.btn-primary:disabled { background: var(--muted); cursor: not-allowed; }
 		.btn-secondary { background: transparent; color: var(--ink-soft); border-color: var(--line-strong); }
 		.btn-secondary:hover { color: var(--accent); border-color: var(--accent-soft); }
@@ -142,7 +146,7 @@
 
 <body>
 
-<div data-include="header"></div>
+<div data-include="header"><noscript><nav class="noscript-nav" aria-label="Main menu"><a href="../index.html">Home</a><a href="../profile.htm">Profile</a><a href="../research.htm">Research</a><a href="../publications.htm">Publications</a><a href="../demos.htm">Demos</a><a href="../photos.htm">Photos</a><a href="../contact.htm">Contact</a></nav></noscript></div>
 
 <main id="main" class="page">
 
@@ -159,7 +163,8 @@
 		<p class="muted small">
 			This page is 100% static — there is no backend. To save a new publication, it commits to
 			the GitHub repo via your token, which lives only in your browser
-			(<code>localStorage</code>) and is sent only to <code>api.github.com</code>.
+			and is sent only to <code>api.github.com</code>. The browser keeps the token until
+			you close this tab or window. Tick “Remember on this computer” below to keep it longer.
 		</p>
 
 		<details class="help">
@@ -184,6 +189,7 @@
 			<div>
 				<input type="password" id="pat" autocomplete="off" placeholder="github_pat_…" spellcheck="false">
 				<p class="hint">Stays in your browser only. Use the masked field; revoke at <a href="https://github.com/settings/tokens?type=beta" rel="noopener" target="_blank">github.com/settings/tokens</a>.</p>
+				<label class="admin-check" for="remember"><input type="checkbox" id="remember"> <span>Remember on this computer. Without the tick, the browser forgets the token when you close this tab or window. With it, the token stays in this browser until you click “Sign out”. Use it only on your own computer.</span></label>
 			</div>
 		</div>
 		<div class="admin-row">
@@ -197,7 +203,7 @@
 			<label for="branch">Branch</label>
 			<div>
 				<input type="text" id="branch" value="main">
-				<p class="hint">Usually <code>main</code>.</p>
+				<p class="hint">Usually <code>main</code>. A save to <code>main</code> changes the live site.</p>
 			</div>
 		</div>
 
@@ -350,11 +356,34 @@
 		return el;
 	};
 
-	function setBanner(elSel, kind, msg) {
+	// A message is written as text. The parts of a message are strings and
+	// nodes (see strong(), code(), link() and br()), so a value from GitHub or
+	// from a field can never become HTML.
+	function setBanner(elSel, kind, ...parts) {
 		const wrap = $(elSel);
-		wrap.innerHTML = `<div class="status-banner ${kind}">${msg}</div>`;
+		const box = document.createElement("div");
+		box.className = "status-banner " + (["ok", "err", "warn"].includes(kind) ? kind : "warn");
+		box.setAttribute("role", kind === "err" ? "alert" : "status");
+		parts.flat().forEach((part) => {
+			if (part == null || part === "") return;
+			box.appendChild(part instanceof Node ? part : document.createTextNode(String(part)));
+		});
+		wrap.replaceChildren(box);
 	}
-	function clearBanner(elSel) { $(elSel).innerHTML = ""; }
+	function clearBanner(elSel) { $(elSel).replaceChildren(); }
+	const node = (tag, text) => { const n = document.createElement(tag); n.textContent = String(text); return n; };
+	const strong = (text) => node("strong", text);
+	const code = (text) => node("code", text);
+	const br = () => document.createElement("br");
+	// A link of a message: only an https address or an address inside the site.
+	function link(href, text) {
+		const a = node("a", text);
+		if (/^https:\/\//.test(href) || /^\.\.\/[\w.?=&-]+$/.test(href)) a.href = href;
+		a.rel = "noopener";
+		a.target = "_blank";
+		return a;
+	}
+	const lines = (list) => list.flatMap((text, i) => (i ? [br(), text] : [text]));
 
 	// ---------- Default repo guess ----------
 	function guessRepo() {
@@ -366,17 +395,32 @@
 	}
 
 	// ---------- Token storage ----------
+	// The token is kept for the browser session (sessionStorage): the browser
+	// forgets it when the tab or window is closed. With the tick "Remember on
+	// this computer" it is kept in localStorage until "Sign out". A token that
+	// an earlier version of this page stored in localStorage counts as remembered.
+	const TOKEN_KEY = "admin_gh_token";
+	const store = (kind) => { try { return window[kind]; } catch (_) { return null; } };
+	const read = (kind, key) => { try { return store(kind).getItem(key) || ""; } catch (_) { return ""; } };
+	const write = (kind, key, value) => { try { store(kind).setItem(key, value); } catch (_) { /* storage is switched off */ } };
+	const drop = (kind, key) => { try { store(kind).removeItem(key); } catch (_) { /* storage is switched off */ } };
 	const LS = {
-		token:  () => localStorage.getItem("admin_gh_token") || "",
-		repo:   () => localStorage.getItem("admin_gh_repo")  || guessRepo(),
-		branch: () => localStorage.getItem("admin_gh_branch") || "main",
-		set:    (t, r, b) => {
-			if (t) localStorage.setItem("admin_gh_token", t);
-			if (r) localStorage.setItem("admin_gh_repo", r);
-			if (b) localStorage.setItem("admin_gh_branch", b);
+		token:  () => read("sessionStorage", TOKEN_KEY) || read("localStorage", TOKEN_KEY),
+		remembered: () => !!read("localStorage", TOKEN_KEY),
+		repo:   () => read("localStorage", "admin_gh_repo")  || guessRepo(),
+		branch: () => read("localStorage", "admin_gh_branch") || "main",
+		set:    (t, r, b, remember) => {
+			if (t) {
+				write("sessionStorage", TOKEN_KEY, t);
+				if (remember) write("localStorage", TOKEN_KEY, t);
+				else drop("localStorage", TOKEN_KEY);
+			}
+			if (r) write("localStorage", "admin_gh_repo", r);
+			if (b) write("localStorage", "admin_gh_branch", b);
 		},
 		clear:  () => {
-			localStorage.removeItem("admin_gh_token");
+			drop("sessionStorage", TOKEN_KEY);
+			drop("localStorage", TOKEN_KEY);
 			// keep repo/branch — they're not secret
 		},
 	};
@@ -427,8 +471,12 @@
 			body: JSON.stringify(body),
 		});
 		if (!r.ok) {
-			const err = await r.text();
-			throw new Error(`PUT ${path}: HTTP ${r.status} – ${err.slice(0, 200)}`);
+			// GitHub answers 409 when the file changed after it was read.
+			let detail = "";
+			try { detail = String((await r.json()).message || ""); } catch (_) { detail = ""; }
+			const error = new Error(`PUT ${path}: HTTP ${r.status}${detail ? " – " + detail.slice(0, 200) : ""}`);
+			error.status = r.status;
+			throw error;
 		}
 		return r.json();
 	}
@@ -465,6 +513,7 @@
 		$("#links-rows").appendChild(row);
 	}
 
+	const TYPE_ORDER = ["book", "journal", "conference", "local", "talk", "patent", "dissertation", "other"];
 	const WS = "\\s\\u001c-\\u001f\\u0085\\u200b\\ufeff";
 	const WS_RUN = new RegExp("[" + WS + "]+", "g");
 	const WS_ENDS = new RegExp("^[" + WS + "]+|[" + WS + "]+$", "g");
@@ -475,7 +524,7 @@
 			const inputs = row.querySelectorAll("input");
 			const label = inputs[0].value.trim();
 			const url   = inputs[1].value.trim();
-			if (url) links.push({ label: label || "Link", url });
+			if (url || label) links.push({ label: label || "Link", url });
 		});
 		// The same class of white space as in scripts/check_site.py: trim() and
 		// Python's strip() do not remove the same characters.
@@ -530,7 +579,34 @@
 		}
 		if (/\|\|/.test(e.venue)) errs.push("Write the venue without “||”.");
 		if (e.bibtex && !/^@[A-Za-z]+\s*\{/.test(e.bibtex)) errs.push("The BibTeX override must begin with a record such as @article{.");
+		if (!TYPE_ORDER.includes(e.type)) errs.push("Choose a type from the list.");
+		// A link: an https or http address, or a file of the site (papers/…, slides/…), without white space.
+		(e.links || []).forEach((l) => {
+			if (!l.url) errs.push(`The link “${l.label}” has no address.`);
+			else if (new RegExp("[" + WS + "]").test(l.url)) errs.push(`The address of the link “${l.label}” contains white space.`);
+			else if (!/^https?:\/\/[^/]+/i.test(l.url) && !/^(?:papers|slides|images|repository)\/[^?#]+$/.test(l.url)) {
+				errs.push(`The address of the link “${l.label}” must begin with https:// or be a file of the site (papers/…, slides/…).`);
+			}
+		});
+		if (e.image && !/^https:\/\/[^/]+/i.test(e.image) && !/^images\/[^?#\s]+$/.test(e.image)) {
+			errs.push("The cover image must begin with https:// or be a file in images/.");
+		}
 		return errs;
+	}
+
+	// An entry of the list with the same DOI or the same title as the new one.
+	// Titles are compared without capitals, punctuation and spaces.
+	const plainTitle = (text) => String(text || "").normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
+	function findDuplicates(pubs, e) {
+		const found = [];
+		const doi = (e.doi || "").toLowerCase();
+		const title = plainTitle(e.title);
+		pubs.forEach((p) => {
+			if (!p || typeof p !== "object") return;
+			if (doi && String(p.doi || "").toLowerCase() === doi) found.push(`${p.id} has the same DOI: ${p.title}`);
+			else if (title && plainTitle(p.title) === title) found.push(`${p.id} has the same title (${p.year || "no year"}, ${p.type})`);
+		});
+		return found;
 	}
 
 	// The place of a new entry in the file: above the first entry of its type
@@ -549,7 +625,6 @@
 		})
 		.catch(() => {});
 
-	const TYPE_ORDER = ["book", "journal", "conference", "local", "talk", "patent", "dissertation", "other"];
 	function insertEntry(pubs, entry) {
 		const list = pubs.slice();
 		let at = list.findIndex(p => p.type === entry.type && (p.year || 0) <= entry.year);
@@ -572,6 +647,7 @@
 	// ---------- UI binding ----------
 	function paint() {
 		$("#pat").value    = LS.token();
+		$("#remember").checked = LS.remembered();
 		$("#repo").value   = LS.repo();
 		$("#branch").value = LS.branch();
 		const signedIn = !!LS.token();
@@ -584,18 +660,20 @@
 		const r = $("#repo").value.trim();
 		const b = $("#branch").value.trim() || "main";
 		if (!t)  { setBanner("#auth-status", "err", "Paste a GitHub PAT first."); return; }
-		if (!r || !r.includes("/")) { setBanner("#auth-status", "err", 'Repo must be in form "owner/repo".'); return; }
+		if (!/^[\w.-]+\/[\w.-]+$/.test(r)) { setBanner("#auth-status", "err", 'Repo must be in form "owner/repo".'); return; }
 		setBanner("#auth-status", "warn", "Verifying token…");
 		ghWhoAmI(t)
 			.then(u => ghGet(r, PUB_PATH, b, t).then(_ => u))
 			.then(u => {
-				LS.set(t, r, b);
+				LS.set(t, r, b, $("#remember").checked);
 				setBanner("#auth-status", "ok",
-					`Signed in as <strong>${u.login}</strong>. Repo <code>${r}@${b}</code> is reachable.`);
+					"Signed in as ", strong(u.login), ". Repo ", code(`${r}@${b}`), " is reachable.",
+					b === "main" ? " A save to main changes the live site." : "");
 				paint();
 			})
 			.catch(err => setBanner("#auth-status", "err",
-				`Couldn't authenticate or access <code>${PUB_PATH}</code> in <code>${r}</code>: ${err.message}.<br>Token needs <em>Contents: Read and write</em> on that repo.`));
+				"Couldn't authenticate or access ", code(PUB_PATH), " in ", code(r), ": ", err.message, ".", br(),
+				"Token needs ", node("em", "Contents: Read and write"), " on that repo."));
 	}
 
 	function onSignOut() {
@@ -613,7 +691,7 @@
 	function onPreview() {
 		const e = readForm();
 		const errs = validateEntry(e);
-		if (errs.length) { setBanner("#form-status", "err", errs.join("<br>")); return; }
+		if (errs.length) { setBanner("#form-status", "err", lines(errs)); return; }
 		clearBanner("#form-status");
 		const preview = withId(e, "p????");
 		$("#preview-out").hidden = false;
@@ -626,7 +704,7 @@
 
 	// After a save, the form is reset and the message about the save stays.
 	function onReset(keepStatus) {
-		if (!confirm("Reset all fields?")) return;
+		if (keepStatus !== true && !confirm("Reset all fields?")) return;
 		document.querySelectorAll("#form-section input, #form-section textarea, #form-section select").forEach(f => {
 			if (f.id === "f-type") f.value = "journal";
 			else if (f.type === "number") f.value = "";
@@ -641,36 +719,60 @@
 	async function onSubmit() {
 		const e = readForm();
 		const errs = validateEntry(e);
-		if (errs.length) { setBanner("#form-status", "err", errs.join("<br>")); return; }
+		if (errs.length) { setBanner("#form-status", "err", lines(errs)); return; }
 		const t = LS.token();
 		const r = LS.repo();
 		const b = LS.branch();
 		const btn = $("#submit-btn"); btn.disabled = true;
 		setBanner("#form-status", "warn", "Reading current publications.json…");
 		try {
-			const { sha, text } = await ghGet(r, PUB_PATH, b, t);
-			let payload;
-			try { payload = JSON.parse(text); }
-			catch (_) { throw new Error(`Couldn't parse remote JSON — it may have been edited manually with a syntax error.`); }
-			payload.publications = payload.publications || [];
-			const id = nextId(payload.publications);
-			const entry = withId(e, id);
+			// When the file changed on GitHub between the reading and the save
+			// (answer 409), the file is read again and the entry is added to the
+			// new version. Three attempts, then the message asks to try again.
+			let saved = null;
+			let asked = false;
+			for (let attempt = 1; attempt <= 3 && !saved; attempt++) {
+				const { sha, text } = await ghGet(r, PUB_PATH, b, t);
+				let payload;
+				try { payload = JSON.parse(text); }
+				catch (_) { throw new Error(`Couldn't parse remote JSON — it may have been edited manually with a syntax error.`); }
+				payload.publications = payload.publications || [];
+				if (!asked) {
+					asked = true;
+					const same = findDuplicates(payload.publications, e);
+					if (same.length && !confirm("The list may already contain this publication:\n\n" + same.slice(0, 5).join("\n") + "\n\nSave the new entry anyway?")) {
+						setBanner("#form-status", "warn", "Not saved. ", lines(same.slice(0, 5)));
+						return;
+					}
+				}
+				const id = nextId(payload.publications);
+				const entry = withId(e, id);
 
-			payload.publications = insertEntry(payload.publications, entry);
+				payload.publications = insertEntry(payload.publications, entry);
 
-			// The file keeps its form: two spaces, and the end of the file as it was.
-			const newText = JSON.stringify(payload, null, 2) + (text.endsWith("\n") ? "\n" : "");
-			setBanner("#form-status", "warn", `Committing as <code>${id}</code>…`);
-			const res = await ghPut(r, PUB_PATH, b, t, newText, sha,
-				`Add publication ${id}: ${entry.title.slice(0, 60)}`);
-			const commitUrl = res.commit && res.commit.html_url;
+				// The file keeps its form: two spaces, and the end of the file as it was.
+				const newText = JSON.stringify(payload, null, 2) + (text.endsWith("\n") ? "\n" : "");
+				setBanner("#form-status", "warn", "Committing as ", code(id), "…");
+				try {
+					const res = await ghPut(r, PUB_PATH, b, t, newText, sha,
+						`Add publication ${id}: ${entry.title.slice(0, 60)}`);
+					saved = { id, commitUrl: res && res.commit && res.commit.html_url };
+				} catch (err) {
+					if (err.status !== 409 || attempt === 3) {
+						if (err.status === 409) throw new Error("The file changed on GitHub during each of three attempts. Please press “Save to GitHub” again.");
+						throw err;
+					}
+					setBanner("#form-status", "warn", "The file changed on GitHub in the meantime. Reading it again…");
+				}
+			}
 			setBanner("#form-status", "ok",
-				`Saved as <strong>${id}</strong>. ` +
-				(commitUrl ? `<a href="${commitUrl}" rel="noopener" target="_blank">View commit ↗</a>` : "") +
-				` &middot; <a href="../publications.htm?id=${id}">View the entry on the publications page ↗</a>`);
+				"Saved as ", strong(saved.id), ". ",
+				saved.commitUrl ? link(saved.commitUrl, "View commit ↗") : "",
+				" · ", link(`../publications.htm?id=${saved.id}`, "View the entry on the publications page ↗"),
+				b === "main" ? " The live site shows it after the next build of the pages (about a minute)." : "");
 			onReset(true);
 		} catch (err) {
-			setBanner("#form-status", "err", `Save failed: ${err.message}`);
+			setBanner("#form-status", "err", "Save failed: ", err.message);
 		} finally {
 			btn.disabled = false;
 		}
