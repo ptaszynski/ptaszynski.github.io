@@ -3,8 +3,6 @@
 name: Check links
 
 on:
-  push:
-    branches: ['claude/s17-final-review-*']
   schedule:
     # 03:17 UTC on the 2nd day of every month
     - cron: '17 3 2 * *'
