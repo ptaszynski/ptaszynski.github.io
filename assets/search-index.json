@@ -34,6 +34,7 @@
 		{ "kind": "profile", "title": "Research interests", "snippet": "Affect analysis, NLP, cyberbullying detection, affective computing, Ainu language.", "url": "profile.htm#interests" },
 		{ "kind": "profile", "title": "Education", "snippet": "Ph.D. Hokkaido University 2010, M.A. Adam Mickiewicz University 2006.", "url": "profile.htm#education" },
 		{ "kind": "profile", "title": "Academic positions", "snippet": "Professor (Kitami, 2025–), Associate Professor (2018–2025), Assistant Professor (2013–2018).", "url": "profile.htm#positions" },
+		{ "kind": "page", "title": "Teaching: current courses", "snippet": "Artificial intelligence, generative AI, data science, robot informatics and programming at Kitami Institute of Technology, with the link to the syllabus.", "url": "teaching.htm" },
 		{ "kind": "profile", "title": "Teaching", "snippet": "Robot Informatics, Data Science, Affective Computing, NLP — undergrad to PhD.", "url": "profile.htm#teaching" },
 		{ "kind": "profile", "title": "Grants & scholarships", "snippet": "KAKENHI projects, JSPS Research Fellowship, President's Discretionary Expenses.", "url": "profile.htm#grants" },
 		{ "kind": "profile", "title": "Honours & awards", "snippet": "IPSJ Yamashita Award, BICA Best Innovative Work, IEEE Sapporo Encouragement Award.", "url": "profile.htm#awards" },

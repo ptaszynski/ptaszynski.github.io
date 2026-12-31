@@ -2,6 +2,20 @@
 
 All notable changes to the personal homepage.
 
+## 2026-12-31: Teaching pages
+
+- New pages `teaching.htm`, `ja/teaching.htm` and `pl/teaching.htm`:
+  the 14 courses that the profile pages mark as current, with their
+  first year and description, and a link to the syllabus page of the
+  university. The pages stay outside the main menu. The home pages and
+  the section "Teaching" of the profile pages link to them, and the
+  site search finds them.
+- Data: `assets/teaching.json` contains the courses in three languages.
+  `scripts/build_data_pages.py` writes the list of each page.
+- Checks: a hard test fails when a course of the file is missing from
+  the profile page of the same language, or when the three pages show
+  different courses.
+
 ## 2026-12-31: Catalogue of datasets and code
 
 - Demos pages: the cards of the sections "Datasets & lexicons" and

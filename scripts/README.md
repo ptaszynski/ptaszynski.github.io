@@ -20,7 +20,7 @@ This folder contains the build of the published site, the two checks of the site
 | `impact_factors.py` | The table of journals with their Journal Impact Factors: checks, entry of a value by hand, and the yearly update from the publishers' pages. |
 | `impact_factor_samples.json` | Fragments of publishers' pages for the self-test of `impact_factors.py`. |
 | `build_news.py` | Writes `feed.xml` and the news lists of the three home pages from `assets/news.json`. |
-| `build_data_pages.py` | Writes the cards of the sections `#datasets` and `#code` of the three Demos pages from `assets/datasets.json`. |
+| `build_data_pages.py` | Writes the cards of the sections `#datasets` and `#code` of the three Demos pages from `assets/datasets.json`, and the list of courses of the three teaching pages from `assets/teaching.json`. |
 | `terms.md` | One Japanese term per concept, for the Japanese pages. |
 | `parse_pubs.py`, `parse_profile.py` | The migration scripts, kept as a record. |
 
@@ -162,7 +162,7 @@ The script writes the list between `<ul class="news-list">` and `</ul>` in `inde
 `assets/datasets.json` is the only source of the cards in the sections `#datasets` and `#code` of the three Demos pages. Each item has an `id` (never changed), a `section`, a `type` (`Dataset`, `SoftwareSourceCode`, or `Link` for a card that is one link), the text of the card in three languages (`name`, `kind`, `description`), its `links`, and the facts for the catalogue: `url`, `creators`, `licence` (name and address, with `licence_source`), `version`, `doi`, `cite` (the id of the entry that the line "How to cite" shows) and `related` (ids of entries of `assets/publications.json`). The field `_schema` of the file describes every field.
 
 ```
-python3 scripts/build_data_pages.py           # writes the cards of demos.htm, ja/demos.htm and pl/demos.htm
+python3 scripts/build_data_pages.py           # writes the cards of the Demos pages and the lists of the teaching pages
 python3 scripts/build_data_pages.py --check   # changes nothing and reports a page that differs
 ```
 
@@ -171,6 +171,12 @@ The script writes the cards between the heading of a section and the end of its 
 `scripts/build.py` writes one JSON-LD node per item into the three Demos pages (slot `build:data-jsonld`): `Dataset` with name, description, creators, licence, address, version and citation, and `SoftwareSourceCode` for code. An item without a licence keeps its card and gets no node, because a search engine expects a licence for a dataset. `check_site.py` names such items in a note.
 
 After a deposit at Zenodo, write the version DOI into `doi` and the DOI for all versions into `concept_doi` (both without `https://doi.org/`), put the DOI address into `url`, and add a link `Data` with the DOI address to the related entries of `assets/publications.json`. Then run the script. Zenodo records are published by the owner of the site alone: a published record cannot be removed.
+
+## The teaching pages
+
+`assets/teaching.json` is the only source of the list of courses of `teaching.htm`, `ja/teaching.htm` and `pl/teaching.htm`. Each course has an `id` (never changed), `since` (the first year), and `name` and `description` in three languages. A course may have `syllabus`, the public address of its syllabus. The field `syllabus` of the file is the syllabus page of the university, which every teaching page shows below the list.
+
+`scripts/build_data_pages.py` writes the list between the comments `data:teaching` and `data:end` of each page. A hard test of `check_site.py` fails when a name of the file is not a course of the section `#teaching` of the profile page of the same language, when the three pages show different courses, or when the pages exist without the file. To add a course, add it to the three profile pages first, then to the file, then run the script. The teaching pages stay outside the main menu. The home pages and the profile pages link to them.
 
 ## The photo galleries
 
@@ -256,6 +262,7 @@ A hard test must always pass.
 - `index.html` has one news list, with as many items as `feed.xml`.
 - The news lists of the three home pages and `feed.xml` are equal to what `scripts/build_news.py` writes from `assets/news.json`.
 - `assets/datasets.json` has its required fields (three languages, a description of 50 to 5000 characters for a dataset, the form of a DOI, an `https` address of the licence, existing entries in `cite` and `related`), and the cards of the three Demos pages are equal to what `scripts/build_data_pages.py` writes from it.
+- The teaching pages and `assets/teaching.json` exist together, the file has its required fields, every course is a course of the profile page of the same language, and the three pages show the same courses.
 - Every string of `protected_strings.txt` is present in its file. In an HTML file, a string inside a comment does not count.
 - `assets/galleries.json` is well formed, and the gallery list of `photos.htm` and the gallery lines of `assets/search-index.json` are equal to what `scripts/galleries.py render` writes. These are the tests of `galleries.py check` without the image files.
 - The repository tracks no file in the folders `data/` and `photos/`. These folders are not published, and a working copy can contain local files there.

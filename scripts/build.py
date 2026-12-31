@@ -72,6 +72,9 @@ PAGE_DATA = {
     "demos.htm": ["assets/datasets.json"],
     "ja/demos.htm": ["assets/datasets.json"],
     "pl/demos.htm": ["assets/datasets.json"],
+    "teaching.htm": ["assets/teaching.json"],
+    "ja/teaching.htm": ["assets/teaching.json"],
+    "pl/teaching.htm": ["assets/teaching.json"],
 }
 # The pages that are about the person: they receive the ProfilePage block.
 PROFILE_NAMES = ("index.html", "profile.htm")

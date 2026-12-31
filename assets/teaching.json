@@ -1,0 +1,226 @@
+{
+  "_comment": "The courses of the pages teaching.htm, ja/teaching.htm and pl/teaching.htm. scripts/build_data_pages.py writes the list of each page from this file. Every course must also be listed in the section \"teaching\" of the profile page of the same language, with the same name.",
+  "_schema": {
+    "labels": "the words that the script writes, by language",
+    "syllabus": "the public syllabus of the university: url and text by language",
+    "courses": "id, since (the first year), name and description by language (en, ja, pl), and optionally syllabus (the public address of the course)"
+  },
+  "labels": {
+    "since": {
+      "en": "since %d",
+      "ja": "%d年〜",
+      "pl": "od %d r."
+    },
+    "syllabus": {
+      "en": "Syllabus",
+      "ja": "シラバス",
+      "pl": "Sylabus"
+    }
+  },
+  "syllabus": {
+    "url": "https://www.kitami-it.ac.jp/engineering-graduate/sirabasu/",
+    "text": {
+      "en": "Course descriptions (syllabus) of Kitami Institute of Technology",
+      "ja": "北見工業大学の授業内容（シラバス）",
+      "pl": "Opisy przedmiotów (sylabus) Kitami Institute of Technology"
+    }
+  },
+  "courses": [
+    {
+      "id": "advanced-ai-practicum",
+      "since": 2026,
+      "name": {
+        "en": "Advanced Artificial Intelligence Practicum (MSc year 1)",
+        "ja": "先端人工知能実践（修士1年）",
+        "pl": "Zaawansowana sztuczna inteligencja w praktyce (rok I studiów magisterskich)"
+      },
+      "description": {
+        "en": "Exercises in which students apply artificial intelligence and data science methods to real data, with a discussion of each result",
+        "ja": "人工知能・データサイエンスの手法を実データに応用する演習。結果についてのディスカッションを含む。",
+        "pl": "Ćwiczenia, w których studenci stosują metody sztucznej inteligencji i Data Science do rzeczywistych danych, z dyskusją nad każdym wynikiem."
+      }
+    },
+    {
+      "id": "advanced-ai-theory",
+      "since": 2026,
+      "name": {
+        "en": "Advanced Artificial Intelligence Theory (MSc year 1)",
+        "ja": "先端人工知能特論（修士1年）",
+        "pl": "Zaawansowana sztuczna inteligencja – wykład (rok I studiów magisterskich)"
+      },
+      "description": {
+        "en": "Lectures on recent methods of artificial intelligence, including large language models and their fine-tuning",
+        "ja": "大規模言語モデルとそのファインチューニングなど、人工知能の最新手法に関する講義。",
+        "pl": "Wykłady o najnowszych metodach sztucznej inteligencji, w tym o dużych modelach językowych i ich dostrajaniu."
+      }
+    },
+    {
+      "id": "fundamentals-of-generative-ai",
+      "since": 2026,
+      "name": {
+        "en": "Fundamentals of Generative AI (Undergrad year 2)",
+        "ja": "生成AI基礎（学部2年）",
+        "pl": "Podstawy generatywnej sztucznej inteligencji (rok II studiów inżynierskich)"
+      },
+      "description": {
+        "en": "Lecture on generative AI, from statistical language models and word embeddings to Transformers, large language models and multimodal models, with workshops and a discussion of ethical issues",
+        "ja": "統計的言語モデルや単語の分散表現からTransformer、大規模言語モデル、マルチモーダルモデルまでの生成AIに関する講義。ワークショップと倫理的課題の議論を含む。",
+        "pl": "Wykład o generatywnej sztucznej inteligencji: od statystycznych modeli języka i reprezentacji wektorowych słów po Transformery, duże modele językowe i modele multimodalne, z warsztatami i dyskusją o kwestiach etycznych."
+      }
+    },
+    {
+      "id": "fundamentals-of-information-infrastructure",
+      "since": 2026,
+      "name": {
+        "en": "Fundamentals of Information Infrastructure (Undergrad)",
+        "ja": "情報インフラ基礎（学部）",
+        "pl": "Podstawy infrastruktury informatycznej (studia inżynierskie)"
+      },
+      "description": {
+        "en": "Lecture with exercises on the basics of information infrastructure: servers, web pages and databases",
+        "ja": "サーバー、ウェブページ、データベースなど情報インフラの基礎に関する講義・演習。",
+        "pl": "Wykład z ćwiczeniami o podstawach infrastruktury informatycznej: serwerach, stronach internetowych i bazach danych."
+      }
+    },
+    {
+      "id": "robot-informatics",
+      "since": 2024,
+      "name": {
+        "en": "Robot Informatics (Undergrad year 3)",
+        "ja": "ロボットインフォマティクス（学部3年）",
+        "pl": "Informatyka robotyczna (rok III studiów inżynierskich)"
+      },
+      "description": {
+        "en": "Introductory lecture in all things related to robots and their programming. With a twist. ;-)",
+        "ja": "ロボットおよびそのプログラミングに関する入門講義。ひとひねりあり。;-)",
+        "pl": "Wprowadzający wykład dotyczący robotów i ich programowania. Z niespodzianką. ;-)"
+      }
+    },
+    {
+      "id": "advanced-lectures-on-data-science-1",
+      "since": 2023,
+      "name": {
+        "en": "Advanced Lectures on Data Science I (PhD year 1)",
+        "ja": "アドバンストデータサイエンス特論 I（博士1年）",
+        "pl": "Wykład zaawansowany z Data Science I (rok I studiów doktoranckich)"
+      },
+      "description": {
+        "en": "Methods of effective field review and writing of thorough field surveys",
+        "ja": "専門分野の効果的なレビューと網羅的なサーベイ論文執筆の手法。",
+        "pl": "Metody efektywnego przeglądu literatury i pisania pełnowartościowych prac przeglądowych."
+      }
+    },
+    {
+      "id": "advanced-lectures-on-data-science-2",
+      "since": 2023,
+      "name": {
+        "en": "Advanced Lectures on Data Science II (PhD year 1)",
+        "ja": "アドバンストデータサイエンス特論 II（博士1年）",
+        "pl": "Wykład zaawansowany z Data Science II (rok I studiów doktoranckich)"
+      },
+      "description": {
+        "en": "Application of data science techniques in each PhD student's research area",
+        "ja": "各博士学生の研究領域へのデータサイエンス技術の応用。",
+        "pl": "Zastosowanie technik Data Science w obszarze badawczym każdego doktoranta."
+      }
+    },
+    {
+      "id": "advanced-data-science-1",
+      "since": 2021,
+      "name": {
+        "en": "Advanced Data Science I (MSc year 1)",
+        "ja": "データサイエンス特論 I（修士1年）",
+        "pl": "Data Science dla zaawansowanych I (rok I studiów magisterskich)"
+      },
+      "description": {
+        "en": "Course introducing all necessary elements of Data Science, such as data analysis, data modelling and data engineering. Course originally named Advanced Data Science III, renamed in 2025",
+        "ja": "データ分析・データモデリング・データエンジニアリングを含むデータサイエンス全般。旧科目名は「データサイエンス特論 III」（2025年に名称変更）。",
+        "pl": "Kurs obejmujący wszystkie kluczowe elementy Data Science: analizę, modelowanie i inżynierię danych. Pierwotna nazwa kursu: Advanced Data Science III, zmieniona w 2025 r."
+      }
+    },
+    {
+      "id": "overview-of-data-science-2",
+      "since": 2022,
+      "name": {
+        "en": "Overview of Data Science II (MSc year 1)",
+        "ja": "データサイエンス総論 II（修士1年）",
+        "pl": "Wprowadzenie do Data Science II (rok I studiów magisterskich)"
+      },
+      "description": {
+        "en": "Lecture on data science for MSc students of the other programs",
+        "ja": "他プログラムの修士学生を対象としたデータサイエンスの講義。",
+        "pl": "Wykład z Data Science dla studentów magisterskich innych programów."
+      }
+    },
+    {
+      "id": "information-design-and-communication-engineering-2",
+      "since": 2022,
+      "name": {
+        "en": "Information Design and Communication Engineering II (Undergrad year 3)",
+        "ja": "情報デザイン・コミュニケーション総合工学 II（学部3年）",
+        "pl": "Projektowanie informacji i inżynieria komunikacji II (rok III studiów inżynierskich)"
+      },
+      "description": {
+        "en": "Practical course in group projects",
+        "ja": "グループプロジェクトによる実習。",
+        "pl": "Zajęcia praktyczne w formie projektów grupowych."
+      }
+    },
+    {
+      "id": "advanced-data-science-2",
+      "since": 2020,
+      "name": {
+        "en": "Advanced Data Science II (MSc year 1)",
+        "ja": "データサイエンス特論 II（修士1年）",
+        "pl": "Data Science dla zaawansowanych II (rok I studiów magisterskich)"
+      },
+      "description": {
+        "en": "Course introducing some of the subfields of Data Science, such as Affective Computing and Natural Language Processing, including the newest research in the areas",
+        "ja": "感情情報処理や自然言語処理など、データサイエンスの下位分野と最新研究動向。",
+        "pl": "Wybrane poddziedziny Data Science: Affective Computing i NLP, w tym najnowsze prace."
+      }
+    },
+    {
+      "id": "course-overview",
+      "since": 2020,
+      "name": {
+        "en": "Course Overview (Undergrad year 1)",
+        "ja": "コース概論（学部1年）",
+        "pl": "Wprowadzenie do kierunku (rok I studiów inżynierskich)"
+      },
+      "description": {
+        "en": "Introduction of the course of Information Design and Communication Engineering and of its laboratories to first-year students",
+        "ja": "1年生を対象とした情報デザイン・コミュニケーション工学コースと研究室の紹介。",
+        "pl": "Przedstawienie kierunku Information Design and Communication Engineering i jego laboratoriów studentom pierwszego roku."
+      }
+    },
+    {
+      "id": "information-design-and-communication-engineering-1",
+      "since": 2018,
+      "name": {
+        "en": "Information Design and Communication Engineering I (Undergrad year 3)",
+        "ja": "情報デザイン・コミュニケーション工学 I（学部3年）",
+        "pl": "Projektowanie informacji i inżynieria komunikacji I (rok III studiów inżynierskich)"
+      },
+      "description": {
+        "en": "Practical course in team-based programming projects, including such topics, as<br>LINE chatbot creation, and programming of a Pepper Robot, etc.",
+        "ja": "チーム単位のプログラミング演習。LINE チャットボット開発や Pepper ロボットのプログラミングなど。",
+        "pl": "Praktyczny kurs zespołowych projektów programistycznych: tworzenie chatbota dla LINE, programowanie robota Pepper itp."
+      }
+    },
+    {
+      "id": "introduction-to-computer-programming-2-3",
+      "since": 2016,
+      "name": {
+        "en": "Introduction to Computer Programming II and III (Undergrad year 2)",
+        "ja": "プログラミング入門 II・III（学部2年）",
+        "pl": "Wprowadzenie do programowania II i III (rok II studiów inżynierskich)"
+      },
+      "description": {
+        "en": "Introductory course in Python language, classes include pure software coding (II) and<br>programming of a LEGO robot (III)",
+        "ja": "Python言語の入門講義（II：純粋なソフトウェア演習、III：LEGOロボット制御）。",
+        "pl": "Wprowadzenie do języka Python — kodowanie programowe (II) i programowanie robota LEGO (III)."
+      }
+    }
+  ]
+}
