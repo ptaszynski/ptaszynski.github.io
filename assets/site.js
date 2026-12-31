@@ -6,13 +6,13 @@
      from a citation to its entry (Research pages)
    - Keeps copyright year fresh
    - Multilingual (EN / JA / PL) — the page declares its language
-     via <html lang="…"> and its available translations via
-     <link rel="alternate" hreflang="…" href="…"> in <head>.
+     via <html lang="…">. The language switch finds the other versions
+     from the folder of the page (root, ja/, pl/) and TRANSLATED_PAGES.
 
    To add a new page to the nav, edit NAV_ITEMS below.
    To translate a new page in JA or PL: create a sibling under /ja/
-   or /pl/, add its filename to TRANSLATED_PAGES, and add
-   <link rel="alternate"> tags to BOTH the EN page and the new page.
+   or /pl/ and add its filename to TRANSLATED_PAGES here and in
+   scripts/check_site.py. scripts/build.py writes the hreflang links.
    ============================================================ */
 
 (function () {
@@ -232,13 +232,19 @@
 		return TRANSLATED_PAGES.has(item.href) ? item.href : "../" + item.href;
 	}
 
+	// The address of this page in each language, from the folder of the page:
+	// English pages stand in the root, the translated ones in ja/ and pl/. A page
+	// outside TRANSLATED_PAGES exists once, so it has no other version.
 	function readAlternates() {
 		const out = {};
-		document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(link => {
-			const full = link.getAttribute("hreflang").toLowerCase();
-			if (full === "x-default") return;
-			const code = full.split("-")[0];
-			out[code] = link.getAttribute("href");
+		const lang = currentLang();
+		const name = currentPageName();
+		// admin/index.html and the error page (which has a <base>) are no menu pages.
+		if (!TRANSLATED_PAGES.has(name) || (lang === "en" && inSubdir()) || document.querySelector("base[href]")) return out;
+		LANG_ORDER.forEach(code => {
+			if (code === lang) return;
+			if (lang === "en") out[code] = code + "/" + name;
+			else out[code] = code === "en" ? "../" + name : "../" + code + "/" + name;
 		});
 		return out;
 	}
