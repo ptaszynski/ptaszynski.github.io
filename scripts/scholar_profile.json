@@ -1,0 +1,2356 @@
+{
+ "_comment": "The public data of the Google Scholar profile of the owner of the site, read from the profile page that the owner saved in a browser. Written by scripts/fetch_data.py citations --mode import. See scripts/README.md, part 'Citation counts'.",
+ "articles": [
+  {
+   "authors": "T Mahmud, M Ptaszynski, J Eronen, F Masui",
+   "id": "_5tno0g5mFcC",
+   "n": 245,
+   "title": "Cyberbullying detection for low-resource languages and dialects: Review of the state of the art",
+   "venue": "Information Processing & Management 60 (5), 103454, 2023",
+   "year": 2023
+  },
+  {
+   "authors": "ZL Chia, M Ptaszynski, F Masui, G Leliwa, M Wroczynski",
+   "id": "gsN89kCJA0AC",
+   "n": 167,
+   "title": "Machine Learning and feature engineering-based study into sarcasm and irony classification with application to cyberbullying detection",
+   "venue": "Information Processing & Management 58 (4), 102600, 2021",
+   "year": 2021
+  },
+  {
+   "authors": "D Li, R Rzepka, M Ptaszynski, K Araki",
+   "id": "uc_IGeMz5qoC",
+   "n": 116,
+   "title": "HEMOS: A novel deep learning-based fine-grained humor detecting method for sentiment analysis of social media",
+   "venue": "Information Processing & Management 57 (6), 102290, 2020",
+   "year": 2020
+  },
+  {
+   "authors": "T Mahmud, S Das, M Ptaszynski, MS Hossain, K Andersson, K Barua",
+   "id": "kh2fBNsKQNwC",
+   "n": 112,
+   "title": "Reason based machine learning approach to detect bangla abusive social media comments",
+   "venue": "International Conference on Intelligent Computing & Optimization, 489-498, 2022",
+   "year": 2022
+  },
+  {
+   "authors": "M Ptaszynski, P Dybala, W Shi, R Rzepka, K Araki",
+   "id": "JV2RwH3_ST0C",
+   "n": 107,
+   "title": "Towards context aware emotional intelligence in machines: computing contextual appropriateness of affective states",
+   "venue": "Proceedings of the Twenty-First International Joint Conference on Artificial …, 2009",
+   "year": 2009
+  },
+  {
+   "authors": "R Meléndez, M Ptaszynski, F Masui",
+   "id": "HeT0ZceujKMC",
+   "n": 106,
+   "title": "Comparative investigation of traditional machine-learning models and transformer models for phishing email detection",
+   "venue": "Electronics 13 (24), 4877, 2024",
+   "year": 2024
+  },
+  {
+   "authors": "T Mahmud, M Ptaszynski, F Masui",
+   "id": "4vMrXwiscB8C",
+   "n": 102,
+   "title": "Exhaustive study into machine learning and deep learning methods for multilingual cyberbullying detection in bangla and chittagonian texts",
+   "venue": "Electronics 13 (9), 1677, 2024",
+   "year": 2024
+  },
+  {
+   "authors": "J Eronen, M Ptaszynski, F Masui",
+   "id": "9pM33mqn1YgC",
+   "n": 95,
+   "title": "Zero-shot cross-lingual transfer language selection using linguistic similarity",
+   "venue": "Information Processing & Management 60 (3), 103250, 2023",
+   "year": 2023
+  },
+  {
+   "authors": "T Mahmud, M Ptaszynski, F Masui",
+   "id": "2VqYfGB8ITEC",
+   "n": 89,
+   "title": "Automatic vulgar word extraction method with application to vulgar remark detection in chittagonian dialect of bangla",
+   "venue": "Applied Sciences 13 (21), 11875, 2023",
+   "year": 2023
+  },
+  {
+   "authors": "R Rzepka",
+   "id": "QIV2ME_5wuYC",
+   "n": 83,
+   "title": "Language combinatorics: A sentence pattern extraction architecture based on combinatorial explosion",
+   "venue": "International Journal of Computational Linguistics (IJCL), 2011",
+   "year": 2011
+  },
+  {
+   "authors": "M Ptaszynski, J Maciejewski, P Dybala, R Rzepka, K Araki",
+   "id": "hqOjcs7Dif8C",
+   "n": 80,
+   "title": "CAO: A fully automatic emoticon analysis system based on theory of kinesics",
+   "venue": "IEEE Transactions on Affective Computing 1 (1), 46-59, 2010",
+   "year": 2010
+  },
+  {
+   "authors": "M Ptaszynski, P Dybala, T Matsuba, F Masui, R Rzepka, K Araki, ...",
+   "id": "3fE2CSJIrl8C",
+   "n": 77,
+   "title": "In the service of online order: Tackling cyber-bullying with machine learning and affect analysis",
+   "venue": "International Journal of Computational Linguistics Research 1 (3), 135-154, 2010",
+   "year": 2010
+  },
+  {
+   "authors": "M Ptaszynski, F Masui, T Nitta, S Hatakeyama, Y Kimura, R Rzepka, ...",
+   "id": "u9iWguZQMMsC",
+   "n": 76,
+   "title": "Sustainable cyberbullying detection with category-maximized relevance of harmful phrases and double-filtered automatic optimization",
+   "venue": "International Journal of Child-Computer Interaction 8, 15-30, 2016",
+   "year": 2016
+  },
+  {
+   "authors": "M Ptaszynski, P Dybala, T Matsuba, F Masui, R Rzepka, K Araki",
+   "id": "Se3iqnhoufwC",
+   "n": 75,
+   "title": "Machine learning and affect analysis against cyber-bullying",
+   "venue": "the 36th AISB, 7-16, 2010",
+   "year": 2010
+  },
+  {
+   "authors": "M Ptaszynski, A Pieciukiewicz, P Dybała",
+   "id": "JQOojiI6XY0C",
+   "n": 74,
+   "title": "Results of the poleval 2019 shared task 6: First dataset and open shared task for automatic cyberbullying detection in polish twitter",
+   "venue": "",
+   "year": 2019
+  },
+  {
+   "authors": "T Nitta, F Masui, M Ptaszynski, Y Kimura, R Rzepka, K Araki",
+   "id": "O3NaXMp0MMsC",
+   "n": 71,
+   "title": "Detecting cyberbullying entries on informal school websites based on category relevance maximization",
+   "venue": "Proceedings of the Sixth International Joint Conference on Natural Language …, 2013",
+   "year": 2013
+  },
+  {
+   "authors": "T Mahmud, M Ptaszynski, F Masui",
+   "id": "9c2xU6iGI7YC",
+   "n": 68,
+   "title": "Deep learning hybrid models for multilingual cyberbullying detection: Insights from bangla and chittagonian languages",
+   "venue": "2023 26th International Conference on Computer and Information Technology …, 2023",
+   "year": 2023
+  },
+  {
+   "authors": "K Nowakowski, M Ptaszynski, K Murasaki, J Nieuważny",
+   "id": "bz8QjSJIRt4C",
+   "n": 68,
+   "title": "Adapting multilingual speech representation model for a new, underresourced language through multilingual fine-tuning and continued pretraining",
+   "venue": "Information Processing & Management 60 (2), 103148, 2023",
+   "year": 2023
+  },
+  {
+   "authors": "T Mahmud, M Ptaszynski, F Masui",
+   "id": "U4n9YNQMCAIC",
+   "n": 65,
+   "title": "Vulgar remarks detection in chittagonian dialect of bangla",
+   "venue": "arXiv preprint arXiv:2308.15448, 2023",
+   "year": 2023
+  },
+  {
+   "authors": "M Ptaszynski, P Dybala, W Shi, R Rzepka, K Araki",
+   "id": "ufrVoPGSRksC",
+   "n": 65,
+   "title": "A system for affect analysis of utterances in Japanese supported with web mining",
+   "venue": "Journal of Japan Society for Fuzzy Theory and Intelligent Informatics 21 (2 …, 2009",
+   "year": 2009
+  },
+  {
+   "authors": "M Ptaszynski, R Rzepka, K Araki, Y Momouchi",
+   "id": "iH-uZ7U-co4C",
+   "n": 63,
+   "title": "Automatically annotating a five-billion-word corpus of Japanese blogs for sentiment and affect analysis",
+   "venue": "Computer Speech & Language 28 (1), 38-55, 2014",
+   "year": 2014
+  },
+  {
+   "authors": "P Dybala, M Ptaszynski, S Higuchi, R Rzepka, K Araki",
+   "id": "u5HHmVD_uO8C",
+   "n": 59,
+   "title": "Humor prevails!-implementing a joke generator into a conversational system",
+   "venue": "Australasian Joint Conference on Artificial Intelligence, 214-225, 2008",
+   "year": 2008
+  },
+  {
+   "authors": "J Eronen, M Ptaszynski, F Masui, M Arata, G Leliwa, M Wroczynski",
+   "id": "0N-VGjzr574C",
+   "n": 57,
+   "title": "Transfer language selection for zero-shot cross-lingual abusive language detection",
+   "venue": "Information Processing & Management 59 (4), 102981, 2022",
+   "year": 2022
+  },
+  {
+   "authors": "J Eronen, M Ptaszynski, F Masui, A Smywiński-Pohl, G Leliwa, ...",
+   "id": "b1wdh0AR-JQC",
+   "n": 56,
+   "title": "Improving classifier training efficiency for automatic cyberbullying detection with feature density",
+   "venue": "Information Processing & Management 58 (5), 102616, 2021",
+   "year": 2021
+  },
+  {
+   "authors": "M Ptaszynski, JKK Eronen, F Masui",
+   "id": "mvPsJ3kp5DgC",
+   "n": 56,
+   "title": "Learning Deep on Cyberbullying is Always Better Than Brute Force.",
+   "venue": "LaCATODA@ IJCAI, 3-10, 2017",
+   "year": 2017
+  },
+  {
+   "authors": "M Ptaszynski, P Dybala, R Rzepka, K Araki, F Masui",
+   "id": "BrmTIyaxlBUC",
+   "n": 53,
+   "title": "ML-Ask: Open source affect analysis software for textual input in Japanese",
+   "venue": "Journal of Open Research Software 5 (1), 16-16, 2017",
+   "year": 2017
+  },
+  {
+   "authors": "P Dybala, M Ptaszynski, J Maciejewski, M Takahashi, R Rzepka, K Araki",
+   "id": "LkGwnXOMwfcC",
+   "n": 53,
+   "title": "Multiagent system for joke generation: Humor and emotions combined in human-agent conversation",
+   "venue": "Journal of Ambient Intelligence and Smart Environments 2 (1), 31-48, 2010",
+   "year": 2010
+  },
+  {
+   "authors": "M Ptaszynski",
+   "id": "2osOgNQ5qMEC",
+   "n": 52,
+   "title": "Affecting corpora: Experiments with automatic affect annotation system-a case study of the 2channel forum",
+   "venue": "Proceedings of the Conference of the…, 2009",
+   "year": 2009
+  },
+  {
+   "authors": "M Ptaszynski, F Masui, Y Nakajima, Y Kimura, R Rzepka, K Araki",
+   "id": "uLbwQdceFCQC",
+   "n": 50,
+   "title": "Detecting cyberbullying with morphosemantic patterns",
+   "venue": "Proceedings of the Joint 8th International Conference on Soft Computing and …, 2016",
+   "year": 2016
+  },
+  {
+   "authors": "P Dybała, R Rzepka, K Araki",
+   "id": "d1gkVwhDpl0C",
+   "n": 50,
+   "title": "Humoroids: conversational agents that induce positive emotions with humor",
+   "venue": "Proceedings of The 8th…, 2009",
+   "year": 2009
+  },
+  {
+   "authors": "R Urbaniak, M Ptaszyński, P Tempska, G Leliwa, M Brochocki, ...",
+   "id": "kz9GbA2Ns4gC",
+   "n": 40,
+   "title": "Personal attacks decrease user activity in social networking platforms",
+   "venue": "Computers in Human Behavior 126, 106972, 2022",
+   "year": 2022
+  },
+  {
+   "authors": "M Ptaszynski, P Lempa, F Masui, Y Kimura, R Rzepka, K Araki, ...",
+   "id": "NJ774b8OgUMC",
+   "n": 40,
+   "title": "Brute-force sentence pattern extortion from harmful messages for cyberbullying detection",
+   "venue": "Journal of the Association for Information Systems 20 (8), 1075-1127, 2019",
+   "year": 2019
+  },
+  {
+   "authors": "M Ptaszynski, R Rzepka, K Araki, Y Momouchi",
+   "id": "M3ejUd6NZC8C",
+   "n": 39,
+   "title": "Research on emoticons: review of the field and proposal of research framework",
+   "venue": "Proceedings of 17th Association for Natural Language Processing, 1159-1162, 2011",
+   "year": 2011
+  },
+  {
+   "authors": "P Dybala, M Ptaszynski, R Rzepka, K Araki",
+   "id": "WF5omc3nYNoC",
+   "n": 38,
+   "title": "Activating Humans with Humor--A Dialogue System That Users Want to Interact with",
+   "venue": "IEICE TRANSACTIONS on Information and Systems 92 (12), 2394-2401, 2009",
+   "year": 2009
+  },
+  {
+   "authors": "M Ptaszynski, H Dokoshi, S Oyama, R Rzepka, M Kurihara, K Araki, ...",
+   "id": "TFP_iSt0sucC",
+   "n": 37,
+   "title": "Affect analysis in context of characters in narratives",
+   "venue": "Expert Systems with Applications 40 (1), 168-176, 2013",
+   "year": 2013
+  },
+  {
+   "authors": "M Ptaszynski, P Dybala, R Rzepka, K Araki, Y Momouchi",
+   "id": "bEWYMUwI8FkC",
+   "n": 37,
+   "title": "YACIS: A five-billion-word corpus of Japanese blogs fully annotated with syntactic and affective information",
+   "venue": "Proceedings of the AISB/IACAP world congress, 40-49, 2012",
+   "year": 2012
+  },
+  {
+   "authors": "M Ptaszynski, P Dybala, R Rzepka, K Araki",
+   "id": "u-x6o8ySG0sC",
+   "n": 35,
+   "title": "Effective analysis of emotiveness in utterances based on features of lexical and non-lexical layers of speech",
+   "venue": "Proceedings of NLP2008, 171-174, 2008",
+   "year": 2008
+  },
+  {
+   "authors": "ME Ptaszynski, F Masui",
+   "id": "_Ybze24A_UAC",
+   "n": 34,
+   "title": "Automatic cyberbullying detection: Emerging research and opportunities: Emerging research and opportunities",
+   "venue": "IGI Global, 2018",
+   "year": 2018
+  },
+  {
+   "authors": "D Li, R Rzepka, M Ptaszynski, K Araki",
+   "id": "ZuybSZzF8UAC",
+   "n": 32,
+   "title": "A Novel Machine Learning-based Sentiment Analysis Method for Chinese Social Media Considering Chinese Slang Lexicon and Emoticons.",
+   "venue": "AffCon@ AAAI 2328, 2019",
+   "year": 2019
+  },
+  {
+   "authors": "T Mahmud, M Ptaszynski, F Masui",
+   "id": "a3BOlSfXSfwC",
+   "n": 27,
+   "title": "Leveraging explainable ai and sarcasm features for improved cyberbullying detection in multilingual settings",
+   "venue": "2024 IEEE Digital Platforms and Societal Harms (DPSH), 1-8, 2024",
+   "year": 2024
+  },
+  {
+   "authors": "M Ptaszynski, R Rzepka, K Araki, Y Momouchi",
+   "id": "e5wmG9Sq2KIC",
+   "n": 27,
+   "title": "A robust ontology of emotion objects",
+   "venue": "Proceedings of the eighteenth annual meeting of the association for natural …, 2012",
+   "year": 2012
+  },
+  {
+   "authors": "KM Shum, M Ptaszynski, F Masui",
+   "id": "ZzlSgRqYykMC",
+   "n": 26,
+   "title": "Big five personality trait prediction based on user comments",
+   "venue": "Information 16 (5), 418, 2025",
+   "year": 2025
+  },
+  {
+   "authors": "J Nieuważny, F Masui, M Ptaszynski, R Rzepka, K Nowakowski",
+   "id": "_Re3VWB3Y0AC",
+   "n": 26,
+   "title": "How religion and morality correlate in age of society 5.0: Statistical analysis of emotional and moral associations with Buddhist religious terms appearing on Japanese blogs",
+   "venue": "Cognitive Systems Research 59, 329-344, 2020",
+   "year": 2020
+  },
+  {
+   "authors": "M Ptaszyński, G Leliwa, M Piech, A Smywiński-Pohl",
+   "id": "ML0RJ9NH7IQC",
+   "n": 26,
+   "title": "Cyberbullying Detection--Technical Report 2/2018, Department of Computer Science AGH, University of Science and Technology",
+   "venue": "arXiv preprint arXiv:1808.00926, 2018",
+   "year": 2018
+  },
+  {
+   "authors": "M Ptaszynski, J Maciejewski, P Dybala, R Rzepka, K Araki",
+   "id": "q3CdL3IzO_QC",
+   "n": 26,
+   "title": "CAO: A fully automatic emoticon analysis system",
+   "venue": "Proceedings of the AAAI Conference on Artificial Intelligence 24 (1), 1026-1032, 2010",
+   "year": 2010
+  },
+  {
+   "authors": "R Urbaniak, P Tempska, M Dowgiałło, M Ptaszyński, M Fortuna, ...",
+   "id": "5qfkUJPXOUwC",
+   "n": 25,
+   "title": "Namespotting: Username toxicity and actual toxic behavior on Reddit",
+   "venue": "Computers in Human Behavior 136, 107371, 2022",
+   "year": 2022
+  },
+  {
+   "authors": "F Masui, K Hirata, H Otani, H Yanagi, M Ptaszynski",
+   "id": "P5F9QuxV20EC",
+   "n": 24,
+   "title": "Informatics to support tactics and strategies in curling",
+   "venue": "International journal of automation technology 10 (2), 244-252, 2016",
+   "year": 2016
+  },
+  {
+   "authors": "M Ptaszynski, Y Momouchi",
+   "id": "RHpTSmoSYBkC",
+   "n": 23,
+   "title": "Part-of-speech tagger for Ainu language based on higher order Hidden Markov Model",
+   "venue": "Expert Systems with Applications 39 (14), 11576-11582, 2012",
+   "year": 2012
+  },
+  {
+   "authors": "M Ptaszynski",
+   "id": "HDshCWvjkbEC",
+   "n": 23,
+   "title": "Annotating syntactic information on 5 billion word corpus of Japanese blogs",
+   "venue": "",
+   "year": 2012
+  },
+  {
+   "authors": "M Ptaszynski",
+   "id": "9yKSN-GCB0IC",
+   "n": 21,
+   "title": "Boisterous language. Analysis of structures and semiotic functions of emotive expressions in conversation on Japanese Internet bulletin board forum-2channel",
+   "venue": "MA Dissertation, UAM, 2006",
+   "year": 2006
+  },
+  {
+   "authors": "M Ptaszynski, F Masui, Y Kimura, R Rzepka, K Araki",
+   "id": "EUQCXRtRnyEC",
+   "n": 20,
+   "title": "Extracting patterns of harmful expressions for cyberbullying detection",
+   "venue": "Proceedings of 7th Language & Technology Conference: Human Language …, 2015",
+   "year": 2015
+  },
+  {
+   "authors": "M Ptaszynski, P Dybala, W Shi, R Rzepka, K Araki",
+   "id": "W7OEmFMy1HYC",
+   "n": 20,
+   "title": "Contextual affect analysis: a system for verification of emotion appropriateness supported with Contextual Valence Shifters",
+   "venue": "International Journal of Biometrics 2 (2), 134-154, 2010",
+   "year": 2010
+  },
+  {
+   "authors": "ZL Chia, M Ptaszynski, M Karpinska, J Eronen, F Masui",
+   "id": "3htObqc8RwsC",
+   "n": 19,
+   "title": "Initial exploration into sarcasm and irony through machine translation",
+   "venue": "Natural Language Processing Journal 9, 100106, 2024",
+   "year": 2024
+  },
+  {
+   "authors": "V Silaa, F Masui, M Ptaszynski",
+   "id": "ruyezt5ZtCIC",
+   "n": 19,
+   "title": "A method of supplementing reviews to less-known tourist spots using geotagged tweets",
+   "venue": "Applied sciences 12 (5), 2321, 2022",
+   "year": 2022
+  },
+  {
+   "authors": "R Komuda, M Ptaszynski, Y Momouchi, R Rzepka, K Araki",
+   "id": "k_IJM867U9cC",
+   "n": 19,
+   "title": "Machine moral development: Moral reasoning agent based on wisdom of web-crowd and emotions",
+   "venue": "International Journal of Computational Linguistics Research 1 (3), 155-163, 2010",
+   "year": 2010
+  },
+  {
+   "authors": "NSABN Azmi, M Ptaszynski, F Masui, J Eronen, K Nowakowski",
+   "id": "OP4eGU-M3BUC",
+   "n": 18,
+   "title": "Token and part-of-speech fusion for pretraining of transformers with application in automatic cyberbullying detection",
+   "venue": "Natural Language Processing Journal 10, 100132, 2025",
+   "year": 2025
+  },
+  {
+   "authors": "M Ptaszynski, M Zasko-Zielinska, M Marcinczuk, G Leliwa, M Fortuna, ...",
+   "id": "Dip1O2bNi0gC",
+   "n": 18,
+   "title": "Looking for razors and needles in a haystack: Multifaceted analysis of suicidal declarations on social media—A pragmalinguistic approach",
+   "venue": "International journal of environmental research and public health 18 (22), 11759, 2021",
+   "year": 2021
+  },
+  {
+   "authors": "P Dybala, M Ptaszynski, R Rzepka, K Araki",
+   "id": "mVmsd5A6BfQC",
+   "n": 18,
+   "title": "Evaluating subjective aspects of HCI on an example of a non-task oriented conversational system",
+   "venue": "International journal on artificial intelligence tools 19 (06), 819-856, 2010",
+   "year": 2010
+  },
+  {
+   "authors": "J Maciejewski, M Ptaszynski, P Dybala",
+   "id": "j3f4tGmQtD8C",
+   "n": 18,
+   "title": "Developing a large-scale corpus for natural language processing and emotion processing research in Japanese",
+   "venue": "Proceedings of the International Workshop on Modern Science and Technology …, 2010",
+   "year": 2010
+  },
+  {
+   "authors": "M Ptaszynski, F Masui, Y Fukushima, Y Oikawa, H Hayakawa, Y Miyamori, ...",
+   "id": "k8Z6L05lTy4C",
+   "n": 17,
+   "title": "Deep learning for information triage on twitter",
+   "venue": "Applied Sciences 11 (14), 6340, 2021",
+   "year": 2021
+  },
+  {
+   "authors": "D Li, R Rzepka, M Ptaszynski, K Araki",
+   "id": "SdhP9T11ey4C",
+   "n": 17,
+   "title": "Emoticon-aware recurrent neural network model for Chinese sentiment analysis",
+   "venue": "2018 9th International Conference on Awareness Science and Technology (iCAST …, 2018",
+   "year": 2018
+  },
+  {
+   "authors": "ME Ptaszynski",
+   "id": "HoB7MX3m0LUC",
+   "n": 17,
+   "title": "Emotion Awareness in Dialog Agents: Affect Analysis of Textual Input Utterance and its Application in Human-Computer Interaction",
+   "venue": "(No Title), 2011",
+   "year": 2011
+  },
+  {
+   "authors": "D Pawel",
+   "id": "qjMakFHDy7sC",
+   "n": 17,
+   "title": "Extracting Dajare Candidates from the Web-Japanese Puns Generating System as a Part of Humor Processing Research",
+   "venue": "Proceedings of the First International Workshop on Laughter in Interaction …, 2008",
+   "year": 2008
+  },
+  {
+   "authors": "Y Nakajima, M Ptaszynski, H Honma, F Masui",
+   "id": "_xSYboBqXhAC",
+   "n": 16,
+   "title": "A method for extraction of future reference sentences based on semantic role labeling",
+   "venue": "IEICE TRANSACTIONS on Information and Systems 99 (2), 514-524, 2016",
+   "year": 2016
+  },
+  {
+   "authors": "M Ptaszynski, F Masui, Y Kimura, R Rzepka, K Araki",
+   "id": "9vf0nzSNQJEC",
+   "n": 16,
+   "title": "Automatic extraction of harmful sentence patterns with application in cyberbullying detection",
+   "venue": "Language and Technology Conference, 349-362, 2015",
+   "year": 2015
+  },
+  {
+   "authors": "M Ptaszynski, P Dybala, S Higuhi, W Shi, R Rzepka, K Araki",
+   "id": "9ZlFYXVOiuMC",
+   "n": 16,
+   "title": "Towards socialized machines: Emotions and sense of humour in conversational agents",
+   "venue": "Web intelligence and intelligent agents 173, 2010",
+   "year": 2010
+  },
+  {
+   "authors": "D Li, R Rzepka, M Ptaszynski, K Araki",
+   "id": "tKAzc9rXhukC",
+   "n": 15,
+   "title": "Emoji-Aware Attention-based Bi-directional GRU Network Model for Chinese Sentiment Analysis.",
+   "venue": "LaCATODA/BtG@ IJCAI, 11-18, 2019",
+   "year": 2019
+  },
+  {
+   "authors": "M Ptaszynski, F Masui, Y Kimura, R Rzepka, K Araki",
+   "id": "pyW8ca7W8N0C",
+   "n": 15,
+   "title": "Brute Force Works Best Against Bullying.",
+   "venue": "CPCR+ ITWP@ IJCAI, 2015",
+   "year": 2015
+  },
+  {
+   "authors": "Y Nakajima, M Ptaszynski, H Honma, F Masui",
+   "id": "RGFaLdJalmkC",
+   "n": 15,
+   "title": "Investigation of Future Reference Expressions in Trend Information.",
+   "venue": "AAAI Spring Symposia, 2014",
+   "year": 2014
+  },
+  {
+   "authors": "H Suzuha, M Fumito, M Ptaszynski, Y Kazuhide",
+   "id": "dshw04ExmUIC",
+   "n": 14,
+   "title": "Statistical analysis of automatic seed word acquisition to improve harmful expression extraction in cyberbullying detection",
+   "venue": "International Journal of Engineering and Technology Innovation 6 (2), 165-172, 2016",
+   "year": 2016
+  },
+  {
+   "authors": "F Masui, H Ueno, H Yanagi, M Ptaszynski",
+   "id": "bFI3QPDXJZMC",
+   "n": 14,
+   "title": "Toward curling informatics—Digital scorebook development and game information analysis",
+   "venue": "2015 IEEE Conference on Computational Intelligence and Games (CIG), 481-488, 2015",
+   "year": 2015
+  },
+  {
+   "authors": "M Ptaszynski, P Dybala, R Rzepka, K Araki",
+   "id": "WA5NYHcadZ8C",
+   "n": 14,
+   "title": "Towards fully automatic emoticon analysis system (^ o^)",
+   "venue": "Proceedings of The Fifteenth Annual Meeting of The Association for Natural …, 2010",
+   "year": 2010
+  },
+  {
+   "authors": "P Dybala, M Ptaszynski, R Rzepka, K Araki",
+   "id": "UeHWp8X0CEIC",
+   "n": 14,
+   "title": "Humorized computational intelligence towards user-adapted systems with a sense of humor",
+   "venue": "Workshops on Applications of Evolutionary Computation, 452-461, 2009",
+   "year": 2009
+  },
+  {
+   "authors": "D Azuma, R Meléndez, M Ptaszynski, F Masui, L Aslan, J Eronen",
+   "id": "Ak0FvsSvgGUC",
+   "n": 13,
+   "title": "Svm, bert, or llm? a comparative study on multilingual instructed deception detection",
+   "venue": "AI 6 (9), 239, 2025",
+   "year": 2025
+  },
+  {
+   "authors": "P Lempa, M Ptaszynski, F Masui",
+   "id": "b0M2c_1WBrUC",
+   "n": 13,
+   "title": "Cyberbullying blocker application for android",
+   "venue": "7th Language & Technology Conference, December, 408-412, 2015",
+   "year": 2015
+  },
+  {
+   "authors": "Y Yoshida, F Masui, M Ptaszynski",
+   "id": "g3aElNc5_aQC",
+   "n": 12,
+   "title": "Development of a dialogue-based guidance system for narrow area navigation",
+   "venue": "Information Processing & Management 58 (4), 102542, 2021",
+   "year": 2021
+  },
+  {
+   "authors": "M Ptaszynski, P Dybala, W Shi, R Rzepka, K Araki",
+   "id": "_FxGoFyzp5QC",
+   "n": 12,
+   "title": "Conscience of blogs: Verifying contextual appropriateness of emotions basing on blog contents",
+   "venue": "The Fourth International Conference on Computational Intelligence (CI 2009 …, 2009",
+   "year": 2009
+  },
+  {
+   "authors": "M Ptaszynski, F Masui, N Ishii",
+   "id": "ZfRJV9d4-WMC",
+   "n": 11,
+   "title": "A method for automatic estimation of meaning ambiguity of emoticons based on their linguistic expressibility",
+   "venue": "Cognitive Systems Research 59, 103-113, 2020",
+   "year": 2020
+  },
+  {
+   "authors": "M Ptaszynski, P Dybala, R Rzepka, K Araki",
+   "id": "8k81kl-MbHgC",
+   "n": 11,
+   "title": "An automatic evaluation method for conversational agents based on affect-as-information theory",
+   "venue": "Journal of Japan Society for Fuzzy Theory and Intelligent Informatics 22 (1 …, 2010",
+   "year": 2010
+  },
+  {
+   "authors": "R Rzepka, S Higuchi, M Ptaszynski, P Dybala, K Araki",
+   "id": "YOwf2qJgpHMC",
+   "n": 11,
+   "title": "When Your Users Are Not Serious Using Web-based Associations, Affect and Humor for Generating Appropriate Utterances for Inappropriate Input",
+   "venue": "Information and Media Technologies 5 (1), 216-223, 2010",
+   "year": 2010
+  },
+  {
+   "authors": "M Ptaszynski, P Dybala, W Shi, R Rzepka, K Araki",
+   "id": "YsMSGLbcyi4C",
+   "n": 11,
+   "title": "Disentangling emotions from the Web",
+   "venue": "Internet in the service of affect analysis. KEAS 8, 51-56, 2008",
+   "year": 2008
+  },
+  {
+   "authors": "Z Liu, F Masui, J Eronen, S Terashita, M Ptaszynski",
+   "id": "HtEfBTGE9r8C",
+   "n": 10,
+   "title": "A new approach to extracting tourism focus points from Chinese inbound tourist reviews after COVID-19",
+   "venue": "Sustainability 15 (11), 8748, 2023",
+   "year": 2023
+  },
+  {
+   "authors": "J Eronen, M Ptaszynski, F Masui",
+   "id": "oNZyr7d5Mn4C",
+   "n": 10,
+   "title": "Comparing performance of different linguistically-backed word embeddings for cyberbullying detection",
+   "venue": "arXiv preprint arXiv:2206.01950, 2022",
+   "year": 2022
+  },
+  {
+   "authors": "K Nowakowski, M Ptaszynski, F Masui, Y Momouchi",
+   "id": "evX43VCCuoAC",
+   "n": 10,
+   "title": "Improving basic natural language processing tools for the Ainu language",
+   "venue": "Information 10 (11), 329, 2019",
+   "year": 2019
+  },
+  {
+   "authors": "ZL CHIA, M Ptaszynski, F Masui",
+   "id": "UHK10RUVsp4C",
+   "n": 10,
+   "title": "Exploring machine learning techniques for irony detection",
+   "venue": "Proceedings of the Annual Conference of JSAI 33rd (2019), 2A4E203-2A4E203, 2019",
+   "year": 2019
+  },
+  {
+   "authors": "M Ptaszynski, F Masui, R Rzepka, K Araki",
+   "id": "lSLTfruPkqcC",
+   "n": 10,
+   "title": "Emotive or non-emotive: that is the question",
+   "venue": "Proceedings of the 5th Workshop on Computational Approaches to Subjectivity …, 2014",
+   "year": 2014
+  },
+  {
+   "authors": "P Dybala, M Ptaszynski, R Rzepka, K Araki, K Sayama",
+   "id": "4OULZ7Gr8RgC",
+   "n": 10,
+   "title": "Metaphor, humor and emotion processing in human-computer interaction",
+   "venue": "International Journal of Computational Linguistics Research 4 (1), 1-13, 2013",
+   "year": 2013
+  },
+  {
+   "authors": "M Ptaszynski, R Rzepka",
+   "id": "0EnyYjriUFMC",
+   "n": 10,
+   "title": "Shifting valence helps verify contextual appropriateness of emotions",
+   "venue": "",
+   "year": 2009
+  },
+  {
+   "authors": "K Nowakowski, M Ptaszynski, F Masui",
+   "id": "2KloaMYe4IUC",
+   "n": 9,
+   "title": "Mingmatch—a fast n-gram model for word segmentation of the Ainu language",
+   "venue": "Information 10 (10), 317, 2019",
+   "year": 2019
+  },
+  {
+   "authors": "H Otani, F Masui, K Hirata, H Yanagi, M Ptaszynski",
+   "id": "bnK-pcrLprsC",
+   "n": 9,
+   "title": "Analysis of curling team strategy and tactics using curling informatics",
+   "venue": "International Congress on Sport Sciences Research and Technology Support 2 …, 2016",
+   "year": 2016
+  },
+  {
+   "authors": "M Ptaszynski, J Maciejewski, P Dybala, R Rzepka, K Araki, Y Momouchi",
+   "id": "mB3voiENLucC",
+   "n": 9,
+   "title": "Science of Emoticons: Research Framework and State of the Art in Analysis of kaomoji-type Emoticons",
+   "venue": "Speech, Image, and Language Processing for Human Computer Interaction: Multi …, 2012",
+   "year": 2012
+  },
+  {
+   "authors": "R Rzepka, W Shi, M Ptaszynski, P Dybala, S Higuchi, K Araki",
+   "id": "Tyk-4Ss8FVUC",
+   "n": 9,
+   "title": "Serious processing for frivolous purpose: a chatbot using web-mining supported affect analysis and pun generation",
+   "venue": "Proceedings of the 14th international conference on Intelligent user …, 2009",
+   "year": 2009
+  },
+  {
+   "authors": "R Rzepka, S Higuchi, M Ptaszynski, K Araki",
+   "id": "roLk4NBRz8UC",
+   "n": 9,
+   "title": "Straight thinking straight from the net-on the web-based intelligent talking toy development.",
+   "venue": "SMC, 2172-2176, 2008",
+   "year": 2008
+  },
+  {
+   "authors": "J Eronen, M Ptaszynski, F Masui, G Leliwa, M Wroczynski",
+   "id": "M7yex6snE4oC",
+   "n": 8,
+   "title": "Exploring the potential of feature density in estimating machine learning classifier performance with application to cyberbullying detection",
+   "venue": "arXiv preprint arXiv:2206.01949, 2022",
+   "year": 2022
+  },
+  {
+   "authors": "Y Nakajima, M Ptaszynski, F Masui, H Honma",
+   "id": "7T2F9Uy0os0C",
+   "n": 8,
+   "title": "Future prediction with automatically extracted morphosemantic patterns",
+   "venue": "Cognitive Systems Research 59, 37-62, 2020",
+   "year": 2020
+  },
+  {
+   "authors": "Y Nakajima, M Ptaszynski, H Honma, F Masui",
+   "id": "738O_yMBCRsC",
+   "n": 8,
+   "title": "Automatic extraction of future references from news using morphosemantic patterns with application to future trend prediction",
+   "venue": "AI Matters 2 (4), 13-15, 2016",
+   "year": 2016
+  },
+  {
+   "authors": "M Ptaszynski, F Masui, R Rzepka, K Araki",
+   "id": "ldfaerwXgEUC",
+   "n": 8,
+   "title": "Detecting emotive sentences with pattern-based language modelling",
+   "venue": "Procedia Computer Science 35, 484-493, 2014",
+   "year": 2014
+  },
+  {
+   "authors": "Y Fukushima, F Masui, M Ptaszynski, Y Nakajima, K Watanabe, ...",
+   "id": "NaGl4SEjCO4C",
+   "n": 8,
+   "title": "Macroanalysis of Microblogs: An Empirical Study of Communication Strategies on Twitter During Disasters and Elections.",
+   "venue": "AAAI Spring Symposia, 2014",
+   "year": 2014
+  },
+  {
+   "authors": "M Ptaszynski, P Dybala, S Higuchi, R Rzepka, K Araki",
+   "id": "eQOLeE2rZwMC",
+   "n": 8,
+   "title": "Affect as Information about Users' Attitudes to Conversational Agents",
+   "venue": "2008 IEEE/WIC/ACM International Conference on Web Intelligence and …, 2008",
+   "year": 2008
+  },
+  {
+   "authors": "M Ptaszynski, P Dybala, R Rzepka, K Araki",
+   "id": "5nxA0vEk-isC",
+   "n": 8,
+   "title": "Double Standpoint Evaluation Method for Affect Analysis System",
+   "venue": "The 22nd Annual Conference of Japanese Society for Artificial Intelligence …, 2008",
+   "year": 2008
+  },
+  {
+   "authors": "M Ptaszynski, P Dybala, WH Shi",
+   "id": "zYLM7Y9cAGgC",
+   "n": 8,
+   "title": "Lexical analisis of emotiveness in utterances for automatic joke generation",
+   "venue": "映像情報メディア学会技術報告= ITE technical report 31 (47), 39-42, 2007",
+   "year": 2007
+  },
+  {
+   "authors": "M Ptaszyński",
+   "id": "2P1L_qKh6hAC",
+   "n": 8,
+   "title": "Moeru gengo-Intānetto keijiban no ue no nihongo kaiwa ni okeru kanjōhyōgen no kōzō to kigōrontekikinō no bunseki-\" 2channeru\" denshikeijiban o rei toshite-(Boisterous language …",
+   "venue": "UAM, Poznań, 2006",
+   "year": 2006
+  },
+  {
+   "authors": "L Aslan, M Ptaszynski, J Jauhiainen",
+   "id": "OR75R8vi5nAC",
+   "n": 7,
+   "title": "Are strong baselines enough? false news detection with machine learning",
+   "venue": "Future Internet 16 (9), 322, 2024",
+   "year": 2024
+  },
+  {
+   "authors": "M Ptaszynski, A Pieciukiewicz, P Dybala, P Skrzek, K Soliwoda, ...",
+   "id": "mlAyqtXpCwEC",
+   "n": 7,
+   "title": "Expert-annotated dataset to study cyberbullying in polish language",
+   "venue": "Data 9 (1), 1, 2023",
+   "year": 2023
+  },
+  {
+   "authors": "J Eronen, M Ptaszynski, K Nowakowski, ZL Chia",
+   "id": "a9-T7VOCCH8C",
+   "n": 7,
+   "title": "Improving polish to english neural machine translation with transfer learning: Effects of data volume and language similarity",
+   "venue": "Proceedings of the 1st International Workshop on Multilingual, Multimodal …, 2023",
+   "year": 2023
+  },
+  {
+   "authors": "F Masui",
+   "id": "N5tVd3kTz84C",
+   "n": 7,
+   "title": "Applying support vector machines to pos tagging of the ainu language",
+   "venue": "Proceedings of the Workshop on Computational Methods for Endangered Languages, 2019",
+   "year": 2019
+  },
+  {
+   "authors": "Y Nakajima, M Ptaszynski, H Honma, F Masui",
+   "id": "tkaPQYYpVKoC",
+   "n": 7,
+   "title": "Future reference sentence extraction in support of future event prediction",
+   "venue": "International Journal of Computational Linguistics Research 9 (1), 27-41, 2018",
+   "year": 2018
+  },
+  {
+   "authors": "R Rafal, M Takizawa, J Vallverdu, M Ptaszynski, P Dybala, K Araki",
+   "id": "Y5dfb0dijaUC",
+   "n": 7,
+   "title": "FromWords to Emoticons: Deep Emotion Recognition in Text and Its Wider Implications",
+   "venue": "International Journal of Computational Linguistics Research 9 (1), 10-26, 2018",
+   "year": 2018
+  },
+  {
+   "authors": "M Ptaszynski, F Masui, Y Nakajima, Y Kimura, R Rzepka, K Araki",
+   "id": "V3AGJWp-ZtQC",
+   "n": 7,
+   "title": "A method for detecting harmful entries on informal school websites using morphosemantic patterns",
+   "venue": "Journal of Advanced Computational Intelligence and Intelligent Informatics …, 2017",
+   "year": 2017
+  },
+  {
+   "authors": "Y Nakajima, M Ptaszynski, F Masui, H Hirotoshi",
+   "id": "kRWSkSYxWN8C",
+   "n": 7,
+   "title": "A prototype method for future event prediction based on future reference sentence extraction",
+   "venue": "Proceedings of the Workshop on Linguistic and Cognitive Approaches to …, 2017",
+   "year": 2017
+  },
+  {
+   "authors": "F Masui, H Otani, H Yanagi, M Ptaszynski",
+   "id": "1yQoGdGgb4wC",
+   "n": 7,
+   "title": "Study on game information analysis for support to tactics and strategies in curling",
+   "venue": "International Congress on Sports Science Research and Technology Support …, 2016",
+   "year": 2016
+  },
+  {
+   "authors": "M Ptaszynski, K Nowakowski, Y Momouchi, F Masui",
+   "id": "1sJd4Hv_s6UC",
+   "n": 7,
+   "title": "Comparing multiple dictionaries to improve part-of-speech tagging of Ainu language",
+   "venue": "Proceedings of the 22nd Annual Meeting of The Association for Natural …, 2016",
+   "year": 2016
+  },
+  {
+   "authors": "M Ptaszynski, R Rzepka, K Araki",
+   "id": "aqlVkmm33-oC",
+   "n": 7,
+   "title": "On the need for context processing in affective computing",
+   "venue": "ファジィシステムシンポジウム講演論文集 26, 920-924, 2010",
+   "year": 2010
+  },
+  {
+   "authors": "M Ptaszynski",
+   "id": "70eg2SAEIzsC",
+   "n": 7,
+   "title": "Contextual Valence Shifters Supporting Affect Analysis of Utterances in Japanese",
+   "venue": "",
+   "year": 2009
+  },
+  {
+   "authors": "MJA Khalifah, M Ptaszynski, F Masui",
+   "id": "fFSKOagxvKUC",
+   "n": 6,
+   "title": "Emotional Text-To-Speech in Japanese Using Artificially Augmented Dataset",
+   "venue": "IEEE Access 12, 167724-167777, 2024",
+   "year": 2024
+  },
+  {
+   "authors": "J Nieuwazny, K Nowakowski, M Ptaszynski, F Masui",
+   "id": "LI9QrySNdTsC",
+   "n": 6,
+   "title": "Can you fool AI by doing a 180?—A case study on authorship analysis of texts by Arata Osada",
+   "venue": "Information Processing & Management 58 (5), 102644, 2021",
+   "year": 2021
+  },
+  {
+   "authors": "A Bakdur, F Masui, M Ptaszynski",
+   "id": "kuK5TVdYjLIC",
+   "n": 6,
+   "title": "Predicting Increase in Demand for Public Buses in University Students Daily Life Needs: Case Study Based on a City in Japan",
+   "venue": "Sustainability 13 (9), 5137, 2021",
+   "year": 2021
+  },
+  {
+   "authors": "K Nowakowski, M Ptaszynski, F Masui",
+   "id": "vbGhcppDl1QC",
+   "n": 6,
+   "title": "A proposal for a unified corpus of the Ainu language",
+   "venue": "Tech. Rep. 2, Kitami Institute of Technology, Kitami Institute of Technology …, 2018",
+   "year": 2018
+  },
+  {
+   "authors": "M Ptaszynski, Y Ito, K Nowakowski, H Honma, Y Nakajima, F Masui",
+   "id": "VLnqNzywnoUC",
+   "n": 6,
+   "title": "Combining multiple dictionaries to improve tokenization of Ainu language",
+   "venue": "Proceedings of the 31st Annual Conference of the Japanese Society for …, 2017",
+   "year": 2017
+  },
+  {
+   "authors": "S Hatakeyama, F Masui, M Ptaszynski, K Yamamoto",
+   "id": "p2g8aNsByqUC",
+   "n": 6,
+   "title": "Improving performance of cyberbullying detection method with double filtered point-wise mutual information",
+   "venue": "Demo Session of The 2015 ACM Symposium on Cloud Computing, 27-29, 2015",
+   "year": 2015
+  },
+  {
+   "authors": "M Ptaszynski, P Dybala, M Mazur, R Rzepka, K Araki, Y Momouchi",
+   "id": "NMxIlDl6LWMC",
+   "n": 6,
+   "title": "Towards computational fronesis: verifying contextual appropriateness of emotions",
+   "venue": "International Journal of Distance Education Technologies (IJDET) 11 (2), 16-47, 2013",
+   "year": 2013
+  },
+  {
+   "authors": "MPP Dybala, TMF Masui, R Rzepka, K Araki",
+   "id": "-f6ydRqryjwC",
+   "n": 6,
+   "title": "Machine learning and affect analysis against cyber-bullying",
+   "venue": "Proceedings of the linguistic and cognitive approaches to dialog agents …, 2010",
+   "year": 2010
+  },
+  {
+   "authors": "M Ptaszynski",
+   "id": "Y0pCki6q_DkC",
+   "n": 6,
+   "title": "How to find love in the Internet? Applying Web mining to affect recognition from textual input",
+   "venue": "Proc. EMALP'08 (PRICAI'08), Hanoi, Vietnam, 67-79, 2008",
+   "year": 2008
+  },
+  {
+   "authors": "M Ptaszynski, K Sayama",
+   "id": "4fKUyHm3Qg0C",
+   "n": 6,
+   "title": "The idea of dynamic memory management system based on a forgetting-recalling algorithm with emotive analysis",
+   "venue": "Language Acquisition and Understanding (LAU) Technical Report, Hokkaido …, 2007",
+   "year": 2007
+  },
+  {
+   "authors": "L Wang, S Isomura, M Ptaszynski, P Dybala, Y Urabe, R Rzepka, F Masui",
+   "id": "mNrWkgRL2YcC",
+   "n": 5,
+   "title": "The limits of words: expanding a word-based emotion analysis system with multiple emotion dictionaries and the automatic extraction of emotive expressions",
+   "venue": "Applied Sciences 14 (11), 4439, 2024",
+   "year": 2024
+  },
+  {
+   "authors": "R Urbaniak, P Tempska, M Dowgiałło, M Ptaszyński, M Fortuna, ...",
+   "id": "QD3KBmkZPeQC",
+   "n": 5,
+   "title": "Gniewosz Leliwa, Kamil Soliwoda, Ida Dziublewska, Nataliya Sulzhytskaya, Aleksandra Karnicka, Paweł Skrzek, Paula Karbowska, Maciej Brochocki, and Michał Wroczyński. 2022 …",
+   "venue": "Computers in Human Behavior 136, 107371, 2022",
+   "year": 2022
+  },
+  {
+   "authors": "K Nowakowski, M Ptaszynski, F Masui",
+   "id": "hMsQuOkrut0C",
+   "n": 5,
+   "title": "Spicing up the game for underresourced language learning: Preliminary experiments with Ainu language-speaking Pepper robot",
+   "venue": "The 6st workshop on linguistic and cognitive approaches to dialog agents, 2020",
+   "year": 2020
+  },
+  {
+   "authors": "K Nowakowski, M Ptaszynski, F Masui",
+   "id": "9Nmd_mFXekcC",
+   "n": 5,
+   "title": "Improving tokenization, transcription normalization and part-of-speech tagging of ainu language through merging multiple dictionaries",
+   "venue": "Proceedings of 8th Language & Technology Conference: Human Language …, 2017",
+   "year": 2017
+  },
+  {
+   "authors": "M Ptaszynski, M Fumito, R Rafal, A Kenji",
+   "id": "08ZZubdj9fEC",
+   "n": 5,
+   "title": "Subjective? emotional? emotive?: Language combinatorics based automatic detection of emotionally loaded sentences",
+   "venue": "Linguistics and Literature Studies 5 (1), 36-50, 2017",
+   "year": 2017
+  },
+  {
+   "authors": "P Dybala, M Yatsu, M Ptaszynski, R Rzepka, K Araki",
+   "id": "SP6oXDckpogC",
+   "n": 5,
+   "title": "Towards joking, humor sense equipped and emotion aware conversational Systems",
+   "venue": "Advances in Affective and Pleasurable Design: Proceedings of the AHFE 2016 …, 2016",
+   "year": 2016
+  },
+  {
+   "authors": "M Ptaszynski, P Lempa, F Masui",
+   "id": "dfsIfKJdRG4C",
+   "n": 5,
+   "title": "A modular system for support of experiments in text classification",
+   "venue": "Technical Transactions, 230-243, 2016",
+   "year": 2016
+  },
+  {
+   "authors": "M Ptaszynski, F Masui, R Rzepka, K Araki",
+   "id": "35N4QoGY0k4C",
+   "n": 5,
+   "title": "First glance on pattern-based language modeling",
+   "venue": "Language Acquisition and Understanding Research Group Technical Reports, 2014",
+   "year": 2014
+  },
+  {
+   "authors": "P Lempa, M Ptaszynski, F Masui",
+   "id": "xtRiw3GOFMkC",
+   "n": 5,
+   "title": "A survey on the use of genetic algorithms in natural language processing",
+   "venue": "Advanced Robotics 24 (5-6), 739761, 2010",
+   "year": 2010
+  },
+  {
+   "authors": "R Meléndez, M Ptaszynski, F Masui",
+   "id": "0CzhzZyukY4C",
+   "n": 4,
+   "title": "PhishLLM: Generating Japanese Phishing Emails to Test Cross-Lingual Generalization in English-Trained Models.",
+   "venue": "LaCATODA@ AAAI, 71-81, 2026",
+   "year": 2026
+  },
+  {
+   "authors": "Z Liu, J Eronen, F Masui, M Ptaszynski",
+   "id": "gKiMpY-AVTkC",
+   "n": 4,
+   "title": "Automated evaluation of tourism motivation from Chinese tourists in Japan using transformers",
+   "venue": "Current Issues in Tourism, 1-21, 2025",
+   "year": 2025
+  },
+  {
+   "authors": "Z Liu, J Eronen, F Masui, M Ptaszynski",
+   "id": "5icHVeHT4IsC",
+   "n": 4,
+   "title": "Chinese Tourist Motivations for Hokkaido, Japan: A Hybrid Approach Using Transformer Models and Statistical Methods",
+   "venue": "Tourism and Hospitality 6 (3), 133, 2025",
+   "year": 2025
+  },
+  {
+   "authors": "J Eronen, M Ptaszynski, F Masui",
+   "id": "NXb4pA-qfm4C",
+   "n": 4,
+   "title": "Enhancing cross-lingual learning: Optimal transfer language selection with linguistic similarity",
+   "venue": "Science Talks 6, 2023",
+   "year": 2023
+  },
+  {
+   "authors": "Y Oikawa, M Ptaszynski, F Masui",
+   "id": "anf4URPfarAC",
+   "n": 4,
+   "title": "Ai training for thunderstorm training: Better situational awareness for disaster tweets using context and emotions",
+   "venue": "2022 10th International Conference on Affective Computing and Intelligent …, 2022",
+   "year": 2022
+  },
+  {
+   "authors": "CZ Lin, M Ptaszynski, F Masui, G Leliwa, M Wroczynski",
+   "id": "0KyAp5RtaNEC",
+   "n": 4,
+   "title": "A Study in Practical Solutions to Sarcasm Detection with Machine Learning and Knowledge Engineering Techniques.",
+   "venue": "AAAI Spring Symposium: Combining Machine Learning with Knowledge Engineering (1), 2020",
+   "year": 2020
+  },
+  {
+   "authors": "Y Nakajima, K Takagi, M Ptaszynski, H Honma, F Masui",
+   "id": "yB1At4FlUx8C",
+   "n": 4,
+   "title": "A Proposal of Prediction Method Using Word Polarity Information for Future Event Prediction Support System",
+   "venue": "2019 International Conference of Advanced Informatics: Concepts, Theory and …, 2019",
+   "year": 2019
+  },
+  {
+   "authors": "Ł Kobyliński, M Ogrodniczuk, J Kocoń, M Marcińczuk, A Smywiński-Pohl, ...",
+   "id": "W5xh706n7nkC",
+   "n": 4,
+   "title": "PolEval 2019—the next chapter in evaluating Natural Language Processing tools for Polish",
+   "venue": "",
+   "year": 2019
+  },
+  {
+   "authors": "A Bakdur, F Masui, M Ptaszynski",
+   "id": "JoZmwDi-zQgC",
+   "n": 4,
+   "title": "Big data analytics-towards the enrichment of content tourism for revitalization of Japanese rural area",
+   "venue": "MATEC Web of Conferences 169, 01008, 2018",
+   "year": 2018
+  },
+  {
+   "authors": "H Otani, F Masui, H Yanagi, M Ptaszynski",
+   "id": "35r97b3x0nAC",
+   "n": 4,
+   "title": "Advances in Curling Game Information Analysis by Considering Starting Position.",
+   "venue": "icSPORTS, 89-95, 2017",
+   "year": 2017
+  },
+  {
+   "authors": "R Komuda",
+   "id": "uWQEDVKXjbEC",
+   "n": 4,
+   "title": "Recognizing and converting cockney rhyming slang for cyberbullying and crime detection",
+   "venue": "International Joint Conference on Artificial Intelligence, 2016",
+   "year": 2016
+  },
+  {
+   "authors": "M Ptaszynski, F Masui, R Rzepka, K Araki",
+   "id": "J_g5lzvAfSwC",
+   "n": 4,
+   "title": "Automatic Extraction of Emotive and Non-emotive Sentence Patterns",
+   "venue": "Proceedings of The Twentieth Annual Meeting of The Association for Natural …, 2014",
+   "year": 2014
+  },
+  {
+   "authors": "M Ptaszynski",
+   "id": "GnPB-g6toBAC",
+   "n": 4,
+   "title": "Open source affect analysis system with extensions",
+   "venue": "",
+   "year": 2013
+  },
+  {
+   "authors": "P Dybala, M Ptaszynski, K Sayama",
+   "id": "L8Ckcad2t8MC",
+   "n": 4,
+   "title": "Reducing excessive amounts of data: multiple web queries for generation of pun candidates",
+   "venue": "Advances in Artificial Intelligence 2011 (1), 107310, 2011",
+   "year": 2011
+  },
+  {
+   "authors": "P Dybala, M Ptaszynski, R Rzepka, K Araki",
+   "id": "fPk4N6BV_jEC",
+   "n": 4,
+   "title": "Extending the chain: humor and emotions in human computer interaction",
+   "venue": "International Journal of Computational Linguistics Research 1 (3), 116-125, 2010",
+   "year": 2010
+  },
+  {
+   "authors": "M Ptaszynski, P Dybala, R Komuda, R Rzepka, K Araki",
+   "id": "ZeXyd9-uunAC",
+   "n": 4,
+   "title": "Development of emoticon database for affect analysis in Japanese",
+   "venue": "Proceedings of the 4th International Symposium on Global COE Program of the …, 2010",
+   "year": 2010
+  },
+  {
+   "authors": "P Dybala",
+   "id": "4DMP91E08xMC",
+   "n": 4,
+   "title": "Multi-humoroid: joking system that reacts with humor to humans' bad moods",
+   "venue": "",
+   "year": 2010
+  },
+  {
+   "authors": "J Eronen, M Ptaszynski, T Wicherkiewicz, R Borges, K Janic, Z Liu, ...",
+   "id": "uDGL6kOW6j0C",
+   "n": 3,
+   "title": "Language Models Are Polyglots: Language Similarity Predicts Cross-Lingual Transfer Learning Performance",
+   "venue": "Machine Learning and Knowledge Extraction 8 (3), 65, 2026",
+   "year": 2026
+  },
+  {
+   "authors": "P Tempska, R Urbaniak, M Dowgiałło, M Ptaszynski, A Zajączkowski, ...",
+   "id": "vDZJ-YLwNdEC",
+   "n": 3,
+   "title": "Whom to pity, whom to scold? Effects of empathetic and normative AI-assisted interventions on aggressive Reddit users with different activity profiles",
+   "venue": "Information Processing & Management 63 (2), 104316, 2026",
+   "year": 2026
+  },
+  {
+   "authors": "BG Hb, M Ptaszynski",
+   "id": "LgRImbQfgY4C",
+   "n": 3,
+   "title": "RBG-AI: Benefits of Multilingual Language Models for Low-Resource Languages",
+   "venue": "Proceedings of the Tenth Conference on Machine Translation, 1233-1239, 2025",
+   "year": 2025
+  },
+  {
+   "authors": "K Nowakowski, M Ptaszynski, K Murasaki, J Nieuważny",
+   "id": "4hFrxpcac9AC",
+   "n": 3,
+   "title": "Adaptation of a multilingual speech representation model for a new, underresourced language via multilingual fine-tuning and continued pretraining",
+   "venue": "Science Talks 8, 100249, 2023",
+   "year": 2023
+  },
+  {
+   "authors": "Z LIU, F MASUI, M Ptaszynski",
+   "id": "WZBGuue-350C",
+   "n": 3,
+   "title": "Supporting Inbound Tourism in Hokkaido: Keyword Extraction and Focus Point Analysis from Spot Reviews",
+   "venue": "Proceedings of the 2021 International Workshop on Modern Science and …, 2021",
+   "year": 2021
+  },
+  {
+   "authors": "Y Nakajima, M Ptaszynski, H Honma, F Masui",
+   "id": "XD-gHx7UXLsC",
+   "n": 3,
+   "title": "Application of future sentence reference extraction in support of future event prediction",
+   "venue": "Proceedings of Workshop on Language Sense on Computer (IJCA 2016), 81-88, 2016",
+   "year": 2016
+  },
+  {
+   "authors": "Y Nakajima, F Masui, H Yamada, M Ptaszynski, H Honma",
+   "id": "cFHS6HbyZ2cC",
+   "n": 3,
+   "title": "Automatic Extraction of References to Future Events from News Articles Using Semantic and Morphological Information.",
+   "venue": "IJCAI, 4385-4386, 2015",
+   "year": 2015
+  },
+  {
+   "authors": "M Ptaszynski, D Hasegawa, F Masui",
+   "id": "M05iB0D1s5AC",
+   "n": 3,
+   "title": "Women Like Backchannel, But Men Finish Earlier: Pattern Based Language Modeling of Conversations Reveals Gender and Social Distance Differences,[in:] Samsung HLT Young …",
+   "venue": "9th International Conference on Natural Language Processing (PolTAL 2014 …, 2014",
+   "year": 2014
+  },
+  {
+   "authors": "M Ptaszynski, K Mukaichi, Y Momouchi",
+   "id": "blknAaTinKkC",
+   "n": 3,
+   "title": "NLP for Endangered Languages: Morphology Analysis, Translation Support and Shallow Parsing of Ainu Language",
+   "venue": "Proceedings of the 19th Annual Meeting of The Association for Natural …, 2013",
+   "year": 2013
+  },
+  {
+   "authors": "P Dybala, M Ptaszynski, R Rzepka, K Araki",
+   "id": "Zph67rFs4hoC",
+   "n": 3,
+   "title": "Subjective, but ot worthless-on-linguistic features of chatterbot evaluations",
+   "venue": "6th IJCAI Workshop on Knowledge and Reasoning in Practical Dialogue Systems, 87, 2009",
+   "year": 2009
+  },
+  {
+   "authors": "M Ptaszynski",
+   "id": "UebtZRa9Y70C",
+   "n": 3,
+   "title": "A dynamic memory management system based on forgetting and recalling",
+   "venue": "",
+   "year": 2007
+  },
+  {
+   "authors": "Y Nakajima, M Ptaszynski, F Masui",
+   "id": "NyGDZy8z5eUC",
+   "n": 2,
+   "title": "End-to-End Assessment of Product Review Helpfulness Using Subjective and Objective Information.",
+   "venue": "LaCATODA@ AAAI, 82-93, 2026",
+   "year": 2026
+  },
+  {
+   "authors": "VA Silaa, F Masui, M Ptaszynski",
+   "id": "DJbcl8HfkQkC",
+   "n": 2,
+   "title": "Augmenting web-based tourist support system with microblog analyzed data",
+   "venue": "International Journal of Machine Learning and Cybernetics 16 (10), 7201-7222, 2025",
+   "year": 2025
+  },
+  {
+   "authors": "M Tanjim",
+   "id": "artPoR2Yc-kC",
+   "n": 2,
+   "title": "Multilingual cyberbullying detection in low-resource languages and dialects",
+   "venue": "",
+   "year": 2025
+  },
+  {
+   "authors": "M Ptaszynski, P Dybała, R Rzepka",
+   "id": "yFnVuubrUp4C",
+   "n": 2,
+   "title": "Application of artificial intelligence methods in processing of emotions, decisions, and opinions",
+   "venue": "",
+   "year": 2024
+  },
+  {
+   "authors": "K Ishitoya, F Masui, H Yanagi, M Ptaszynski, S Aihara",
+   "id": "dBIO0h50nwkC",
+   "n": 2,
+   "title": "Development of a Method for Reproducing Measured Orbital Data of Curling Stone by VR Technology.",
+   "venue": "icSPORTS, 61-69, 2023",
+   "year": 2023
+  },
+  {
+   "authors": "J Eronen, M Ptaszynski, F Masui, G Leliwa, M Wroczynski, M Piech, ...",
+   "id": "ILKRHgRFtOwC",
+   "n": 2,
+   "title": "Initial study into application of feature density and linguistically-backed embedding to improve machine learning-based cyberbullying detection",
+   "venue": "arXiv preprint arXiv:2206.01889, 2022",
+   "year": 2022
+  },
+  {
+   "authors": "V SILAA, F MASUI, M Ptaszynski",
+   "id": "S16KYo8Pm5AC",
+   "n": 2,
+   "title": "Automatic sentiment score generation method for sightspots review system",
+   "venue": "Proceedings of the 2021 International Workshop on Modern Science and …, 2021",
+   "year": 2021
+  },
+  {
+   "authors": "J Nieuwazny, K Nowakowski, M Ptaszynski, R Rzepka, F Masui, K Araki",
+   "id": "4fGpz3EwCPoC",
+   "n": 2,
+   "title": "Does change in ethical education influence core moral values? Towards culture-aware morality model",
+   "venue": "Cognitive Systems Research, 2020",
+   "year": 2020
+  },
+  {
+   "authors": "M Ptaszynski, F Masui, N Ishii",
+   "id": "Fu2w8maKXqMC",
+   "n": 2,
+   "title": "Automatically estimating meaning ambiguity of emoticons",
+   "venue": "Biologically Inspired Cognitive Architectures Meeting, 411-416, 2019",
+   "year": 2019
+  },
+  {
+   "authors": "P Lempa, E Lisowski, F Masui, G Filo, M Ptaszynski, M Domagała, ...",
+   "id": "tzM49s52ZIMC",
+   "n": 2,
+   "title": "Quality improvement of a gear transmission by means of genetic algorithm",
+   "venue": "Conference Quality Production Improvement–CQPI 1 (1), 386-393, 2019",
+   "year": 2019
+  },
+  {
+   "authors": "K Nowakowski, M Ptaszynski, F Masui",
+   "id": "EYYDruWGBe4C",
+   "n": 2,
+   "title": "Towards better text processing tools for the Ainu language",
+   "venue": "Language and Technology Conference, 131-145, 2017",
+   "year": 2017
+  },
+  {
+   "authors": "M Ptaszyński, F Masui, A Janz, J Kocoń, M Piasecki, M Zaśko-Zielińska, ...",
+   "id": "LjlpjdlvIbIC",
+   "n": 2,
+   "title": "Three attempts in PolEval 2017 sentiment analysis task",
+   "venue": "",
+   "year": 2017
+  },
+  {
+   "authors": "K Hirata, F Masui, H Ohtani, H Yanagi, M PTASZYNSK",
+   "id": "Tiz5es2fbqcC",
+   "n": 2,
+   "title": "ANALYSING ROLES OF POSITION IN CURLING BASED ON SHOTSCORES",
+   "venue": "ISBS-Conference Proceedings Archive, 2016",
+   "year": 2016
+  },
+  {
+   "authors": "S Ryu, F Masui, M Ptaszynski",
+   "id": "tH6gc1N1XXoC",
+   "n": 2,
+   "title": "Detecting spam reviews on the chinese online shopping site Taobao",
+   "venue": "Proc. of the Int. Workshop on Modern Science and Technology, 1-2, 2016",
+   "year": 2016
+  },
+  {
+   "authors": "Y Nobuta, F Masui, M Ptaszynski",
+   "id": "yD5IFk8b50cC",
+   "n": 2,
+   "title": "Modeling Learning motivation of students based on analysis of class evaluation questionnaire",
+   "venue": "Technical Transactions, 193-201, 2016",
+   "year": 2016
+  },
+  {
+   "authors": "F Masui, M Ptaszynski, R Kawaishi, Y Maeda, F Goto, H Masui",
+   "id": "a0OBvERweLwC",
+   "n": 2,
+   "title": "A System for Recommendation of Accommodation Facilities Adaptable to User Interest",
+   "venue": "Tourism Informatics: Towards Novel Knowledge Based Approaches, 107-118, 2015",
+   "year": 2015
+  },
+  {
+   "authors": "M Ptaszynski, Y Momouchi, J Maciejewski, P Dybala, R Rzepka, K Araki",
+   "id": "CHSYGLWDkRkC",
+   "n": 2,
+   "title": "189 Annotating Japanese Blogs with Syntactic and Affective Information",
+   "venue": "Mining User Generated Content, 189-221, 2014",
+   "year": 2014
+  },
+  {
+   "authors": "Y Kimura, F Ashihara, A Jordan, K Takamaru, Y Uchida, H Ototake, ...",
+   "id": "SeFeTyx0c_EC",
+   "n": 2,
+   "title": "Using Time Periods Comparison for Eliminating Chronological Discrepancies between Question and Answer Candidates at QALab NTCIR11 Task.",
+   "venue": "NTCIR, 2014",
+   "year": 2014
+  },
+  {
+   "authors": "M Ptaszynski, F Masui",
+   "id": "g5m5HwL7SMYC",
+   "n": 2,
+   "title": "Spass: A scientific paper writing support system",
+   "venue": "The Third International Conference on Informatics Engineering and …, 2014",
+   "year": 2014
+  },
+  {
+   "authors": "M Ptaszynski, F Masui, Y Momouchi",
+   "id": "tOudhMTPpwUC",
+   "n": 2,
+   "title": "A Toolkit for Analysis of Ainu Language",
+   "venue": "Demo Session of 20th International Conference on Language Processing and …, 2013",
+   "year": 2013
+  },
+  {
+   "authors": "T Nitta, F Masui, M Ptaszynski, Y Kimura, R Rzepka, K Araki",
+   "id": "YFjsv_pBGBYC",
+   "n": 2,
+   "title": "Cyberbullying detection based on category relevance maximization",
+   "venue": "Proceedings of the Demo Session of 20th International Conference on Language …, 2013",
+   "year": 2013
+  },
+  {
+   "authors": "P Dybala, M Ptaszynski, R Rzepka, K Araki, K Sayama",
+   "id": "4JMBOYKVnBMC",
+   "n": 2,
+   "title": "Beyond Conventional Recognition: Concept of a Conversational System Utilizing Metaphor Misunderstanding as a Source of Humor",
+   "venue": "人工知能学会全国大会論文集 第 26 回 (2012), 3P1IOS2a5-3P1IOS2a5, 2012",
+   "year": 2012
+  },
+  {
+   "authors": "M Ptaszynski, Y Momouchi",
+   "id": "_Qo2XoVZTnwC",
+   "n": 2,
+   "title": "POST-AL: Part-of-Speech Tagger for Ainu Language",
+   "venue": "Proceedings of The 18th Annual Meeting of The Association for Natural …, 2012",
+   "year": 2012
+  },
+  {
+   "authors": "M Ptaszynski, R Rzepka, K Araki, Y Momouchi",
+   "id": "_kc_bZDykSQC",
+   "n": 2,
+   "title": "SPEC-Sentence Pattern Extraction and Analysis Architecture",
+   "venue": "Proceedings of the Seventeenth Annual Meeting of the Association for Natural …, 2011",
+   "year": 2011
+  },
+  {
+   "authors": "R Komuda, M Ptaszynski, R Rzepka, K Araki",
+   "id": "IWHjjKOFINEC",
+   "n": 2,
+   "title": "An idea of a web-crowd based moral reasoning agent",
+   "venue": "Proceedings of the Linguistic and Cognitive Approaches to Dialog Agents …, 2010",
+   "year": 2010
+  },
+  {
+   "authors": "M Ptaszynski, R Rzepka, K Araki",
+   "id": "BJbdYPG6LGMC",
+   "n": 2,
+   "title": "A Pragmatic Approach to Implementation of Emotional Intelligence in Machines",
+   "venue": "Biologically Inspired Cognitive Architectures, Papers from the 2009 AAAI …, 2009",
+   "year": 2009
+  },
+  {
+   "authors": "M Ptaszynski",
+   "id": "AXPGKjj_ei8C",
+   "n": 2,
+   "title": "Moeru gengo-Int a netto kei-jiban no ue no nihongo kaiwa ni okeru kanj o hy o gen no k o z o to kig o rontekikin o no bunseki",
+   "venue": "2channeru” denshikeijiban o rei toshite-”(Boisterous language. Analysis of …, 2006",
+   "year": 2006
+  },
+  {
+   "authors": "BG HB, M Ptaszynski, R Melendez, J Eronen",
+   "id": "43bX7VzcjpAC",
+   "n": 1,
+   "title": "KIT-TIP-NLP at MultiPride: Continual Learning with Multilingual Foundation Model",
+   "venue": "arXiv preprint arXiv:2605.13415, 2026",
+   "year": 2026
+  },
+  {
+   "authors": "K Lasek, M Ptaszynski, F Masui, M Khalifah, J Eronen",
+   "id": "wMgC3FpKEyYC",
+   "n": 1,
+   "title": "Mapping Dialectal Landscape: A Sequence-to-Sequence Approach to Japanese Dialect-to-Standard Normalization",
+   "venue": "Machine Learning and Knowledge Extraction 8 (5), 115, 2026",
+   "year": 2026
+  },
+  {
+   "authors": "NSAB Nor Azmi, M Ptaszynski, F Masui, AN Chowdhury",
+   "id": "4X0JR2_MtJMC",
+   "n": 1,
+   "title": "Why So Meme? A Comparative and Explainable Analysis of Multimodal Hateful Meme Detection",
+   "venue": "Machine Learning and Knowledge Extraction 8 (2), 50, 2026",
+   "year": 2026
+  },
+  {
+   "authors": "H Shigenobu, M Ptaszynski, S Dan, F Masui, Y Uchida, R Rzepka",
+   "id": "6yz0xqPARnAC",
+   "n": 1,
+   "title": "A Novel Neuro-symbolic Approach to Irony Detection Based on Structural Components of Ironic Statements.",
+   "venue": "LaCATODA@ AAAI, 172-183, 2026",
+   "year": 2026
+  },
+  {
+   "authors": "K Nowakowski, M Ptaszynski",
+   "id": "_OXeSy2IsFwC",
+   "n": 1,
+   "title": "Language-Aware and Language-Agnostic Multilingual Speech Recognition with a Single Model.",
+   "venue": "ICPRAM, 808-813, 2025",
+   "year": 2025
+  },
+  {
+   "authors": "N Overacker, J Stine, M Ptaszynski, S Yoshizawa, M Kobayashi",
+   "id": "5MTHONV0fEkC",
+   "n": 1,
+   "title": "Stixu: An Open-Source Idea for Planning Integrated Circuit Layouts Efficiently",
+   "venue": "TENCON 2024-2024 IEEE Region 10 Conference (TENCON), 782-785, 2024",
+   "year": 2024
+  },
+  {
+   "authors": "AN Chowdhury, M Ptaszynski",
+   "id": "bKqednn6t2AC",
+   "n": 1,
+   "title": "nowhash at semeval-2024 task 4: Exploiting fusion of transformers for detecting persuasion techniques in multilingual memes",
+   "venue": "Proceedings of the 18th International Workshop on Semantic Evaluation …, 2024",
+   "year": 2024
+  },
+  {
+   "authors": "K Lasek, M Ptaszynski, F Masui",
+   "id": "F9fV5C73w3QC",
+   "n": 1,
+   "title": "Towards Japanese Dialect-aware Chatbot: Adapting NLP Models for Japanese Dialect Variation",
+   "venue": "Proceedings of the 9th Linguistic and Cognitive Approaches To Dialog Agents …, 2024",
+   "year": 2024
+  },
+  {
+   "authors": "K Nowakowski, M Ptaszynski",
+   "id": "OTTXONDVkokC",
+   "n": 1,
+   "title": "Improving Low-Resource Speech Recognition through Multilingual Fine-Tuning with Language Identifiers and Self-Training",
+   "venue": "Proceedings of the 35th Conference on Computational Linguistics and Speech …, 2023",
+   "year": 2023
+  },
+  {
+   "authors": "L Wang, M Ptaszynski, P Dybała, Y Urabe, R Rzepka, F Masui",
+   "id": "cWzG1nlazyYC",
+   "n": 1,
+   "title": "Improving performance of affect analysis system by expanding affect lexicon",
+   "venue": "Wydawnictwo Naukowe Uniwersytetu Adama Mickiewicza, 2023",
+   "year": 2023
+  },
+  {
+   "authors": "Y Kondo, H Yanagi, M Ptaszynski, S Aihara, F Masui",
+   "id": "HIFyuExEbWQC",
+   "n": 1,
+   "title": "Statistical Analysis of Recent Rule Revision Effects for Tactical and Strategic Elements in Curling.",
+   "venue": "icSPORTS, 70-81, 2023",
+   "year": 2023
+  },
+  {
+   "authors": "A Bakdur, F Masui, M Ptaszynski",
+   "id": "EkHepimYqZsC",
+   "n": 1,
+   "title": "Predicting University Students’ Public Transport Preferences for Sustainability Improvement",
+   "venue": "Proceedings of SAI Intelligent Systems Conference, 362-376, 2020",
+   "year": 2020
+  },
+  {
+   "authors": "劉真真， 桝井文人",
+   "id": "UxriW0iASnsC",
+   "n": 1,
+   "title": "中文スパムレビュー検出のためのショッピングサイトレビュー分析",
+   "venue": "人工知能学会全国大会論文集 第 30 回 (2016), 2P112in1-2P112in1, 2016",
+   "year": 2016
+  },
+  {
+   "authors": "W Luo, F Masui, M Ptaszynski",
+   "id": "pqnbT2bcN3wC",
+   "n": 1,
+   "title": "Explaining Japanese onomatopoeia in Chinese using translated paraphrases",
+   "venue": "Proceedings of the International Workshop of Science and Technology, 30-31, 2014",
+   "year": 2014
+  },
+  {
+   "authors": "M Ptaszynski, R Rzepka, S Oyama, M Kurihara, K Araki",
+   "id": "RYcK_YlVTxYC",
+   "n": 1,
+   "title": "A Survey on Large Scale Corpora and Emotion Corpora",
+   "venue": "Information and Media Technologies 9 (4), 429-445, 2014",
+   "year": 2014
+  },
+  {
+   "authors": "P Dybala, M Ptaszynski, R Rzepka, K Araki, K Sayama",
+   "id": "r0BpntZqJG4C",
+   "n": 1,
+   "title": "Emotion Valence Shifts in Humorous Metaphor Misunderstandings Generation",
+   "venue": "LINGUISTIC AND COGNITIVE APPROACHES TO DIALOGUE AGENTS, 50, 2012",
+   "year": 2012
+  },
+  {
+   "authors": "M Ptaszynski, P Dybala, R Rzepka, K Araki",
+   "id": "z_wVstp3MssC",
+   "n": 1,
+   "title": "Forgetful and emotional: Recent progress in development of dynamic memory management system for conversational agents",
+   "venue": "Proceedings of the Linguistic And Cognitive Approaches To Dialog Agents …, 2010",
+   "year": 2010
+  },
+  {
+   "authors": "P Dybala, M Ptaszynski, R Rzepka, K Araki",
+   "id": "7PzlFSSx8tAC",
+   "n": 1,
+   "title": "Getting Closer to Human Level Human-Likeness and its Relation to Humor in Non-Task Oriented Dialogue Systems",
+   "venue": "Proceedings of the IASTED International Conference on Computational Intelligence, 2009",
+   "year": 2009
+  },
+  {
+   "authors": "P Dybala, M PtaszynsNi, R RzepNa, K AraNi",
+   "id": "ULOm3_A8WrAC",
+   "n": 1,
+   "title": "When Should Computers JoNe",
+   "venue": "Concept of Emotiveness Analysis Based Timing Algorithm for HumorYEquipped …, 2009",
+   "year": 2009
+  },
+  {
+   "authors": "M Ptaszynski, P Dybala, W Shi, R Rzepka, K Araki",
+   "id": "kNdYIx-mwKoC",
+   "n": 1,
+   "title": "Ideas for Using Large-Scale Corpora to Improve Verification of Emotion Appropriateness in Japanese",
+   "venue": "Proceedings of The Joint GCOE Symposium for Cultivating Young Researchers, 2009",
+   "year": 2009
+  },
+  {
+   "authors": "M Ptaszynski, P Dybala, S Higuchi, R Rzepka, K Araki",
+   "id": "MXK_kJrjxJIC",
+   "n": 1,
+   "title": "Affect-as-Information Approach to a Sentiment Analysis Based Evaluation of Conversational Agents",
+   "venue": "2008 International Conference on Computational Intelligence for Modelling …, 2008",
+   "year": 2008
+  },
+  {
+   "authors": "S Wenhan, M Ptaszynski, R Rzepka, K Araki",
+   "id": "XvxMoLDsR5gC",
+   "n": 1,
+   "title": "Emotive Information Discovery from User Textual Input Using Emotion Expression Element and Web Mining",
+   "venue": "IEICE Technical Report; IEICE Tech. Rep. 108 (353), 31-34, 2008",
+   "year": 2008
+  },
+  {
+   "authors": "P Dybala, M Ptaszynski, R Rzepka, K Araki",
+   "id": "dhFuZR0502QC",
+   "n": 1,
+   "title": "PU DA umbears: Proposal of Goroawase Generating System for Japanese",
+   "venue": "",
+   "year": null
+  },
+  {
+   "authors": "AN Chowdhury, M Ptaszynski, F Masui, AN Chy",
+   "id": "j7_hQOaDUrUC",
+   "n": 0,
+   "title": "Retrieval-Augmented Attention Focused Multimodal Learning for Propaganda Detection in Memes",
+   "venue": "Natural Language Processing Journal, 100246, 2026",
+   "year": 2026
+  },
+  {
+   "authors": "Z Liu, F Masui, J Eronen, M Ptaszynski",
+   "id": "IaI1MmNe2tcC",
+   "n": 0,
+   "title": "Persona and Few-Shot Prompting for Large Language Model-Based Cyber-Social Analysis of Tourism Motivation",
+   "venue": "2026 IEEE Cyber Science and Technology Congress (CyberSciTech), 274-281, 2026",
+   "year": 2026
+  },
+  {
+   "authors": "N Hara, K Nowakowski, M Ptaszynski, L Overacker, M Toyoura",
+   "id": "PaBasH6fAo0C",
+   "n": 0,
+   "title": "Low-resource machine translation using a general-purpose LLM informed by a dedicated NMT model and lexical resources: A case study on Ainu–Japanese translation",
+   "venue": "Proceedings of the Eleventh Conference on Machine Translation, 220-238, 2026",
+   "year": 2026
+  },
+  {
+   "authors": "BG HB, M Ptaszynski, M Sharma",
+   "id": "MpfHP-DdYjUC",
+   "n": 0,
+   "title": "TIP-RBG-AI: Overcoming Orthographic Discrepancies via Algorithmic Translinear Pipelines and Phylogenetic Script Mapping",
+   "venue": "Proceedings of the Eleventh Conference on Machine Translation, 2135-2145, 2026",
+   "year": 2026
+  },
+  {
+   "authors": "BG HB, M Ptaszynski, R Unnikrishnan",
+   "id": "BzfGm06jWhQC",
+   "n": 0,
+   "title": "AURA-ST: Acoustic-Unconstrained Residual Architecture for Speech Translation",
+   "venue": "Proceedings of the 23rd International Conference on Spoken Language …, 2026",
+   "year": 2026
+  },
+  {
+   "authors": "J Eronen, Z Liu, M Ptaszynski, K Nowakowski, F Masui",
+   "id": "1lhNe0rCu4AC",
+   "n": 0,
+   "title": "Exploring the Effects of Data Volume and Transfer-Language Choice on Transfer Learning with Application to Polish",
+   "venue": "Electronics 15 (11), 2254, 2026",
+   "year": 2026
+  },
+  {
+   "authors": "L Aslan, F Masui, M Ptaszynski",
+   "id": "jL-93Qbq4QoC",
+   "n": 0,
+   "title": "Automated Detection of AI-generated False News",
+   "venue": "",
+   "year": 2026
+  },
+  {
+   "authors": "HB Barathi Ganesh, M Ptaszynski, R Melendez, J Eronen",
+   "id": "4xDN1ZYqzskC",
+   "n": 0,
+   "title": "KIT-TIP-NLP at MultiPride: Continual Learning with Multilingual Foundation Model",
+   "venue": "",
+   "year": 2026
+  },
+  {
+   "authors": "R Rzepka, M Ptaszynski, P Dybala",
+   "id": "PVgj2kMGcgYC",
+   "n": 0,
+   "title": "Preface for The 10th Linguistic and Cognitive Approaches to Dialog Agents (LACATODA 2026) Workshop",
+   "venue": "",
+   "year": 2026
+  },
+  {
+   "authors": "SKR Gondesi, F Masui, S Aihara, M Ptaszynski",
+   "id": "AHdEip9mkN0C",
+   "n": 0,
+   "title": "Rotational Dynamics and Trajectory Prediction of Curling Stones Using Machine Learning Techniques",
+   "venue": "2025 IEEE International Workshop on Sport, Technology and Research (STAR …, 2025",
+   "year": 2025
+  },
+  {
+   "authors": "KKK Maxime, M Ptaszynski, F Masui, T Mahmud, T Gotoda, H Arai, ...",
+   "id": "ALROH1vI_8AC",
+   "n": 0,
+   "title": "Causal Analysis of Machine Deviations on Espresso Sensory Quality",
+   "venue": "IFIP International Workshop on Artificial Intelligence for Knowledge …, 2025",
+   "year": 2025
+  },
+  {
+   "authors": "K Takano, M Ptaszynski, F Masui",
+   "id": "nVrZBo8bIpAC",
+   "n": 0,
+   "title": "Predicting Pronunciation of “Kirakira-Names” Using Language Models",
+   "venue": "2024 RIVF International Conference on Computing and Communication …, 2024",
+   "year": 2024
+  },
+  {
+   "authors": "C ZiShen, M Ptaszynski, F Masui",
+   "id": "lvd772isFD0C",
+   "n": 0,
+   "title": "Preliminary Research on Automatic Data Augmentation for Irony Detection",
+   "venue": "2024 RIVF International Conference on Computing and Communication …, 2024",
+   "year": 2024
+  },
+  {
+   "authors": "N Overacker, M Ptaszynski, K Nowakowski, K Yamamaru",
+   "id": "fbc8zXXH2BUC",
+   "n": 0,
+   "title": "Phonetic to Morphemic Text Conversion of a Very Low Resource Language Using the ByT5-Small Transformer Model",
+   "venue": "2024 RIVF International Conference on Computing and Communication …, 2024",
+   "year": 2024
+  },
+  {
+   "authors": "KKK Maxime, T Gotoda, M Ptaszynski, T Mahmud, F Masui, H Arai, ...",
+   "id": "u-coK7KVo8oC",
+   "n": 0,
+   "title": "Towards Optimizing Espresso Extraction: Which Perceived Espresso Features Correlate with Overall Subjective Satisfaction?",
+   "venue": "2024 RIVF International Conference on Computing and Communication …, 2024",
+   "year": 2024
+  },
+  {
+   "authors": "Y Nakajima, M Yuki, M Ptaszynski, H Honma, T Akiba, F Masui",
+   "id": "GFxP56DSvIMC",
+   "n": 0,
+   "title": "Proposal for the Support Method Presentation Model Utilizing Nursing Home Insights",
+   "venue": "2024 9th International Conference on Business and Industrial Research (ICBIR …, 2024",
+   "year": 2024
+  },
+  {
+   "authors": "K Lasek, M Ptaszynski, F Masui",
+   "id": "Bg7qf7VwUHIC",
+   "n": 0,
+   "title": "Japanese dialect-aware chatbot: Adapting NLP Models for Japanese Dialect Variation.",
+   "venue": "LaCATODA@ PRICAI, 30-44, 2024",
+   "year": 2024
+  },
+  {
+   "authors": "M PTASZYNSKI",
+   "id": "IUKN3-7HHlwC",
+   "n": 0,
+   "title": "Past, Present, and Future of Automatic Cyberbullying Detection Research",
+   "venue": "Journal of Japan Society for Fuzzy Theory and Intelligent Informatics 35 (3 …, 2023",
+   "year": 2023
+  },
+  {
+   "authors": "M PTASZYNSKI",
+   "id": "ODE9OILHJdcC",
+   "n": 0,
+   "title": "有害情報検出研究の始まり・今・未来",
+   "venue": "知能と情報 (日本知能情報ファジィ学会誌) 35 (3), 38-47, 2023",
+   "year": 2023
+  },
+  {
+   "authors": "ME Ptaszynski, F Masui",
+   "id": "XoXfffV-tXoC",
+   "n": 0,
+   "title": "Description and Initial Analysis of Cyberbullying Dataset",
+   "venue": "Research Anthology on Combating Cyber-Aggression and Online Negativity, 587-614, 2022",
+   "year": 2022
+  },
+  {
+   "authors": "Y OIKAWA, M Ptaszynski, F MASUI",
+   "id": "e_rmSamDkqQC",
+   "n": 0,
+   "title": "DISASTER TWEET CLASSIFICATION FOR DAMAGE ASSESSMENT AND ITS IMPROVEMENT WITH FEATURE ANALYSIS",
+   "venue": "Proceedings of the 2021 International Workshop on Modern Science and …, 2021",
+   "year": 2021
+  },
+  {
+   "authors": "S TERASHITA, F MASUI, M Ptaszynski",
+   "id": "-FonjvnnhkoC",
+   "n": 0,
+   "title": "IMPROVEMENT OF QUANTITATIVE LEARNER'S MOTIVATION METHOD BY OPTIMIZING THE COMBINATION OF THE ELEMENTS",
+   "venue": "Proceedings of the 2021 International Workshop on Modern Science and …, 2021",
+   "year": 2021
+  },
+  {
+   "authors": "Y NAKAJIMA, M PTASZYNSKI, H HONMA, F MASUI",
+   "id": "TIZ-Mc8IlK0C",
+   "n": 0,
+   "title": "テキストの形態パターン情報を活用した汎用型将来動向予測支援システムの開発",
+   "venue": "",
+   "year": 2021
+  },
+  {
+   "authors": "Y OIKAWA, M PTASZYNSKI, F MASUI",
+   "id": "IRz6iEL74y4C",
+   "n": 0,
+   "title": "Classification of disaster tweets for damage assessment, and improvement by feature analysis",
+   "venue": "電子情報通信学会技術研究報告 (Web) 120 (374 (NLC2020 21-30)), 7-12, 2021",
+   "year": 2021
+  },
+  {
+   "authors": "ニエウヴァジニ,ヤグナ,スタニスワヴァ",
+   "id": "tYavs44e6CUC",
+   "n": 0,
+   "title": "A Study on Implementing of Culture, Religion and Time-Awareness to Machine Ethics Algorithms",
+   "venue": "",
+   "year": 2021
+  },
+  {
+   "authors": "K Nowakowski, M Ptaszynski, F Masui",
+   "id": "Ehil0879vHcC",
+   "n": 0,
+   "title": "for the Ainu Language",
+   "venue": "Human Language Technology. Challenges for Computer Science and Linguistics …, 2020",
+   "year": 2020
+  },
+  {
+   "authors": "K Ryu, M Ptaszynski",
+   "id": "p__nRnzSRKYC",
+   "n": 0,
+   "title": "Epistolary Education in 21st Century: A System to Support Composition of E-mails by Students to Superiors in Japanese",
+   "venue": "Proceedings of the 28th International Conference on Computational …, 2020",
+   "year": 2020
+  },
+  {
+   "authors": "A Bakdur, F Masui, M Ptaszynski",
+   "id": "8xutWZnSdmoC",
+   "n": 0,
+   "title": "Predicting University Students' Public Transport Preferences for Sustainability",
+   "venue": "Intelligent Systems and Applications: Proceedings of the 2020 Intelligent …, 2020",
+   "year": 2020
+  },
+  {
+   "authors": "Y NAKAJIMA, H HONMA, A HAKIM, M PTASZYNSKI, F MASUI",
+   "id": "nrtMV_XWKgEC",
+   "n": 0,
+   "title": "将来言及文の分類精度向上を目的とした汎用型分類モデルの構築",
+   "venue": "",
+   "year": 2020
+  },
+  {
+   "authors": "ME Ptaszynski, F Masui",
+   "id": "fEOibwPWpKIC",
+   "n": 0,
+   "title": "Brute Force Search Method for Cyberbullying Detection",
+   "venue": "Developing Safer Online Environments for Children: Tools and Policies for …, 2020",
+   "year": 2020
+  },
+  {
+   "authors": "J Nieuważny, F Masui, M Ptaszynski, K Araki, R Rzepka, K Nowakowski",
+   "id": "kzcrU_BdoSEC",
+   "n": 0,
+   "title": "Emotional and Moral Impressions Associated with Buddhist Religious Terms in Japanese Blogs-Preliminary Analysis",
+   "venue": "Biologically Inspired Cognitive Architectures Meeting, 387-392, 2019",
+   "year": 2019
+  },
+  {
+   "authors": "Ł Kobyliński, M Ogrodniczuk, J Kocoń, M Marcińczuk, A Smywiński-Pohl, ...",
+   "id": "FPJr55Dyh1AC",
+   "n": 0,
+   "title": "Evaluating Natural Language Processing tools for Polish during PolEval 2019",
+   "venue": "Language and Technology Conference, 303-321, 2019",
+   "year": 2019
+  },
+  {
+   "authors": "M Ptaszynski",
+   "id": "KbBQZpvPDL4C",
+   "n": 0,
+   "title": "CAO System Emoticon Parts Dataset with Emotion Labels",
+   "venue": "(No Title), 2019",
+   "year": 2019
+  },
+  {
+   "authors": "ME Ptaszynski, F Masui",
+   "id": "QYdC8u9Cj1oC",
+   "n": 0,
+   "title": "Automatic Cyberbullying Detection",
+   "venue": "Advances in Human and Social Aspects of Technology, 2019",
+   "year": 2019
+  },
+  {
+   "authors": "A Abe, R Rzepka, M Ptaszynski",
+   "id": "dQ2og3OwTAUC",
+   "n": 0,
+   "title": "Language Sense and Communication on Computer",
+   "venue": "Advances in Human-Computer Interaction 2019, 1-2, 2019",
+   "year": 2019
+  },
+  {
+   "authors": "M Ptaszynski, F Masui, Y Nakajima, H Hayakawa, T Saito, Y Miyamori",
+   "id": "hkOj_22Ku90C",
+   "n": 0,
+   "title": "Comparison of Machine Learning Techniques for Classification of Information Types on Twitter",
+   "venue": "",
+   "year": 2019
+  },
+  {
+   "authors": "P Lempa, M Ptaszynski, F Masui",
+   "id": "_B80troHkn4C",
+   "n": 0,
+   "title": "The Use of Genetic Algorithm to Optimize Quantitative Learner’s Motivation Model",
+   "venue": "Technical Transactions 115 (4), 189-194, 2018",
+   "year": 2018
+  },
+  {
+   "authors": "M Jagiełło-Kowalczyk, M Ptaszynski",
+   "id": "cK4Rrx0J3m0C",
+   "n": 0,
+   "title": "Cohousing–the idea of collective housing",
+   "venue": "",
+   "year": 2018
+  },
+  {
+   "authors": "R Rzepka, K Araki, Y Kimura, F Masui, M Ptaszynski",
+   "id": "r_AWSJRzSzQC",
+   "n": 0,
+   "title": "Automatic Extraction of Harmful Sentence Patterns with Application in Cyberbullying Detection",
+   "venue": "(No Title), 2018",
+   "year": 2018
+  },
+  {
+   "authors": "L Pawel, P Michal, M Fumito",
+   "id": "HbR8gkJAVGIC",
+   "n": 0,
+   "title": "Wykorzystanie algorytmu genetycznego do optymalizacji ilościowego modelu motywacji ucznia",
+   "venue": "Czasopismo Techniczne, 189-194, 2018",
+   "year": 2018
+  },
+  {
+   "authors": "安彦智史， 長谷川大， 中村健二， 佐久田博司",
+   "id": "eMMeJKvmdy0C",
+   "n": 0,
+   "title": "ID 交換掲示板における書きこみの隠語表記揺れを考慮した有害性評価",
+   "venue": "情報システム学会誌 13 (2), 41-58, 2018",
+   "year": 2018
+  },
+  {
+   "authors": "M Ptaszynski, F Masui",
+   "id": "J-pR_7NvFogC",
+   "n": 0,
+   "title": "Experiments with language combinatorics in text classification: lessons learned and future implications",
+   "venue": "Technical Transactions 114 (11), 183-197, 2017",
+   "year": 2017
+  },
+  {
+   "authors": "伊藤優花， 本間宏利， 中島陽子， 桝井文人",
+   "id": "eflP2zaiRacC",
+   "n": 0,
+   "title": "Combining Multiple Dictionaries to Improve Tokenization of Ainu Language",
+   "venue": "人工知能学会全国大会論文集 第 31 回 (2017), 1L15-1L15, 2017",
+   "year": 2017
+  },
+  {
+   "authors": "M Ptaszynski, F Masui, T Nitta, S Hatakeyama, Y Kimura, R Rzepka, ...",
+   "id": "-_dYPAW6P2MC",
+   "n": 0,
+   "title": "International Journal of Child-Computer Interaction",
+   "venue": "",
+   "year": 2016
+  },
+  {
+   "authors": "中島陽子， 本間宏利， 桝井文人",
+   "id": "NhqRSupF_l8C",
+   "n": 0,
+   "title": "An Extraction Method for Future Reference Expressions Using Morphological and Semantic Patterns",
+   "venue": "釧路工業高等専門学校紀要 49, 42-49, 2016",
+   "year": 2016
+  },
+  {
+   "authors": "Y Nakajima, M Ptaszynski, H Honma, F MASUI",
+   "id": "t6usbXjVLHcC",
+   "n": 0,
+   "title": "An Extraction Method for Future Reference Expressions Using Morphological and Semantic Patterns",
+   "venue": "釧路工業高等専門学校紀要 49, 2016",
+   "year": 2016
+  },
+  {
+   "authors": "Y NOBUTA, F MASUI, M PTASZYNSKI",
+   "id": "u_35RYKgDlwC",
+   "n": 0,
+   "title": "MODELING LEARNING MOTIVATION OF STUDENTS BASED ON ANALYSIS OF CLASS EVALUATION QUESTIONNAIRE MODELOWANIE MOTYWACJI DO NAUKI U STUDENTÓW NA PODSTAWIE ANALIZY",
+   "venue": "Editorial Board Mechanics, 193, 2015",
+   "year": 2015
+  },
+  {
+   "authors": "Y NAKAJIMA, M PTASZYNSKI, H HONMA",
+   "id": "abG-DnoFyZgC",
+   "n": 0,
+   "title": "FAN-14-029 Extraction of Future Reference Expressions in Trend Information",
+   "venue": "インテリジェントシステム・シンポジウム講演論文集 2014, 129-134, 2014",
+   "year": 2014
+  },
+  {
+   "authors": "M Ptaszynski, R Rzepka",
+   "id": "3s1wT3WcHBgC",
+   "n": 0,
+   "title": "大規模コーパス及び感情コーパスに関する調査",
+   "venue": "コンピュータ ソフトウェア 31 (2), 2_151-2_167, 2014",
+   "year": 2014
+  },
+  {
+   "authors": "P Dybała, M Ptaszyński, Y Momouchi, R Rzepka, K Araki, J Maciejewski",
+   "id": "4MWp96NkSFoC",
+   "n": 0,
+   "title": "Annotating Japanese blogs with syntactic and affective information",
+   "venue": "",
+   "year": 2014
+  },
+  {
+   "authors": "P Dybała, R Rzepka, M Ptaszyński, M Mazur, K Araki, Y Momouchi",
+   "id": "sJsF-0ZLhtgC",
+   "n": 0,
+   "title": "Towards Computational Fronesis",
+   "venue": "International Journal of Distance Education Technologies 11, 16-47, 2013",
+   "year": 2013
+  },
+  {
+   "authors": "V Contextual",
+   "id": "yMeIxYmEMEAC",
+   "n": 0,
+   "title": "Towards Computational Fronesis",
+   "venue": "International Journal of Distance Education Technologies 11 (2), 16-47, 2013",
+   "year": 2013
+  },
+  {
+   "authors": "P Dybała, R Rzepka, M Ptaszyński, M Mazur, K Araki, Y Momouchi",
+   "id": "nZcligLrVowC",
+   "n": 0,
+   "title": "Towards computational fronesis: verifying contextual appropriateness of emotions",
+   "venue": "",
+   "year": 2013
+  },
+  {
+   "authors": "T Bosse",
+   "id": "isC4tDSrTZIC",
+   "n": 0,
+   "title": "A Step Towards Emotion Aware Joking AI: Multiagent HumorYEquipped Conversational System",
+   "venue": "Agents and Ambient Intelligence: Achievements and Challenges in the …, 2012",
+   "year": 2012
+  },
+  {
+   "authors": "P Michal, P Michal",
+   "id": "sSrBHYA8nusC",
+   "n": 0,
+   "title": "不自然言語処理-枠に収まらない 「リアルな」 言語処理-: 1. 顔文字処理-取るに足らない表現をコンピュータに理解させるに足るには",
+   "venue": "情報処理 53 (3), 204-210, 2012",
+   "year": 2012
+  },
+  {
+   "authors": "D Pawel, P Michal, R Rafal, A KENJI, S Kohichi",
+   "id": "2tRrZ1ZAMYUC",
+   "n": 0,
+   "title": "Beyond Conventional Recognition: Concept of a Conversational System Utilizing Metaphor Misunderstanding as a Source of Humor",
+   "venue": "人工知能学会全国大会論文集, 3P1IOS2a5-3P1IOS2a5, 2012",
+   "year": 2012
+  },
+  {
+   "authors": "R Rafal, H Shinsuke, P Michal, D Pawel, A Kenji",
+   "id": "6ZxmRoH8BuwC",
+   "n": 0,
+   "title": "When Your Users Are Not Serious Using Web-based Associations, Affect and Humor for Generating Appropriate Utterances for Inappropriate Input",
+   "venue": "人工知能学会論文誌 25 (1), 114-121, 2010",
+   "year": 2010
+  },
+  {
+   "authors": "M Ptaszyński, P Dybała, K Araki",
+   "id": "LdasjJ6CEcoC",
+   "n": 0,
+   "title": "Humoroids: conversational agents that induce positive emotions with humor",
+   "venue": "",
+   "year": 2009
+  },
+  {
+   "authors": "M Ptaszynski, R Rzepka, K Araki, P Dybala",
+   "id": "yqoGN6RLRZoC",
+   "n": 0,
+   "title": "Humorized Computational Intelligence towards User-Adapted Systems with a Sense of Humor",
+   "venue": "(No Title), 2009",
+   "year": 2009
+  },
+  {
+   "authors": "M Ptaszynski, R Rzepka",
+   "id": "kVjdVfd2voEC",
+   "n": 0,
+   "title": "Straight thinking straight from the net-on the web-based intelligent talking toy development",
+   "venue": "",
+   "year": 2008
+  },
+  {
+   "authors": "P Michal",
+   "id": "DUooU5lO8OsC",
+   "n": 0,
+   "title": "Boisterous language. Analysis of structures and semiotic functions of emotive expressions in conversation on Japanese Internet bulletin board forum-2channel",
+   "venue": "MA Dissertation, UAM, 2006",
+   "year": 2006
+  },
+  {
+   "authors": "BG Hullathy Balakrishnan, M Ptaszynski, R Unnikrishnan, M Sharma",
+   "id": "7BrZ7Jt4UNcC",
+   "n": 0,
+   "title": "A Systematic Survey of Modality Fusion Strategies in Multimodal Multilingual Multitask Speech-Text Transformers",
+   "venue": "",
+   "year": null
+  },
+  {
+   "authors": "M Ptaszynski, F Masui",
+   "id": "v1_lew4L6wgC",
+   "n": 0,
+   "title": "Experiments with language combinatorics in text classification: lessons learned and future implications Eksperymenty z zastosowaniem kombinatoryki językowej do klasyfikacji …",
+   "venue": "",
+   "year": null
+  },
+  {
+   "authors": "NSABN Azmi, M Ptaszynski, F Masui, J Eronen, K Nowakowski",
+   "id": "Aul-kAQHnToC",
+   "n": 0,
+   "title": "Natural Language Processing Journal",
+   "venue": "",
+   "year": null
+  },
+  {
+   "authors": "ZL Chia, M Ptaszynski, M Karpinska, J Eronen, F Masui",
+   "id": "LhH-TYMQEocC",
+   "n": 0,
+   "title": "Natural Language Processing Journal",
+   "venue": "",
+   "year": null
+  },
+  {
+   "authors": "M Ptaszynski, P Dybala, S Higuhi, W Shi, R Rzepka, K Araki",
+   "id": "GtLg2Ama23sC",
+   "n": 0,
+   "title": "T “wards S “cialized Machines: Em “ti “ns and Sense “f Hum “ur in C “nversati “nal Agents",
+   "venue": "",
+   "year": null
+  },
+  {
+   "authors": "S Shibata, M Ptaszynski, J Eronen, K Nowakowski, F Masui",
+   "id": "Ug5p-4gJ2f0C",
+   "n": 0,
+   "title": "日本語大規模ブログコーパス YACIS に基づいた ELECTRA 事前学習済み言語モデルの作成及び性能評価",
+   "venue": "Small 12, 256, 0",
+   "year": null
+  },
+  {
+   "authors": "A Winners, ACL Fellows",
+   "id": "KUbvn5osdkgC",
+   "n": 0,
+   "title": "About the ACL Show the About the ACL submenu",
+   "venue": "",
+   "year": null
+  },
+  {
+   "authors": "M Ptaszyński",
+   "id": "Z5m8FVwuT1cC",
+   "n": 0,
+   "title": "Niespokojny język",
+   "venue": "",
+   "year": null
+  },
+  {
+   "authors": "R Komuda, M Ptaszynski, R Rzepka, K Araki",
+   "id": "j8SEvjWlNXcC",
+   "n": 0,
+   "title": "IJCAI 2016",
+   "venue": "",
+   "year": null
+  },
+  {
+   "authors": "ZB Keeley Crockett, J O’Shea, D Mclean, S Gandhe, N Whitman, D Traum, ...",
+   "id": "8AbLer7MMksC",
+   "n": 0,
+   "title": "6th IJCAI Workshop on Knowledge and Reasoning in Practical Dialogue Systems Workshop Program",
+   "venue": "",
+   "year": null
+  },
+  {
+   "authors": "R Komuda, M Ptaszynski, R Rzepka, K Araki",
+   "id": "l7t_Zn2s7bgC",
+   "n": 0,
+   "title": "Crime Detection in Text for a Better Moral Reasoning System",
+   "venue": "",
+   "year": null
+  },
+  {
+   "authors": "Y Nakajima, M Ptaszynski, H Honma, F Masui",
+   "id": "OU6Ihb5iCvQC",
+   "n": 0,
+   "title": "Application of Future Reference Sentence Extraction in Support of Future Event Prediction",
+   "venue": "",
+   "year": null
+  },
+  {
+   "authors": "ME Ptaszynski",
+   "id": "nb7KW1ujOQ8C",
+   "n": 0,
+   "title": "Affect analysis of textual input utterance in Japanese and its application in human-computer interaction",
+   "venue": "(No Title), 0",
+   "year": null
+  },
+  {
+   "authors": "Y Nakajima, M Ptaszynski, H Honma, F Masui",
+   "id": "f2IySw72cVMC",
+   "n": 0,
+   "title": "Extracting References to the Future from News using Morphosemantic Patterns",
+   "venue": "",
+   "year": null
+  },
+  {
+   "authors": "M Ptaszynski",
+   "id": "maZDTaKrznsC",
+   "n": 0,
+   "title": "Taking Affect Analysis One Step Higher: The Idea of Contextual Appropriateness of Emotions and Its Perspectives",
+   "venue": "",
+   "year": null
+  },
+  {
+   "authors": "M Ptaszynski, R Rzepka, K Araki, Y Momouchi",
+   "id": "TQgYirikUcIC",
+   "n": 0,
+   "title": "A Survey on Large Scale Web Based Corpora",
+   "venue": "",
+   "year": null
+  },
+  {
+   "authors": "MPP Dybala, R Rzepka, K Araki",
+   "id": "hFOr9nPyWt4C",
+   "n": 0,
+   "title": "Forgetful and Emotional: Recent Progress in Development of Dynamic Memory Management System for Conversational Agents",
+   "venue": "",
+   "year": null
+  },
+  {
+   "authors": "M Ptaszynski, P Dybala, R Rzepka, K Araki",
+   "id": "hC7cP41nSMkC",
+   "n": 0,
+   "title": "Development of Corpus for Affect Analysis in Japanese",
+   "venue": "",
+   "year": null
+  },
+  {
+   "authors": "P Dybala, M Ptaszynski, R Rzepka, K Araki",
+   "id": "qUcmZB5y_30C",
+   "n": 0,
+   "title": "Chain of Events: Multi-stage Approach to Humor and Emotions in HCI",
+   "venue": "",
+   "year": null
+  },
+  {
+   "authors": "M Ptaszynski, P Dybala, R Rzepka, K Araki",
+   "id": "Wp0gIr-vW9MC",
+   "n": 0,
+   "title": "Processing the Contextual Appropriateness of Emotions",
+   "venue": "",
+   "year": null
+  },
+  {
+   "authors": "M PTASZYNSKI, P DYBALA, R RZEPKA, K ARAKI",
+   "id": "qxL8FJ1GzNcC",
+   "n": 0,
+   "title": "тШ № Ж¥£ m и mmö^^ k тттш (2oos^ з я)",
+   "venue": "",
+   "year": null
+  }
+ ],
+ "date": "2026-12-31",
+ "totals": {
+  "citations": 4130,
+  "h_index": 36,
+  "i10_index": 88
+ },
+ "user": "LX94fE4AAAAJ"
+}

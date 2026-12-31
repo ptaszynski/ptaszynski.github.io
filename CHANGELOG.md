@@ -2,6 +2,28 @@
 
 All notable changes to the personal homepage.
 
+## 2026-12-31: Citation counts
+
+- Publications page: an entry with a record on the Google Scholar
+  profile shows the label "Cited by N", which links to that record. An
+  entry without a record, or with a count of 0, shows no label. One line
+  above the list shows the citations, the h-index and the i10-index of
+  the profile, a link to the profile, and the date of the data. The new
+  order "Most cited" lists the entries by their count. The strings exist
+  in English, Japanese and Polish.
+- Data: `assets/citations.json` contains the counts,
+  `scripts/citation_map.json` ties each entry to its records, and
+  `scripts/scholar_profile.json` contains the public data of the saved
+  profile page. A record is tied to an entry by an equal title with the
+  year at most one apart, or by a row that was approved by hand.
+- Program: `scripts/fetch_data.py citations` reads the profile page that
+  the owner saves in a browser, because Google Scholar refuses programs.
+  `scripts/README.md` describes the four steps of an update.
+- Publications: the official titles of two journal papers (p0053,
+  p0071) and the DOIs of three entries (p0009, p0053, p0071), from the
+  records of the publishers.
+- Checks: tests of the map, of the counts and of the stored profile.
+
 ## 2026-12-31: Features for visitors
 
 - Home pages: a block "Newest publications" with the five newest books,

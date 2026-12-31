@@ -286,6 +286,34 @@
 			font-size: .8rem;
 			margin: .6rem 0 0;
 		}
+		/* The citation count of the entry, from assets/citations.json. */
+		.pub__cites {
+			font-size: .68rem;
+			padding: .05rem .45rem;
+			border: 1px solid var(--line-strong);
+			border-radius: 999px;
+			color: var(--ink-soft);
+			line-height: 1.4;
+			text-decoration: none;
+			white-space: nowrap;
+		}
+		a.pub__cites:hover { color: var(--accent); border-color: var(--accent-soft); }
+		/* The line with the totals of the citation counts, above the list. */
+		.pubs-cites {
+			color: var(--muted);
+			font-size: .82rem;
+			margin: 0 0 1rem;
+		}
+		.pubs-cites a { color: inherit; }
+		.pubs-sort {
+			font-family: var(--font-sans);
+			font-size: .8rem;
+			padding: .3rem .5rem;
+			background: var(--bg);
+			color: var(--ink-soft);
+			border: 1px solid var(--line-strong);
+			border-radius: 6px;
+		}
 		.pub__link {
 			color: var(--accent);
 			border: 0;
@@ -402,7 +430,9 @@
 
 		@media (max-width: 600px) {
 			.pubs-toolbar { grid-template-columns: 1fr; }
-			.pubs-side { justify-content: space-between; }
+			.pubs-side { justify-content: space-between; flex-wrap: wrap; }
+			.pubs-toolbar > * { min-width: 0; }
+			.pubs-sort { min-width: 0; max-width: 100%; }
 			.pub { grid-template-columns: 36px 1fr; gap: .6rem; }
 			.pub__cover { width: 36px; }
 			.pub__cover--empty { height: 36px; }
@@ -431,12 +461,19 @@
 		</div>
 		<div class="pubs-side">
 			<div class="pubs-count" role="status"><span id="pubs-shown">…</span> shown</div>
+			<select class="pubs-sort" id="pubs-sort" aria-label="Order of the list" hidden>
+				<option value="type">By type and year</option>
+				<option value="cited">Most cited</option>
+			</select>
 			<button type="button" class="pubs-bib-all" id="pubs-bib-all" disabled title="Download the shown entries as one BibTeX file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Download .bib</button>
 		</div>
 		<div class="pubs-filters" id="pubs-filters" role="group" aria-label="Filter by type">
 			<!-- Filled by JS -->
 		</div>
 	</div>
+
+	<!-- The totals of the citation counts. The script fills the line from assets/citations.json and shows it. -->
+	<p class="pubs-cites" id="pubs-cites" hidden></p>
 
 	<div id="pubs-list">
 		<!-- build:pubs-list  scripts/build.py replaces the lines down to "build:end" with the whole list as plain HTML. The script below then draws the interactive list in its place. -->
@@ -486,6 +523,8 @@
 		all: [],
 		shown: [],       // the entries that the list shows now, in the order of the list
 		filter: "all",   // "all", "selected" or one of TYPE_ORDER
+		sort: "type",    // "type" (by type and year) or "cited" (most cited first)
+		cites: null,     // assets/citations.json, or null when the file is missing or broken
 		year: "all",     // "all" or a year as text
 		query: "",
 		id: "",          // the id of the one entry to show, from the address ?id=p0102
@@ -603,6 +642,93 @@
 			`as the publisher states it. Last checked on ${esc(dates[dates.length - 1])}.</p>`;
 	}
 
+	// ---- Citation counts ---------------------------------------
+	// assets/citations.json holds, per entry, the count at each source that has a
+	// record of the entry. An entry without a record shows no label, and the
+	// number 0 is never shown. The label shows the count of the main source and
+	// links to the record there. Where only the other source has a record, the
+	// label shows that count and names that source.
+	const strings = () => (window.siteStrings ? window.siteStrings() : {});
+	const fill = (text, values) => String(text || "").replace(/\{(\w+)\}/g, (m, k) => (k in values ? values[k] : m));
+	const CITE_URL = {
+		scholar: /^https:\/\/scholar\.google\.com\/citations\?view_op=view_citation&hl=en&user=[\w-]+&citation_for_view=[\w-]+:[\w-]+$/,
+		openalex: /^https:\/\/openalex\.org\/W\d+$/, s2: /^https:\/\/www\.semanticscholar\.org\/paper\/[0-9a-f]{40}$/ };
+
+	function citeOf(p) {
+		const c = state.cites;
+		const block = c && c.entries[p.id];
+		if (!block) return null;
+		const order = [c.main].concat(Object.keys(c.sources).filter((k) => k !== c.main));
+		for (const source of order) {
+			const v = block[source];
+			if (v && Number.isInteger(v.n) && v.n > 0 && CITE_URL[source] && CITE_URL[source].test(v.url)) {
+				return { source, n: v.n, url: v.url, block };
+			}
+		}
+		return null;
+	}
+	const citeCount = (p) => { const c = citeOf(p); return c ? c.n : 0; };
+
+	function renderCites(p) {
+		const c = citeOf(p);
+		if (!c) return "";
+		const s = strings(), sources = state.cites.sources;
+		let tip = fill(s.citedTip, { source: sources[c.source].name, date: state.cites.date });
+		Object.keys(sources).forEach((k) => {
+			const v = c.block[k];
+			if (k !== c.source && v && Number.isInteger(v.n)) tip += " " + fill(s.citedOther, { source: sources[k].name, n: v.n });
+		});
+		return `<a class="pub__cites" href="${esc(c.url)}" rel="noopener" title="${esc(tip)}">${esc(fill(s.citedBy, { n: c.n }))}</a>`;
+	}
+
+	// The line above the list. With Google Scholar as the source, the line shows the
+	// numbers of the profile itself (citations, h-index, i10-index), the date, and a
+	// link to the profile. With another source, the line shows the totals of the
+	// entries that have a count, and the remark on Google Scholar.
+	function renderCitesLine() {
+		const line = el("#pubs-cites"), c = state.cites;
+		if (!line || !c) return;
+		const s = strings(), main = c.sources[c.main];
+		const num = (n) => Number(n).toLocaleString(document.documentElement.lang || "en");
+		const scholar = safeUrl(c.scholar), own = main.author || {};
+		const link = scholar && /^https:\/\/scholar\.google\.com\//.test(scholar)
+			? `<a href="${esc(scholar)}" rel="noopener">${esc(s.citedScholarLink)}</a>` : "";
+		let html;
+		if (c.main === "scholar" && link && [own.citations, own.h_index, own.i10_index].every(Number.isInteger)) {
+			html = esc(fill(s.citedLineScholar, { n: num(own.citations), h: own.h_index, i: own.i10_index, date: c.date }))
+				.replace("{link}", link);
+		} else {
+		html = esc(fill(s.citedLine, { n: num(main.citations), h: main.h_index, found: main.found,
+			all: state.all.length, source: main.name, date: c.date }));
+		Object.keys(c.sources).filter((k) => k !== c.main).forEach((k) => {
+			html += " " + esc(fill(s.citedLineOther, { source: c.sources[k].name, n: num(c.sources[k].citations), found: c.sources[k].found }));
+		});
+		if (link) html += " " + esc(s.citedScholar) + " " + link + ".";
+		}
+		line.innerHTML = html;
+		line.hidden = false;
+		const sort = el("#pubs-sort");
+		sort.setAttribute("aria-label", s.sortLabel);
+		sort.options[0].textContent = s.sortType;
+		sort.options[1].textContent = s.sortCited;
+		sort.hidden = false;
+		sort.addEventListener("change", () => { state.sort = sort.value === "cited" ? "cited" : "type"; render(); });
+	}
+
+	// A broken file counts as a missing file: the page then works as before.
+	function readCites(data) {
+		if (!data || typeof data !== "object" || !data.entries || typeof data.entries !== "object") return null;
+		const sources = data.sources && typeof data.sources === "object" ? data.sources : null;
+		const main = sources && sources[data.main];
+		if (!main || !/^\d{4}-\d{2}-\d{2}$/.test(data.date || "")) return null;
+		for (const k of Object.keys(sources)) {
+			const v = sources[k];
+			if (!CITE_URL[k] || !v || typeof v.name !== "string" || !Number.isInteger(v.citations) ||
+				!Number.isInteger(v.h_index) || !Number.isInteger(v.found)) return null;
+		}
+		return { date: data.date, main: data.main, sources, entries: data.entries, scholar: data.scholar || "" };
+	}
+
 	function renderPub(p) {
 		const type = typeOf(p);
 		const emoji = TYPE_META[type].emoji;
@@ -633,7 +759,7 @@
 					${p.authors ? `<p class="pub__authors"${jaAttr(p.authors)}>${markAuthors(p.authors)}</p>` : ""}
 					${p.authors_alt ? `<p class="pub__authors pub__authors--alt"${jaAttr(p.authors_alt)}>${markAuthors(p.authors_alt)}</p>` : ""}
 					${p.venue ? `<p class="pub__venue"${jaAttr(p.venue)}>${esc(p.venue)}</p>` : ""}
-					<div class="pub__meta">${year}${renderImpact(p)}${renderNotes(p.note)}${links}${bibBtn}</div>
+					<div class="pub__meta">${year}${renderImpact(p)}${renderCites(p)}${renderNotes(p.note)}${links}${bibBtn}</div>
 				</div>
 			</article>
 		`;
@@ -660,6 +786,17 @@
 			list.innerHTML = html + `<p class="pubs-empty">No publications match your filters.</p>`;
 			el("#pubs-shown").textContent = "0";
 			el("#pubs-bib-all").disabled = true;
+			return;
+		}
+
+		// Most cited first: one list without headings. The entries with a count
+		// come first, and the others follow in the order of the file.
+		if (state.sort === "cited" && state.cites && !state.id) {
+			const items = shown.slice().sort((a, b) => citeCount(b) - citeCount(a));
+			items.forEach((p) => { html += renderPub(p); state.shown.push(p); });
+			list.innerHTML = html;
+			el("#pubs-shown").textContent = shown.length;
+			el("#pubs-bib-all").disabled = !(state.bib && state.shown.some((p) => state.bib.records[p.id]));
 			return;
 		}
 
@@ -1011,6 +1148,12 @@
 					(table.journals || []).forEach((j) => { if (j && j.name) state.journals[j.name] = j; });
 				}
 			} catch (e) { state.journals = null; }
+			// The citation counts. Without the file the list is shown without them.
+			state.cites = null;
+			try {
+				const c = await fetch("assets/citations.json", { cache: "no-cache" });
+				if (c.ok) state.cites = readCites(await c.json());
+			} catch (e) { state.cites = null; }
 			el("#pubs-status").textContent = ` ${state.all.length} entries total.`;
 			buildFilters();
 			buildYears();
@@ -1021,6 +1164,7 @@
 			bindToolbarCompact();
 			applyUrlQuery();
 			syncControls();
+			try { renderCitesLine(); } catch (e) { state.cites = null; console.error(e); }
 			render();
 			scrollToHash();
 			// An anchor that changes while the page is open: the same jump.

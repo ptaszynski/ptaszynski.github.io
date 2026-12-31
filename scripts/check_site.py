@@ -1429,6 +1429,11 @@ def check_reserved(site, res):
 # --------------------------------------------------------------------------
 
 WORKFLOW_DIR = ".github/workflows"
+MAIL_RE = re.compile(r"([\w.$+-]+)@[\w-]+(?:\.[\w-]+)+")
+CITATIONS_FILE = "assets/citations.json"
+CITATION_MAP = "scripts/citation_map.json"
+FETCH_SCRIPT = "scripts/fetch_data.py"
+SCHOLAR_PROFILE = "scripts/scholar_profile.json"
 LINKS_WORKFLOW = WORKFLOW_DIR + "/links.yml"
 PDFS_WORKFLOW = WORKFLOW_DIR + "/open-pdfs.yml"
 IMPACT_WORKFLOW = WORKFLOW_DIR + "/impact-factors.yml"
@@ -1734,6 +1739,42 @@ def check_impact_factors(site, res, entries):
         res.notes.append("impact factors: " + line)
 
 
+def check_citations(site, res, entries):
+    """The map of the citation sources, the counts, and the program that reads them."""
+    name = ("every automatic row of %s holds again (equal DOI, or equal title and year), %s has a count only "
+            "for a mapped entry, and %s and %s contain no e-mail address"
+            % (CITATION_MAP, CITATIONS_FILE, FETCH_SCRIPT, SCHOLAR_PROFILE))
+    problems = []
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import fetch_data
+        table = json.loads(site.read(CITATION_MAP).decode("utf-8"))
+        problems += fetch_data.map_problems(table, entries)
+        # Without the file of the counts, the page shows no count. That is a valid state.
+        if CITATIONS_FILE in site.files or os.path.isfile(os.path.join(site.root, CITATIONS_FILE)):
+            data = json.loads(site.read(CITATIONS_FILE).decode("utf-8"))
+            problems += fetch_data.citations_problems(data, table, entries)
+        source = site.text(FETCH_SCRIPT)
+        for match in MAIL_RE.finditer(source):
+            problems.append("%s contains an e-mail address (%s...)" % (FETCH_SCRIPT, match.group(0)[:12]))
+        # The profile page that the owner saves contains the addresses of the signed-in account.
+        # The stored copy holds the public part only.
+        if "scholar" in table.get("sources", []):
+            profile = site.text(SCHOLAR_PROFILE)
+            for match in MAIL_RE.finditer(profile):
+                problems.append("%s contains an e-mail address (%s...)" % (SCHOLAR_PROFILE, match.group(0)[:12]))
+            if not json.loads(profile).get("articles"):
+                problems.append("%s lists no article" % SCHOLAR_PROFILE)
+        if re.search(r"mailto\s*=|[?&]email=", source, re.I):
+            problems.append("%s sends an e-mail parameter to a source" % FETCH_SCRIPT)
+    except Exception as error:
+        problems.append("%s, %s or %s cannot be read: %s" % (CITATION_MAP, CITATIONS_FILE, FETCH_SCRIPT, error))
+    res.hard_test(name, problems)
+    if not problems:
+        rows = sum(len(rows) for block in table["entries"].values() for rows in block.values())
+        res.notes.append("citation counts: %d entries are mapped (%d rows)" % (len(table["entries"]), rows))
+
+
 PROFILE_PAGES = ("profile.htm", "ja/profile.htm", "pl/profile.htm")
 DAMAGED_RE = re.compile("[\u0080-\u009f\u0600-\u06ff\u0750-\u077f\ufffd]")
 DAMAGED_PAGE_SUFFIXES = (".htm", ".html", ".xml")
@@ -2008,6 +2049,7 @@ def run(root, test_run=False):
     check_galleries(site, res)
     check_workflows(site, res, test_run)
     check_impact_factors(site, res, entries)
+    check_citations(site, res, entries)
     check_tokens(site, res)
     check_profile(site, res)
     check_link_check_block(site, res)
