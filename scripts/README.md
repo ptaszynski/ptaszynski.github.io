@@ -63,6 +63,51 @@ python3 scripts/build_news.py --check   # changes nothing and reports a file tha
 
 The script writes the list between `<ul class="news-list">` and `</ul>` in `index.html`, `ja/index.html` and `pl/index.html`, and the whole of `feed.xml`. Each item of a page has the id `news-<id>`, and the feed links to this id. `assets/site.js` builds the same list from `assets/news.json` when the page is opened, so the lists in the pages serve visitors without JavaScript and search engines. A hard test of `check_site.py` fails when one of the four files differs from what the script writes.
 
+## The photo galleries
+
+`assets/galleries.json` is the only source of the photo galleries. `photos.htm` reads the file in the browser. The page shows one card per gallery, the thumbnails of a gallery at `photos.htm?g=<id>`, and one photo in the viewer at `photos.htm?g=<id>&p=<number>`.
+
+The image files are stored outside the lists of this file, in the folder whose address is the value of `base` (as seen from `photos.htm`, with a closing slash). A photo is `<base><id>/<number>.jpg`, and its thumbnail is `<base><id>/thumbs/<number>.webp`, with three-digit numbers. The site repository never tracks a folder named `photos/`.
+
+The key `online` is `true` when the image files are published at the address of `base`. With `false`, `photos.htm` lists the galleries without links and states that the photos are not online. Set it to `true` and run `render` in the commit that follows the publication of the files.
+
+| Field | Content |
+|---|---|
+| `id` | Permanent id of the gallery, `yyyy-mm-name` in ASCII, for example `2012-07-acl-wassa-jeju`. It is the name of the folder and never changes. |
+| `kind` | `conference` or `laboratory`. |
+| `title`, `place` | Name and place of the event. The place may be empty. |
+| `from`, `to` | First and last day, `yyyy-mm-dd`. |
+| `cover` | Number of the photo on the card, or `0` for a card without a photo. A cover shows a place or a hall, and no person who can be recognised. |
+| `alt` | Optional. Replaces the title in the alternative texts of the photos, when the title contains names of people. |
+| `photos` | One list `[number, width, height]` per photo. `scan` writes these lists. |
+| `url` | Only for an album on another site: its `https://` address. Such an entry has no `cover` and no `photos`. |
+
+```bash
+python3 scripts/galleries.py scan <folder>    # reads the image files and writes the photo lists
+python3 scripts/galleries.py render           # writes the gallery list of photos.htm and the lines of the site search
+python3 scripts/galleries.py check            # tests the data file, photos.htm and the site search
+python3 scripts/galleries.py check <folder>   # also tests the image files
+```
+
+`<folder>` is a local copy of the folder with the image files. `check` with a folder fails when a listed file is missing, when a file is not listed, when a size differs from the list, and when a photo or a thumbnail contains metadata (EXIF, XMP, IPTC or a comment). `check_site.py` runs `check` without a folder as a hard test.
+
+### Adding a gallery
+
+1. Prepare the files in `<folder>/<id>/`: the photos as `001.jpg`, `002.jpg` and so on, with all metadata removed, and the thumbnails as `thumbs/001.webp` and so on, 280 px high. File names contain no names of people.
+2. Add an entry with `id`, `kind`, `title`, `place`, `from`, `to` and `cover` to `assets/galleries.json`, with an empty list as `photos`.
+3. Run `scan <folder>`, then `render`, then `check <folder>`.
+4. Publish the image files at the address of `base`, and commit `assets/galleries.json`, `photos.htm` and `assets/search-index.json`.
+
+For an album on another site, add an entry with `id`, `kind`, `title`, `place`, `from`, `to` and `url`, and run `render`.
+
+### Removing a photo
+
+1. Delete the photo and its thumbnail from the folder with the image files. The numbers of the other photos stay as they are, so their addresses do not change.
+2. Run `scan <folder>`, `render` and `check <folder>`. If the photo was a cover, set another `cover` first.
+3. Publish both changes.
+
+A deleted file stays in the history of a git repository. To remove a photo for good, the history of the repository with the image files must be written again without the file, or the repository must be created again from the present files.
+
 ## check_site.py
 
 The script needs Python 3.9 or later and no extra package. It changes no file unless it is called with `--lower-limits`, `--add-limit` or `--json`.
@@ -98,6 +143,7 @@ A hard test must always pass.
 - `index.html` has one news list, with as many items as `feed.xml`.
 - The news lists of the three home pages and `feed.xml` are equal to what `scripts/build_news.py` writes from `assets/news.json`.
 - Every string of `protected_strings.txt` is present in its file. In an HTML file, a string inside a comment does not count.
+- `assets/galleries.json` is well formed, and the gallery list of `photos.htm` and the gallery lines of `assets/search-index.json` are equal to what `scripts/galleries.py render` writes. These are the tests of `galleries.py check` without the image files.
 - The repository tracks no file in the folders `data/` and `photos/`. These folders are not published, and a working copy can contain local files there.
 - A link with the key `local` has an `https://` address on a host of the class `official` in `pdf_sources.json`. Its `local` begins with `data/`, and the link has a `pdf_source` and a `checked` of the form `2026-12-26`. The test also fails when `pdf_sources.json` is missing or cannot be read.
 - `.github/workflows/open-pdfs.yml` has the trigger `workflow_dispatch` alone and the permission `contents: write` alone at the top level. A job or a step sets no permissions of its own, and the word `secrets` appears only in comments.

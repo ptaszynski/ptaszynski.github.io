@@ -7,7 +7,7 @@
 		{ "kind": "page", "title": "Profile / CV", "snippet": "Education, positions, teaching, grants, awards, memberships, activities.", "url": "profile.htm" },
 		{ "kind": "page", "title": "Research", "snippet": "ML-Ask, CAO, SPEC, POST-AL, YACIS, cyberbullying detection.", "url": "research.htm" },
 		{ "kind": "page", "title": "Demos & releases", "snippet": "Live demos, datasets, code releases.", "url": "demos.htm" },
-		{ "kind": "page", "title": "Photos", "snippet": "Conference and lab photos by year.", "url": "photos.htm" },
+		{ "kind": "page", "title": "Photos", "snippet": "25 galleries of conferences and laboratory events, 2008 to 2012.", "url": "photos.htm" },
 		{ "kind": "page", "title": "Contact", "snippet": "Office address, email, phone — at Kitami Institute of Technology.", "url": "contact.htm" },
 
 		{ "kind": "project", "title": "ML-Ask · Affect Analysis System", "snippet": "Keyword-based affect annotation for Japanese — emotemes, emotive expressions, Russell's 2D affect space.", "url": "research.htm#mlask" },
