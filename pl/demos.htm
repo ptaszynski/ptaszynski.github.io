@@ -7,6 +7,7 @@
 	<meta name="author" content="Michał Ptaszyński">
 	<meta name="description" content="Interaktywne dema, zbiory danych, modele i wydania kodu pochodzące z badań Michała Ptaszyńskiego — ML-Ask, POST-AL, YACIS, wykrywanie cyberprzemocy i inne.">
 	<!-- build:head  scripts/build.py writes the canonical address, the links between the language versions, the tags for shared links and the structured data here. -->
+	<!-- build:data-jsonld  scripts/build.py writes the structured data of the datasets and the code (assets/datasets.json) here. -->
 
 	<link rel="icon" href="../images/favico.ico" type="image/x-icon">
 	<script>/* The theme, before the page is drawn: the stored choice of the visitor, or the system setting. */(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
@@ -173,7 +174,7 @@
 	<h2 class="demo-section" id="datasets">📦 Zbiory danych i leksykony</h2>
 	<div class="demo-grid">
 
-		<div class="demo">
+		<div class="demo" id="item-mlask-lexicon">
 			<div class="demo__kind">Leksykon · ok. 3 600 haseł</div>
 			<h3 class="demo__title">Leksykon emocji ML-Ask (wersja 2024)</h3>
 			<p class="demo__desc">Japoński słownik wyrażeń emotywnych z podziałem na dziesięć klasycznych typów emocji. Najnowsze rozszerzenie z 2024 r. Używany przez ML-Ask; możliwy do cytowania osobno.</p>
@@ -181,18 +182,22 @@
 				<a href="../repository/files/emotions_20240804.zip">pobierz (2,4 MB) ↗</a>
 				<a href="research.htm#mlask">o ML-Ask</a>
 			</div>
+			<p class="demo__cite"><strong>Licencja:</strong> <a href="https://opensource.org/license/bsd-3-clause" rel="noopener">BSD-3-Clause</a></p>
+			<p class="demo__cite"><strong>Jak cytować:</strong> Lu Wang, Sho Isomura, Michal Ptaszynski, Pawel Dybala, Yuki Urabe, Rafal Rzepka, Fumito Masui, <em>“The Limits of Words: Expanding Word-based Emotion Analysis System with Multiple Emotion Dictionaries and Automatic Extraction of Emotive Expressions”</em>. Applied Sciences, Volume 14, Issue 11, pp. 1-34, May, 2024, paper ID: 4439. <a href="../publications.htm?id=p0034">wpis na liście</a></p>
 		</div>
 
-		<div class="demo">
+		<div class="demo" id="item-cvs">
 			<div class="demo__kind">Leksykon · 72 wzorce</div>
 			<h3 class="demo__title">Struktury CVS (japoński)</h3>
 			<p class="demo__desc">Contextual Valence Shifters — 72 najczęstsze spośród 108 struktur negacji, których ML-Ask używa dla japońskiego, w ujęciu Polanyi &amp; Zaenen (2006). Plik tekstowy.</p>
 			<div class="demo__links">
 				<a href="../repository/files/cvs.txt">pobierz (2 kB) ↗</a>
 			</div>
+			<p class="demo__cite"><strong>Licencja:</strong> <a href="https://opensource.org/license/bsd-3-clause" rel="noopener">BSD-3-Clause</a></p>
+			<p class="demo__cite"><strong>Jak cytować:</strong> Michal Ptaszynski, Pawel Dybala, Rafal Rzepka, Kenji Araki, Fumito Masui, <em>“ML-Ask: Open Source Affect Analysis Software for Textual Input in Japanese”</em>. Journal of Open Research Software, Vol. 5, No. 1, pp. 1-16, 2017. <a href="../publications.htm?id=p0073">wpis na liście</a> <a href="https://doi.org/10.5334/jors.149" rel="noopener">DOI ↗</a></p>
 		</div>
 
-		<div class="demo">
+		<div class="demo" id="item-yacis">
 			<div class="demo__kind">Korpus · 5,6 mld słów</div>
 			<h3 class="demo__title">YACIS · korpus japońskich blogów</h3>
 			<p class="demo__desc">Yet Another Corpus of Internet Sentences — japońskie wpisy blogowe z pełną anotacją syntaktyczną oraz afektywną (ML-Ask + CAO).</p>
@@ -200,6 +205,20 @@
 				<a href="research.htm#yacis">o YACIS</a>
 				<a href="https://huggingface.co/ptaszynski" rel="noopener">modele HF trenowane na YACIS</a>
 			</div>
+			<p class="demo__cite"><strong>Jak cytować:</strong> Michal Ptaszynski, Pawel Dybala, Rafal Rzepka, Kenji Araki and Yoshio Momouchi, <em>“YACIS: A Five-Billion-Word Corpus of Japanese Blogs Fully Annotated with Syntactic and Affective Information”</em>. In Proceedings of The AISB/IACAP World Congress 2012 in Honour of Alan Turing, 2nd Symposium on Linguistic and Cognitive Approaches To Dialog Agents (LaCATODA 2012), pp. 40-49, 2-6 July 2012, University of Birmingham, Birmingham, UK. <a href="../publications.htm?id=p0208">wpis na liście</a></p>
+		</div>
+
+		<div class="demo" id="item-polish-cyberbullying">
+			<div class="demo__kind">Zbiór danych · polski · CC BY 4.0</div>
+			<h3 class="demo__title">Polski zbiór danych o cyberprzemocy</h3>
+			<p class="demo__desc">Zbiór danych z anotacją ekspercką do badań nad cyberprzemocą i mową nienawiści w języku polskim. Sposób zebrania i anotacji danych opisuje artykuł w czasopiśmie Data (2023).</p>
+			<div class="demo__links">
+				<a href="https://doi.org/10.5281/zenodo.7188178" rel="noopener">Zenodo (DOI) ↗</a>
+				<a href="https://huggingface.co/datasets/ptaszynski/PolishCyberbullyingDataset" rel="noopener">Hugging Face ↗</a>
+				<a href="https://huggingface.co/ptaszynski/bert-base-polish-cyberbullying" rel="noopener">model</a>
+			</div>
+			<p class="demo__cite"><strong>Licencja:</strong> <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a> · <strong>DOI:</strong> <a href="https://doi.org/10.5281/zenodo.7188178" rel="noopener">10.5281/zenodo.7188178</a></p>
+			<p class="demo__cite"><strong>Jak cytować:</strong> Michal Ptaszynski, Agata Pieciukiewicz, Pawel Dybala, Pawel Skrzek, Kamil Soliwoda, Marcin Fortuna, Gniewosz Leliwa, Michal Wroczynski, <em>“Expert-annotated dataset to study cyberbullying in Polish language”</em>. Data, Volume 9, Issue 1, pp. 1-26, December 20, 2023, paper ID: 1. <a href="../publications.htm?id=p0036">wpis na liście</a> <a href="https://doi.org/10.3390/data9010001" rel="noopener">DOI ↗</a></p>
 		</div>
 
 	</div>
@@ -208,14 +227,14 @@
 	<h2 class="demo-section" id="code">⚙️ Wydania kodu</h2>
 	<div class="demo-grid">
 
-		<a class="demo" href="https://github.com/ptaszynski/" rel="noopener">
+		<a class="demo" id="item-github-profile" href="https://github.com/ptaszynski/" rel="noopener">
 			<div class="demo__kind">GitHub · profil</div>
 			<h3 class="demo__title">github.com/ptaszynski</h3>
 			<p class="demo__desc">Główne konto na GitHubie. Aktywne forki obejmują m.in. qWALS, eksperymenty z ML-Ask, benchmarki wykrywania cyberprzemocy oraz prace nad NLP dla ajnuskiego.</p>
 			<div class="demo__links"><span>otwórz profil ↗</span></div>
 		</a>
 
-		<div class="demo">
+		<div class="demo" id="item-qwals">
 			<div class="demo__kind">GitHub · KIT TIP Lab</div>
 			<h3 class="demo__title"><a href="https://github.com/kit-tiplab/qwals" rel="noopener">qWALS</a></h3>
 			<p class="demo__desc">Implementacja referencyjna qWALS — kwantyfikacja podobieństwa języków na podstawie cech WALS. Wykorzystana w artykule MLKE 2026.</p>
@@ -223,9 +242,11 @@
 				<a href="https://github.com/kit-tiplab/qwals" rel="noopener">repozytorium ↗</a>
 				<a href="https://pypi.org/project/qwals/" rel="noopener">pip install qwals</a>
 			</div>
+			<p class="demo__cite"><strong>Licencja:</strong> <a href="https://opensource.org/license/mit" rel="noopener">MIT</a></p>
+			<p class="demo__cite"><strong>Jak cytować:</strong> Juuso Eronen, Michal Ptaszynski, Tomasz Wicherkiewicz, Robert Borges, Katarzyna Janic, Zhenzhen Liu, Tanjim Mahmud, Fumito Masui, <em>“Language Models are Polyglots: Language Similarity Predicts Cross-Lingual Transfer Learning Performance”</em>. Machine Learning and Knowledge Extraction, Vol. 8, Issue 3, Paper ID: 65, pp. 1-51, 2026. <a href="../publications.htm?id=p0020">wpis na liście</a> <a href="https://doi.org/10.3390/make8030065" rel="noopener">DOI ↗</a></p>
 		</div>
 
-		<div class="demo">
+		<div class="demo" id="item-mlask-official">
 			<div class="demo__kind">Python · GitHub i PyPI</div>
 			<h3 class="demo__title"><a href="https://github.com/ptaszynski/mlask-official" rel="noopener">ML-Ask Official</a></h3>
 			<p class="demo__desc">ML-Ask Official 0.5.0 (maj 2026): wydanie systemu ML-Ask w Pythonie.</p>
@@ -234,9 +255,11 @@
 				<a href="https://pypi.org/project/mlask-official/" rel="noopener">pip install mlask-official</a>
 				<a href="research.htm#mlask">dokumentacja</a>
 			</div>
+			<p class="demo__cite"><strong>Licencja:</strong> <a href="https://opensource.org/license/bsd-3-clause" rel="noopener">BSD-3-Clause</a></p>
+			<p class="demo__cite"><strong>Jak cytować:</strong> Michal Ptaszynski, Pawel Dybala, Rafal Rzepka, Kenji Araki, Fumito Masui, <em>“ML-Ask: Open Source Affect Analysis Software for Textual Input in Japanese”</em>. Journal of Open Research Software, Vol. 5, No. 1, pp. 1-16, 2017. <a href="../publications.htm?id=p0073">wpis na liście</a> <a href="https://doi.org/10.5334/jors.149" rel="noopener">DOI ↗</a></p>
 		</div>
 
-		<div class="demo">
+		<div class="demo" id="item-cao-official">
 			<div class="demo__kind">Python · GitHub i PyPI</div>
 			<h3 class="demo__title"><a href="https://github.com/ptaszynski/cao-official" rel="noopener">CAO Official</a></h3>
 			<p class="demo__desc">CAO Official 0.5.0 (maj 2026): wydanie systemu analizy emotikonów CAO w Pythonie.</p>
@@ -245,9 +268,11 @@
 				<a href="https://pypi.org/project/cao-official/" rel="noopener">pip install cao-official</a>
 				<a href="research.htm#cao">dokumentacja</a>
 			</div>
+			<p class="demo__cite"><strong>Licencja:</strong> <a href="https://opensource.org/license/bsd-3-clause" rel="noopener">BSD-3-Clause</a></p>
+			<p class="demo__cite"><strong>Jak cytować:</strong> Michal Ptaszynski, Jacek Maciejewski, Pawel Dybala, Rafal Rzepka and Kenji Araki, <em>“CAO: A Fully Automatic Emoticon Analysis System Based on Theory of Kinesics”</em>. In IEEE Transactions on Affective Computing, vol. 1, no. 1, pp. 46-59, Jan.-June 2010. <a href="../publications.htm?id=p0095">wpis na liście</a> <a href="https://doi.org/10.1109/T-AFFC.2010.3" rel="noopener">DOI ↗</a></p>
 		</div>
 
-		<div class="demo">
+		<div class="demo" id="item-mlask-perl">
 			<div class="demo__kind">Perl · skrypty</div>
 			<h3 class="demo__title">ML-Ask 4.3 (Perl)</h3>
 			<p class="demo__desc">Implementacja referencyjna ML-Ask. Wymaga MeCab oraz wiązania Perla. Dwa warianty: „simple” dla tekstów blogowych/dokumentów oraz domyślny dla wypowiedzi konwersacyjnych.</p>
@@ -256,6 +281,8 @@
 				<a href="../repository/files/mlask43-simple-noregex.zip">ML-Ask 4.3 simple</a>
 				<a href="research.htm#mlask">dokumentacja</a>
 			</div>
+			<p class="demo__cite"><strong>Licencja:</strong> <a href="https://opensource.org/license/bsd-3-clause" rel="noopener">BSD-3-Clause</a></p>
+			<p class="demo__cite"><strong>Jak cytować:</strong> Michal Ptaszynski, Pawel Dybala, Rafal Rzepka, Kenji Araki, Fumito Masui, <em>“ML-Ask: Open Source Affect Analysis Software for Textual Input in Japanese”</em>. Journal of Open Research Software, Vol. 5, No. 1, pp. 1-16, 2017. <a href="../publications.htm?id=p0073">wpis na liście</a> <a href="https://doi.org/10.5334/jors.149" rel="noopener">DOI ↗</a></p>
 		</div>
 
 	</div>

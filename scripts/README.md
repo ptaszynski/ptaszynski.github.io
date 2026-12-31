@@ -20,6 +20,7 @@ This folder contains the build of the published site, the two checks of the site
 | `impact_factors.py` | The table of journals with their Journal Impact Factors: checks, entry of a value by hand, and the yearly update from the publishers' pages. |
 | `impact_factor_samples.json` | Fragments of publishers' pages for the self-test of `impact_factors.py`. |
 | `build_news.py` | Writes `feed.xml` and the news lists of the three home pages from `assets/news.json`. |
+| `build_data_pages.py` | Writes the cards of the sections `#datasets` and `#code` of the three Demos pages from `assets/datasets.json`. |
 | `terms.md` | One Japanese term per concept, for the Japanese pages. |
 | `parse_pubs.py`, `parse_profile.py` | The migration scripts, kept as a record. |
 
@@ -70,13 +71,13 @@ The build leaves out `scripts/`, `.github/`, `page-template.html`, `README.md`, 
 
 ### Slots
 
-The build writes only into named places of a page. A slot is an HTML comment that starts with `build:` and the name of the slot. Every page for search engines has the slot `build:head` after its description. `publications.htm` also has `build:pubs-list` (closed by `build:end`) and `build:pubs-jsonld`. Each home page has `build:home-selected` and `build:home-newest`, and each profile page has `build:cv-button` and `build:cv-print`. The build stops when one of these is missing or stands twice. `page-template.html` contains the slot for a new page.
+The build writes only into named places of a page. A slot is an HTML comment that starts with `build:` and the name of the slot. Every page for search engines has the slot `build:head` after its description. `publications.htm` also has `build:pubs-list` (closed by `build:end`) and `build:pubs-jsonld`. Each Demos page has `build:data-jsonld`. Each home page has `build:home-selected` and `build:home-newest`, and each profile page has `build:cv-button` and `build:cv-print`. The build stops when one of these is missing or stands twice. `page-template.html` contains the slot for a new page.
 
 A page for search engines is every page without `<meta name="robots" content="noindex">` and outside the folders of `kept_as_written`. The build stops with a message when such a page lacks the slot, a title, a description or the `lang` attribute, or when it contains a canonical link, a `hreflang` link, a share tag or structured data written by hand. So these tags have one source.
 
 ### The tests of the built site
 
-`python3 scripts/check_site.py --built _site` runs twelve tests. Each one passes or fails, without limits:
+`python3 scripts/check_site.py --built _site` runs thirteen tests. Each one passes or fails, without limits:
 
 1. `build.json` states the commit, the address and the counts, and the files that are not for the published site are left out.
 2. No page contains an unfilled slot.
@@ -90,6 +91,7 @@ A page for search engines is every page without `<meta name="robots" content="no
 10. `feed.xml`, the BibTeX code and every generated tag use the address of `build.json`.
 11. The three home pages show the selected publications in the order of their numbers, and no such block when no entry is marked. They show the same five newest publications, and each line links to its entry. The test computes both lists itself from the data file.
 12. The profile pages have the lines for print. When the build has CV files, the button of each profile page leads to the file of its language, and each file is a PDF of A4 pages below 2 MB whose text contains the name and every section heading of the page. The Japanese file must contain Japanese characters. The text is read with `pdftotext` (package `poppler-utils`). With the option `--cv` the three files must exist and `pdftotext` must be installed.
+13. Each of the three Demos pages has one JSON-LD node per dataset and code release of `assets/datasets.json` that states a licence, with a name, a description (50 to 5000 characters for a dataset), the creators, the licence, an address, and the DOI address as identifier where the item has a DOI. Each node belongs to a card of the page.
 
 The counter `jsonld_authors_unsplit` of the source check counts the author lines that the build cannot split into names (a line with a bracket, a slash, "et al." or "with"). For such an entry, the structured data states the whole line as one name.
 
@@ -154,6 +156,21 @@ python3 scripts/build_news.py --check   # changes nothing and reports a file tha
 ```
 
 The script writes the list between `<ul class="news-list">` and `</ul>` in `index.html`, `ja/index.html` and `pl/index.html`, and the whole of `feed.xml`. Each item of a page has the id `news-<id>`, and the feed links to this id. `assets/site.js` builds the same list from `assets/news.json` when the page is opened, so the lists in the pages serve visitors without JavaScript and search engines. A hard test of `check_site.py` fails when one of the four files differs from what the script writes.
+
+## Datasets and code
+
+`assets/datasets.json` is the only source of the cards in the sections `#datasets` and `#code` of the three Demos pages. Each item has an `id` (never changed), a `section`, a `type` (`Dataset`, `SoftwareSourceCode`, or `Link` for a card that is one link), the text of the card in three languages (`name`, `kind`, `description`), its `links`, and the facts for the catalogue: `url`, `creators`, `licence` (name and address, with `licence_source`), `version`, `doi`, `cite` (the id of the entry that the line "How to cite" shows) and `related` (ids of entries of `assets/publications.json`). The field `_schema` of the file describes every field.
+
+```
+python3 scripts/build_data_pages.py           # writes the cards of demos.htm, ja/demos.htm and pl/demos.htm
+python3 scripts/build_data_pages.py --check   # changes nothing and reports a page that differs
+```
+
+The script writes the cards between the heading of a section and the end of its grid. Each card has the id `item-<id>`. The line "How to cite" is built from the entry in `assets/publications.json`, so a correction of the entry reaches the card with the next run. An address inside the site is written as in the English page (`repository/files/cvs.txt`), and the script adds `../` for the Japanese and the Polish page where the target exists once for all languages.
+
+`scripts/build.py` writes one JSON-LD node per item into the three Demos pages (slot `build:data-jsonld`): `Dataset` with name, description, creators, licence, address, version and citation, and `SoftwareSourceCode` for code. An item without a licence keeps its card and gets no node, because a search engine expects a licence for a dataset. `check_site.py` names such items in a note.
+
+After a deposit at Zenodo, write the version DOI into `doi` and the DOI for all versions into `concept_doi` (both without `https://doi.org/`), put the DOI address into `url`, and add a link `Data` with the DOI address to the related entries of `assets/publications.json`. Then run the script. Zenodo records are published by the owner of the site alone: a published record cannot be removed.
 
 ## The photo galleries
 
@@ -238,6 +255,7 @@ A hard test must always pass.
 - Each of the pages `index.html`, `profile.htm`, `research.htm`, `demos.htm` and `contact.htm` exists in English, in `ja/` and in `pl/`. The same rule applies to every further page that one of the two language folders contains.
 - `index.html` has one news list, with as many items as `feed.xml`.
 - The news lists of the three home pages and `feed.xml` are equal to what `scripts/build_news.py` writes from `assets/news.json`.
+- `assets/datasets.json` has its required fields (three languages, a description of 50 to 5000 characters for a dataset, the form of a DOI, an `https` address of the licence, existing entries in `cite` and `related`), and the cards of the three Demos pages are equal to what `scripts/build_data_pages.py` writes from it.
 - Every string of `protected_strings.txt` is present in its file. In an HTML file, a string inside a comment does not count.
 - `assets/galleries.json` is well formed, and the gallery list of `photos.htm` and the gallery lines of `assets/search-index.json` are equal to what `scripts/galleries.py render` writes. These are the tests of `galleries.py check` without the image files.
 - The repository tracks no file in the folders `data/` and `photos/`. These folders are not published, and a working copy can contain local files there.

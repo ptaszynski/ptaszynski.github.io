@@ -28,6 +28,7 @@ SHARE_MAX_BYTES = 300 * 1024
 PAGE_MAX_BYTES = 1000 * 1000
 HOME_PAGES = {"en": "index.html", "ja": "ja/index.html", "pl": "pl/index.html"}
 CV_PAGES = {"en": "profile.htm", "ja": "ja/profile.htm", "pl": "pl/profile.htm"}
+DEMOS_PAGES = {"en": "demos.htm", "ja": "ja/demos.htm", "pl": "pl/demos.htm"}
 CV_FILES = {"en": "cv/ptaszynski-cv-en.pdf", "ja": "cv/ptaszynski-cv-ja.pdf", "pl": "cv/ptaszynski-cv-pl.pdf"}
 CV_NAMES = {"en": "Ptaszynski", "ja": "プタシンスキ", "pl": "Ptaszyński"}
 CV_MAX_BYTES = 2 * 1000 * 1000
@@ -627,6 +628,59 @@ def run_built(root, res, source_root=None, with_cv=False):
         res.notes.append("the build has no CV files (scripts/build.py --cv prints them)")
     res.hard_test("built: the profile pages have the lines for print, and with CV files: the button leads to "
                   "the file of its language, and each file is an A4 PDF below 2 MB with the name and the section headings", problems)
+
+    # The structured data of the Demos pages.
+    problems = []
+    try:
+        catalogue = json.loads(read(source_root or root, "assets/datasets.json"))["items"]
+    except (OSError, ValueError, KeyError) as exc:
+        catalogue = []
+        problems.append("assets/datasets.json cannot be read: %s" % exc)
+    expected = {i["id"]: i for i in catalogue if i.get("type") in ("Dataset", "SoftwareSourceCode") and i.get("licence")}
+    for lang, rel in DEMOS_PAGES.items():
+        address = canon.get(rel, "")
+        nodes = {}
+        for block in blocks.get(rel, []):
+            for node in ld_nodes(block):
+                ident = str(node.get("@id", ""))
+                if ident.startswith(address + "#item-"):
+                    nodes.setdefault(ident[len(address) + 6:], []).append(node)
+        try:
+            page = read(root, rel)
+        except OSError as exc:
+            problems.append("%s cannot be read: %s" % (rel, exc))
+            continue
+        for ident, item in expected.items():
+            found = nodes.pop(ident, [])
+            where = "%s, item %s" % (rel, ident)
+            if len(found) != 1:
+                problems.append("%s: %d JSON-LD nodes, expected 1" % (where, len(found)))
+                continue
+            node = found[0]
+            if node.get("@type") != item["type"]:
+                problems.append("%s: the JSON-LD type is %s" % (where, node.get("@type")))
+            if not str(node.get("name") or "").strip():
+                problems.append("%s: no name" % where)
+            size = len(str(node.get("description") or ""))
+            if item["type"] == "Dataset" and not 50 <= size <= 5000:
+                problems.append("%s: the description has %d characters, expected 50 to 5000" % (where, size))
+            people = node.get("creator" if item["type"] == "Dataset" else "author")
+            if not isinstance(people, list) or len(people) != len(item.get("creators") or []):
+                problems.append("%s: the creators differ from the data file" % where)
+            if node.get("license") != item["licence"]["url"] or not str(node.get("license")).startswith("https://"):
+                problems.append("%s: the licence is not the address of the data file" % where)
+            if not re.fullmatch(r"https://[^\s]+", str(node.get("url") or "")):
+                problems.append("%s: no address" % where)
+            if item.get("doi") and node.get("identifier") != "https://doi.org/" + item["doi"]:
+                problems.append("%s: the identifier is not the DOI address" % where)
+            if not item.get("doi") and "identifier" in node:
+                problems.append("%s: an identifier without a DOI in the data file" % where)
+            if 'id="item-%s"' % ident not in page:
+                problems.append("%s: the page has no card with the id item-%s" % (where, ident))
+        if nodes:
+            problems.append("%s: JSON-LD nodes without an item with a licence: %s" % (rel, ", ".join(sorted(nodes))))
+    res.hard_test("built: each of the three Demos pages has one JSON-LD node per dataset and code release with a "
+                  "licence, with a name, a description, the creators, the licence and an address", problems)
 
     res.notes.append("built site: %d files, %d pages for search engines, %d entries, address %s, commit %s"
                      % (len(files), len(indexable), len(entries), base, str(info.get("commit"))[:7]))

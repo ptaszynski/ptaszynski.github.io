@@ -1138,3 +1138,14 @@ body.has-search-open { overflow: hidden; }
 	p, li { orphans: 3; widows: 3; }
 }
 @page { size: A4; margin: 16mm 15mm 16mm; }
+
+/* The lines "Licence" and "How to cite" of a card on the Demos pages (assets/datasets.json). */
+.demo__cite {
+	margin: .35rem 0 0;
+	font-size: .72rem;
+	line-height: 1.4;
+	color: var(--muted);
+	overflow-wrap: anywhere;
+}
+.demo__cite strong { color: var(--ink-soft); font-weight: 600; }
+.demo__cite em { font-style: normal; }
