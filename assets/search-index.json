@@ -37,32 +37,6 @@
 		{ "kind": "profile", "title": "Honours & awards", "snippet": "IPSJ Yamashita Award, BICA Best Innovative Work, IEEE Sapporo Encouragement Award.", "url": "profile.htm#awards" },
 		{ "kind": "profile", "title": "Memberships", "snippet": "ACL, AAAI, IEEE Senior Member, HUMAINE, AFNLP, JSAI, IPSJ, ANLP.", "url": "profile.htm#memberships" },
 		{ "kind": "profile", "title": "Professional activities", "snippet": "Program committees, editorial boards, workshop organisation, reviewing.", "url": "profile.htm#activities" },
-		{ "kind": "profile", "title": "Elsewhere — Computational Linguistics LinkedIn group, Japonica Creativa, Hokkaido book chapter.", "snippet": "Side projects and outreach beyond the lab.", "url": "profile.htm#elsewhere" },
-
-		{ "kind": "photos", "title": "ACL 2012 & WASSA 2012", "snippet": "Photo gallery: Jeju, South Korea, 9–15 Jul 2012, 179 photos.", "url": "photos.htm?g=2012-07-acl-wassa-jeju" },
-		{ "kind": "photos", "title": "AISB-IACAP World Congress & LaCATODA 2012", "snippet": "Photo gallery: Birmingham, UK, 1–6 Jul 2012, 73 photos.", "url": "photos.htm?g=2012-07-aisb-iacap-lacatoda-birmingham" },
-		{ "kind": "photos", "title": "FASDE II", "snippet": "Photo gallery: Będlewo, Poland, 9–13 Aug 2011, 80 photos.", "url": "photos.htm?g=2011-08-fasde-2-bedlewo" },
-		{ "kind": "photos", "title": "Synchronized Lectures “Man Meets a Machine”", "snippet": "Photo gallery: Nicolaus Copernicus University, Toruń, Poland, 27 Apr 2011, 21 photos.", "url": "photos.htm?g=2011-04-man-meets-a-machine-torun" },
-		{ "kind": "photos", "title": "Fuzzy System Symposium", "snippet": "Photo gallery: Hiroshima, Japan, 12–15 Sep 2010, 40 photos.", "url": "photos.htm?g=2010-09-fuzzy-system-symposium-hiroshima" },
-		{ "kind": "photos", "title": "AAMAS", "snippet": "Photo gallery: Toronto, Canada, 9–16 May 2010, 44 photos.", "url": "photos.htm?g=2010-05-aamas-toronto" },
-		{ "kind": "photos", "title": "AISB", "snippet": "Photo gallery: Leicester, UK, 27–30 Mar 2010, 31 photos.", "url": "photos.htm?g=2010-03-aisb-leicester" },
-		{ "kind": "photos", "title": "NLP 2010", "snippet": "Photo gallery: Tokyo, Japan, 7–11 Mar 2010, 43 photos.", "url": "photos.htm?g=2010-03-nlp2010-tokyo" },
-		{ "kind": "photos", "title": "BICA II", "snippet": "Photo gallery: Washington DC, USA, 4–7 Nov 2009, 8 photos.", "url": "photos.htm?g=2009-11-bica-2-washington" },
-		{ "kind": "photos", "title": "Language Media Lab Party", "snippet": "Photo gallery: 14 Sep 2009, 12 photos.", "url": "photos.htm?g=2009-09-language-media-lab-party" },
-		{ "kind": "photos", "title": "PACLING", "snippet": "Photo gallery: Sapporo, Japan, 1–4 Sep 2009, 78 photos.", "url": "photos.htm?g=2009-09-pacling-sapporo" },
-		{ "kind": "photos", "title": "CI-09", "snippet": "Photo gallery: Honolulu, Hawaii, USA, 13–21 Aug 2009, 131 photos.", "url": "photos.htm?g=2009-08-ci-09-honolulu" },
-		{ "kind": "photos", "title": "IJCAI", "snippet": "Photo gallery: Pasadena, CA, USA, 12–18 Jul 2009, 241 photos.", "url": "photos.htm?g=2009-07-ijcai-pasadena" },
-		{ "kind": "photos", "title": "Language Media Lab BBQ Party", "snippet": "Photo gallery: 18 May 2009, 11 photos.", "url": "photos.htm?g=2009-05-language-media-lab-bbq" },
-		{ "kind": "photos", "title": "GCOE Seminar for Cultivating Young Researchers", "snippet": "Photo gallery: 25–26 Apr 2009, 10 photos.", "url": "photos.htm?g=2009-04-gcoe-seminar" },
-		{ "kind": "photos", "title": "NLP 2009", "snippet": "Photo gallery: Tottori, Japan, 2–6 Mar 2009, 45 photos.", "url": "photos.htm?g=2009-03-nlp2009-tottori" },
-		{ "kind": "photos", "title": "Famous people at Language Media Lab (Z. Vetulani, A. Ayesh, T. Rutkowski)", "snippet": "Photo gallery: 28 Feb 2009, 9 photos.", "url": "photos.htm?g=2009-02-guests-at-language-media-lab" },
-		{ "kind": "photos", "title": "EMALP @ PRICAI 2008", "snippet": "Photo gallery: Hanoi, Vietnam, 15–20 Dec 2008, 173 photos.", "url": "photos.htm?g=2008-12-emalp-pricai-hanoi" },
-		{ "kind": "photos", "title": "IAWTIC 2008", "snippet": "Photo gallery: Vienna, Austria, 11–14 Dec 2008, 38 photos.", "url": "photos.htm?g=2008-12-iawtic-vienna" },
-		{ "kind": "photos", "title": "HAI @ WI-IAT 2008", "snippet": "Photo gallery: Sydney, Australia, 7–10 Dec 2008, 31 photos.", "url": "photos.htm?g=2008-12-hai-wi-iat-sydney" },
-		{ "kind": "photos", "title": "KEAS 2008", "snippet": "Photo gallery: Nagaoka, Japan, 22–24 Nov 2008, 4 photos.", "url": "photos.htm?g=2008-11-keas-nagaoka" },
-		{ "kind": "photos", "title": "JSAI 2008", "snippet": "Photo gallery: Asahikawa, Japan, 11–13 Jun 2008, 16 photos.", "url": "photos.htm?g=2008-06-jsai-asahikawa" },
-		{ "kind": "photos", "title": "NLP 2008", "snippet": "Photo gallery: Tokyo, Japan, 17–20 Mar 2008, 15 photos.", "url": "photos.htm?g=2008-03-nlp2008-tokyo" },
-		{ "kind": "photos", "title": "Language Media Lab Beer Finishing Party", "snippet": "Photo gallery: 22 Feb 2008, 2 photos.", "url": "photos.htm?g=2008-02-language-media-lab-beer-party" },
-		{ "kind": "photos", "title": "A Tug of War @ Engineering, Hokkaido University", "snippet": "Photo gallery: 23–24 Jan 2008, 38 photos.", "url": "photos.htm?g=2008-01-tug-of-war-hokkaido-university" }
+		{ "kind": "profile", "title": "Elsewhere — Computational Linguistics LinkedIn group, Japonica Creativa, Hokkaido book chapter.", "snippet": "Side projects and outreach beyond the lab.", "url": "profile.htm#elsewhere" }
 	]
 }

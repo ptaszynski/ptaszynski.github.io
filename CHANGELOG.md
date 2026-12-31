@@ -15,6 +15,9 @@ All notable changes to the personal homepage.
   lists, the gallery list of the page and the lines of the site search.
 - The image files have no metadata, and search engines are asked not to
   index them. The page offers the removal of a photo on request.
+- The image files are not published yet. Until then, the page lists the
+  galleries without links and states that the photos are not online
+  (key `online` of `assets/galleries.json`).
 
 ## 2026-12-27: Michal's answers after Sessions 6, 7 and 9
 

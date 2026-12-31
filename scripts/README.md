@@ -69,6 +69,8 @@ The script writes the list between `<ul class="news-list">` and `</ul>` in `inde
 
 The image files are stored outside the lists of this file, in the folder whose address is the value of `base` (as seen from `photos.htm`, with a closing slash). A photo is `<base><id>/<number>.jpg`, and its thumbnail is `<base><id>/thumbs/<number>.webp`, with three-digit numbers. The site repository never tracks a folder named `photos/`.
 
+The key `online` is `true` when the image files are published at the address of `base`. With `false`, `photos.htm` lists the galleries without links and states that the photos are not online. Set it to `true` and run `render` in the commit that follows the publication of the files.
+
 | Field | Content |
 |---|---|
 | `id` | Permanent id of the gallery, `yyyy-mm-name` in ASCII, for example `2012-07-acl-wassa-jeju`. It is the name of the folder and never changes. |

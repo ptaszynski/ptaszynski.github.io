@@ -1,5 +1,6 @@
 {
 	"_schema": {
+		"online": "true when the image files are published at the address of base. With false, photos.htm lists the galleries without links and says that the photos are not online.",
 		"base": "Address of the folder with the image files, as seen from photos.htm, with a closing slash. A photo is <base><id>/<number>.jpg and its thumbnail <base><id>/thumbs/<number>.webp, with three-digit numbers.",
 		"id": "Permanent id of the gallery: yyyy-mm-name in ASCII. It is the name of the folder and the value of photos.htm?g=<id>.",
 		"kind": "conference or laboratory",
@@ -11,6 +12,7 @@
 		"photos": "One list [number, width, height] per photo, written by python3 scripts/galleries.py scan <folder>.",
 		"url": "Only for an album on another site: its https address. Such an entry has no cover and no photos."
 	},
+	"online": false,
 	"base": "photos/",
 	"galleries": [
 		{

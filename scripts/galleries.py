@@ -159,11 +159,11 @@ def rendered(data):
         if g.get("url"):
             href, count = e(g["url"]), ""
         else:
-            href = "photos.htm?g=" + g["id"]
+            href = "photos.htm?g=" + g["id"] if data.get("online") else ""
             n = len(g.get("photos", []))
             count = " · %d photo%s" % (n, "" if n == 1 else "s")
-        out.append('\t\t<li data-gallery="%s"><a href="%s">%s</a> · %s%s</li>'
-                   % (g["id"], href, title, date_label(g), count))
+        name = '<a href="%s">%s</a>' % (href, title) if href else title
+        out.append('\t\t<li data-gallery="%s">%s · %s%s</li>' % (g["id"], name, date_label(g), count))
     if year is not None:
         out.append("\t</ul>")
     out.append("")
@@ -184,6 +184,8 @@ def index_lines(data):
     """One line of assets/search-index.json per gallery."""
     out = []
     for g in sorted(data["galleries"], key=lambda g: g["from"], reverse=True):
+        if not g.get("url") and not data.get("online"):
+            continue                           # no line for a gallery whose photos are not online
         if g.get("url"):
             snippet, url = "Photo album on another site, %s." % g["from"][:4], g["url"]
         else:
@@ -239,6 +241,8 @@ def problems(folder=None):
         out.append("'base' must be a folder of the site with a closing slash, or an https address with a closing slash")
     elif data["base"].split("/")[0] in ("data",):
         out.append("'base' must not be the unpublished folder data/")
+    if not isinstance(data.get("online"), bool):
+        out.append("'online' must be true or false")
     seen, n_photos, n_external = set(), 0, 0
     for g in data.get("galleries", []):
         gid = g.get("id", "")
