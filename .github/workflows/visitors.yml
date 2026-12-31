@@ -1,0 +1,62 @@
+# Copies the visitor statistics of the last complete months from the counter
+# into assets/visitors.json, so that the numbers stay if the service closes.
+# While counter.code of assets/site.json is empty, the run does nothing.
+# The token of the counter is the repository secret GOATCOUNTER_TOKEN.
+# See scripts/README.md, part "Visitor statistics".
+name: Save visitor totals
+
+on:
+  schedule:
+    # The 3rd day of every month, 04:23 UTC.
+    - cron: '23 4 3 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# The workflows that commit data to the live branch run one after the other.
+concurrency:
+  group: data-commit
+  cancel-in-progress: false
+
+jobs:
+  save:
+    name: save visitor totals
+    # Only in the repository of the site itself, never in a fork.
+    if: github.repository == 'ptaszynski/ptaszynski.github.io'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Test the program
+        run: python3 scripts/visitor_stats.py selftest
+
+      - name: Read the complete months
+        env:
+          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
+        run: |
+          set -uo pipefail
+          options=""
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then options="--dry-run"; fi
+          python3 scripts/visitor_stats.py update $options | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Check the site with the new totals
+        run: python3 scripts/check_site.py
+
+      - name: Commit the totals to the live branch
+        if: github.ref == 'refs/heads/main'
+        run: |
+          set -eu
+          git add assets/visitors.json
+          if git diff --cached --quiet; then
+            echo "The totals are unchanged."
+            exit 0
+          fi
+          # The commit has the identity of the owner of the repository, built at run time.
+          owner="$GITHUB_REPOSITORY_OWNER"
+          git -c user.name="$owner" -c user.email="$owner@users.noreply.github.com" \
+            commit --quiet -m "data: visitor totals of $(date -u +%Y-%m-%d)"
+          git -c user.name="$owner" -c user.email="$owner@users.noreply.github.com" \
+            pull --quiet --rebase origin "$GITHUB_REF_NAME"
+          git push --quiet origin "HEAD:$GITHUB_REF"

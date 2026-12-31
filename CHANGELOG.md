@@ -2,6 +2,30 @@
 
 All notable changes to the personal homepage.
 
+## 2026-12-31: Visitor statistics, prepared and switched off
+
+- The pages can count page views with GoatCounter. The count stays
+  switched off until the code of the site is entered in
+  `assets/site.json` and `assets/site.js`. Until then, no page sends a
+  request to the service.
+- With a code, a page view sends one request without a cookie and
+  without a script of the service. The request contains the path of
+  the page without its query. A browser that sends Do Not Track or
+  Global Privacy Control, the admin page and a local preview are not
+  counted.
+- While the count is active, the footer shows a note in English,
+  Japanese and Polish with a button that switches the count off for
+  the browser.
+- New workflow `visitors.yml` and program `scripts/visitor_stats.py`:
+  once a month, the totals per page of the complete months are copied
+  into `assets/visitors.json`, so that the numbers stay if the service
+  closes.
+- Checks: two new hard tests (the settings of the count, and the
+  workflow).
+- Demos pages: the structured data of the ML-Ask emotion lexicon names
+  the four further authors of the paper on its expansion of 2024 as
+  creators.
+
 ## 2026-12-31: Teaching pages
 
 - New pages `teaching.htm`, `ja/teaching.htm` and `pl/teaching.htm`:

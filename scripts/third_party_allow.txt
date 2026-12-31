@@ -33,3 +33,10 @@ orcid.org                  link  the publications page links to ORCID when the l
 scholar.google.com         link  the publications page links to Google Scholar when the list cannot load
 ptaszynski.github.io       link  the address of the site itself in a BibTeX record
 github.com                 link  the admin page links to the runs of the publishing workflow when a publication takes more than five minutes
+www.goatcounter.com        link  the note on the visitor statistics in the footer links to the service. The note appears only while the count is active
+
+# Visitor statistics
+# While counter.code of assets/site.json is empty, no page contacts the counter and
+# this part has no line. With a code, add the line
+#   <code>.goatcounter.com    load  one request per page view to the counter of the visitor statistics
+# The check then expects this line, and it fails when the line stands here without a code.

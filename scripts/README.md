@@ -281,6 +281,8 @@ A hard test must always pass.
 - `check_limits.json` is readable.
 
 A file that is not UTF-8 text, or an address that does not parse, stops the script with a message that states the file.
+- The visitor statistics: `counter` of `assets/site.json` is empty or complete (`service`, `code`, `since`), `assets/site.js` has the same code in `COUNTER_CODE` and still tests Do Not Track, Global Privacy Control, the pages under `admin/` and `localhost`, only `assets/site.js` names the host of the counter, and `assets/visitors.json` has its form (months in order, whole numbers, pages that add up to the visits of the month).
+- `.github/workflows/visitors.yml` has the triggers `schedule` and `workflow_dispatch` only and the permission `contents: write` only, reads the secret `GOATCOUNTER_TOKEN` alone, adds `assets/visitors.json` alone, and commits only in a run on `main`.
 
 ### Counters
 
@@ -695,6 +697,48 @@ The check tests every record, generated or written by hand:
 - `year`, `volume`, `number`, `pages`, `numpages` and `isbn` have their forms, and a journal or book title begins without "In:" or "Chapter in". An `address` contains no digit and no word that is no part of a place, such as "online", "Part II", "Main Track", "Hall", "University" or 会館. The check uses the word list of `assets/bibtex.js`, so the generator and the check cannot differ.
 - The author and editor fields are split into names at `and`. A field ends without a stray separator and contains no `;` and no "et al". A name has letters of any script, is not the word "and", and has at most one comma and no word in capitals. The name of an organisation in double braces (`{{IEEE Standards Association}}`) and the suffixes `II`, `III` and `IV` are allowed. Every record, also a record written by hand, has as many names as the author line of its entry, so two persons that a record divides by a comma (`Michal Ptaszynski, Fumito Masui`) fail. In a generated record, one person has one family name in all records (`Chang, Zi Shen` in one record and `Zi Shen Chang` in another pass, `Shen, Chang Zi` fails). This comparison leaves out diacritics.
 - The `doi` and the notes of the entry are in the record.
+
+## Visitor statistics
+
+The site can count page views with GoatCounter (https://www.goatcounter.com). The count is switched off while `counter.code` of `assets/site.json` is empty. In that state, a page sends no request to the service and the footer shows no note.
+
+### How a page view is counted
+
+`assets/site.js` sends one request per page view to `https://<code>.goatcounter.com/count`. The request is the documented counting address of the service, and the page loads no script from the service. The request contains the path of the page without its query (so a search on the publications page is not sent), the title, the width of the screen, and the page that the visitor came from when that page belongs to another site. The request sets no cookie. From the request, the service also derives the browser, the system, the language and the country.
+
+A page sends no request in these cases:
+
+- the browser sends Do Not Track or Global Privacy Control,
+- the page is under `admin/`,
+- the page is opened on `localhost`, on a private network address or from a file,
+- the page is shown inside a frame,
+- the visitor pressed "Do not count my visits" in the note of the footer. The browser then stores the key `skipgc` in its local storage, the key that the service itself uses for this purpose.
+
+While the count is active, the footer of every page outside `admin/` shows the note "Visitor statistics" in the language of the page. The note states what is counted and by which service, and it contains the button that switches the count off for the browser. The texts are in `COUNTER_I18N` of `assets/site.js`.
+
+### Switching the count on
+
+1. Michal registers the site at GoatCounter himself and creates an API token with the permission to read statistics.
+2. He stores the token as the repository secret `GOATCOUNTER_TOKEN` (Settings, Secrets and variables, Actions). The token never enters a file.
+3. Write the code of the site (the part of its address before `.goatcounter.com`) into `counter.code` of `assets/site.json`, and the day of the start into `counter.since` (`YYYY-MM-DD`).
+4. Write the same code into the line `const COUNTER_CODE = "";` of `assets/site.js`.
+5. Add the line `<code>.goatcounter.com  load  one request per page view to the counter of the visitor statistics` to `scripts/third_party_allow.txt`.
+6. If the pages have a content security policy, add `https://<code>.goatcounter.com` to its `img-src`.
+
+A hard test of `check_site.py` fails when the two codes differ, when the code is set without `counter.since` or without the line of step 5, when another file names the host of the counter, and when `assets/site.js` has lost one of its exceptions. To switch the count off again, empty the three places.
+
+### The monthly copy
+
+`scripts/visitor_stats.py update` reads the complete months (UTC) that `assets/visitors.json` lacks from the API of the service and writes them into the file: the number of visits of the month, and the number per page. A path with an unusual form, and the paths beyond the first 2000, are added up under `(other)`. A stored month is never read again, so the file keeps its numbers if the service loses them. The file is public, as every file of the repository. No page reads the file.
+
+The workflow `.github/workflows/visitors.yml` runs the program on the 3rd day of every month and when it is started by hand. In a run on `main`, the workflow commits the file under the name of the owner of the repository, with a message that starts with `data: visitor totals`. A run on another branch uses `--dry-run` and commits no file. While the code is empty, the run ends with success and changes no file. With a code and without the secret, the run fails, so that a missing token is noticed.
+
+    python3 scripts/visitor_stats.py selftest            # tests the program against a small server on this computer
+    python3 scripts/visitor_stats.py update --dry-run    # needs GOATCOUNTER_TOKEN in the environment
+
+### Google Search Console
+
+Search Console adds no script to the pages. To verify the site there, Michal chooses the method "HTML file" and sends the file `google<...>.html`. The file is committed to the root of the repository unchanged. The address of the sitemap for Search Console is `https://ptaszynski.github.io/sitemap.xml`.
 
 ## Outside hosts
 
