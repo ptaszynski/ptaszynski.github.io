@@ -69,7 +69,7 @@ Two lists belong to the checks. `scripts/protected_strings.txt` contains wording
 | `repository/` | Download files and demo pages of the tools |
 | `admin/` | The form that adds a publication through GitHub |
 | `scripts/` | The checks and the programs that write derived files |
-| `.github/workflows/` | The checks and the publication (`publish.yml`), the weekly link check, the search for free PDFs and the update of the impact factors |
+| `.github/workflows/` | The checks and the publication (`publish.yml`), the weekly link check, the search for free PDFs, the update of the impact factors and the monthly copy of the visitor totals |
 | `feed.xml` | The RSS feed of the news, written by `scripts/build_news.py` |
 | `_site/` | The built site, written by `scripts/build.py`. Not in the repository. |
 | `404.html` | The page for an address that does not exist |

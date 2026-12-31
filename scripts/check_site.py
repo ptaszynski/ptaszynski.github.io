@@ -1511,6 +1511,14 @@ PDFS_WORKFLOW = WORKFLOW_DIR + "/open-pdfs.yml"
 IMPACT_WORKFLOW = WORKFLOW_DIR + "/impact-factors.yml"
 PUBLISH_WORKFLOW = WORKFLOW_DIR + "/publish.yml"
 IMPACT_TABLE = "assets/impact_factors.json"
+VISITORS_WORKFLOW = WORKFLOW_DIR + "/visitors.yml"
+VISITORS_FILE = "assets/visitors.json"
+VISITORS_SCRIPT = "scripts/visitor_stats.py"
+SITE_SETTINGS = "assets/site.json"
+SITE_SCRIPT = "assets/site.js"
+COUNTER_CODE_RE = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$")
+COUNTER_CONST_RE = re.compile(r'''^\s*const COUNTER_CODE = "([^"]*)";\s*$''', re.M)
+COUNTER_HOST = "%s.goatcounter.com"
 # The branches whose pushes may start a workflow. A workflow is tested through a
 # temporary push trigger for one work branch, which is removed before the merge.
 PUSH_BRANCHES = {"improvement", "main"}
@@ -1736,6 +1744,45 @@ def check_workflows(site, res, test_run):
     res.hard_test("%s has the trigger workflow_dispatch only, the permissions contents, issues, pages and "
                   "actions: write only, reads no secret, and commits only in a run on main" % IMPACT_WORKFLOW, problems)
 
+    # The monthly copy of the visitor totals. It reads one secret, the token of
+    # the counter, and commits one data file, only in a run on the live branch.
+    problems = []
+    if VISITORS_WORKFLOW not in triggers:
+        problems.append("%s is missing" % VISITORS_WORKFLOW)
+    else:
+        found, text = triggers[VISITORS_WORKFLOW]
+        allowed = {"schedule", "workflow_dispatch"} | ({"push"} if test_run else set())
+        if not ({"schedule", "workflow_dispatch"} <= set(found) <= allowed):
+            problems.append("the triggers are %s, expected schedule and workflow_dispatch"
+                            % (", ".join(sorted(found)) or "(not found)"))
+        lines = [line for _, line in yaml_lines(text)]
+        joined = "\n".join(lines)
+        named = set(re.findall(r"\bsecrets\.(\w+)", joined))
+        # Another form (secrets['NAME'], toJSON(secrets)) could read every secret.
+        if len(re.findall(r"\bsecrets\b", joined, re.I)) != len(re.findall(r"\bsecrets\.\w+", joined)):
+            named.add("(another form than secrets.NAME)")
+        if named != {"GOATCOUNTER_TOKEN"}:
+            problems.append("the file reads the secrets %s, expected GOATCOUNTER_TOKEN alone"
+                            % (", ".join(sorted(named)) or "(none)"))
+        permissions = workflow_permissions(text)
+        if permissions != {"contents": "write"}:
+            problems.append("the permissions are %s, expected contents: write only"
+                            % (json.dumps(permissions, sort_keys=True)))
+        if workflow_inner_permissions(text):
+            problems.append("a job or a step sets permissions of its own, and only the top level may set them")
+        if not any("git push" in line and '"HEAD:$GITHUB_REF"' in line for line in lines):
+            problems.append("the push of the totals does not go to the branch of the run (HEAD:$GITHUB_REF)")
+        if any(re.search(r"git push.*(HEAD:(refs/heads/)?(main|improvement)\b|origin\s+(main|improvement)\b)", line)
+               for line in lines):
+            problems.append("a push names a fixed branch of the site")
+        if not any("github.ref == 'refs/heads/main'" in line for line in lines):
+            problems.append("the step that commits lacks the condition github.ref == 'refs/heads/main'")
+        if not any("git add " + VISITORS_FILE == line.strip() for line in lines):
+            problems.append("the step that commits must add %s alone" % VISITORS_FILE)
+    res.hard_test("%s has the triggers schedule and workflow_dispatch only, the permission contents: write only, "
+                  "reads the secret GOATCOUNTER_TOKEN alone, and commits %s only in a run on main"
+                  % (VISITORS_WORKFLOW, VISITORS_FILE), problems)
+
     # The publishing workflow. It checks every pull request, and it publishes only
     # from the live branch. Only the job deploy may write, and only to GitHub Pages.
     problems = []
@@ -1902,6 +1949,123 @@ def check_profile(site, res):
             if found:
                 hits.append("%s line %d: U+%04X" % (rel, n, ord(found.group(0))))
     res.hard_test("no page and no file of assets/ contains a damaged character (U+0080 to U+009F, an Arabic letter, U+FFFD)", hits)
+
+
+def counter_settings(site):
+    """counter of assets/site.json as a dict, and the problem of reading it (or None)."""
+    if SITE_SETTINGS not in site.files:
+        return {}, "%s is missing" % SITE_SETTINGS
+    try:
+        counter = json.loads(site.text(SITE_SETTINGS)).get("counter")
+    except ValueError as exc:
+        return {}, "%s cannot be read: %s" % (SITE_SETTINGS, exc)
+    if not isinstance(counter, dict):
+        return {}, "%s has no object 'counter'" % SITE_SETTINGS
+    return counter, None
+
+
+def month_problem(key):
+    m = re.match(r"^(\d{4})-(\d{2})$", key if isinstance(key, str) else "")
+    return not (m and 1 <= int(m.group(2)) <= 12)
+
+
+def check_counter(site, res):
+    """The visitor statistics: the settings, the script of the pages, the saved totals, the workflow."""
+    problems = []
+    counter, problem = counter_settings(site)
+    code = counter.get("code")
+    since = counter.get("since")
+    if problem:
+        problems.append(problem)
+    else:
+        if counter.get("service") != "goatcounter":
+            problems.append("%s: counter.service must be \"goatcounter\"" % SITE_SETTINGS)
+        if not isinstance(code, str) or (code and not COUNTER_CODE_RE.match(code)):
+            problems.append("%s: counter.code must be empty or the code of the site at the counter "
+                            "(small letters, digits and hyphens)" % SITE_SETTINGS)
+            code = None
+        if not isinstance(since, str) or (since and date_problem(since)) \
+                or (since and not re.match(r"^\d{4}-\d{2}-\d{2}$", since)):
+            problems.append("%s: counter.since must be empty or a day as YYYY-MM-DD" % SITE_SETTINGS)
+        elif code and not since:
+            problems.append("%s: with a code, counter.since must state the day on which the count started"
+                            % SITE_SETTINGS)
+        elif since and code == "":
+            problems.append("%s: counter.since is set, but counter.code is empty" % SITE_SETTINGS)
+    # The script of the pages has the same code.
+    if SITE_SCRIPT in site.files:
+        source = site.text(SITE_SCRIPT)
+        found = COUNTER_CONST_RE.findall(source)
+        if len(found) != 1:
+            problems.append("%s: the line 'const COUNTER_CODE = \"...\";' must stand there once" % SITE_SCRIPT)
+        elif code is not None and found[0] != code:
+            problems.append("%s: COUNTER_CODE is \"%s\", and counter.code of %s is \"%s\". Both must be equal."
+                            % (SITE_SCRIPT, found[0], SITE_SETTINGS, code))
+        for needle, what in (("doNotTrack", "Do Not Track"), ("globalPrivacyControl", "Global Privacy Control"),
+                             ("counterAdminPage()", "the pages under admin/"), ("counterLocal()", "localhost")):
+            if needle not in source:
+                problems.append("%s: the count no longer tests %s" % (SITE_SCRIPT, what))
+    # No page and no other script names the host of the counter by itself.
+    if code:
+        host = COUNTER_HOST % code
+        allowed = read_third_party(site)[0]
+        if allowed.get(host) != "load":
+            problems.append("%s: with the code \"%s\", the list needs the line '%s  load  ...'"
+                            % (THIRD_PARTY_LIST, code, host))
+    else:
+        for host in read_third_party(site)[0]:
+            if host.endswith(".goatcounter.com") and host != "www.goatcounter.com":
+                problems.append("%s: the host %s stands there, but counter.code is empty" % (THIRD_PARTY_LIST, host))
+    for rel in sorted(site.files):
+        if rel.startswith(("scripts/", ".github/")) or not rel.endswith((".htm", ".html", ".js", ".css")):
+            continue
+        for m in re.finditer(r"([a-z0-9-]+)\.goatcounter\.com|gc\.zgo\.at", site.text(rel)):
+            if m.group(0) != "www.goatcounter.com":
+                problems.append("%s: names %s. Only %s builds the address of the counter, from the code."
+                                % (rel, m.group(0), SITE_SCRIPT))
+    # The saved totals.
+    if VISITORS_FILE not in site.files:
+        problems.append("%s is missing" % VISITORS_FILE)
+    else:
+        try:
+            data = json.loads(site.text(VISITORS_FILE))
+        except ValueError as exc:
+            data = None
+            problems.append("%s cannot be read: %s" % (VISITORS_FILE, exc))
+        if data is not None:
+            months = data.get("months") if isinstance(data, dict) else None
+            if not isinstance(months, dict):
+                problems.append("%s: 'months' must be an object" % VISITORS_FILE)
+            else:
+                if list(months) != sorted(months):
+                    problems.append("%s: the months are not in order" % VISITORS_FILE)
+                for key, month in months.items():
+                    if month_problem(key):
+                        problems.append("%s: '%s' is no month as YYYY-MM" % (VISITORS_FILE, key))
+                        continue
+                    pages = month.get("pages") if isinstance(month, dict) else None
+                    visits = month.get("visits") if isinstance(month, dict) else None
+                    if type(visits) is not int or visits < 0 or not isinstance(pages, dict):
+                        problems.append("%s: %s needs 'visits' (a whole number) and 'pages' (an object)"
+                                        % (VISITORS_FILE, key))
+                        continue
+                    for path, n in pages.items():
+                        if type(n) is not int or n < 0 or not (path == "(other)" or VISITOR_PATH_RE.match(path)):
+                            problems.append("%s: %s: the page %r or its number has a wrong form"
+                                            % (VISITORS_FILE, key, path[:60]))
+                    if sum(n for n in pages.values() if type(n) is int) != visits:
+                        problems.append("%s: %s: the numbers of the pages do not add up to 'visits'"
+                                        % (VISITORS_FILE, key))
+                if months and not code:
+                    problems.append("%s has months, but counter.code of %s is empty" % (VISITORS_FILE, SITE_SETTINGS))
+    if VISITORS_SCRIPT not in site.files:
+        problems.append("%s is missing" % VISITORS_SCRIPT)
+    res.hard_test("the visitor statistics: counter of %s is empty or complete, %s has the same code and its four "
+                  "exceptions, only %s names the host of the counter, and %s has its form (count: %s)"
+                  % (SITE_SETTINGS, SITE_SCRIPT, SITE_SCRIPT, VISITORS_FILE, "on" if code else "off"), problems)
+
+
+VISITOR_PATH_RE = re.compile(r"^/[A-Za-z0-9._~/%-]{0,199}$")
 
 
 def check_tokens(site, res):
@@ -2092,6 +2256,11 @@ def check_third_party(site, res, entries):
     for e in entries:
         if isinstance(e.get("image"), str):
             load(e["image"], "assets/publications.json (cover of %s)" % e.get("id"))
+    # The script builds the address of the counter from the code, so no file
+    # contains the host as text. With a code, every page loads from this host.
+    code = counter_settings(site)[0].get("code")
+    if isinstance(code, str) and COUNTER_CODE_RE.match(code):
+        load("https://" + COUNTER_HOST % code, "%s (counter.code)" % SITE_SETTINGS)
     for host in sorted(names):
         if host not in allowed:
             problems.append("a script names the host %s, which is not in %s: %s"
@@ -2127,6 +2296,7 @@ def run(root, test_run=False):
     check_profile(site, res)
     check_link_check_block(site, res)
     check_third_party(site, res, entries)
+    check_counter(site, res)
     check_author_lines(res, entries)
     summary = {"pages": len(site.pages()), "entries": len(entries),
                "links": sum(len(links_of(e)) for e in entries), "protected_strings": total,
