@@ -1,7 +1,9 @@
 /* ============================================================
    Michal Ptaszynski — site script
    - Injects shared header / nav / footer into every page
-   - Manages dark-mode toggle (with system preference fallback)
+   - Manages dark-mode toggle (the system setting applies until the visitor clicks)
+   - Site search, the changing portrait with its pause control, the link
+     from a citation to its entry (Research pages)
    - Keeps copyright year fresh
    - Multilingual (EN / JA / PL) — the page declares its language
      via <html lang="…"> and its available translations via
@@ -25,6 +27,10 @@
 			       publications: "Publications", demos: "Demos", photos: "Photos", contact: "Contact" },
 			skipLink: "Skip to content",
 			themeToggle: "Toggle light / dark",
+			themeToDark: "Switch to the dark theme",
+			themeToLight: "Switch to the light theme",
+			navLabel: "Main menu",
+			close: "Close",
 			langLabel: "Language",
 			notTranslated: "Only available in English",
 			copyright: "© 2010–{year} Michal Ptaszynski",
@@ -33,6 +39,13 @@
 			searchPlaceholder: "Search the site…",
 			searchHint: "press <kbd>/</kbd> anywhere to search",
 			searchNothing: "No matches.",
+			searchUnavailable: "The search is not available at the moment.",
+			searchNavigate: "navigate",
+			searchOpen: "open",
+			portraitPause: "Pause the changing portrait",
+			portraitPlay: "Let the portrait change again",
+			citeLink: "→ in Publications",
+			citeTitle: "Open this entry in the publication list",
 			searchInPubs: "Search publications for",
 			linksChecked: "Links last checked: {date}.",
 			linksMonthly: "Links are checked once a month.",
@@ -61,6 +74,10 @@
 			       publications: "業績", demos: "デモ", photos: "写真", contact: "連絡先" },
 			skipLink: "本文へスキップ",
 			themeToggle: "ライト・ダークモード切替",
+			themeToDark: "ダークモードに切り替え",
+			themeToLight: "ライトモードに切り替え",
+			navLabel: "メインメニュー",
+			close: "閉じる",
 			langLabel: "言語",
 			notTranslated: "英語版のみ",
 			copyright: "© 2010–{year} ミハウ・プタシンスキ",
@@ -69,6 +86,13 @@
 			searchPlaceholder: "サイト内を検索…",
 			searchHint: "<kbd>/</kbd> キーで検索",
 			searchNothing: "該当なし。",
+			searchUnavailable: "現在、検索を利用できません。",
+			searchNavigate: "移動",
+			searchOpen: "開く",
+			portraitPause: "写真の切り替えを一時停止",
+			portraitPlay: "写真の切り替えを再開",
+			citeLink: "→ 業績一覧で見る",
+			citeTitle: "業績一覧ページでこの文献を表示",
 			searchInPubs: "業績ページで検索",
 			linksChecked: "リンクの最終確認日：{date}",
 			linksMonthly: "リンクは月に一度確認されます。",
@@ -97,6 +121,10 @@
 			       publications: "Publikacje", demos: "Dema", photos: "Zdjęcia", contact: "Kontakt" },
 			skipLink: "Przejdź do treści",
 			themeToggle: "Przełącz tryb jasny / ciemny",
+			themeToDark: "Włącz tryb ciemny",
+			themeToLight: "Włącz tryb jasny",
+			navLabel: "Menu główne",
+			close: "Zamknij",
 			langLabel: "Język",
 			notTranslated: "Dostępne tylko po angielsku",
 			copyright: "© 2010–{year} Michał Ptaszyński",
@@ -105,6 +133,13 @@
 			searchPlaceholder: "Szukaj na stronie…",
 			searchHint: "naciśnij <kbd>/</kbd>",
 			searchNothing: "Brak wyników.",
+			searchUnavailable: "Wyszukiwanie jest chwilowo niedostępne.",
+			searchNavigate: "wybór",
+			searchOpen: "otwórz",
+			portraitPause: "Zatrzymaj zmianę zdjęć",
+			portraitPlay: "Wznów zmianę zdjęć",
+			citeLink: "→ w Publikacjach",
+			citeTitle: "Pokaż tę pozycję na liście publikacji",
 			searchInPubs: "Szukaj w publikacjach",
 			linksChecked: "Ostatnie sprawdzenie linków: {date}.",
 			linksMonthly: "Linki są sprawdzane raz w miesiącu.",
@@ -169,7 +204,9 @@
 		return p || "index.html";
 	}
 
-	function escapeAttr(s) { return String(s).replace(/"/g, "&quot;"); }
+	function escapeAttr(s) {
+		return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+	}
 
 	function inSubdir() {
 		// True if this page lives one level below the site root (admin, repository, etc.)
@@ -198,8 +235,9 @@
 	function readAlternates() {
 		const out = {};
 		document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(link => {
-			const code = link.getAttribute("hreflang").toLowerCase().split("-")[0];
-			if (code === "x-default") return;
+			const full = link.getAttribute("hreflang").toLowerCase();
+			if (full === "x-default") return;
+			const code = full.split("-")[0];
 			out[code] = link.getAttribute("href");
 		});
 		return out;
@@ -213,8 +251,11 @@
 		const cur = currentPageName();
 		const alts = readAlternates();
 
+		// A page in another folder (admin/) has the file name index.html too, so
+		// only a page that stands beside the menu pages counts as one of them.
+		const besideMenu = lang !== "en" || !inSubdir();
 		const navHtml = NAV_ITEMS.map(it => {
-			const active = it.href === cur ? ' aria-current="page"' : "";
+			const active = besideMenu && it.href === cur ? ' aria-current="page"' : "";
 			return `<a href="${escapeAttr(navHrefFor(it))}"${active}>${s.nav[it.id]}</a>`;
 		}).join("");
 
@@ -233,15 +274,15 @@
 
 		return `
 		<a class="skip-link" href="#main">${s.skipLink}</a>
-		<header class="site-header" role="banner">
+		<header class="site-header">
 			<div class="site-header__inner">
-				<a class="site-brand" href="${navHrefFor({id:'home', href:'index.html'})}" aria-label="${escapeAttr(s.brandAria)}">
+				<a class="site-brand" href="${navHrefFor({id:'home', href:'index.html'})}" title="${escapeAttr(s.brandAria)}">
 					<span class="site-brand__name">${s.brand}</span>
 					<span class="site-brand__role">${s.role}</span>
 				</a>
-				<nav class="site-nav" role="navigation" aria-label="${escapeAttr(s.langLabel === 'Language' ? 'Main' : s.langLabel)}">${navHtml}</nav>
+				<nav class="site-nav" aria-label="${escapeAttr(s.navLabel)}">${navHtml}</nav>
 				<div class="site-utility">
-					<button class="site-search-btn" type="button" aria-label="${escapeAttr(s.search)}" title="${escapeAttr(s.search)} ( / )">
+					<button class="site-search-btn" type="button" aria-label="${escapeAttr(s.search)}" aria-haspopup="dialog" title="${escapeAttr(s.search)} ( / )">
 						<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 							<circle cx="11" cy="11" r="7"/>
 							<line x1="21" y1="21" x2="16.65" y2="16.65"/>
@@ -277,7 +318,7 @@
 		const year = new Date().getFullYear();
 		const s = t();
 		return `
-		<footer class="site-footer" role="contentinfo">
+		<footer class="site-footer">
 			<div class="site-footer__inner">
 				<p class="site-footer__copy">${s.copyright.replace("{year}", year)}</p>
 				<p class="site-footer__quote">
@@ -288,31 +329,98 @@
 		</footer>`;
 	}
 
-	/* ----- Theme ----- */
+	/* ----- Theme -----
+	   A small script in the <head> of every page sets data-theme before the
+	   page is drawn: the stored choice of the visitor, or the setting of the
+	   system. The choice is stored only after a click on the button. Without a
+	   stored choice the page follows the system, also when the system changes
+	   (for example to the dark mode in the evening). */
+
+	function storedTheme() {
+		try {
+			const saved = localStorage.getItem("theme");
+			return saved === "light" || saved === "dark" ? saved : null;
+		} catch (e) { return null; }
+	}
+
+	function systemTheme() {
+		return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+	}
 
 	function applyTheme(theme) {
 		document.documentElement.dataset.theme = theme;
-		try { localStorage.setItem("theme", theme); } catch (e) { /* private mode */ }
+		const btn = document.querySelector(".theme-toggle");
+		if (btn) {
+			const s = t();
+			const label = theme === "dark" ? s.themeToLight : s.themeToDark;
+			btn.setAttribute("aria-label", label);
+			btn.setAttribute("title", label);
+		}
 	}
 
 	function initTheme() {
-		let saved = null;
-		try { saved = localStorage.getItem("theme"); } catch (e) {}
-		if (saved === "light" || saved === "dark") {
-			applyTheme(saved);
-			return;
-		}
-		const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-		applyTheme(prefersDark ? "dark" : "light");
+		applyTheme(storedTheme() || systemTheme());
+		if (!window.matchMedia) return;
+		const query = window.matchMedia("(prefers-color-scheme: dark)");
+		const follow = () => { if (!storedTheme()) applyTheme(systemTheme()); };
+		if (query.addEventListener) query.addEventListener("change", follow);
+		else if (query.addListener) query.addListener(follow);
 	}
 
 	function bindThemeToggle() {
 		const btn = document.querySelector(".theme-toggle");
 		if (!btn) return;
+		applyTheme(document.documentElement.dataset.theme || systemTheme());
 		btn.addEventListener("click", () => {
-			const cur = document.documentElement.dataset.theme;
-			applyTheme(cur === "dark" ? "light" : "dark");
+			const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+			applyTheme(next);
+			try { localStorage.setItem("theme", next); } catch (e) { /* private mode */ }
 		});
+	}
+
+	/* ----- Header: its height, and the menu on a narrow screen ----- */
+
+	function bindHeader() {
+		const header = document.querySelector(".site-header");
+		if (!header) return;
+		const root = document.documentElement;
+		// A sticky bar of the page (the contents of the profile, the toolbar of
+		// the publications) stands below the header and hides a target too.
+		const bar = document.querySelector(".profile-toc, .pubs-toolbar");
+		const measure = () => {
+			root.style.setProperty("--header-h", Math.round(header.getBoundingClientRect().height) + "px");
+			let extra = 0;
+			if (bar && getComputedStyle(bar).position === "sticky") extra = Math.round(bar.getBoundingClientRect().height) + 8;
+			root.style.setProperty("--sticky-extra", extra + "px");
+		};
+		measure();
+		if (window.ResizeObserver) {
+			const ro = new ResizeObserver(measure);
+			ro.observe(header);
+			if (bar) ro.observe(bar);
+		}
+		window.addEventListener("resize", measure);
+		// The address named a section before the bars were measured: go there once more.
+		if (location.hash.length > 1 && !document.getElementById("pubs-list")) {
+			let target = null;
+			try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { /* a malformed anchor */ }
+			if (target) requestAnimationFrame(() => target.scrollIntoView({ behavior: "instant", block: "start" }));
+		}
+
+		const nav = header.querySelector(".site-nav");
+		if (!nav) return;
+		const edges = () => {
+			const max = nav.scrollWidth - nav.clientWidth;
+			nav.classList.toggle("has-more-left", nav.scrollLeft > 4);
+			nav.classList.toggle("has-more-right", nav.scrollLeft < max - 4);
+		};
+		const current = nav.querySelector('[aria-current="page"]');
+		if (current && nav.scrollWidth > nav.clientWidth) {
+			nav.scrollLeft = Math.max(0, current.offsetLeft - nav.offsetLeft - (nav.clientWidth - current.offsetWidth) / 2);
+		}
+		edges();
+		nav.addEventListener("scroll", edges, { passive: true });
+		window.addEventListener("resize", edges);
 	}
 
 	/* ----- Site-wide search ----- */
@@ -323,16 +431,15 @@
 		return inSubdir() ? "../" : "";
 	}
 
-	let searchState = { index: null, loading: false, results: [], cursor: 0 };
+	let searchState = { index: null, loading: null, failed: false, results: [], cursor: 0, opener: null };
 
+	// The overlay is a <dialog>: the browser keeps the focus inside it, makes
+	// the page behind it inert, closes it with Escape and returns the focus.
 	function renderSearchOverlay() {
 		const s = t();
-		const wrap = document.createElement("div");
+		const wrap = document.createElement("dialog");
 		wrap.className = "site-search-overlay";
-		wrap.setAttribute("role", "dialog");
-		wrap.setAttribute("aria-modal", "true");
 		wrap.setAttribute("aria-label", s.search);
-		wrap.hidden = true;
 		wrap.innerHTML = `
 			<div class="site-search-overlay__backdrop" data-search-close></div>
 			<div class="site-search-overlay__panel">
@@ -342,32 +449,36 @@
 						<line x1="21" y1="21" x2="16.65" y2="16.65"/>
 					</svg>
 					<input type="search" class="site-search-overlay__input" placeholder="${escapeAttr(s.searchPlaceholder)}" aria-label="${escapeAttr(s.search)}" autocomplete="off">
-					<button type="button" class="site-search-overlay__close" data-search-close aria-label="Close">Esc</button>
+					<button type="button" class="site-search-overlay__close" data-search-close aria-label="${escapeAttr(s.close)}">Esc</button>
 				</div>
-				<div class="site-search-overlay__results" role="listbox"></div>
-				<div class="site-search-overlay__footer">${s.searchHint} · <kbd>↑</kbd> <kbd>↓</kbd> navigate · <kbd>↵</kbd> open</div>
+				<div class="site-search-overlay__results" aria-live="polite"></div>
+				<div class="site-search-overlay__footer">${s.searchHint} · <kbd>↑</kbd> <kbd>↓</kbd> ${escHtml(s.searchNavigate)} · <kbd>↵</kbd> ${escHtml(s.searchOpen)}</div>
 			</div>`;
 		document.body.appendChild(wrap);
 		return wrap;
 	}
 
-	async function loadSearchIndex() {
-		if (searchState.index || searchState.loading) return searchState.index;
-		searchState.loading = true;
-		try {
-			const r = await fetch(rootPrefix() + "assets/search-index.json", { cache: "no-cache" });
-			if (!r.ok) throw new Error("HTTP " + r.status);
-			const data = await r.json();
-			searchState.index = (data.entries || []).map(e => ({
-				...e,
-				_hay: (e.title + " " + e.snippet + " " + (e.kind || "")).toLowerCase(),
-			}));
-		} catch (e) {
-			console.error("Search index load failed:", e);
-			searchState.index = [];
-		}
-		searchState.loading = false;
-		return searchState.index;
+	function loadSearchIndex() {
+		if (searchState.loading) return searchState.loading;
+		searchState.loading = (async () => {
+			try {
+				const r = await fetch(rootPrefix() + "assets/search-index.json", { cache: "no-cache" });
+				if (!r.ok) throw new Error("HTTP " + r.status);
+				const data = await r.json();
+				searchState.index = (data.entries || []).map(e => ({
+					...e,
+					_hay: (e.title + " " + e.snippet + " " + (e.kind || "")).toLowerCase(),
+				}));
+				searchState.failed = false;
+			} catch (e) {
+				console.warn("Search index load failed:", e);
+				searchState.index = [];
+				searchState.failed = true;
+				searchState.loading = null; // the next opening tries again
+			}
+			return searchState.index;
+		})();
+		return searchState.loading;
 	}
 
 	function searchQuery(q) {
@@ -391,14 +502,18 @@
 
 	function escHtml(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
 
+	// A result on a page that exists in the language of the visitor opens that version.
 	function searchResultUrl(entry) {
 		if (/^https?:\/\//.test(entry.url)) return entry.url;
+		const file = entry.url.split(/[?#]/)[0];
+		if (currentLang() !== "en" && TRANSLATED_PAGES.has(file)) return entry.url;
 		return rootPrefix() + entry.url;
 	}
 
 	function renderSearchResults(overlay, query) {
 		const s = t();
 		const box = overlay.querySelector(".site-search-overlay__results");
+		query = (query || "").trim();
 		searchState.results = searchQuery(query);
 		searchState.cursor = 0;
 
@@ -407,18 +522,25 @@
 			return;
 		}
 
+		// The index has not arrived yet: the list is drawn when it arrives.
+		if (!searchState.index) {
+			box.innerHTML = "";
+			return;
+		}
+
 		if (!searchState.results.length) {
 			// Offer a publications-page fallback even when nothing in the
 			// site index matches — the user might be searching for a paper.
+			const url = "publications.htm?q=" + encodeURIComponent(query);
 			box.innerHTML =
-				`<p class="site-search-overlay__empty">${escHtml(s.searchNothing)}</p>` +
-				`<a class="site-search-overlay__result is-fallback" href="${escapeAttr(rootPrefix() + "publications.htm?q=" + encodeURIComponent(query))}">` +
+				`<p class="site-search-overlay__empty">${escHtml(searchState.failed ? s.searchUnavailable : s.searchNothing)}</p>` +
+				`<a class="site-search-overlay__result is-fallback is-active" href="${escapeAttr(rootPrefix() + url)}">` +
 					`<span class="site-search-overlay__kind">→</span>` +
 					`<span class="site-search-overlay__body">` +
 						`<strong>${escHtml(s.searchInPubs)}: “${escHtml(query)}”</strong>` +
 					`</span>` +
 				`</a>`;
-			searchState.results = [{ url: "publications.htm?q=" + encodeURIComponent(query), title: s.searchInPubs, snippet: query, kind: "fallback" }];
+			searchState.results = [{ url, title: s.searchInPubs, snippet: query, kind: "fallback" }];
 			return;
 		}
 
@@ -443,18 +565,20 @@
 	}
 
 	function openSearch(overlay) {
-		overlay.hidden = false;
+		if (overlay.open) return;
+		searchState.opener = document.activeElement;
+		if (overlay.showModal) overlay.showModal(); else overlay.setAttribute("open", "");
 		document.body.classList.add("has-search-open");
 		const input = overlay.querySelector(".site-search-overlay__input");
 		input.value = "";
 		renderSearchResults(overlay, "");
-		setTimeout(() => input.focus(), 10);
-		loadSearchIndex();
+		input.focus();
+		// When the index arrives, the list is drawn for the text that the box has then.
+		loadSearchIndex().then(() => { if (overlay.open) renderSearchResults(overlay, input.value); });
 	}
 
 	function closeSearch(overlay) {
-		overlay.hidden = true;
-		document.body.classList.remove("has-search-open");
+		if (overlay.open) { if (overlay.close) overlay.close(); else overlay.removeAttribute("open"); }
 	}
 
 	function bindSearch() {
@@ -471,6 +595,14 @@
 			el.addEventListener("click", () => closeSearch(overlay));
 		});
 
+		// Every way of closing (button, backdrop, Escape, a chosen result) ends here.
+		overlay.addEventListener("close", () => {
+			document.body.classList.remove("has-search-open");
+			const opener = searchState.opener;
+			searchState.opener = null;
+			if (opener && opener.focus && document.contains(opener)) opener.focus();
+		});
+
 		// Input
 		let debounce;
 		input.addEventListener("input", () => {
@@ -481,28 +613,41 @@
 			if (e.key === "ArrowDown") { e.preventDefault(); moveCursor(overlay, +1); }
 			else if (e.key === "ArrowUp") { e.preventDefault(); moveCursor(overlay, -1); }
 			else if (e.key === "Enter") {
+				e.preventDefault();
+				// The list follows the box with a short delay: draw it for the present text first.
+				clearTimeout(debounce);
+				if (searchState.index) {
+					const cursor = searchState.cursor;
+					const before = searchState.results.map(r => r.url).join("\n");
+					renderSearchResults(overlay, input.value);
+					if (searchState.results.map(r => r.url).join("\n") === before) searchState.cursor = cursor;
+				}
 				const r = searchState.results[searchState.cursor];
-				if (r) { window.location.href = searchResultUrl(r); }
-			} else if (e.key === "Escape") { closeSearch(overlay); }
+				if (r) {
+					// A result on the page that is open: the overlay closes, and the page moves to the section.
+					closeSearch(overlay);
+					window.location.href = searchResultUrl(r);
+				}
+			}
 		});
 
-		// Result click bubbles up normally — no special handling needed.
+		// A click on a result: the overlay closes also when the result is on this page.
+		overlay.querySelector(".site-search-overlay__results").addEventListener("click", (e) => {
+			if (e.target.closest && e.target.closest("a.site-search-overlay__result")) closeSearch(overlay);
+		});
 
-		// Global hotkeys: "/" opens (when not in an input); Esc closes.
+		// Global hotkeys: "/" and Ctrl/Cmd+K open (when not in an input). Escape closes through the <dialog>.
 		document.addEventListener("keydown", (e) => {
-			if (overlay.hidden) {
-				const inEditable = e.target && (
-					/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) ||
-					e.target.isContentEditable
-				);
-				if (e.key === "/" && !inEditable && !e.metaKey && !e.ctrlKey && !e.altKey) {
-					e.preventDefault(); openSearch(overlay);
-				}
-				if ((e.key === "k" || e.key === "K") && (e.metaKey || e.ctrlKey)) {
-					e.preventDefault(); openSearch(overlay);
-				}
-			} else if (e.key === "Escape") {
-				closeSearch(overlay);
+			if (overlay.open) return;
+			const inEditable = e.target && (
+				/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) ||
+				e.target.isContentEditable
+			);
+			if (e.key === "/" && !inEditable && !e.metaKey && !e.ctrlKey && !e.altKey) {
+				e.preventDefault(); openSearch(overlay);
+			}
+			if ((e.key === "k" || e.key === "K") && (e.metaKey || e.ctrlKey)) {
+				e.preventDefault(); openSearch(overlay);
 			}
 		});
 	}
@@ -518,48 +663,80 @@
 	/* ----- Rotating portrait (Home hero + Profile photo) -----
 	   Reproduces the original site's effect: the canonical portrait
 	   alternates with candid / generated photos every few seconds,
-	   here with a gentle cross-fade. Honors prefers-reduced-motion. */
+	   here with a gentle cross-fade. A button beside the portrait pauses
+	   the change. With the system setting "reduce motion" the portrait
+	   starts paused. The frames are small copies in images/portrait/
+	   (the full-size files stay in images/), and each frame is loaded
+	   shortly before it is shown. */
 
-	const ROTATION_IMAGES = [
-		"ptaszynski.jpg", "IMG_2645.JPG",
-		"ptaszynski.jpg", "IMG_2646.JPG",
-		"ptaszynski.jpg", "IMG_2647.JPG",
-		"ptaszynski.jpg", "IMG_2648.JPG",
-		"ptaszynski.jpg", "IMG_2649.JPG",
-		"ptaszynski.jpg", "IMG_2650.JPG",
-		"ptaszynski.jpg", "stablediffusion01.webp",
-		"ptaszynski.jpg", "stablediffusion02.webp",
-		"ptaszynski.jpg", "stablediffusion03.webp",
-		"ptaszynski.jpg", "stablediffusion04.webp",
+	const ROTATION_FRAMES = [
+		"IMG_2645", "IMG_2646", "IMG_2647", "IMG_2648", "IMG_2649", "IMG_2650",
+		"stablediffusion01", "stablediffusion02", "stablediffusion03", "stablediffusion04",
 	];
+	const ROTATION_MS = 3600;
 
 	function bindPortraitRotator() {
-		if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 		const targets = document.querySelectorAll(".hero__portrait img, .profile-meta img");
 		if (!targets.length) return;
+		const s = t();
+		const reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
 		targets.forEach(img => {
 			const src0 = img.getAttribute("src") || "";
 			const slash = src0.lastIndexOf("/");
 			const dir = slash >= 0 ? src0.slice(0, slash + 1) : "";
-			const urls = ROTATION_IMAGES.map(f => dir + f);
+			// The portrait itself, then one frame, then the portrait again, and so on.
+			const urls = [];
+			ROTATION_FRAMES.forEach(f => { urls.push(src0); urls.push(dir + "portrait/" + f + ".webp"); });
 
-			// Preload so swaps are instant (no flash mid-fade).
-			urls.forEach(u => { const i = new Image(); i.src = u; });
+			const wrap = document.createElement("span");
+			wrap.className = "portrait-wrap";
+			img.parentNode.insertBefore(wrap, img);
+			wrap.appendChild(img);
+			const btn = document.createElement("button");
+			btn.type = "button";
+			btn.className = "portrait-pause";
+			btn.innerHTML =
+				'<svg class="icon-pause" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" fill="currentColor"/><rect x="7" y="1.5" width="3" height="9" fill="currentColor"/></svg>' +
+				'<svg class="icon-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9l7-4.5z" fill="currentColor"/></svg>';
+			wrap.appendChild(btn);
 
 			// Keep any existing transform transition (hero hover-scale).
 			img.style.transition = "opacity .6s ease, transform .3s ease";
 
 			let idx = 0;
-			setInterval(() => {
+			let timer = 0;
+			let paused = reduced;
+			const preload = (i) => { const next = new Image(); next.src = urls[i % urls.length]; };
+			const step = () => {
 				idx = (idx + 1) % urls.length;
 				const next = urls[idx];
 				img.style.opacity = "0";
 				setTimeout(() => {
 					img.src = next;
 					requestAnimationFrame(() => { img.style.opacity = "1"; });
+					preload(idx + 1);
 				}, 600);
-			}, 3600);
+			};
+			const run = () => {
+				clearInterval(timer);
+				timer = 0;
+				if (!paused && !document.hidden) {
+					preload(idx + 1);
+					timer = setInterval(step, ROTATION_MS);
+				}
+			};
+			const show = () => {
+				btn.setAttribute("aria-pressed", paused ? "true" : "false");
+				const label = paused ? s.portraitPlay : s.portraitPause;
+				btn.setAttribute("aria-label", label);
+				btn.setAttribute("title", label);
+			};
+			btn.addEventListener("click", () => { paused = !paused; show(); run(); });
+			// A tab in the background does not change the portrait.
+			document.addEventListener("visibilitychange", run);
+			show();
+			run();
 		});
 	}
 
@@ -659,6 +836,61 @@
 		} catch (_) { /* Without the file, the list written into the page stays. */ }
 	}
 
+	/* ----- Research pages: the link from a citation to its entry -----
+	   Each citation with a data-pub attribute gets a link to its entry in the
+	   publication list (publications.htm?id=...). */
+	function bindCiteLinks() {
+		const s = t();
+		document.querySelectorAll(".project__cites li[data-pub]").forEach(li => {
+			const id = li.getAttribute("data-pub");
+			if (!/^p\d{4}$/.test(id)) return;
+			const a = document.createElement("a");
+			a.href = rootPrefix() + "publications.htm?id=" + id;
+			a.className = "cite-link";
+			a.textContent = s.citeLink;
+			a.title = s.citeTitle;
+			li.appendChild(document.createTextNode(" "));
+			li.appendChild(a);
+		});
+	}
+
+	/* ----- Ko-fi button -----
+	   The pages queue the call of the Ko-fi widget (window.kofiQueue). The
+	   script of Ko-fi is loaded here, after the page, so it cannot hold the
+	   page back. The widget writes its button with document.write, which
+	   would replace a finished page, so the text is caught and put into the
+	   slot. When the script is blocked, the plain link of the page stays and
+	   no error is raised. */
+	const KOFI_WIDGET = "https://storage.ko-fi.com/cdn/widget/Widget_2.js";
+
+	function bindKofi() {
+		const queue = window.kofiQueue;
+		const slots = document.querySelectorAll("[data-kofi]");
+		if (!Array.isArray(queue) || !queue.length || !slots.length) return;
+		const script = document.createElement("script");
+		script.src = KOFI_WIDGET;
+		script.async = true;
+		script.onerror = () => { /* blocked or offline: the plain link stays */ };
+		script.onload = () => {
+			const write = document.write, writeln = document.writeln;
+			slots.forEach((slot, i) => {
+				const draw = queue[i] || queue[0];
+				let html = "";
+				try {
+					document.write = document.writeln = (...parts) => { html += parts.join(""); };
+					draw();
+				} catch (e) {
+					html = "";
+				} finally {
+					document.write = write;
+					document.writeln = writeln;
+				}
+				if (/kofi-button/.test(html)) slot.innerHTML = html;
+			});
+		};
+		document.head.appendChild(script);
+	}
+
 	function init() {
 		injectSlot("header", renderHeader());
 		injectSlot("footer", renderFooter());
@@ -668,14 +900,17 @@
 			if (skip) skip.setAttribute("href", location.pathname + location.search + "#main");
 		}
 		bindThemeToggle();
+		bindHeader();
 		bindSearch();
+		bindCiteLinks();
+		bindKofi();
 		bindProfileToc();
 		bindPortraitRotator();
 		bindLinkCheck();
 		bindNews();
 	}
 
-	initTheme(); // run early to avoid a flash of the wrong palette
+	initTheme(); // the <head> of the page has set the palette already; this call also follows a change of the system
 	if (document.readyState === "loading") {
 		document.addEventListener("DOMContentLoaded", init);
 	} else {

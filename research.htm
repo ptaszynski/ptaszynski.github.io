@@ -11,6 +11,7 @@
 	<link rel="alternate" hreflang="pl" href="pl/research.htm">
 	<link rel="alternate" hreflang="x-default" href="research.htm">
 	<link rel="icon" href="images/favico.ico" type="image/x-icon">
+	<script>/* The theme, before the page is drawn: the stored choice of the visitor, or the system setting. */(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
 	<link rel="stylesheet" href="assets/site.css">
 	<script src="assets/site.js" defer></script>
 
@@ -23,12 +24,11 @@
 			margin: .85rem 0 1.5rem;
 		}
 		.research-grid .card { padding: .65rem .85rem; }
-		.research-grid .card h3 { margin: 0; font-size: .9rem; color: var(--accent); text-transform: none; letter-spacing: 0; }
+		.research-grid .card .card__name { display: block; font-family: var(--font-sans); font-weight: 600; line-height: 1.25; margin: 0; font-size: .9rem; color: var(--accent); text-transform: none; letter-spacing: 0; }
 		.research-grid .card p { margin: .15rem 0 0; font-size: .8rem; color: var(--ink-soft); line-height: 1.4; }
 
 		.project {
 			margin: 2rem 0;
-			scroll-margin-top: 4rem;
 		}
 		.project__head {
 			display: grid;
@@ -145,7 +145,7 @@
 </head>
 <body>
 
-<div data-include="header"></div>
+<div data-include="header"><noscript><nav class="noscript-nav" aria-label="Main menu"><a href="index.html">Home</a><a href="profile.htm">Profile</a><a href="research.htm">Research</a><a href="publications.htm">Publications</a><a href="demos.htm">Demos</a><a href="photos.htm">Photos</a><a href="contact.htm">Contact</a></nav></noscript></div>
 
 <main id="main" class="page">
 
@@ -161,52 +161,52 @@
 	<aside class="support" aria-label="Support my work">
 		<span class="support__label">Like my research? Buy me a coffee ☕️</span>
 		<span class="support__links">
-			<a href="https://www.buymeacoffee.com/ptaszynski" target="_blank" rel="noopener" title="Buy Me a Coffee"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-violet.png" alt="Buy Me a Coffee"></a>
-			<a rel="me" href="https://suppi.pl/ptaszynski" title="Suppi"><img src="images/suppi.png" alt="Suppi"></a>
-			<a rel="me" href="https://www.patreon.com/ptaszynski" title="Patreon"><img class="theme-img-light" src="images/patreon-logo-lite.png" alt="Patreon"><img class="theme-img-dark" src="images/patreon-logo-dark.png" alt="Patreon"></a>
-			<a rel="me" href="https://gumroad.com/michalptaszynski" title="Gumroad"><img class="theme-img-light" src="images/gumroad-lite.png" alt="Gumroad"><img class="theme-img-dark" src="images/gumroad-dark.png" alt="Gumroad"></a>
-			<a rel="me" href="https://patronite.pl/ptaszynski" title="Patronite"><img class="theme-img-light" src="images/patronite-lite.png" alt="Patronite"><img class="theme-img-dark" src="images/patronite-dark.png" alt="Patronite"></a>
+			<a href="https://www.buymeacoffee.com/ptaszynski" target="_blank" rel="noopener" title="Buy Me a Coffee"><img width="217" height="60" loading="lazy" decoding="async" src="https://cdn.buymeacoffee.com/buttons/v2/default-violet.png" alt="Buy Me a Coffee"></a>
+			<a rel="me" href="https://suppi.pl/ptaszynski" title="Suppi"><img src="images/icons/suppi.webp" width="193" height="68" loading="lazy" decoding="async" alt="Suppi"></a>
+			<a rel="me" href="https://www.patreon.com/ptaszynski" title="Patreon"><img class="theme-img-light" src="images/icons/patreon-logo-lite.webp" width="288" height="68" loading="lazy" decoding="async" alt="Patreon"><img class="theme-img-dark" src="images/icons/patreon-logo-dark.webp" width="297" height="68" loading="lazy" decoding="async" alt="Patreon"></a>
+			<a rel="me" href="https://gumroad.com/michalptaszynski" title="Gumroad"><img class="theme-img-light" src="images/icons/gumroad-lite.webp" width="412" height="68" loading="lazy" decoding="async" alt="Gumroad"><img class="theme-img-dark" src="images/icons/gumroad-dark.webp" width="227" height="68" loading="lazy" decoding="async" alt="Gumroad"></a>
+			<a rel="me" href="https://patronite.pl/ptaszynski" title="Patronite"><img class="theme-img-light" src="images/icons/patronite-lite.webp" width="206" height="68" loading="lazy" decoding="async" alt="Patronite"><img class="theme-img-dark" src="images/icons/patronite-dark.webp" width="225" height="68" loading="lazy" decoding="async" alt="Patronite"></a>
 			<!-- Ko-fi inline widget -->
-			<script type='text/javascript' src='https://storage.ko-fi.com/cdn/widget/Widget_2.js'></script><script type='text/javascript'>kofiwidget2.init('Support me on Ko-fi', '#72a4f2', 'X7L61ZU4Q9');kofiwidget2.draw();</script>
+			<span class="kofi-slot" data-kofi><a class="kofi-link" href="https://ko-fi.com/X7L61ZU4Q9" target="_blank" rel="noopener" title="Ko-fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 9h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 2v3M12 2v3"/></svg>Support me on Ko-fi</a></span><script>/* assets/site.js loads the widget of Ko-fi and runs this call. Until then, and when Ko-fi is blocked, the link above stays. */(window.kofiQueue=window.kofiQueue||[]).push(function(){kofiwidget2.init('Support me on Ko-fi', '#72a4f2', 'X7L61ZU4Q9');kofiwidget2.draw();});</script>
 		</span>
 	</aside>
 
 	<!-- ============ HIGHLIGHTS GRID ============ -->
 	<nav class="research-grid" aria-label="Project shortcuts">
 		<a class="card" href="#mlask">
-			<h3>ML-Ask</h3>
+			<strong class="card__name">ML-Ask</strong>
 			<p>Affect analysis for Japanese — keyword + CVS + 2D affect space.</p>
 		</a>
 		<a class="card" href="#cao">
-			<h3>CAO</h3>
+			<strong class="card__name">CAO</strong>
 			<p>Emoticon decoder — 10k+ kaomoji, eyes/mouths decomposition.</p>
 		</a>
 		<a class="card" href="#cyberbullying">
-			<h3>Cyberbullying detection</h3>
+			<strong class="card__name">Cyberbullying detection</strong>
 			<p>Online-patrol-grade detection — patented PMI-IR method.</p>
 		</a>
 		<a class="card" href="#yacis">
-			<h3>YACIS</h3>
+			<strong class="card__name">YACIS</strong>
 			<p>5.6 billion-word Japanese blog corpus — annotated for affect.</p>
 		</a>
 		<a class="card" href="#spec">
-			<h3>SPEC</h3>
+			<strong class="card__name">SPEC</strong>
 			<p>Language-independent sentence-pattern extraction.</p>
 		</a>
 		<a class="card" href="#postal">
-			<h3>POST-AL · Ainu</h3>
+			<strong class="card__name">POST-AL · Ainu</strong>
 			<p>POS tagging &amp; NLP for an endangered language.</p>
 		</a>
 		<a class="card" href="#appropriateness">
-			<h3>Appropriateness</h3>
+			<strong class="card__name">Appropriateness</strong>
 			<p>Was the emotion <em>appropriate</em>? — irony / harassment screening.</p>
 		</a>
 		<a class="card" href="#evaluation">
-			<h3>Agent evaluation</h3>
+			<strong class="card__name">Agent evaluation</strong>
 			<p>Affect-based auto-rating of conversational agents.</p>
 		</a>
 		<a class="card" href="#current">
-			<h3>Current work</h3>
+			<strong class="card__name">Current work</strong>
 			<p>Since 2016: more languages, transfer-language choice, Ainu.</p>
 		</a>
 	</nav>
@@ -218,7 +218,7 @@
 				<h2>ML-Ask · Affect Analysis System</h2>
 				<p class="project__tagline">emotive elements, emotive expressions, and Russell's 2D affect space — for Japanese.</p>
 			</div>
-			<div class="project__cover"><img src="images/emotionbook.png" alt="ML-Ask emotion lexicon"></div>
+			<div class="project__cover"><img src="images/emotionbook.png" width="79" height="117" loading="lazy" decoding="async" alt="ML-Ask emotion lexicon"></div>
 		</header>
 
 		<div class="project__body">
@@ -307,7 +307,7 @@
 				<h2>CAO · Emoticon Analysis System</h2>
 				<p class="project__tagline">10,000+ Japanese kaomoji, decomposed into eyes / mouth / framing — and reassembled into emotion.</p>
 			</div>
-			<div class="project__cover"><img src="images/cao-logo-mid.gif" alt="CAO logo"></div>
+			<div class="project__cover"><img src="images/cao-logo-mid.gif" width="320" height="248" loading="lazy" decoding="async" alt="CAO logo"></div>
 		</header>
 
 		<div class="project__body">
@@ -362,7 +362,7 @@
 				<h2>Automatic Cyberbullying Detection</h2>
 				<p class="project__tagline">From ML-Ask + SVM to a patented PMI-IR method — built on annotated real-world Japanese cyberbullying data.</p>
 			</div>
-			<div class="project__cover"><img src="images/Brown_Bag_Cyberbullying_En_thumb.jpg" alt="Cyberbullying project poster"></div>
+			<div class="project__cover"><img src="images/Brown_Bag_Cyberbullying_En_thumb.jpg" width="227" height="320" loading="lazy" decoding="async" alt="Cyberbullying project poster"></div>
 		</header>
 
 		<div class="project__body">
@@ -465,7 +465,7 @@
 				<h2>SPEC · Sentence Pattern Extraction Architecture</h2>
 				<p class="project__tagline">Language-independent extraction of <em>n</em>-element ordered combinations — n-grams' more flexible cousin.</p>
 			</div>
-			<div class="project__cover"><img src="images/spec_logo.gif" alt="SPEC logo"></div>
+			<div class="project__cover"><img src="images/spec_logo.gif" width="221" height="95" loading="lazy" decoding="async" alt="SPEC logo"></div>
 		</header>
 
 		<div class="project__body">
@@ -500,7 +500,7 @@
 				<h2>POST-AL · POS Tagger for the Ainu Language</h2>
 				<p class="project__tagline">NLP tooling for a critically endangered indigenous language of northern Japan.</p>
 			</div>
-			<div class="project__cover"><img src="images/karol-ainu-thumb.jpg" alt="Ainu language work"></div>
+			<div class="project__cover"><img src="images/karol-ainu-thumb.jpg" width="227" height="320" loading="lazy" decoding="async" alt="Ainu language work"></div>
 		</header>
 
 		<div class="project__body">
@@ -587,7 +587,7 @@
 
 			<h3 style="margin-top:1.25rem; font-size:.78rem;">Key reference</h3>
 			<ul class="project__cites">
-				<li data-pub="p0096">Michal Ptaszynski, Pawel Dybala, Rafal Rzepka and Kenji Araki, <em>"An Automatic Evaluation Method for Conversational Agents Based on Affect-as-Information Theory"</em>. Journal of Japan Society for Fuzzy Theory and Intelligent Informatics, Special Issue on Emotions, 知能と情報(日本知能情報ファジィ学会誌)特集「感情」, Vol. 22, No. 1 (February), pp. 73-89, 2010.</li>
+				<li data-pub="p0096">Michal Ptaszynski, Pawel Dybala, Rafal Rzepka and Kenji Araki, <em>"An Automatic Evaluation Method for Conversational Agents Based on Affect-as-Information Theory"</em>. Journal of Japan Society for Fuzzy Theory and Intelligent Informatics, Special Issue on Emotions, <span lang="ja">知能と情報(日本知能情報ファジィ学会誌)特集「感情」</span>, Vol. 22, No. 1 (February), pp. 73-89, 2010.</li>
 			</ul>
 		</div>
 	</article>
@@ -612,23 +612,6 @@
 
 <div data-include="footer"></div>
 
-<script>
-(function () {
-	// Each citation with a data-pub attribute gets a link to its entry
-	// in the publication list (publications.htm?id=...).
-	document.querySelectorAll(".project__cites li[data-pub]").forEach(li => {
-		const id = li.getAttribute("data-pub");
-		if (!/^p\d{4}$/.test(id)) return;
-		const a = document.createElement("a");
-		a.href = "publications.htm?id=" + id;
-		a.className = "cite-link";
-		a.textContent = "→ in Publications";
-		a.title = "Open this entry in the publication list";
-		li.appendChild(document.createTextNode(" "));
-		li.appendChild(a);
-	});
-})();
-</script>
 
 </body>
 </html>

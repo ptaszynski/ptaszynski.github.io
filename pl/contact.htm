@@ -13,12 +13,13 @@
 	<link rel="alternate" hreflang="x-default" href="../contact.htm">
 
 	<link rel="icon" href="../images/favico.ico" type="image/x-icon">
+	<script>/* The theme, before the page is drawn: the stored choice of the visitor, or the system setting. */(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
 	<link rel="stylesheet" href="../assets/site.css">
 	<script src="../assets/site.js" defer></script>
 </head>
 <body>
 
-<div data-include="header"></div>
+<div data-include="header"><noscript><nav class="noscript-nav" aria-label="Menu główne"><a href="index.html">Strona główna</a><a href="profile.htm">Profil</a><a href="research.htm">Badania</a><a href="../publications.htm">Publikacje</a><a href="demos.htm">Dema</a><a href="../photos.htm">Zdjęcia</a><a href="contact.htm">Kontakt</a></nav></noscript></div>
 
 <main id="main" class="page">
 
