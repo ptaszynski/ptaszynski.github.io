@@ -12,10 +12,6 @@
 # really contacts with the lines of the kind "load".
 # A link in the HTML of a page (<a href>) needs no line.
 
-# Support buttons
-storage.ko-fi.com          load  the script and the image of the Ko-fi button (home, research and demos pages)
-cdn.buymeacoffee.com       load  the image of the Buy Me a Coffee button (home, research and demos pages)
-
 # Link check and admin page
 raw.githubusercontent.com  load  the summary of the weekly link check, read by the line "Links last checked" on the publications page
 api.github.com             load  the admin page reads and saves assets/publications.json, only after a sign-in with a token

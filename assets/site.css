@@ -785,7 +785,7 @@ hr {
 	gap: .5rem .55rem;
 }
 /* Uniform-height badge strip: forces a heterogeneous set of brand
-   buttons (CDN PNGs, theme-aware logos, the Ko-fi JS widget) onto one
+   buttons (theme-aware logos and plain links) onto one
    shared baseline so the row reads as a tidy strip, not a jumble. */
 .support__links > a {
 	display: inline-flex;
@@ -808,52 +808,23 @@ hr {
 	border-radius: 7px;
 	vertical-align: middle;
 }
-/* Ko-fi inline widget → fold into the same height/rhythm. */
-.support__links .btn-container,
-.support__links > div { display: inline-flex !important; align-items: center; margin: 0 !important; }
-.support__links .kofi-button {
-	height: var(--badge-h) !important;
-	box-sizing: border-box !important;
-	display: inline-flex !important;
-	align-items: center !important;
-	padding: 0 .85rem !important;
-	border-radius: 7px !important;
-	line-height: 1 !important;
-	box-shadow: none !important;
-	font-family: var(--font-sans) !important;
-	font-size: .8rem !important;
-}
-/* Dark text on the blue of the button: white text has a contrast of 2.6 to 1. */
-.support__links .kofi-slot a.kofi-button span.kofitext { color: #10151d !important; font-weight: 700 !important; text-shadow: none !important; }
-.support__links img.kofiimg {
-	height: 16px !important;
-	width: auto !important;
-	border-radius: 0 !important;
-	margin: 0 .4rem 0 0 !important;
-}
-
-/* The place of the Ko-fi button. The page holds a plain link in the look of
-   the button. assets/site.js loads the widget of Ko-fi and puts its button
-   here. When the script of Ko-fi is blocked, the plain link stays. */
-.support__links .kofi-slot { display: inline-flex; align-items: center; line-height: 0; }
-.support__links a.kofi-link {
+/* Buy Me a Coffee and Ko-fi: plain links drawn here, so that the page
+   loads no script and no picture from another site. */
+.support__links .support-badge {
 	display: inline-flex;
 	align-items: center;
 	height: var(--badge-h);
-	box-sizing: border-box;
-	gap: .4rem;
 	padding: 0 .85rem;
-	border: 0;
 	border-radius: 7px;
-	background: #72a4f2;
-	color: #10151d;
 	font-family: var(--font-sans);
 	font-size: .8rem;
-	font-weight: 700;
+	font-weight: 600;
 	line-height: 1;
+	color: #fff;
 	white-space: nowrap;
 }
-.support__links a.kofi-link svg { width: 16px; height: 16px; flex: none; }
+.support__links .support-badge--bmc { background: #4a5fd9; }
+.support__links .support-badge--kofi { background: #2b6cb8; }
 
 /* Legacy pill button (kept for any other use) */
 .support__btn {

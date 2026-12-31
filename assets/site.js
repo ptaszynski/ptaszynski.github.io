@@ -1159,43 +1159,6 @@
 		});
 	}
 
-	/* ----- Ko-fi button -----
-	   The pages queue the call of the Ko-fi widget (window.kofiQueue). The
-	   script of Ko-fi is loaded here, after the page, so it cannot hold the
-	   page back. The widget writes its button with document.write, which
-	   would replace a finished page, so the text is caught and put into the
-	   slot. When the script is blocked, the plain link of the page stays and
-	   no error is raised. */
-	const KOFI_WIDGET = "https://storage.ko-fi.com/cdn/widget/Widget_2.js";
-
-	function bindKofi() {
-		const queue = window.kofiQueue;
-		const slots = document.querySelectorAll("[data-kofi]");
-		if (!Array.isArray(queue) || !queue.length || !slots.length) return;
-		const script = document.createElement("script");
-		script.src = KOFI_WIDGET;
-		script.async = true;
-		script.onerror = () => { /* blocked or offline: the plain link stays */ };
-		script.onload = () => {
-			const write = document.write, writeln = document.writeln;
-			slots.forEach((slot, i) => {
-				const draw = queue[i] || queue[0];
-				let html = "";
-				try {
-					document.write = document.writeln = (...parts) => { html += parts.join(""); };
-					draw();
-				} catch (e) {
-					html = "";
-				} finally {
-					document.write = write;
-					document.writeln = writeln;
-				}
-				if (/kofi-button/.test(html)) slot.innerHTML = html;
-			});
-		};
-		document.head.appendChild(script);
-	}
-
 	function init() {
 		injectSlot("header", renderHeader());
 		injectSlot("footer", renderFooter());
@@ -1208,7 +1171,6 @@
 		bindHeader();
 		bindSearch();
 		bindCiteLinks();
-		bindKofi();
 		bindProfileToc();
 		bindPortraitRotator();
 		bindLinkCheck();

@@ -2,6 +2,7 @@
 <html lang="en" data-site-depth="1">
 <head>
 	<meta charset="utf-8">
+	<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Admin · Add publication</title>
 	<meta name="robots" content="noindex, nofollow">
@@ -77,8 +78,6 @@
 		.btn-primary { background: var(--accent); color: #fff; }
 		.btn-primary:hover { background: var(--accent-soft); }
 		:root[data-theme="dark"] .btn-primary { color: var(--bg); }
-		.admin-check { display: flex; gap: .5rem; align-items: flex-start; font-family: var(--font-sans); font-size: .85rem; color: var(--ink-soft); margin-top: .5rem; }
-		.admin-check input { width: auto; margin-top: .2rem; }
 		.btn-primary:disabled { background: var(--muted); cursor: not-allowed; }
 		.btn-secondary { background: transparent; color: var(--ink-soft); border-color: var(--line-strong); }
 		.btn-secondary:hover { color: var(--accent); border-color: var(--accent-soft); }
@@ -162,9 +161,8 @@
 		<h2>Sign in with a GitHub Personal Access Token</h2>
 		<p class="muted small">
 			This page is 100% static — there is no backend. To save a new publication, it commits to
-			the GitHub repo via your token, which lives only in your browser
-			and is sent only to <code>api.github.com</code>. The browser keeps the token until
-			you close this tab or window. Tick “Remember on this computer” below to keep it longer.
+			the GitHub repo via your token, which is sent only to <code>api.github.com</code>.
+			The token stays in this browser tab and is forgotten when you close the tab.
 		</p>
 
 		<details class="help">
@@ -188,8 +186,7 @@
 			<label for="pat">Personal access token</label>
 			<div>
 				<input type="password" id="pat" autocomplete="off" placeholder="github_pat_…" spellcheck="false">
-				<p class="hint">Stays in your browser only. Use the masked field; revoke at <a href="https://github.com/settings/tokens?type=beta" rel="noopener" target="_blank">github.com/settings/tokens</a>.</p>
-				<label class="admin-check" for="remember"><input type="checkbox" id="remember"> <span>Remember on this computer. Without the tick, the browser forgets the token when you close this tab or window. With it, the token stays in this browser until you click “Sign out”. Use it only on your own computer.</span></label>
+				<p class="hint">Kept until you close this tab. Use the masked field; revoke at <a href="https://github.com/settings/tokens?type=beta" rel="noopener" target="_blank">github.com/settings/tokens</a>.</p>
 			</div>
 		</div>
 		<div class="admin-row">
@@ -409,26 +406,21 @@
 	}
 
 	// ---------- Token storage ----------
-	// The token is kept for the browser session (sessionStorage): the browser
-	// forgets it when the tab or window is closed. With the tick "Remember on
-	// this computer" it is kept in localStorage until "Sign out". A token that
-	// an earlier version of this page stored in localStorage counts as remembered.
+	// The token is kept for this tab only (sessionStorage). Every page of this
+	// address can read localStorage, so a token that an earlier version of this
+	// page saved there is removed when the page opens.
 	const TOKEN_KEY = "admin_gh_token";
 	const store = (kind) => { try { return window[kind]; } catch (_) { return null; } };
 	const read = (kind, key) => { try { return store(kind).getItem(key) || ""; } catch (_) { return ""; } };
 	const write = (kind, key, value) => { try { store(kind).setItem(key, value); } catch (_) { /* storage is switched off */ } };
 	const drop = (kind, key) => { try { store(kind).removeItem(key); } catch (_) { /* storage is switched off */ } };
+	drop("localStorage", TOKEN_KEY);
 	const LS = {
-		token:  () => read("sessionStorage", TOKEN_KEY) || read("localStorage", TOKEN_KEY),
-		remembered: () => !!read("localStorage", TOKEN_KEY),
+		token:  () => read("sessionStorage", TOKEN_KEY),
 		repo:   () => read("localStorage", "admin_gh_repo")  || guessRepo(),
 		branch: () => read("localStorage", "admin_gh_branch") || "main",
-		set:    (t, r, b, remember) => {
-			if (t) {
-				write("sessionStorage", TOKEN_KEY, t);
-				if (remember) write("localStorage", TOKEN_KEY, t);
-				else drop("localStorage", TOKEN_KEY);
-			}
+		set:    (t, r, b) => {
+			if (t) write("sessionStorage", TOKEN_KEY, t);
 			if (r) write("localStorage", "admin_gh_repo", r);
 			if (b) write("localStorage", "admin_gh_branch", b);
 		},
@@ -673,7 +665,6 @@
 	// ---------- UI binding ----------
 	function paint() {
 		$("#pat").value    = LS.token();
-		$("#remember").checked = LS.remembered();
 		$("#repo").value   = LS.repo();
 		$("#branch").value = LS.branch();
 		const signedIn = !!LS.token();
@@ -691,7 +682,7 @@
 		ghWhoAmI(t)
 			.then(u => ghGet(r, PUB_PATH, b, t).then(_ => u))
 			.then(u => {
-				LS.set(t, r, b, $("#remember").checked);
+				LS.set(t, r, b);
 				setBanner("#auth-status", "ok",
 					"Signed in as ", strong(u.login), ". Repo ", code(`${r}@${b}`), " is reachable.",
 					b === "main" ? " A save to main changes the live site." : "");

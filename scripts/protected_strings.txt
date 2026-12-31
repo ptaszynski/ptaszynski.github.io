@@ -36,7 +36,7 @@ Forefathers’ Eve — How Mickiewicz travelled to the Ainu
 <a rel="me" href="https://www.patreon.com/ptaszynski" title="Patreon">
 <a rel="me" href="https://gumroad.com/michalptaszynski" title="Gumroad">
 <a rel="me" href="https://patronite.pl/ptaszynski" title="Patronite">
-kofiwidget2.init('Support me on Ko-fi', '#72a4f2', 'X7L61ZU4Q9');kofiwidget2.draw();
+<a href="https://ko-fi.com/X7L61ZU4Q9" target="_blank" rel="noopener" title="Support me on Ko-fi">
 
 [profile.htm]
 # Name block
@@ -118,7 +118,7 @@ Scholarship of Government of Japan, Course for Japanese Language and Culture, Ho
 <a rel="me" href="https://www.patreon.com/ptaszynski" title="Patreon">
 <a rel="me" href="https://gumroad.com/michalptaszynski" title="Gumroad">
 <a rel="me" href="https://patronite.pl/ptaszynski" title="Patronite">
-kofiwidget2.init('Support me on Ko-fi', '#72a4f2', 'X7L61ZU4Q9');kofiwidget2.draw();
+<a href="https://ko-fi.com/X7L61ZU4Q9" target="_blank" rel="noopener" title="Support me on Ko-fi">
 
 [ja/index.html]
 # News, April 2026
@@ -133,7 +133,7 @@ kofiwidget2.init('Support me on Ko-fi', '#72a4f2', 'X7L61ZU4Q9');kofiwidget2.dra
 <a rel="me" href="https://www.patreon.com/ptaszynski" title="Patreon">
 <a rel="me" href="https://gumroad.com/michalptaszynski" title="Gumroad">
 <a rel="me" href="https://patronite.pl/ptaszynski" title="Patronite">
-kofiwidget2.init('Support me on Ko-fi', '#72a4f2', 'X7L61ZU4Q9');kofiwidget2.draw();
+<a href="https://ko-fi.com/X7L61ZU4Q9" target="_blank" rel="noopener" title="Support me on Ko-fi">
 
 [ja/profile.htm]
 # Name block
@@ -208,7 +208,7 @@ kofiwidget2.init('Support me on Ko-fi', '#72a4f2', 'X7L61ZU4Q9');kofiwidget2.dra
 <a rel="me" href="https://www.patreon.com/ptaszynski" title="Patreon">
 <a rel="me" href="https://gumroad.com/michalptaszynski" title="Gumroad">
 <a rel="me" href="https://patronite.pl/ptaszynski" title="Patronite">
-kofiwidget2.init('Support me on Ko-fi', '#72a4f2', 'X7L61ZU4Q9');kofiwidget2.draw();
+<a href="https://ko-fi.com/X7L61ZU4Q9" target="_blank" rel="noopener" title="Support me on Ko-fi">
 
 [pl/index.html]
 # News, April 2026
@@ -223,7 +223,7 @@ Rozdział współautorski o badaniach nad językiem ajnuskim z wykorzystaniem AI
 <a rel="me" href="https://www.patreon.com/ptaszynski" title="Patreon">
 <a rel="me" href="https://gumroad.com/michalptaszynski" title="Gumroad">
 <a rel="me" href="https://patronite.pl/ptaszynski" title="Patronite">
-kofiwidget2.init('Support me on Ko-fi', '#72a4f2', 'X7L61ZU4Q9');kofiwidget2.draw();
+<a href="https://ko-fi.com/X7L61ZU4Q9" target="_blank" rel="noopener" title="Support me on Ko-fi">
 
 [pl/profile.htm]
 # Name block
@@ -292,7 +292,7 @@ W ramach Programu Global Centers of Excellence (GCOE) finansowanego przez japoń
 <a rel="me" href="https://www.patreon.com/ptaszynski" title="Patreon">
 <a rel="me" href="https://gumroad.com/michalptaszynski" title="Gumroad">
 <a rel="me" href="https://patronite.pl/ptaszynski" title="Patronite">
-kofiwidget2.init('Support me on Ko-fi', '#72a4f2', 'X7L61ZU4Q9');kofiwidget2.draw();
+<a href="https://ko-fi.com/X7L61ZU4Q9" target="_blank" rel="noopener" title="Support me on Ko-fi">
 
 [assets/publications.json]
 # Links that he added after the migration of May 2026 (p0091: HUSCAP and arXiv, p0095: IEEE Xplore and DOI)
