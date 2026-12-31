@@ -15,6 +15,13 @@ All notable changes to the personal homepage.
 - New file `MAINTENANCE.md`: the routine tasks of the site step by step.
 - `README.md` and `scripts/README.md` describe the policy, and the link
   check is named as monthly.
+- The build leaves `MAINTENANCE.md` out of the published site.
+- `assets/impact_factors.json`: the lock of the yearly update is switched
+  on (`lock_on`). After the first full run, the next full run is possible
+  in the following year.
+- Corrections of the final review: one Polish sentence of the research
+  page, the language mark of the publications card on the Japanese and
+  the Polish home page, and the wave dash in the venue of p0438.
 
 ## 2026-12-31: Photo galleries switched on
 
