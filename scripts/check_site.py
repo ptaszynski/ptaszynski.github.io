@@ -1425,6 +1425,46 @@ def check_data_pages(site, res, entries):
         if sys.path and sys.path[0] == scripts:
             del sys.path[0]
     res.hard_test(name, problems)
+    check_teaching(site, res)
+
+
+def check_teaching(site, res):
+    """assets/teaching.json and the three teaching pages. The pages and the file exist together or not at all."""
+    name = ("the teaching pages and assets/teaching.json exist together, the file has its required fields, every "
+            "course is a course of the profile page of the same language, and the three pages show the same courses")
+    problems = []
+    scripts = os.path.join(site.root, "scripts")
+    sys.path.insert(0, scripts)
+    try:
+        import build_data_pages
+        rel = build_data_pages.TEACHING
+        pages = sorted(build_data_pages.TEACHING_PAGES.values())
+        present = [page for page in pages if page in site.files]
+        if rel not in site.files:
+            problems += ["%s exists without %s" % (page, rel) for page in present]
+        elif len(present) != len(pages):
+            problems.append("%s exists, and these pages are missing: %s"
+                            % (rel, ", ".join(page for page in pages if page not in present)))
+        else:
+            doc = json.loads(site.text(rel))
+            problems += ["%s: %s" % (rel, p) for p in build_data_pages.teaching_problems(doc, site.root)]
+            if not problems:
+                want = ["course-%s" % course["id"] for course in doc["courses"]]
+                for page in pages:
+                    got = re.findall(r'<dt id="(course-[^"]+)"', site.text(page))
+                    if got != want:
+                        problems.append("%s shows %d course(s), and %s lists %d, or their order differs"
+                                        % (page, len(got), rel, len(want)))
+                for page in build_data_pages.differences(site.root):
+                    if page in pages:
+                        problems.append("%s differs from what scripts/build_data_pages.py writes from %s" % (page, rel))
+                res.notes.append("teaching: %d courses on %d pages" % (len(want), len(pages)))
+    except Exception as exc:                                  # a broken data file must fail the test, not the script
+        problems.append("assets/teaching.json or scripts/build_data_pages.py: %s" % exc)
+    finally:
+        if sys.path and sys.path[0] == scripts:
+            del sys.path[0]
+    res.hard_test(name, problems)
 
 
 def check_galleries(site, res):

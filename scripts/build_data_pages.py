@@ -3,6 +3,8 @@
 
   assets/datasets.json   the cards of the sections #datasets and #code of
                          demos.htm, ja/demos.htm and pl/demos.htm
+  assets/teaching.json   the list of courses of teaching.htm, ja/teaching.htm
+                         and pl/teaching.htm (only when the file exists)
 
 A card shows the text of the data file in the language of the page, the licence
 and the DOI of the item, and the line "How to cite" with the entry of
@@ -27,6 +29,11 @@ LANGS = ("en", "ja", "pl")
 DATASETS = "assets/datasets.json"
 PUBLICATIONS = "assets/publications.json"
 DEMOS_PAGES = {"en": "demos.htm", "ja": "ja/demos.htm", "pl": "pl/demos.htm"}
+TEACHING = "assets/teaching.json"
+TEACHING_PAGES = {"en": "teaching.htm", "ja": "ja/teaching.htm", "pl": "pl/teaching.htm"}
+PROFILE_PAGES = {"en": "profile.htm", "ja": "ja/profile.htm", "pl": "pl/profile.htm"}
+# The list of courses stands between these two lines of a teaching page.
+TEACHING_RE = re.compile(r"(\t<!-- data:teaching\b[^>]*-->\n)(.*?)(\t<!-- data:end -->\n)", re.S)
 SECTIONS = ("datasets", "code")
 ITEM_TYPES = ("Dataset", "SoftwareSourceCode", "Link")
 # The pages that exist once for all languages. A link to them from ja/ or pl/ goes one folder up.
@@ -216,8 +223,121 @@ def grid(doc, pubs, section, lang):
     return "\n" + "\n".join(cards)
 
 
+def by_language(value, what, problems, required=LANGS):
+    """True when the value is a text in each language."""
+    if not isinstance(value, dict) or any(not isinstance(value.get(lang), str) or not value[lang].strip()
+                                          for lang in required):
+        problems.append("%s must be a text in each of: %s" % (what, ", ".join(required)))
+        return False
+    return True
+
+
+def profile_courses(root, lang):
+    """The names of the courses in the section "teaching" of the profile page of a language."""
+    with open(os.path.join(root, PROFILE_PAGES[lang]), encoding="utf-8") as fh:
+        text = fh.read()
+    start = text.find('id="teaching"')
+    end = text.find("</section>", start)
+    return set(re.findall(r"<dd><strong>(.*?)</strong>", text[start:end])) if start >= 0 else set()
+
+
+def teaching_problems(doc, root=ROOT):
+    """What is wrong in assets/teaching.json: a list of sentences, empty when the file is sound."""
+    problems = []
+    if not isinstance(doc, dict) or not isinstance(doc.get("courses"), list) or not doc["courses"]:
+        return ['the file must be an object with a list "courses" of at least one course']
+    labels = doc.get("labels") or {}
+    for key in ("since", "syllabus"):
+        by_language(labels.get(key), 'labels: "%s"' % key, problems)
+    for lang in LANGS:
+        if isinstance(labels.get("since"), dict) and "%d" not in str(labels["since"].get(lang)):
+            problems.append('labels: "since" in %s must contain %%d for the year' % lang)
+    syllabus = doc.get("syllabus")
+    if syllabus is not None:
+        if not isinstance(syllabus, dict) or not str(syllabus.get("url", "")).startswith("https://"):
+            problems.append('"syllabus" must have a "url" that starts with https://')
+        else:
+            by_language(syllabus.get("text"), 'syllabus: "text"', problems)
+    seen = set()
+    listed = {lang: profile_courses(root, lang) for lang in LANGS}
+    for n, course in enumerate(doc["courses"], 1):
+        if not isinstance(course, dict):
+            problems.append("course %d is not an object" % n)
+            continue
+        cid = course.get("id")
+        what = "course %s" % (cid or n)
+        if not isinstance(cid, str) or not ID_RE.fullmatch(cid):
+            problems.append('%s: "id" must be lower-case words joined by hyphens' % what)
+        elif cid in seen:
+            problems.append("%s: the id occurs twice" % what)
+        seen.add(cid)
+        if not isinstance(course.get("since"), int) or not 1990 <= course["since"] <= 2100:
+            problems.append('%s: "since" must be a year' % what)
+        by_language(course.get("description"), '%s: "description"' % what, problems)
+        if by_language(course.get("name"), '%s: "name"' % what, problems):
+            for lang in LANGS:
+                if course["name"][lang] not in listed[lang]:
+                    problems.append('%s: the name "%s" is not a course of the section "teaching" of %s'
+                                    % (what, course["name"][lang], PROFILE_PAGES[lang]))
+        if course.get("syllabus") is not None and not str(course["syllabus"]).startswith("https://"):
+            problems.append('%s: "syllabus" must start with https://' % what)
+    return problems
+
+
+def read_teaching(root=ROOT):
+    """The data file of the teaching pages, or None when the repository has no such file."""
+    path = os.path.join(root, TEACHING)
+    if not os.path.exists(path):
+        return None
+    with open(path, encoding="utf-8") as fh:
+        doc = json.load(fh)
+    problems = teaching_problems(doc, root)
+    if problems:
+        raise ValueError("%s: %s" % (TEACHING, "; ".join(problems)))
+    return doc
+
+
+def course_list(doc, lang):
+    lines = ['\t<dl class="course-list">\n']
+    for course in doc["courses"]:
+        link = ""
+        if course.get("syllabus"):
+            link = ' <a class="course-list__syllabus" href="%s" rel="noopener">%s \u2197</a>' % (
+                html.escape(course["syllabus"], quote=True), doc["labels"]["syllabus"][lang])
+        lines.append('\t\t<dt id="course-%s">%s</dt>\n\t\t<dd><strong>%s</strong>%s<br><span class="course-list__details">%s</span></dd>\n'
+                     % (course["id"], doc["labels"]["since"][lang] % course["since"], course["name"][lang], link,
+                        course["description"][lang]))
+    lines.append("\t</dl>\n")
+    if doc.get("syllabus"):
+        lines.append('\t<p class="course-list__source"><a href="%s" rel="noopener">%s \u2197</a></p>\n'
+                     % (html.escape(doc["syllabus"]["url"], quote=True), doc["syllabus"]["text"][lang]))
+    return "".join(lines)
+
+
+def teaching_outputs(root=ROOT):
+    """The text that each teaching page should have. Empty when the repository has no data file."""
+    doc = read_teaching(root)
+    result = {}
+    if doc is None:
+        return result
+    for lang, rel in TEACHING_PAGES.items():
+        with open(os.path.join(root, rel), encoding="utf-8") as fh:
+            text = fh.read()
+        if len(TEACHING_RE.findall(text)) != 1:
+            raise ValueError("%s: expected exactly one pair of the lines <!-- data:teaching ... --> and "
+                             "<!-- data:end -->" % rel)
+        result[rel] = TEACHING_RE.sub(lambda m: m.group(1) + course_list(doc, lang) + m.group(3), text)
+    return result
+
+
 def outputs(root=ROOT):
     """The text that each page should have: {path: text}."""
+    result = demos_outputs(root)
+    result.update(teaching_outputs(root))
+    return result
+
+
+def demos_outputs(root=ROOT):
     pubs = read_publications(root)
     doc = read_datasets(root, pubs)
     result = {}

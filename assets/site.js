@@ -216,7 +216,7 @@
 	// needs to walk up one level back to the EN root.
 	const TRANSLATED_PAGES = new Set([
 		"index.html", "contact.htm",
-		"profile.htm", "research.htm", "demos.htm",
+		"profile.htm", "research.htm", "demos.htm", "teaching.htm",
 	]);
 
 	const LANG_ORDER = ["en", "ja", "pl"];
