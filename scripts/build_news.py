@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Writes the news of the site from assets/news.json.
 
-The script writes feed.xml and the list of news in index.html, ja/index.html
+The script writes feed.xml (with the address of the site from assets/site.json)
+and the list of news in index.html, ja/index.html
 and pl/index.html (the part between <ul class="news-list"> and </ul>). The
 lists in the pages are what a visitor without JavaScript and a search engine
 see. With JavaScript, assets/site.js builds the same list from the same file.
@@ -21,7 +22,7 @@ from email.utils import format_datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SOURCE = "assets/news.json"
-SITE = "https://ptaszynski.github.io/"
+SETTINGS = "assets/site.json"
 PAGES = {"en": "index.html", "ja": "ja/index.html", "pl": "pl/index.html"}
 MONTHS = {
     "en": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
@@ -71,13 +72,22 @@ def xml_text(text):
     return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
-def feed(items):
+def site_address(root=ROOT):
+    """The address of the site with a slash at the end, from base_url of assets/site.json."""
+    with open(os.path.join(root, SETTINGS), encoding="utf-8") as fh:
+        base = str(json.load(fh).get("base_url", "")).strip().rstrip("/")
+    if not re.fullmatch(r"https?://[^/\s]+", base):
+        raise ValueError("%s: base_url must be an address like https://example.org, without a path" % SETTINGS)
+    return base + "/"
+
+
+def feed(items, site):
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">',
            "\t<channel>",
            "\t\t<title>Michal Ptaszynski — News</title>",
-           "\t\t<link>%s</link>" % SITE,
-           '\t\t<atom:link href="%sfeed.xml" rel="self" type="application/rss+xml" />' % SITE,
+           "\t\t<link>%s</link>" % site,
+           '\t\t<atom:link href="%sfeed.xml" rel="self" type="application/rss+xml" />' % site,
            "\t\t<description>Latest news from Michal Ptaszynski — affect analysis, cyberbullying detection, "
            "NLP for low-resource languages.</description>",
            "\t\t<language>en</language>",
@@ -92,7 +102,7 @@ def feed(items):
         out += ["",
                 "\t\t<item>",
                 "\t\t\t<title>%s</title>" % xml_text(item["title"]),
-                "\t\t\t<link>%s#news-%s</link>" % (SITE, item["id"]),
+                "\t\t\t<link>%s#news-%s</link>" % (site, item["id"]),
                 '\t\t\t<guid isPermaLink="false">ptaszynski-news-%s</guid>' % item["id"],
                 "\t\t\t<pubDate>%s</pubDate>" % format_datetime(when),
                 "\t\t\t<description><![CDATA[",
@@ -103,10 +113,10 @@ def feed(items):
     return "\n".join(out)
 
 
-def outputs(root=ROOT):
+def outputs(root=ROOT, site=None):
     """The text that each of the four files should have: {path: text}."""
     items = read_items(root)
-    result = {"feed.xml": feed(items)}
+    result = {"feed.xml": feed(items, site or site_address(root))}
     for lang, rel in PAGES.items():
         with open(os.path.join(root, rel), encoding="utf-8") as fh:
             text = fh.read()

@@ -1,0 +1,48 @@
+{
+  "_comment": "Settings of the whole site. scripts/build.py and scripts/build_news.py read this file. Every absolute address of the site is built from base_url, so a move to another domain changes this one line. See scripts/README.md, part 'The build'.",
+  "base_url": "https://ptaszynski.github.io",
+  "site_name": {
+    "en": "Michal Ptaszynski",
+    "ja": "ミハウ・プタシンスキ",
+    "pl": "Michał Ptaszyński"
+  },
+  "share_image": {
+    "en": "images/share/share-en.png",
+    "ja": "images/share/share-ja.png",
+    "pl": "images/share/share-pl.png"
+  },
+  "kept_as_written": [
+    "repository/demo/"
+  ],
+  "person": {
+    "name": "Michal Ptaszynski",
+    "alternateName": [
+      "Michal E. Ptaszynski",
+      "Michał Ptaszyński",
+      "ミハウ・プタシンスキ"
+    ],
+    "givenName": "Michal",
+    "familyName": "Ptaszynski",
+    "jobTitle": "Professor",
+    "description": "Professor at the Kitami Institute of Technology, Japan. Research in affect analysis, cyberbullying detection, and natural language processing for Japanese and for low-resource languages such as Ainu.",
+    "image": "images/ptaszynski.jpg",
+    "affiliation": {
+      "@type": "CollegeOrUniversity",
+      "name": "Kitami Institute of Technology",
+      "url": "https://www.kitami-it.ac.jp/en/",
+      "address": "Kitami, Hokkaido, Japan"
+    },
+    "sameAs": [
+      "https://orcid.org/0000-0002-1910-9183",
+      "https://scholar.google.com/citations?hl=en&user=LX94fE4AAAAJ",
+      "https://www.semanticscholar.org/author/1731034",
+      "https://dblp.org/pid/77/3761",
+      "https://researchmap.jp/ptaszynski",
+      "https://github.com/ptaszynski/",
+      "https://huggingface.co/ptaszynski",
+      "https://www.linkedin.com/in/michalptaszynski/",
+      "https://twitter.com/mich_ptaszynski",
+      "https://bsky.app/profile/ptaszynski.bsky.social"
+    ]
+  }
+}

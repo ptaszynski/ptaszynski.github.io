@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=1200">
+	<title>Share image of the site</title>
+	<meta name="robots" content="noindex">
+	<!--
+		The picture that a link to the site shows on social media and in chat programs
+		(1200 x 630 px). One variant per language: share-card.html?lang=en, ?lang=ja, ?lang=pl.
+		scripts/share_images.js opens the three variants and saves images/share/share-<lang>.png.
+		The texts are the name, the role, the university and the three research fields
+		of the home pages. After a change here, run the script again. See scripts/README.md.
+	-->
+	<style>
+		html, body { margin: 0; }
+		body {
+			width: 1200px; height: 630px; overflow: hidden;
+			background: #fafaf7; color: #1a1a1a;
+			font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans CJK JP", "IPAPGothic", sans-serif;
+		}
+		.card {
+			box-sizing: border-box; width: 1200px; height: 630px;
+			padding: 72px 80px 0; display: grid; grid-template-columns: 1fr 240px; column-gap: 64px;
+			border-top: 14px solid #1f3a5f;
+		}
+		h1 {
+			margin: 0 0 18px; font-size: 76px; line-height: 1.08; font-weight: 700; letter-spacing: -.01em; color: #1f3a5f;
+			font-family: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, "Hiragino Mincho ProN", "IPAPGothic", serif;
+		}
+		html[lang="ja"] h1 { font-size: 68px; letter-spacing: 0; }
+		.role { margin: 0; font-size: 31px; line-height: 1.35; color: #1a1a1a; }
+		.place { margin: 4px 0 0; font-size: 31px; line-height: 1.35; color: #4a4a4a; }
+		ul { list-style: none; margin: 44px 0 0; padding: 0; }
+		li {
+			font-size: 29px; line-height: 1.3; color: #1a1a1a; margin: 0 0 14px; padding-left: 30px; position: relative;
+		}
+		li::before {
+			content: ""; position: absolute; left: 0; top: .48em; width: 13px; height: 13px; border-radius: 50%; background: #3d6391;
+		}
+		.portrait { align-self: start; margin-top: 6px; }
+		.portrait img {
+			display: block; width: 240px; height: 300px; object-fit: cover; border-radius: 10px;
+			border: 1px solid #cfcabd; box-shadow: 0 4px 16px rgba(0,0,0,.08);
+		}
+		.host {
+			position: absolute; left: 80px; top: 548px; margin: 0;
+			font-size: 25px; color: #636363; font-family: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+		}
+	</style>
+</head>
+<body>
+<div class="card">
+	<div>
+		<h1 id="name">Michal Ptaszynski</h1>
+		<p class="role" id="role">Professor · Faculty of Engineering</p>
+		<p class="place" id="place">Kitami Institute of Technology · Kitami, Japan</p>
+		<ul id="fields">
+			<li>Affect &amp; sentiment analysis</li>
+			<li>Automatic cyberbullying detection</li>
+			<li>NLP for low-resource languages</li>
+		</ul>
+	</div>
+	<div class="portrait"><img src="../images/ptaszynski.jpg" width="240" height="300" alt=""></div>
+</div>
+<p class="host" id="host"></p>
+<script>
+(function () {
+	"use strict";
+	var TEXT = {
+		ja: {
+			name: "ミハウ・プタシンスキ",
+			role: "工学部 教授",
+			place: "北見工業大学（北海道北見市）",
+			fields: ["感情・センチメント分析", "ネットいじめの自動検出", "少資源言語のための自然言語処理"]
+		},
+		pl: {
+			name: "Michał Ptaszyński",
+			role: "Profesor · Wydział Inżynierii",
+			place: "Kitami Institute of Technology · Kitami, Japonia",
+			fields: ["Analiza afektu i sentymentu", "Automatyczne wykrywanie cyberprzemocy", "Przetwarzanie języków o małych zasobach"]
+		}
+	};
+	var lang = new URLSearchParams(location.search).get("lang") || "en";
+	var t = TEXT[lang];
+	if (t) {
+		document.documentElement.lang = lang;
+		document.getElementById("name").textContent = t.name;
+		document.getElementById("role").textContent = t.role;
+		document.getElementById("place").textContent = t.place;
+		document.querySelectorAll("#fields li").forEach(function (li, i) { li.textContent = t.fields[i]; });
+	}
+	// The host of the site, from the setting file.
+	fetch("../assets/site.json").then(function (r) { return r.json(); }).then(function (s) {
+		document.getElementById("host").textContent = String(s.base_url || "").replace(/^https?:\/\//, "");
+		document.body.setAttribute("data-ready", "1");
+	}).catch(function () { document.body.setAttribute("data-ready", "1"); });
+})();
+</script>
+</body>
+</html>
