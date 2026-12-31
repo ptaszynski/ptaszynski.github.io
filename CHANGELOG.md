@@ -2,6 +2,20 @@
 
 All notable changes to the personal homepage.
 
+## 2026-12-31: Answers after the final review
+
+- Profile, memberships: AFNLP and AAR are current ("since"), and AISB
+  (2012–2013), IACAP (2012–2013), ANLP (2008–2023) and IPSJ (2015–2020)
+  have their end years, in the three languages.
+- Japanese and Polish profile: the note under the title is shortened to
+  its first sentence.
+- p0400: the link to the lecture file is labelled "Slides". p0038: the
+  pages are 38-47.
+- qWALS card of the demos page: the journal is abbreviated MAKE.
+- Eight old CAO files without a link are removed from
+  `repository/files/`. The research page links the current release of
+  CAO on GitHub and PyPI.
+
 ## 2026-12-31: Final review, security fixes and maintenance guide
 
 - Buy Me a Coffee and Ko-fi are plain links. The pages load no script

@@ -314,9 +314,9 @@
         "pl": "GitHub · KIT TIP Lab"
       },
       "description": {
-        "en": "Reference implementation of qWALS — language-similarity quantification on WALS features. Used in the 2026 MLKE paper.",
-        "ja": "qWALS の参照実装 — WALS 特徴に基づく言語類似度の定量化ツール。2026 年の MLKE 論文で使用しました。",
-        "pl": "Implementacja referencyjna qWALS — kwantyfikacja podobieństwa języków na podstawie cech WALS. Wykorzystana w artykule MLKE 2026."
+        "en": "Reference implementation of qWALS — language-similarity quantification on WALS features. Used in the 2026 MAKE paper.",
+        "ja": "qWALS の参照実装 — WALS 特徴に基づく言語類似度の定量化ツール。2026 年の MAKE 論文で使用しました。",
+        "pl": "Implementacja referencyjna qWALS — kwantyfikacja podobieństwa języków na podstawie cech WALS. Wykorzystana w artykule MAKE 2026."
       },
       "links": [
         {
