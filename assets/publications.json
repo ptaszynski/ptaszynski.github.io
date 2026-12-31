@@ -1707,6 +1707,7 @@
       "venue": "Journal of Open Research Software, Vol. 5, No. 1, pp. 1-16, 2017",
       "journal": "Journal of Open Research Software",
       "doi": "10.5334/jors.149",
+      "selected": 2,
       "image": null,
       "links": [
         {
@@ -1991,6 +1992,7 @@
       "venue": "Expert Systems With Applications, Vol. 39, Issue 14 (2012), pp. 11576-11582, Elsevier, 2012. doi: 10.1016/j.eswa.2012.04.031",
       "journal": "Expert Systems With Applications",
       "doi": "10.1016/j.eswa.2012.04.031",
+      "selected": 6,
       "image": null,
       "links": [
         {
@@ -2024,6 +2026,7 @@
       "title": "Language Combinatorics: A Sentence Pattern Extraction Architecture Based on Combinatorial Explosion",
       "venue": "International Journal of Computational Linguistics (IJCL), Vol. 2, Issue 1, pp. 24-36, 2011",
       "journal": "International Journal of Computational Linguistics",
+      "selected": 5,
       "image": null,
       "links": [
         {
@@ -2044,6 +2047,7 @@
       "title": "In the Service of Online Order: Tackling Cyber-Bullying with Machine Learning and Affect Analysis",
       "venue": "International Journal of Computational Linguistics Research, Vol. 1, Issue 3, pp. 135-154, 2010",
       "journal": "International Journal of Computational Linguistics Research",
+      "selected": 3,
       "image": null,
       "links": [
         {
@@ -2131,6 +2135,7 @@
       "journal": "IEEE Transactions on Affective Computing",
       "note": "2011 IEEE Sapporo Section Encouragement Award",
       "doi": "10.1109/T-AFFC.2010.3",
+      "selected": 1,
       "image": "images/ieee2012prize_thumb.jpg",
       "links": [
         {
@@ -3143,6 +3148,7 @@
       "venue": "Proceedings of Biologically Inspired Cognitive Architectures 2019 (BICA 2019), pp. 387-392, Aug 16 – 19, 2019, Redmond, Washington",
       "note": "Best Innovative Work; Outstanding Research Award",
       "doi": "10.1007/978-3-030-25719-4_50",
+      "selected": 7,
       "image": "images/BestInnovativeWork_thumb.jpg",
       "links": [
         {
@@ -4055,6 +4061,7 @@
       "authors": "Michal Ptaszynski, Pawel Dybala, Rafal Rzepka, Kenji Araki and Yoshio Momouchi",
       "title": "YACIS: A Five-Billion-Word Corpus of Japanese Blogs Fully Annotated with Syntactic and Affective Information",
       "venue": "In Proceedings of The AISB/IACAP World Congress 2012 in Honour of Alan Turing, 2nd Symposium on Linguistic and Cognitive Approaches To Dialog Agents (LaCATODA 2012), pp. 40-49, 2-6 July 2012, University of Birmingham, Birmingham, UK",
+      "selected": 4,
       "image": null,
       "links": [
         {
@@ -4519,6 +4526,7 @@
       "title": "Disentangling emotions from the Web. Internet in the service of affect analysis",
       "venue": "Proceedings of the Second International Conference on Kansei Engineering & Affective Systems (KEAS'08), pp. 51-56, Nagaoka, Japan, November 2008",
       "note": "Best Student Paper Award",
+      "selected": 8,
       "image": "images/keas2008prize_thumb.png",
       "links": [
         {
