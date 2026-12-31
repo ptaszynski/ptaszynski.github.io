@@ -756,7 +756,12 @@
 				try {
 					const res = await ghPut(r, PUB_PATH, b, t, newText, sha,
 						`Add publication ${id}: ${entry.title.slice(0, 60)}`);
-					saved = { id, commitUrl: res && res.commit && res.commit.html_url };
+					saved = {
+						id,
+						commitUrl: res && res.commit && res.commit.html_url,
+						sha: res && res.commit && res.commit.sha,
+						time: Date.parse(res && res.commit && res.commit.committer && res.commit.committer.date) || Date.now(),
+					};
 				} catch (err) {
 					if (err.status !== 409 || attempt === 3) {
 						if (err.status === 409) throw new Error("The file changed on GitHub during each of three attempts. Please press “Save to GitHub” again.");
@@ -765,17 +770,60 @@
 					setBanner("#form-status", "warn", "The file changed on GitHub in the meantime. Reading it again…");
 				}
 			}
-			setBanner("#form-status", "ok",
+			const savedParts = [
 				"Saved as ", strong(saved.id), ". ",
 				saved.commitUrl ? link(saved.commitUrl, "View commit ↗") : "",
 				" · ", link(`../publications.htm?id=${saved.id}`, "View the entry on the publications page ↗"),
-				b === "main" ? " The live site shows it after the next build of the pages (about a minute)." : "");
+			];
+			if (b === "main") {
+				setBanner("#form-status", "ok", savedParts,
+					" The publication takes about two minutes. Waiting for the live site…");
+				waitForPublication(r, saved, savedParts);
+			} else {
+				setBanner("#form-status", "ok", savedParts);
+			}
 			onReset(true);
 		} catch (err) {
 			setBanner("#form-status", "err", "Save failed: ", err.message);
 		} finally {
 			btn.disabled = false;
 		}
+	}
+
+	// After a save to the live branch, the workflow publish.yml builds and publishes
+	// the site. The built site contains build.json with the commit that it was built
+	// from. This function reads that file every 15 seconds for five minutes.
+	const PUBLISH_WAIT_MS = 5 * 60 * 1000;
+	const PUBLISH_STEP_MS = 15 * 1000;
+	let publishWait = 0;
+	async function waitForPublication(repo, saved, savedParts) {
+		const mine = ++publishWait;
+		const started = Date.now();
+		const shown = () => mine === publishWait && $("#form-status").textContent.includes(saved.id);
+		while (Date.now() - started < PUBLISH_WAIT_MS) {
+			await new Promise((done) => setTimeout(done, PUBLISH_STEP_MS));
+			if (!shown()) return;
+			let info = null;
+			try {
+				const r = await fetch(`../build.json?t=${Date.now()}`, { cache: "no-store" });
+				if (r.status === 404) {
+					// GitHub publishes the branch itself, without the workflow.
+					setBanner("#form-status", "ok", savedParts,
+						" The live site shows it after the next build of the pages (about a minute).");
+					return;
+				}
+				if (r.ok) info = await r.json();
+			} catch (_) { info = null; }
+			if (!shown()) return;
+			if (info && (info.commit === saved.sha || Date.parse(info.commit_time) >= saved.time)) {
+				setBanner("#form-status", "ok", savedParts, " Published: the live site shows the entry.");
+				return;
+			}
+		}
+		if (!shown()) return;
+		setBanner("#form-status", "warn", savedParts,
+			" The live site does not show the entry after five minutes. ",
+			link(`https://github.com/${repo}/actions/workflows/publish.yml`, "See the runs of the publishing workflow ↗"));
 	}
 
 	function init() {
