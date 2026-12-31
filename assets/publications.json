@@ -962,7 +962,7 @@
       "year": 2023,
       "authors": "Michal Ptaszynski",
       "title": "有害情報検出研究の始まり・今・未来",
-      "venue": "知能と情報(日本知能情報ファジィ学会誌), Vol.35, No.3, pp.100-109 (2023)",
+      "venue": "知能と情報(日本知能情報ファジィ学会誌), Vol.35, No.3, pp.38-47 (2023)",
       "journal": "Journal of Japan Society for Fuzzy Theory and Intelligent Informatics",
       "note": "Invited paper",
       "doi": "10.3156/jsoft.35.3_38",
@@ -7203,7 +7203,7 @@
       "image": null,
       "links": [
         {
-          "label": "PDF",
+          "label": "Slides",
           "url": "papers/2011.04.27_NCU-lecture_Ptaszynski.pdf"
         }
       ],
