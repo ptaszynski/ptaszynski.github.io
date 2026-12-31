@@ -4,6 +4,7 @@
     "id": "required. Permanent id of the form p0000. A new entry receives the next free number. Never renumbered.",
     "type": "required. One of: book, journal, conference, local, talk, patent, dissertation, other",
     "year": "required. Whole number, used for sorting and for the filter by year",
+    "date": "optional. The day or the month of the publication or of the event, as YYYY-MM-DD or YYYY-MM (the first day of an event of several days). Its year is the year of the entry. The home pages order the newest publications by this value. Not shown in the list",
     "authors": "required. Names as printed in the publication, in the printed order and script, separated by commas (may be empty for a standard)",
     "authors_alt": "optional. The author line in the second script, where the publication prints two (shown under the authors)",
     "title": "required. Title in its printed capitalisation, without quotation marks around it",
@@ -12,6 +13,7 @@
     "journal": "optional, for the type journal. The name of the journal as assets/impact_factors.json writes it. The page shows the impact factor of that table beside the entry",
     "note": "optional. Award, invited talk or paper, reprint, language of the paper. Two or more notes are separated by '; ' (shown as small labels, written to BibTeX as note)",
     "doi": "optional. The DOI of the publication without the address part, for example 10.1109/T-AFFC.2010.3 (read by BibTeX)",
+    "selected": "optional. A whole number from 1. Marks the entry as a selected publication, and the number fixes its place among the selected ones on the home pages (1 comes first). Each number is used once",
     "image": "cover of the book or of the journal issue, or a photograph shown beside the entry, or null. Never a badge",
     "links": "array of {label, url}. Only links of the entry itself. A link that scripts/open_pdfs.py changed from a local file to the official free PDF has more keys, which the page does not print: 'local' (the earlier address in data/), 'local_label' (the earlier label, when it was not PDF), 'pdf_source' (the name of the official source) and 'checked' (the date of the proof, YYYY-MM-DD)",
     "bibtex": "optional. A complete BibTeX record that replaces the generated one"
@@ -31,6 +33,7 @@
     {
       "type": "book",
       "year": 2026,
+      "date": "2026-04-20",
       "authors": "Kouassi Kouakou Kan Maxime, Michal Ptaszynski, Fumito Masui, Tanjim Mahmud, Tsuyoshi Gotoda, Hirofumi Arai, Chao-Hui Feng, Jun Watanabe",
       "title": "Causal Analysis of Machine Deviations on Espresso Sensory Quality",
       "venue": "Artificial Intelligence for Sustainability and Global Security, Editors: Eunika Mercier-Laurent, Gülgün Kayakutlu, Iwona Chomiak-Orsa, Lukasz Przysucha, Dominique Verdejo, Artificial Intelligence for Sustainability Workshop (AI4S 2025), Revised Selected Papers, pp. 40-50, publ. 20 April 2026, ISBN: 978-3-032-21183-5, Springer",
@@ -453,6 +456,7 @@
     {
       "type": "journal",
       "year": 2026,
+      "date": "2026-12",
       "authors": "Abu Nowhash Chowdhury, Michal Ptaszynski, Fumito Masui, Abu Nowshed Chy",
       "title": "Retrieval-augmented attention focused multimodal learning for propaganda detection in memes",
       "venue": "Natural Language Processing Journal, Vol. 17, Paper ID: 100246, pp. 1-25, 2026",
@@ -470,6 +474,7 @@
     {
       "type": "journal",
       "year": 2026,
+      "date": "2026-05-22",
       "authors": "Juuso Eronen, Zhenzhen Liu, Michal Ptaszynski, Karol Nowakowski, Fumito Masui",
       "title": "Exploring the Effects of Data Volume and Transfer-Language Choice on Transfer Learning with Application to Polish",
       "venue": "Electronics, Vol. 15, Issue 11, Paper ID: 2254, pp. 1-16, 2026",
@@ -491,6 +496,7 @@
     {
       "type": "journal",
       "year": 2026,
+      "date": "2026-04-26",
       "authors": "Kinga Lasek, Michal Ptaszynski, Fumito Masui, Mujahid Khalifah, Juuso Eronen",
       "title": "Mapping Dialectal Landscape: A Sequence-to-Sequence Approach to Japanese Dialect-to-Standard Normalization",
       "venue": "Machine Learning and Knowledge Extraction, Vol. 8, Issue 5, Paper ID: 115, pp. 1-22, 2026",
@@ -512,6 +518,7 @@
     {
       "type": "journal",
       "year": 2026,
+      "date": "2026-03-07",
       "authors": "Juuso Eronen, Michal Ptaszynski, Tomasz Wicherkiewicz, Robert Borges, Katarzyna Janic, Zhenzhen Liu, Tanjim Mahmud, Fumito Masui",
       "title": "Language Models are Polyglots: Language Similarity Predicts Cross-Lingual Transfer Learning Performance",
       "venue": "Machine Learning and Knowledge Extraction, Vol. 8, Issue 3, Paper ID: 65, pp. 1-51, 2026",
@@ -553,6 +560,7 @@
     {
       "type": "journal",
       "year": 2026,
+      "date": "2026-02-21",
       "authors": "Nor Saiful Azam Bin Nor Azmi, Michal Ptaszynski, Fumito Masui, Abu Nowhash Chowdhury",
       "title": "Why So Meme? A Comparative and Explainable Analysis of Multimodal Hateful Meme Detection",
       "venue": "Machine Learning and Knowledge Extraction, Vol. 8, Issue 2, Paper ID: 50, pp. 1-40, 2026",
@@ -578,6 +586,7 @@
     {
       "type": "journal",
       "year": 2026,
+      "date": "2026-03",
       "authors": "Patrycja Tempska, Rafał Urbaniak, Maria Dowgiałło, Michal Ptaszynski, Alan Zajączkowski, Maja Milewska, Gniewosz Leliwa, Michał Marcińczuk, Maciej Brochocki, Michał Wroczyński",
       "title": "Whom to pity, whom to scold? Effects of empathetic and normative AI-assisted interventions on aggressive Reddit users with different activity profiles",
       "venue": "Information Processing & Management, Volume 63, Issue 2, Part A, pp. 1-33, paper ID: 104316, 2026",
@@ -595,6 +604,7 @@
     {
       "type": "journal",
       "year": 2025,
+      "date": "2025-07-15",
       "authors": "Zhenzhen Liu, Juuso Eronen, Fumito Masui, Michal Ptaszynski",
       "title": "Automated evaluation of tourism motivation from Chinese tourists in Japan using transformers",
       "venue": "Current Issues in Tourism, Vol. 2025, Issue: July, pp. 1–21, 2025",
@@ -612,6 +622,7 @@
     {
       "type": "journal",
       "year": 2025,
+      "date": "2025-09-22",
       "authors": "Daichi Azuma, René Meléndez, Michal Ptaszynski, Fumito Masui, Lara Aslan and Juuso Eronen",
       "title": "SVM, BERT, or LLM? A Comparative Study on Multilingual Instructed Deception Detection",
       "venue": "AI, Vol. 6, Issue 9, ID. 239, pp. 1-16, 2025",
@@ -637,6 +648,7 @@
     {
       "type": "journal",
       "year": 2025,
+      "date": "2025-07-11",
       "authors": "Zhenzhen Liu, Juuso Eronen, Fumito Masui, Michal Ptaszynski",
       "title": "Chinese Tourist Motivations for Hokkaido, Japan: A Hybrid Approach Using Transformer Models and Statistical Methods",
       "venue": "Tourism and Hospitality, Vol. 6, Issue 3, ID. 133, pp. 1-23, 2025",
@@ -662,6 +674,7 @@
     {
       "type": "journal",
       "year": 2025,
+      "date": "2025-05-20",
       "authors": "Kit-May Shum, Michal Ptaszynski, Fumito Masui",
       "title": "Big Five Personality Trait Prediction Based on User Comments",
       "venue": "Information, Vol. 16, Issue 5, ID. 418, pp. 1-19, 2025",
@@ -687,6 +700,7 @@
     {
       "type": "journal",
       "year": 2025,
+      "date": "2025-03",
       "authors": "Nor Saiful Azam Bin Nor Azmi, Michal Ptaszynski, Fumito Masui, Juuso Eronen, Karol Nowakowski",
       "title": "Token and part-of-speech fusion for pretraining of transformers with application in automatic cyberbullying detection",
       "venue": "Natural Language Processing Journal, Vol. 10, Issue March 2025, pp. 1-15, 2025",
@@ -1693,6 +1707,7 @@
       "venue": "Journal of Open Research Software, Vol. 5, No. 1, pp. 1-16, 2017",
       "journal": "Journal of Open Research Software",
       "doi": "10.5334/jors.149",
+      "selected": 2,
       "image": null,
       "links": [
         {
@@ -1977,6 +1992,7 @@
       "venue": "Expert Systems With Applications, Vol. 39, Issue 14 (2012), pp. 11576-11582, Elsevier, 2012. doi: 10.1016/j.eswa.2012.04.031",
       "journal": "Expert Systems With Applications",
       "doi": "10.1016/j.eswa.2012.04.031",
+      "selected": 6,
       "image": null,
       "links": [
         {
@@ -2010,6 +2026,7 @@
       "title": "Language Combinatorics: A Sentence Pattern Extraction Architecture Based on Combinatorial Explosion",
       "venue": "International Journal of Computational Linguistics (IJCL), Vol. 2, Issue 1, pp. 24-36, 2011",
       "journal": "International Journal of Computational Linguistics",
+      "selected": 5,
       "image": null,
       "links": [
         {
@@ -2030,6 +2047,7 @@
       "title": "In the Service of Online Order: Tackling Cyber-Bullying with Machine Learning and Affect Analysis",
       "venue": "International Journal of Computational Linguistics Research, Vol. 1, Issue 3, pp. 135-154, 2010",
       "journal": "International Journal of Computational Linguistics Research",
+      "selected": 3,
       "image": null,
       "links": [
         {
@@ -2117,6 +2135,7 @@
       "journal": "IEEE Transactions on Affective Computing",
       "note": "2011 IEEE Sapporo Section Encouragement Award",
       "doi": "10.1109/T-AFFC.2010.3",
+      "selected": 1,
       "image": "images/ieee2012prize_thumb.jpg",
       "links": [
         {
@@ -2289,6 +2308,7 @@
     {
       "type": "conference",
       "year": 2026,
+      "date": "2026-11-09",
       "authors": "Zhenzhen Liu, Fumito Masui, Juuso Eronen, Michal Ptaszynski",
       "title": "Persona and Few-Shot Prompting for Large Language Model-Based Cyber-Social Analysis of Tourism Motivation",
       "venue": "2026 IEEE Cyber Science and Technology Congress (CyberSciTech 2026), pp. 274-281, November 9-13, 2026, Melbourne, Australia",
@@ -2305,6 +2325,7 @@
     {
       "type": "conference",
       "year": 2026,
+      "date": "2026-10-30",
       "authors": "Tanjim Mahmud, Michal Ptaszynski, Juuso Eronen, Fumito Masui",
       "title": "Leveraging Linguistic Similarity for Cross-lingual Cyberbullying Detection in Low-resource Languages and Dialects",
       "venue": "Information Processing & Management Conference 2026 (IP&MC 2026), Wuhan, China, 30 October - 1 November 2026",
@@ -2316,6 +2337,7 @@
     {
       "type": "conference",
       "year": 2026,
+      "date": "2026-10-28",
       "authors": "Nagito Hara, Karol Nowakowski, Michal Ptaszynski, Lloyd Overacker, Masahiro Toyoura",
       "title": "Low-resource machine translation using a general-purpose LLM informed by a dedicated NMT model and lexical resources: A case study on Ainu–Japanese translation",
       "venue": "The Eleventh Conference on Machine Translation (WMT26), pp. 220-238, Budapest, Hungary, 2026.10.28-29",
@@ -2336,6 +2358,7 @@
     {
       "type": "conference",
       "year": 2026,
+      "date": "2026-10-28",
       "authors": "Barathi Ganesh HB, Michal Ptaszynski, Meenakshi Sharma, Jairam R",
       "title": "TIP-RBG-AI: Overcoming Orthographic Discrepancies via Algorithmic Translinear Pipelines and Phylogenetic Script Mapping",
       "venue": "The Eleventh Conference on Machine Translation (WMT26), pp. 2135-2145, Budapest, Hungary, 2026.10.28-29",
@@ -2356,6 +2379,7 @@
     {
       "type": "conference",
       "year": 2026,
+      "date": "2026-07-03",
       "authors": "Barathi Ganesh HB, Michal Ptaszynski, Jairam R, Reshma Unnikrishnan",
       "title": "AURA-ST: Acoustic-Unconstrained Residual Architecture for Speech Translation",
       "venue": "Proceedings of the 23rd International Conference on Spoken Language Translation (IWSLT 2026), pp. 247-254, San Diego, California, US, July 3-4, 2026",
@@ -2380,6 +2404,7 @@
     {
       "type": "conference",
       "year": 2026,
+      "date": "2026-02-26",
       "authors": "Barathi Ganesh HB, Michal Ptaszynski, Rene Melendez, Juuso Eronen",
       "title": "KIT-TIP-NLP at MultiPride: Continual Learning with Multilingual Foundation Model",
       "venue": "EVALITA 2026: 9th Evaluation Campaign of Natural Language Processing and Speech Tools for Italian, Bari, Italy, February 26-27, 2026",
@@ -2399,6 +2424,7 @@
     {
       "type": "conference",
       "year": 2026,
+      "date": "2026-02-26",
       "authors": "Meenakshi, Jairam R, Reshma U, Barathi Ganesh HB, Michal Ptaszynski",
       "title": "RBG-AI at FadeIT: Prompted LLMs with Label Abstraction for Logical Fallacy Detection",
       "venue": "EVALITA 2026: 9th Evaluation Campaign of Natural Language Processing and Speech Tools for Italian, Bari, Italy, February 26-27, 2026",
@@ -2414,6 +2440,7 @@
     {
       "type": "conference",
       "year": 2026,
+      "date": "2026-01-27",
       "authors": "René Meléndez, Michal Ptaszynski, Fumito Masui",
       "title": "PhishLLM: Generating Japanese Phishing Emails to Test Cross-Lingual Generalization in English-Trained Models",
       "venue": "Proceedings of the 10th Linguistic and Cognitive Approaches To Dialog Agents Workshop (LaCATODA 2026), co-located with the 40th Annual AAAI Conference on Artificial Intelligence (AAAI 2026), pp. 71-81. Singapore, January 27, 2026",
@@ -2429,6 +2456,7 @@
     {
       "type": "conference",
       "year": 2026,
+      "date": "2026-01-27",
       "authors": "Yuta Nakajima, Michal Ptaszynski, Fumito Masui",
       "title": "End-to-End Assessment of Product Review Helpfulness Using Subjective and Objective Information",
       "venue": "Proceedings of the 10th Linguistic and Cognitive Approaches To Dialog Agents Workshop (LaCATODA 2026), co-located with the 40th Annual AAAI Conference on Artificial Intelligence (AAAI 2026), pp. 82-93. Singapore, January 27, 2026",
@@ -2444,6 +2472,7 @@
     {
       "type": "conference",
       "year": 2026,
+      "date": "2026-01-27",
       "authors": "Hiroshi Shigenobu, Michal Ptaszynski, Shunsuke Dan, Fumito Masui, Yuzu Uchida, Rafal Rzepka",
       "title": "A Novel Neuro-symbolic Approach to Irony Detection Based on Structural Components of Ironic Statements",
       "venue": "Proceedings of the 10th Linguistic and Cognitive Approaches To Dialog Agents Workshop (LaCATODA 2026), co-located with the 40th Annual AAAI Conference on Artificial Intelligence (AAAI 2026), pp. 172-183. Singapore, January 27, 2026",
@@ -2459,6 +2488,7 @@
     {
       "type": "conference",
       "year": 2025,
+      "date": "2025-11-05",
       "authors": "Barathi Ganesh Hb, Michal Ptaszynski",
       "title": "RBG-AI: Benefits of Multilingual Language Models for Low-Resource Languages",
       "venue": "The Tenth Conference on Machine Translation (WMT25), pp. 1233-1239, Suzhou, China, 2025.11.05-09",
@@ -2479,6 +2509,7 @@
     {
       "type": "conference",
       "year": 2025,
+      "date": "2025-10-29",
       "authors": "Sampath Kumar Reddy Gondesi, Fumito Masui, Shimpei Aihara, Michal Ptaszynski",
       "title": "Rotational Dynamics and Trajectory Prediction of Curling Stones Using Machine Learning Techniques",
       "venue": "2025 IEEE International Workshop on Sport, Technology and Research (STAR), pp. 120-125, Trento, Italy, 29-31 October 2025",
@@ -2499,6 +2530,7 @@
     {
       "type": "conference",
       "year": 2025,
+      "date": "2025-08-16",
       "authors": "Kouassi Kouakou Kan Maxime, Michal Ptaszynski, Fumito Masui, Tanjim Mahmud, Tsuyoshi Gotoda, Hirofumi Arai, Chao-Hui Feng, Jun Watanabe",
       "title": "Causal Analysis of Machine Deviations on Espresso Sensory Quality",
       "venue": "Artificial Intelligence & Sustainability Workshop 2025, organized by IFIP Working Group 12.11 and Working Group 12.13 International Workshops, held during The 34th International Joint Conference on Artificial Intelligence (IJCAI 2025), Montréal, QC, Canada, August 16-17, 2025",
@@ -2514,6 +2546,7 @@
     {
       "type": "conference",
       "year": 2025,
+      "date": "2025-02-23",
       "authors": "Karol Nowakowski, Michal Ptaszynski",
       "title": "Language-Aware and Language-Agnostic Multilingual Speech Recognition with a Single Model",
       "venue": "14th International Conference on Pattern Recognition Applications and Methods (ICPRAM 2025), pp. 808-813, 23-25 February 2025, Porto, Portugal",
@@ -2530,6 +2563,7 @@
     {
       "type": "conference",
       "year": 2025,
+      "date": "2025-05-12",
       "authors": "Nicholas Overacker, James Stine, Michal Ptaszynski, Shingo Yoshizawa, Miho Kobayashi",
       "title": "Fast and Easy Open-Source Stick Diagram Validation with Stixu",
       "venue": "IEEE International Symposium on Asynchronous Circuits and Systems (IEEE ASYNC 2025), 12-14 May 2025, Portland, Oregon, USA",
@@ -3114,6 +3148,7 @@
       "venue": "Proceedings of Biologically Inspired Cognitive Architectures 2019 (BICA 2019), pp. 387-392, Aug 16 – 19, 2019, Redmond, Washington",
       "note": "Best Innovative Work; Outstanding Research Award",
       "doi": "10.1007/978-3-030-25719-4_50",
+      "selected": 7,
       "image": "images/BestInnovativeWork_thumb.jpg",
       "links": [
         {
@@ -4026,6 +4061,7 @@
       "authors": "Michal Ptaszynski, Pawel Dybala, Rafal Rzepka, Kenji Araki and Yoshio Momouchi",
       "title": "YACIS: A Five-Billion-Word Corpus of Japanese Blogs Fully Annotated with Syntactic and Affective Information",
       "venue": "In Proceedings of The AISB/IACAP World Congress 2012 in Honour of Alan Turing, 2nd Symposium on Linguistic and Cognitive Approaches To Dialog Agents (LaCATODA 2012), pp. 40-49, 2-6 July 2012, University of Birmingham, Birmingham, UK",
+      "selected": 4,
       "image": null,
       "links": [
         {
@@ -4490,6 +4526,7 @@
       "title": "Disentangling emotions from the Web. Internet in the service of affect analysis",
       "venue": "Proceedings of the Second International Conference on Kansei Engineering & Affective Systems (KEAS'08), pp. 51-56, Nagaoka, Japan, November 2008",
       "note": "Best Student Paper Award",
+      "selected": 8,
       "image": "images/keas2008prize_thumb.png",
       "links": [
         {
@@ -4548,6 +4585,7 @@
     {
       "type": "local",
       "year": 2026,
+      "date": "2026-11-28",
       "authors": "Kouassi Kouakou Kan Maxime, Michal Ptaszynski, Fumito Masui, Hirofumi Arai, Chao-Hui Feng, Jun Watanabe, Satoko Kubota, Tsuyoshi Gotoda, Tanjim Mahmud, Victor Alex Silaa",
       "authors_alt": "クアシ クアク カン マクシム, プタシンスキ ミハウ, 桝井 文人, 新井 博文, フォン チャオフイ, 渡辺 純, 窪田 さと子, 後藤田 剛, タンジム マハムド, ビクター アレックス シラー",
       "title": "Predicting Espresso Sensory Quality from Extraction Parameter Inconsistencies",
@@ -4561,6 +4599,7 @@
     {
       "type": "local",
       "year": 2026,
+      "date": "2026-09-26",
       "authors": "Abu Nowhash Chowdhury, Michal Ptaszynski",
       "title": "Does Explicitly Providing Factual Context Influence a Vision-Language Model’s Interpretation of Propagandistic Memes?",
       "venue": "北海道NLPミーティング／言語獲得と理解研究会報告 LAU Technical Reports (LAU Summer 2026), pp. 12-15, 2026/9/26-27, 札幌",
@@ -4576,6 +4615,7 @@
     {
       "type": "local",
       "year": 2026,
+      "date": "2026-09-26",
       "authors": "三浦 凜, プタシンスキ ミハウ, 桝井 文人",
       "title": "大規模言語モデルによる有害情報分類の性能分析",
       "venue": "北海道NLPミーティング／言語獲得と理解研究会報告 LAU Technical Reports (LAU Summer 2026), pp. 29-35, 2026/9/26-27, 札幌",
@@ -4591,6 +4631,7 @@
     {
       "type": "local",
       "year": 2026,
+      "date": "2026-09-26",
       "authors": "Lu Wang, ミハウ・プタシンスキ, 桝井文人",
       "title": "多言語感情分類における言語類似性とクロスリンガル転移 ― XLM-R と qWALS を用いた日本語と他言語間の双方向分析 ―",
       "venue": "北海道NLPミーティング／言語獲得と理解研究会報告 LAU Technical Reports (LAU Summer 2026), pp. 47-56, 2026/9/26-27, 札幌",
@@ -4606,6 +4647,7 @@
     {
       "type": "local",
       "year": 2026,
+      "date": "2026-09-26",
       "authors": "今井 涼太, Michal Ptaszynski, 桝井 文人",
       "title": "ラップ曲の押韻抽出に関する研究",
       "venue": "北海道NLPミーティング／言語獲得と理解研究会報告 LAU Technical Reports (LAU Summer 2026), pp. 69-74, 2026/9/26-27, 札幌",
@@ -4621,6 +4663,7 @@
     {
       "type": "local",
       "year": 2026,
+      "date": "2026-09-26",
       "authors": "森 慶文, プタシンスキ ミハウ",
       "title": "LLM による不正会計の自動検知",
       "venue": "北海道NLPミーティング／言語獲得と理解研究会報告 LAU Technical Reports (LAU Summer 2026), pp. 75-82, 2026/9/26-27, 札幌",
@@ -4636,6 +4679,7 @@
     {
       "type": "local",
       "year": 2026,
+      "date": "2026-09-26",
       "authors": "Qingxuan Liang, Michal Ptaszynski",
       "title": "Music Sentiment Analysis Fusing Lyrics and Comments",
       "venue": "北海道NLPミーティング／言語獲得と理解研究会報告 LAU Technical Reports (LAU Summer 2026), pp. 101-104, 2026/9/26-27, 札幌",
@@ -4651,6 +4695,7 @@
     {
       "type": "local",
       "year": 2026,
+      "date": "2026-09-26",
       "authors": "Dominika Krupczak, Paweł Dybała, Michał Ptaszyński",
       "title": "Chatbot samurai – can yakuwarigo serve as a persona prompting tool for creating a more immersive experience for tourists?",
       "venue": "北海道NLPミーティング／言語獲得と理解研究会報告 LAU Technical Reports (LAU Summer 2026), pp. 123-130, 2026/9/26-27, 札幌",
@@ -4666,6 +4711,7 @@
     {
       "type": "local",
       "year": 2026,
+      "date": "2026-09-26",
       "authors": "Victor Alex Silaa, Hirotoshi Honma, Fumito Masui, Michal Ptaszynski, Tomoyoshi Akiba",
       "title": "Geospatial Analysis of Electronic Word-of-Mouth Using Transformer-Based Satisfaction Classification and Place Name Extraction",
       "venue": "北海道NLPミーティング／言語獲得と理解研究会報告 LAU Technical Reports (LAU Summer 2026), pp. 131-136, 2026/9/26-27, 札幌",
@@ -4681,6 +4727,7 @@
     {
       "type": "local",
       "year": 2026,
+      "date": "2026-07-11",
       "authors": "劉 真真, 桝井文人, エロネン ユーソ, プタシンスキ ミハウ",
       "title": "生成 AI を用いた北海道観光地における中国人観光客の観光動機分析",
       "venue": "観光情報学会第22回全国大会講演予稿集, pp.19-20, 2026.07.11, 北見市",
@@ -4691,6 +4738,7 @@
     {
       "type": "local",
       "year": 2026,
+      "date": "2026-07-11",
       "authors": "太田将太郎, 桝井文人, プタシンスキ ミハウ, エロネン ユーソ",
       "title": "北見市の観光資源タイプ別にみた VR 観光体験の有効性検証",
       "venue": "観光情報学会第22回全国大会講演予稿集, pp.17-18, 2026.07.11, 北見市",
@@ -4701,6 +4749,7 @@
     {
       "type": "local",
       "year": 2026,
+      "date": "2026-07-11",
       "authors": "寺地海渡, 桝井文人, プタシンスキ ミハウ",
       "title": "「地方における高付加価値なインバウンド観光地づくり事業」のモデル地域の情報発信に関する実証分析 ～ YouTube データを用いたアプローチ：説明変数の拡張による再分析 ～",
       "venue": "観光情報学会第22回全国大会講演予稿集, pp.13-14, 2026.07.11, 北見市",
@@ -4711,6 +4760,7 @@
     {
       "type": "local",
       "year": 2026,
+      "date": "2026-06-09",
       "authors": "三浦 凜, プタシンスキ・ミハウ, 桝井文人, レネ・メレンデス, 中嶋 悠太",
       "title": "大規模言語モデルを用いた有害文章に対するアノテーション能力の検証",
       "venue": "2026年度 人工知能学会全国大会（第40回）(JSAI 2026), 2Yin-B-09, 2026.06.09, Gメッセ群馬, 高崎市",
@@ -4721,6 +4771,7 @@
     {
       "type": "local",
       "year": 2026,
+      "date": "2026-03",
       "authors": "河邉裕也, 桝井文人, 柳等, 相原伸平, プタシンスキ・ミハウ",
       "title": "実対戦データを用いたカーリングAIへのCNN・DNN導入の検討",
       "venue": "カーリング科学シンポジウム2026, 2026.03",
@@ -4736,6 +4787,7 @@
     {
       "type": "local",
       "year": 2025,
+      "date": "2025-11-29",
       "authors": "Kouassi Kouakou Kan Maxime, Tsuyoshi Gotoda, Michal Ptaszynski, Hirofumi Arai, Chao-Hui Feng, Fumito Masui, Jun Watanabe, Satoko Kubota",
       "authors_alt": "クアシ クアク カン マクシム, 後藤田 剛, プタシンスキ ミハウ, 新井 博文, フォン チャオフイ, 桝井 文人, 渡辺 純, 窪田 さと子",
       "title": "Espresso Extraction Optimization with Data Science",
@@ -4748,6 +4800,7 @@
     {
       "type": "local",
       "year": 2025,
+      "date": "2025-11-27",
       "authors": "Gondesi Sampath Kumar Reddy，Fumito Masui，Shimpei Aihara，Michal Ptaszynski",
       "title": "High-Precision Prediction of Curling Stone Trajectories Using LightGBM with Physics-Informed Features",
       "venue": "情処研報 2025-SI-3, Vol.2025-SI-3 No.13, 2025.11.27, 京都市",
@@ -4758,6 +4811,7 @@
     {
       "type": "local",
       "year": 2025,
+      "date": "2025-09-27",
       "authors": "Kinga Lasek, Lu Wang and Michal Ptaszynski",
       "title": "Breaking stereotypes: is Kansai dialect really so omoroi?",
       "venue": "北海道NLPミーティング／言語獲得と理解研究会報告 LAU Technical Reports (LAU Summer 2025), pp. 1-10, 2025/9/27-28, 函館",
@@ -4768,6 +4822,7 @@
     {
       "type": "local",
       "year": 2025,
+      "date": "2025-09-27",
       "authors": "Gento Nakano, Takatoshi Abe, Hirotoshi Honma, Yoko Nakajima, Michal Ptaszynski, Fumito Masui, Tomoyosi Akiba",
       "title": "AI-Generated Multimedia for Supporting Foreign Care Workers in Understanding Caregiving Onomatopoeia",
       "venue": "北海道NLPミーティング／言語獲得と理解研究会報告 LAU Technical Reports (LAU Summer 2025), pp. 11-15, 2025/9/27-28, 函館",
@@ -4778,6 +4833,7 @@
     {
       "type": "local",
       "year": 2025,
+      "date": "2025-09-27",
       "authors": "Lara Aslan and Michal Ptaszynski",
       "title": "AI News Checker: Browser-Based Fake News Classifier",
       "venue": "北海道NLPミーティング／言語獲得と理解研究会報告 LAU Technical Reports (LAU Summer 2025), pp. 22-25, 2025/9/27-28, 函館",
@@ -4788,6 +4844,7 @@
     {
       "type": "local",
       "year": 2025,
+      "date": "2025-09-27",
       "authors": "Nor Saiful Azam Bin Nor Azmi, Michal Ptaszynski, Fumito Masui",
       "title": "Seems Like Hate: An Explainable Comparison of Language Model, Vision Model and VLM on Hateful Memes",
       "venue": "北海道NLPミーティング／言語獲得と理解研究会報告 LAU Technical Reports (LAU Summer 2025), pp. 26-34, 2025/9/27-28, 函館",
@@ -4798,6 +4855,7 @@
     {
       "type": "local",
       "year": 2025,
+      "date": "2025-09-27",
       "authors": "Rene Melendez and Michal Ptaszynski",
       "title": "Human-centered evaluation of SHAP explanations in phishing detection",
       "venue": "北海道NLPミーティング／言語獲得と理解研究会報告 LAU Technical Reports (LAU Summer 2025), pp. 35-37, 2025/9/27-28, 函館",
@@ -4808,6 +4866,7 @@
     {
       "type": "local",
       "year": 2025,
+      "date": "2025-09-27",
       "authors": "Lu Wang，ミハウ・プタシンスキ，桝井文人",
       "title": "言語モデルを用いた現代日本語テキストにおける感情解析の高精度化",
       "venue": "北海道NLPミーティング／言語獲得と理解研究会報告 LAU Technical Reports (LAU Summer 2025), pp. 52-57, 2025/9/27-28, 函館",
@@ -4818,6 +4877,7 @@
     {
       "type": "local",
       "year": 2025,
+      "date": "2025-09-27",
       "authors": "阿部貴駿，中島陽子，本間宏利，Michal Ptaszynski，桝井文人， 秋葉友良",
       "title": "新人介護職員のための「困りごと」対応方法候補提示システムの開発",
       "venue": "北海道NLPミーティング／言語獲得と理解研究会報告 LAU Technical Reports (LAU Summer 2025), pp. 58-61, 2025/9/27-28, 函館",
@@ -4828,6 +4888,7 @@
     {
       "type": "local",
       "year": 2025,
+      "date": "2025-09-27",
       "authors": "中嶋悠太，プタシンスキ ミハウ，桝井文人",
       "title": "言語モデルを用いたレビューの有用性における特徴分析",
       "venue": "北海道NLPミーティング／言語獲得と理解研究会報告 LAU Technical Reports (LAU Summer 2025), pp. 62-67, 2025/9/27-28, 函館",
@@ -4838,6 +4899,7 @@
     {
       "type": "local",
       "year": 2025,
+      "date": "2025-09-27",
       "authors": "Chang ZiShen, Michal Ptaszynski, Fumito Masui",
       "title": "疑似ラベリングによる皮肉検出データ拡張に関する実験的評価",
       "venue": "北海道NLPミーティング／言語獲得と理解研究会報告 LAU Technical Reports (LAU Summer 2025), pp. 68-71, 2025/9/27-28, 函館",
@@ -4848,6 +4910,7 @@
     {
       "type": "local",
       "year": 2025,
+      "date": "2025-09-27",
       "authors": "田森湧斗，プタシンスキ・ミハウ，桝井文人",
       "title": "大規模言語モデルを用いた個別最適化学習支援システムの研究計画",
       "venue": "北海道NLPミーティング／言語獲得と理解研究会報告 LAU Technical Reports (LAU Summer 2025), pp. 82-85, 2025/9/27-28, 函館",
@@ -4858,6 +4921,7 @@
     {
       "type": "local",
       "year": 2025,
+      "date": "2025-07-31",
       "authors": "藤本 大地, 桝井 文人, 相原 伸平, 柳 等, プタシンスキ ミハウ",
       "title": "カーリングストーンの個体差が挙動に及ぼす影響の定量的分析",
       "venue": "Sports Informatics and Technology 2025（SIT2025）, A3-1, 2025年7月31日（木）〜8月1日（金）, 東京ビッグサイト",
@@ -4878,6 +4942,7 @@
     {
       "type": "local",
       "year": 2025,
+      "date": "2025-07-31",
       "authors": "田所 優一, 桝井 文人, 相原 伸平, 柳 等, プタシンスキ ミハウ",
       "title": "デジタルスコアブックにおけるミスショットの要因分析支援機能の設計",
       "venue": "Sports Informatics and Technology 2025（SIT2025）, 2025年7月31日（木）〜8月1日（金）, 東京ビッグサイト",
@@ -4898,6 +4963,7 @@
     {
       "type": "local",
       "year": 2025,
+      "date": "2025-03-10",
       "authors": "菅原 葵, Karol Nowakowski, Michal Ptaszynski, Nick Overacker",
       "title": "逆翻訳を用いたアイヌ語・日本語機械翻訳の改善における研究",
       "venue": "言語処理学会第31回年次大会(NLP2025), 2025.3.10-14, 長崎市",
@@ -4913,6 +4979,7 @@
     {
       "type": "local",
       "year": 2025,
+      "date": "2025-03-10",
       "authors": "阿部 貴駿, 中島 陽子, 本間 宏利, Michal Ptaszynski, 桝井 文人, 秋葉 友良",
       "title": "介護支援システム:CPRASの開発",
       "venue": "言語処理学会第31回年次大会(NLP2025), 2025.3.10-14, 長崎市",
@@ -4928,6 +4995,7 @@
     {
       "type": "local",
       "year": 2025,
+      "date": "2025-03-08",
       "authors": "張月出，桝井文人，プタシンスキミハウ",
       "title": "アスペクトベース感情分析を活用した訪日外国人観光客による北海道観光地の需要分析",
       "venue": "観光情報学会第27回研究発表会発表論文集, pp.64-67, 2025.03.08, 北九州市",
@@ -4938,6 +5006,7 @@
     {
       "type": "local",
       "year": 2025,
+      "date": "2025-03-08",
       "authors": "太田将太郎，桝井文人，湯瀬裕昭，プタシンスキ・ミハウ",
       "title": "競技経験と地域性を考慮したカーリングVR体験コンテンツの有効性検証",
       "venue": "観光情報学会第27回研究発表会発表論文集, pp.68-71, 2025.03.08, 北九州市",
@@ -4948,6 +5017,7 @@
     {
       "type": "local",
       "year": 2025,
+      "date": "2025-03-03",
       "authors": "藤本大地, 桝井文人, 相原伸平, 柳等, プタシンスキ・ミハウ",
       "title": "カーリングストーンの挙動データに基く個体差に関する定量的分析",
       "venue": "カーリング科学シンポジウム2025, 1-2, 2025.03.03, 調布市",
@@ -4958,6 +5028,7 @@
     {
       "type": "local",
       "year": 2025,
+      "date": "2025-03-03",
       "authors": "河邉裕也, 桝井文人, 柳等, 相原伸平, プタシンスキ・ミハウ",
       "title": "実対戦データを用いたカーリングAIの類似局面検索精度向上とショット精度改善",
       "venue": "カーリング科学シンポジウム2025, 3-2, 2025.03.03, 調布市",
@@ -4968,6 +5039,7 @@
     {
       "type": "local",
       "year": 2025,
+      "date": "2025-03-03",
       "authors": "田所優一, 桝井文人, 相原伸平, 柳等, プタシンスキ・ミハウ",
       "title": "カーリングにおける振り返りミーティング支援を目的としたデジタルスコアブックの機能拡張",
       "venue": "カーリング科学シンポジウム2025, 5-3, 2025.03.03, 調布市",
@@ -6730,6 +6802,7 @@
     {
       "type": "talk",
       "year": 2026,
+      "date": "2026-12-14",
       "authors": "Michal Ptaszynski",
       "title": "Measuring How Languages Resemble Each Other: From Linguistic Typology to Multilingual AI（言語の「似ている」を測る：言語類型論から多言語AIへ）",
       "venue": "SALC Brown Bag Lecture Series, Kyushu University, 2026/12/14",
@@ -6746,6 +6819,7 @@
     {
       "type": "talk",
       "year": 2026,
+      "date": "2026-11-30",
       "authors": "Michal Ptaszynski",
       "title": "In Search for Universal Language Similarity Metric with Application in Multilingual AI",
       "venue": "MOST 2026 mini-conference “AI without Borders”, Institute of Computer Science, Polish Academy of Sciences (IPI PAN), Warsaw, Poland, November 30, 2026",
@@ -6757,6 +6831,7 @@
     {
       "type": "talk",
       "year": 2026,
+      "date": "2026-11-19",
       "authors": "Michal Ptaszynski",
       "title": "How Far Apart Are Two Languages? An Interpretable Measure of Language Distance and What It Predicts for Multilingual AI",
       "venue": "XIV International Scientific and Practical Conference “Global and Regional Problems of Informatization in Society and Nature Management 2026” (GRPI 2026), National University of Life and Environmental Sciences of Ukraine (NUBiP of Ukraine), Kyiv, Ukraine (online), November 19, 2026",
@@ -6768,6 +6843,7 @@
     {
       "type": "talk",
       "year": 2026,
+      "date": "2026-10-15",
       "authors": "プタシンスキ・ミハウ",
       "title": "高校生も分かるChatGPT: その仕組みと使い方における注意点",
       "venue": "北海道湧別高等学校 大学見学 模擬講義, 北見工業大学, 北海道北見市, 2026年10月15日",
@@ -6779,6 +6855,7 @@
     {
       "type": "talk",
       "year": 2026,
+      "date": "2026-09-27",
       "authors": "プタシンスキ・ミハウ",
       "title": "言語類似性指標qWALSの提案及び言語間転移学習性能向上手法への応用",
       "venue": "北海道NLPミーティング／第16回 言語獲得と理解研究会 (LAU 2026), 札幌, 2026年9月27日",
@@ -6795,6 +6872,7 @@
     {
       "type": "talk",
       "year": 2026,
+      "date": "2026-09-01",
       "authors": "プタシンスキ・ミハウ",
       "title": "高校生も分かるChatGPT: その仕組みと使い方における注意点",
       "venue": "SSH最先端科学・海外研究セミナー, 北海道北見北斗高等学校, 北海道北見市, 2026年9月1日",
@@ -6806,6 +6884,7 @@
     {
       "type": "talk",
       "year": 2026,
+      "date": "2026-07-16",
       "authors": "プタシンスキ・ミハウ",
       "title": "高校生も分かるChatGPT: その仕組みと使い方における注意点",
       "venue": "北見工業大学 高校出張講義, 酪農学園大学附属とわの森三愛高等学校（通信制課程）, 北海道江別市, 2026年7月16日",
@@ -6817,6 +6896,7 @@
     {
       "type": "talk",
       "year": 2026,
+      "date": "2026-05-07",
       "authors": "Michal Ptaszynski",
       "title": "Beyond English: How Language Similarity Predicts the Performance of Multilingual AI",
       "venue": "Wykłady mistrzowskie, Wydział Neofilologii, Uniwersytet Wrocławski (Zakład Lingwistyki Korpusowej), online (MS Teams), 2026/05/07",
@@ -7267,6 +7347,7 @@
     {
       "type": "other",
       "year": 2026,
+      "date": "2026-03",
       "authors": "Kouassi Kouakou Kan Maxime, Tsuyoshi Gotoda, Michal Ptaszynski, Hirofumi Arai, Chao-Hui Feng, Fumito Masui, Jun Watanabe, Satoko Kubota",
       "authors_alt": "クアシ クアク カン マクシム, 後藤田 剛, プタシンスキ ミハウ, 新井 博文, フォン チャオフイ, 桝井 文人, 渡辺 純, 窪田 さと子",
       "title": "Espresso Extraction Optimization with Data Science",
@@ -7284,6 +7365,7 @@
     {
       "type": "other",
       "year": 2026,
+      "date": "2026-03",
       "authors": "WANG LU, プタシンスキ ミハウ, 桝井 文人",
       "title": "災害時の細やかな感情理解に向けたTransformerベースの日本語感情分析システムの構築",
       "venue": "SAFER R&D Report, Vol. 6, 2026.3, 地域と歩む防災研究センター（SAFER）",
@@ -7294,6 +7376,7 @@
     {
       "type": "other",
       "year": 2025,
+      "date": "2025-03",
       "authors": "プタシンスキ ミハウ, WANG LU, 桝井 文人",
       "title": "災害時のパニック管理と冷静な意思決定支援に向けた感情分析システムの拡張",
       "venue": "SAFER R&D Report, Vol. 5, 2025.3, 地域と歩む防災研究センター（SAFER）",

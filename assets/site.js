@@ -2,8 +2,10 @@
    Michal Ptaszynski — site script
    - Injects shared header / nav / footer into every page
    - Manages dark-mode toggle (the system setting applies until the visitor clicks)
-   - Site search, the changing portrait with its pause control, the link
-     from a citation to its entry (Research pages)
+   - Site search over the pages and the publications, the changing portrait
+     with its pause control, the link from a citation to its entry (Research pages)
+   - window.sitePubs: the search rules of the publication list, shared with
+     publications.htm
    - Keeps copyright year fresh
    - Multilingual (EN / JA / PL) — the page declares its language
      via <html lang="…">. The language switch finds the other versions
@@ -47,6 +49,7 @@
 			citeLink: "→ in Publications",
 			citeTitle: "Open this entry in the publication list",
 			searchInPubs: "Search publications for",
+			searchAllPubs: "All {n} matching publications",
 			linksChecked: "Links last checked: {date}.",
 			linksMonthly: "Links are checked once a month.",
 			linksReport: "Report",
@@ -94,6 +97,7 @@
 			citeLink: "→ 業績一覧で見る",
 			citeTitle: "業績一覧ページでこの文献を表示",
 			searchInPubs: "業績ページで検索",
+			searchAllPubs: "該当する業績 {n} 件をすべて表示",
 			linksChecked: "リンクの最終確認日：{date}",
 			linksMonthly: "リンクは月に一度確認されます。",
 			linksReport: "レポート",
@@ -141,6 +145,7 @@
 			citeLink: "→ w Publikacjach",
 			citeTitle: "Pokaż tę pozycję na liście publikacji",
 			searchInPubs: "Szukaj w publikacjach",
+			searchAllPubs: "Wszystkie pasujące publikacje ({n})",
 			linksChecked: "Ostatnie sprawdzenie linków: {date}.",
 			linksMonthly: "Linki są sprawdzane raz w miesiącu.",
 			linksReport: "Raport",
@@ -437,7 +442,76 @@
 		return inSubdir() ? "../" : "";
 	}
 
-	let searchState = { index: null, loading: null, failed: false, results: [], cursor: 0, opener: null };
+	/* ----- The search rules of the publication list -----
+	   publications.htm and the search overlay use the same rules, so the
+	   overlay finds the entries that the list shows for the same words. */
+
+	const PUB_TYPE_ORDER = ["book", "journal", "conference", "local", "talk", "patent", "dissertation", "other"];
+	const PUB_TYPE_LABEL = {
+		book: "Books & Chapters", journal: "Journals", conference: "International Conferences",
+		local: "Local / Workshops", talk: "Talks & Lectures", patent: "Patents & Standards",
+		dissertation: "Dissertations", other: "Other",
+	};
+	// An entry with a type that the list does not know is shown under "Other".
+	const pubTypeOf = (p) => (PUB_TYPE_ORDER.includes(p && p.type) ? p.type : "other");
+
+	// Texts are compared without capitals, diacritics and hyphens, so
+	// "Ptaszyński" finds "Ptaszynski" and "low resource" finds "low-resource".
+	const FOLD_PLAIN = { "ł": "l", "ø": "o", "đ": "d", "ß": "ss", "æ": "ae", "œ": "oe", "ı": "i" };
+	const FOLD_HYPHENS = /[\u002d\u00ad\u2010-\u2015\u2212]/g;
+	function fold(s) {
+		return String(s == null ? "" : s).toLowerCase()
+			.replace(/[łøđßæœı]/g, (c) => FOLD_PLAIN[c])
+			.normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
+			.replace(FOLD_HYPHENS, "");
+	}
+
+	// A hyphen of the query divides two words: "low-resource" and "low resource"
+	// find the same entries. The full-width hyphen of a Japanese keyboard
+	// becomes a plain hyphen first.
+	function queryTokens(q) {
+		return fold(String(q == null ? "" : q).normalize("NFKD").replace(FOLD_HYPHENS, " ")).split(/\s+/).filter(Boolean);
+	}
+
+	// The text of an entry that the search reads: title, authors, venue, year,
+	// notes, DOI and type.
+	const PUB_HAY = new WeakMap();
+	function pubHay(p) {
+		let hay = PUB_HAY.get(p);
+		if (hay == null) {
+			const type = pubTypeOf(p);
+			hay = fold([p.title, p.title_alt, p.authors, p.authors_alt, p.venue, p.year, p.note, p.doi,
+				PUB_TYPE_LABEL[type], type].filter((v) => v != null).join(" "));
+			PUB_HAY.set(p, hay);
+		}
+		return hay;
+	}
+
+	function pubMatches(p, q) {
+		const tokens = Array.isArray(q) ? q : queryTokens(q);
+		if (!tokens.length) return true;
+		const hay = pubHay(p);
+		return tokens.every((tok) => hay.includes(tok));
+	}
+
+	// Newer before older: by the year, then by the day or the month where the
+	// entry states it, then by the place in the file.
+	function pubsNewestFirst(list) {
+		// A month without a day stands after the days of that month.
+		const key = (p) => { const d = String(p.date || ""); return d.length === 7 ? d + "-00" : d; };
+		return list.map((p, i) => [p, key(p), i]).sort((a, b) =>
+			((b[0].year || 0) - (a[0].year || 0)) ||
+			(a[1] === b[1] ? 0 : (a[1] < b[1] ? 1 : -1)) ||
+			(a[2] - b[2])).map((x) => x[0]);
+	}
+
+	window.sitePubs = {
+		TYPE_ORDER: PUB_TYPE_ORDER, TYPE_LABEL: PUB_TYPE_LABEL, typeOf: pubTypeOf,
+		fold: fold, queryTokens: queryTokens, hay: pubHay, matches: pubMatches, newestFirst: pubsNewestFirst,
+	};
+
+	const SEARCH_PUBS_MAX = 8;
+	let searchState = { index: null, pubs: null, loading: null, failed: false, results: [], cursor: 0, opener: null };
 
 	// The overlay is a <dialog>: the browser keeps the focus inside it, makes
 	// the page behind it inert, closes it with Escape and returns the focus.
@@ -464,46 +538,88 @@
 		return wrap;
 	}
 
+	// At the first opening the overlay loads the index of the pages and the
+	// list of publications. Each one is used when it has arrived, and a file
+	// that fails is asked for again at the next opening.
 	function loadSearchIndex() {
 		if (searchState.loading) return searchState.loading;
-		searchState.loading = (async () => {
+		const pages = (async () => {
 			try {
 				const r = await fetch(rootPrefix() + "assets/search-index.json", { cache: "no-cache" });
 				if (!r.ok) throw new Error("HTTP " + r.status);
 				const data = await r.json();
 				searchState.index = (data.entries || []).map(e => ({
 					...e,
-					_hay: (e.title + " " + e.snippet + " " + (e.kind || "")).toLowerCase(),
+					_title: fold(e.title),
+					_hay: fold(e.title + " " + e.snippet + " " + (e.kind || "")),
 				}));
 				searchState.failed = false;
+				return true;
 			} catch (e) {
 				console.warn("Search index load failed:", e);
 				searchState.index = [];
 				searchState.failed = true;
-				searchState.loading = null; // the next opening tries again
+				return false;
 			}
-			return searchState.index;
 		})();
+		const pubs = (async () => {
+			try {
+				const r = await fetch(rootPrefix() + "assets/publications.json", { cache: "no-cache" });
+				if (!r.ok) throw new Error("HTTP " + r.status);
+				const data = await r.json();
+				searchState.pubs = pubsNewestFirst((data.publications || [])
+					.filter((p) => p && typeof p === "object" && /^p\d{4}$/.test(p.id || "")));
+				return true;
+			} catch (e) {
+				console.warn("Publication list load failed:", e);
+				searchState.pubs = null;
+				return false;
+			}
+		})();
+		searchState.loading = Promise.all([pages, pubs]).then((ok) => {
+			if (!ok[0] || !ok[1]) searchState.loading = null; // the next opening tries again
+			return searchState.index;
+		});
 		return searchState.loading;
 	}
 
 	function searchQuery(q) {
-		q = (q || "").trim().toLowerCase();
-		if (!q || !searchState.index) return [];
-		const toks = q.split(/\s+/).filter(Boolean);
+		const toks = queryTokens(q);
+		if (!toks.length || !searchState.index) return [];
 		const scored = [];
 		for (const entry of searchState.index) {
 			let score = 0;
 			for (const tok of toks) {
-				const inTitle = entry.title.toLowerCase().includes(tok);
-				const inHay = entry._hay.includes(tok);
-				if (!inHay) { score = -1; break; }
-				score += inTitle ? 3 : 1;
+				if (!entry._hay.includes(tok)) { score = -1; break; }
+				score += entry._title.includes(tok) ? 3 : 1;
 			}
 			if (score > 0) scored.push({ entry, score });
 		}
 		scored.sort((a, b) => b.score - a.score);
 		return scored.slice(0, 24).map(x => x.entry);
+	}
+
+	// The publications that the words find, newest first, as rows of the overlay:
+	// up to eight entries, and then one row that opens the whole list of matches.
+	function searchPublications(q) {
+		const s = t();
+		const toks = queryTokens(q);
+		if (!toks.length || !searchState.pubs) return [];
+		const found = searchState.pubs.filter((p) => pubMatches(p, toks));
+		if (!found.length) return [];
+		const rows = found.slice(0, SEARCH_PUBS_MAX).map((p) => ({
+			kind: p.year ? String(p.year) : "", pub: true,
+			title: p.title || "",
+			snippet: [p.authors, PUB_TYPE_LABEL[pubTypeOf(p)]].filter(Boolean).join(" · "),
+			url: "publications.htm?id=" + p.id,
+		}));
+		rows.push({
+			kind: "→", all: true,
+			title: s.searchAllPubs.replace("{n}", found.length),
+			snippet: "",
+			url: "publications.htm?q=" + encodeURIComponent(String(q).trim()),
+		});
+		return rows;
 	}
 
 	function escHtml(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
@@ -516,11 +632,14 @@
 		return rootPrefix() + entry.url;
 	}
 
+	const jaText = (text) => (/[\u3040-\u30ff\u3400-\u9fff]/.test(String(text == null ? "" : text)) ? ' lang="ja"' : "");
+
 	function renderSearchResults(overlay, query) {
 		const s = t();
 		const box = overlay.querySelector(".site-search-overlay__results");
 		query = (query || "").trim();
-		searchState.results = searchQuery(query);
+		// The pages come first, then the publications.
+		searchState.results = searchQuery(query).concat(searchPublications(query));
 		searchState.cursor = 0;
 
 		if (!query) {
@@ -535,11 +654,15 @@
 		}
 
 		if (!searchState.results.length) {
-			// Offer a publications-page fallback even when nothing in the
-			// site index matches — the user might be searching for a paper.
+			// Without the list of publications, the row opens the search of the
+			// publications page: the visitor may look for a paper.
 			const url = "publications.htm?q=" + encodeURIComponent(query);
-			box.innerHTML =
-				`<p class="site-search-overlay__empty">${escHtml(searchState.failed ? s.searchUnavailable : s.searchNothing)}</p>` +
+			const nothing = `<p class="site-search-overlay__empty">${escHtml(searchState.failed ? s.searchUnavailable : s.searchNothing)}</p>`;
+			if (searchState.pubs) {
+				box.innerHTML = nothing;
+				return;
+			}
+			box.innerHTML = nothing +
 				`<a class="site-search-overlay__result is-fallback is-active" href="${escapeAttr(rootPrefix() + url)}">` +
 					`<span class="site-search-overlay__kind">→</span>` +
 					`<span class="site-search-overlay__body">` +
@@ -551,11 +674,11 @@
 		}
 
 		box.innerHTML = searchState.results.map((r, i) =>
-			`<a class="site-search-overlay__result${i === 0 ? " is-active" : ""}" href="${escapeAttr(searchResultUrl(r))}" data-i="${i}">` +
+			`<a class="site-search-overlay__result${i === 0 ? " is-active" : ""}${r.all ? " is-fallback" : ""}${r.pub ? " is-pub" : ""}" href="${escapeAttr(searchResultUrl(r))}" data-i="${i}">` +
 				`<span class="site-search-overlay__kind">${escHtml(r.kind || "")}</span>` +
 				`<span class="site-search-overlay__body">` +
-					`<strong>${escHtml(r.title)}</strong>` +
-					`<span class="site-search-overlay__snippet">${escHtml(r.snippet || "")}</span>` +
+					`<strong${r.pub ? jaText(r.title) : ""}>${escHtml(r.title)}</strong>` +
+					(r.snippet ? `<span class="site-search-overlay__snippet"${r.pub ? jaText(r.snippet) : ""}>${escHtml(r.snippet)}</span>` : "") +
 				`</span>` +
 			`</a>`
 		).join("");

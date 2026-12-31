@@ -865,8 +865,30 @@
 		return { keys: k, records: records };
 	}
 
+	// The text of a .bib file with the records of the given entries, in the given
+	// order. built is the result of build() for the whole list, so every key is
+	// the key that the list shows. info.filter describes the choice of the
+	// entries and info.date is the day of the download; both go into comment
+	// lines at the top. The text is plain UTF-8 and begins without a byte order mark.
+	function file(pubs, built, info) {
+		const oneLine = (v) => String(v == null ? "" : v).replace(/[\r\n]+/g, " ").trim();
+		const records = [];
+		(pubs || []).forEach((p) => {
+			const rec = built && built.records ? built.records[p.id] : "";
+			if (rec) records.push(rec);
+		});
+		const head = [
+			"% Publications of Michal Ptaszynski",
+			"% Source: " + SITE + "publications.htm",
+			"% Filter: " + (oneLine(info && info.filter) || "all entries"),
+			"% Date: " + oneLine(info && info.date),
+			"% Entries: " + records.length,
+		];
+		return head.join("\n") + "\n\n" + records.join("\n\n") + "\n";
+	}
+
 	return {
-		SITE: SITE, build: build, record: record, keys: keys, explicitKey: explicitKey,
+		SITE: SITE, build: build, record: record, keys: keys, explicitKey: explicitKey, file: file,
 		parseVenue: parseVenue, splitAuthors: splitAuthors, bibAuthors: bibAuthors, bibName: bibName,
 		bibTitle: bibTitle, texEscape: texEscape, ascii: ascii, notAnAddress: notAnAddress,
 	};

@@ -236,6 +236,13 @@
 			<input id="f-year" type="number" min="1980" max="2100" placeholder="2026" required>
 		</div>
 		<div class="admin-row">
+			<label for="f-date">Date</label>
+			<div>
+				<input id="f-date" type="text" placeholder="2026-11-09 or 2026-11 (optional)" pattern="\d{4}-\d{2}(-\d{2})?" spellcheck="false">
+				<p class="hint">Optional. The day or the month of the publication, or the first day of the event, as <code>YYYY-MM-DD</code> or <code>YYYY-MM</code>. Its year is the year above. The home pages order the newest publications by this value. The list does not show it.</p>
+			</div>
+		</div>
+		<div class="admin-row">
 			<label for="f-title">Title</label>
 			<textarea id="f-title" rows="2" required placeholder="Paper title (no surrounding quotes)"></textarea>
 		</div>
@@ -287,6 +294,13 @@
 			<div>
 				<input id="f-doi" type="text" placeholder="10.1109/T-AFFC.2010.3 (optional)" spellcheck="false">
 				<p class="hint">Optional. The DOI without the address part. BibTeX reads the DOI from this field only.</p>
+			</div>
+		</div>
+		<div class="admin-row">
+			<label for="f-selected">Selected, place</label>
+			<div>
+				<input id="f-selected" type="number" min="1" step="1" placeholder="(optional)">
+				<p class="hint">Optional. A whole number from 1 marks the entry as a selected publication. The number is its place in the block "Selected publications" of the home pages, and each number is used once. The marked entries are not repeated among the newest publications.</p>
 			</div>
 		</div>
 		<div class="admin-row">
@@ -531,6 +545,8 @@
 		const text = (sel) => $(sel).value.replace(WS_RUN, " ").replace(WS_ENDS, "");
 		// The fields in the order of the data file. An optional field that is empty is left out.
 		const e = { type: $("#f-type").value, year: parseInt($("#f-year").value, 10) || null };
+		const date = $("#f-date").value.replace(WS_RUN, "");
+		if (date) e.date = date;
 		e.authors = text("#f-authors");
 		if (text("#f-authors-alt")) e.authors_alt = text("#f-authors-alt");
 		e.title = text("#f-title");
@@ -544,6 +560,8 @@
 		// "https://doi.org/10.1/x" and "doi:10.1/x" are stored as "10.1/x".
 		const doi = $("#f-doi").value.replace(WS_RUN, "").replace(/^(?:https?:\/\/(?:dx\.)?doi\.org\/|doi:)/i, "");
 		if (doi) e.doi = doi;
+		const place = $("#f-selected").value.trim();
+		if (place) e.selected = /^[1-9]\d*$/.test(place) ? parseInt(place, 10) : place;
 		e.image = $("#f-image").value.trim() || null;
 		e.links = links;
 		const bib = $("#f-bibtex").value.trim();
@@ -553,6 +571,14 @@
 
 	function validateEntry(e) {
 		const errs = [];
+		// The date: a real day or month, in the year of the entry. A selected place: a whole number from 1.
+		if (e.date !== undefined) {
+			const m = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(e.date);
+			const day = m && new Date(Date.UTC(+m[1], +m[2] - 1, m[3] ? +m[3] : 1));
+			if (!m || day.getUTCMonth() !== +m[2] - 1 || (m[3] && day.getUTCDate() !== +m[3])) errs.push("The date must be a real day or month, written as YYYY-MM-DD or YYYY-MM.");
+			else if (e.year && +m[1] !== e.year) errs.push("The year of the date differs from the year of the entry.");
+		}
+		if (e.selected !== undefined && !Number.isInteger(e.selected)) errs.push("The place among the selected publications must be a whole number from 1.");
 		// The whole text in one pair of quotation marks: the first and the last
 		// character are a pair, and neither of these two marks stands between them.
 		// A quoted word in another kind of mark inside the pair changes nothing.

@@ -1,7 +1,7 @@
 # Checks the site, builds the published site, and publishes it.
 #
 #   check    the tests of the source files (scripts/check_site.py and the others)
-#   build    scripts/build.py writes _site/, and the tests of _site/ run
+#   build    scripts/build.py writes _site/ with the three CV files, and the tests of _site/ run
 #   deploy   publishes _site/ to GitHub Pages
 #   verify   reads the live site and compares it with the commit of the run
 #
@@ -75,10 +75,15 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+      # The build prints the three profile pages to PDF with the Chrome of the
+      # runner. The Japanese file needs a Japanese font, and the test of the
+      # files reads their text with pdftotext.
+      - name: Install a Japanese font and pdftotext
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk poppler-utils
       - name: Run scripts/build.py
-        run: python3 scripts/build.py --out _site
+        run: python3 scripts/build.py --out _site --cv
       - name: Test the built site
-        run: python3 scripts/check_site.py --built _site
+        run: python3 scripts/check_site.py --built _site --cv
       - name: Validate the HTML of the built site
         run: sh scripts/validate_html.sh _site
       - name: Read the address of the site

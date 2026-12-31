@@ -91,6 +91,14 @@
 		</ul>
 	</section>
 
+	<!-- ============== PUBLIKACJE ==============
+	     Obie listy pochodzą z assets/publications.json. Skrypt scripts/build.py wpisuje je przy publikacji strony:
+	     pozycje z polem "selected" oraz pięć najnowszych książek, artykułów w czasopismach i referatów konferencyjnych.
+	     Strona źródłowa nie pokazuje żadnej z tych list.
+	-->
+	<!-- build:home-selected  scripts/build.py writes the selected publications here, when an entry is marked. -->
+	<!-- build:home-newest  scripts/build.py writes the newest publications here. -->
+
 	<!-- ============== O MNIE ============== -->
 	<section aria-labelledby="about-heading">
 		<h2 class="section-heading" id="about-heading">O mnie</h2>

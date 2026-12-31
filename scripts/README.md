@@ -4,7 +4,7 @@ This folder contains the build of the published site, the two checks of the site
 
 | File | Purpose |
 |---|---|
-| `build.py` | Writes the published site to `_site/`: the source files, the tags in the `<head>` of every page, the plain publication list, `sitemap.xml`, `robots.txt` and `build.json`. |
+| `build.py` | Writes the published site to `_site/`: the source files, the tags in the `<head>` of every page, the plain publication list, `sitemap.xml`, `robots.txt` and `build.json`, the publication lists of the home pages and, with `--cv`, the three CV files. |
 | `check_built.py` | The tests of a built site. `check_site.py --built _site` runs them. |
 | `share-card.html`, `share_images.js` | The page and the program that draw the three share images in `images/share/`. |
 | `check_site.py` | Checks the data files, the pages and the links of the site. |
@@ -42,7 +42,7 @@ python3 scripts/build.py --base-url https://example.org    # builds once with an
 python3 scripts/check_site.py --built _site                # tests the built site
 ```
 
-Two builds of the same commit are identical, byte for byte. The script refuses to write into a folder that contains files and no `build.json`, so a wrong `--out` cannot overwrite other work.
+Two builds of the same commit are identical, byte for byte. The CV files of `--cv` are the exception: a PDF carries the time of its printing. The script refuses to write into a folder that contains files and no `build.json`, so a wrong `--out` cannot overwrite other work.
 
 ### assets/site.json
 
@@ -62,18 +62,21 @@ Two builds of the same commit are identical, byte for byte. The script refuses t
 - Into a forwarding page (`links.htm`, `repository/*.htm`): the canonical address of the page that it forwards to.
 - `sitemap.xml` with every page for search engines and the date of the last commit that changed the page or its data file, `robots.txt` with the address of the sitemap, and `build.json` with the commit, its time, the address and the counts.
 - `feed.xml` and the address in `assets/bibtex.js`, with the address of `base_url`.
+- Into the three home pages: the block "Selected publications" with the entries that have the field `selected`, in the order of their numbers, and the block "Newest publications" with the five newest books, journal papers and conference papers (by `year`, then by `date`, then by the place in the file). An entry stands in one block only. Without a marked entry, the first block is not written. Each line links to `publications.htm?id=...`. `build.json` lists the ids of both blocks under `home`.
+- Into the three profile pages: a few lines that only print shows (the number of publications per type, the address of the list, the address of the contact page, and a last line with the address of the page and the date of the commit).
+- With `--cv`: the folder `cv/` with `ptaszynski-cv-en.pdf`, `ptaszynski-cv-ja.pdf` and `ptaszynski-cv-pl.pdf`, and the button "Download CV (PDF)" on each profile page. The files are the built profile pages, printed on A4 by the Chrome of the machine with the print style of `assets/site.css`. The build looks for Chrome under the usual names; the variable `CHROME` names another program. The Japanese file needs a Japanese font on the machine. Without `--cv` the build writes no button and no file, so a machine without Chrome can still build and test the site. `build.json` lists the files under `cv`. A folder `cv/` in the repository stops the build.
 
 The build leaves out `scripts/`, `.github/`, `page-template.html`, `README.md`, `CHANGELOG.md` and the hidden files apart from `.nojekyll`.
 
 ### Slots
 
-The build writes only into named places of a page. A slot is an HTML comment that starts with `build:` and the name of the slot. Every page for search engines has the slot `build:head` after its description. `publications.htm` also has `build:pubs-list` (closed by `build:end`) and `build:pubs-jsonld`. `page-template.html` contains the slot for a new page.
+The build writes only into named places of a page. A slot is an HTML comment that starts with `build:` and the name of the slot. Every page for search engines has the slot `build:head` after its description. `publications.htm` also has `build:pubs-list` (closed by `build:end`) and `build:pubs-jsonld`. Each home page has `build:home-selected` and `build:home-newest`, and each profile page has `build:cv-button` and `build:cv-print`. The build stops when one of these is missing or stands twice. `page-template.html` contains the slot for a new page.
 
 A page for search engines is every page without `<meta name="robots" content="noindex">` and outside the folders of `kept_as_written`. The build stops with a message when such a page lacks the slot, a title, a description or the `lang` attribute, or when it contains a canonical link, a `hreflang` link, a share tag or structured data written by hand. So these tags have one source.
 
 ### The tests of the built site
 
-`python3 scripts/check_site.py --built _site` runs ten tests. Each one passes or fails, without limits:
+`python3 scripts/check_site.py --built _site` runs twelve tests. Each one passes or fails, without limits:
 
 1. `build.json` states the commit, the address and the counts, and the files that are not for the published site are left out.
 2. No page contains an unfilled slot.
@@ -85,6 +88,8 @@ A page for search engines is every page without `<meta name="robots" content="no
 8. The plain publication list has every entry of `assets/publications.json` with its title, authors, venue and link addresses.
 9. No page links to a file that the build leaves out.
 10. `feed.xml`, the BibTeX code and every generated tag use the address of `build.json`.
+11. The three home pages show the selected publications in the order of their numbers, and no such block when no entry is marked. They show the same five newest publications, and each line links to its entry. The test computes both lists itself from the data file.
+12. The profile pages have the lines for print. When the build has CV files, the button of each profile page leads to the file of its language, and each file is a PDF of A4 pages below 2 MB whose text contains the name and every section heading of the page. The Japanese file must contain Japanese characters. The text is read with `pdftotext` (package `poppler-utils`). With the option `--cv` the three files must exist and `pdftotext` must be installed.
 
 The counter `jsonld_authors_unsplit` of the source check counts the author lines that the build cannot split into names (a line with a bracket, a slash, "et al." or "with"). For such an entry, the structured data states the whole line as one name.
 
@@ -104,7 +109,7 @@ The texts of the card are in `scripts/share-card.html`.
 | Job | What it does | When |
 |---|---|---|
 | `check` | `check_site.py`, `bibtex_check.js` and `validate_html.sh` on the source files, with Python 3.9 and with the newest Python | Every pull request, every push to `improvement` and `main`, and a start by hand |
-| `build` | `build.py`, `check_site.py --built _site`, and the HTML validation of the built pages | As above |
+| `build` | Installs a Japanese font and `pdftotext`, then `build.py --cv`, `check_site.py --built _site --cv`, and the HTML validation of the built pages | As above |
 | `deploy` | Publishes `_site/` to GitHub Pages | Only on `main`, only after `check` and `build` passed, and only when the source of GitHub Pages is "GitHub Actions" |
 | `verify` | Waits until `build.json` of the live site shows the commit of the run, then reads `sitemap.xml`, `robots.txt` and the three home pages | After `deploy` |
 
@@ -126,6 +131,8 @@ The workflow reads no secret and uses only actions of GitHub itself. Its default
 | `venue` | Required. Bibliographic text only: journal or event, volume, issue, pages, date, place, publisher, ISBN. Links, link words, shop sentences and `\|\|` are kept out of this field. The text ends without a full stop. |
 | `journal` | Optional, for the type `journal`. The name of the journal as `assets/impact_factors.json` writes it. The page shows the impact factor of that journal beside the entry (see "Yearly impact factor update" below). |
 | `note` | Optional. Award, invited talk or paper, reprint, language of the paper. Two or more notes are separated by a semicolon and a space. The page shows each note as a small label, and BibTeX receives the notes as `note`. |
+| `date` | Optional. The day or the month of the publication or of the event, as `YYYY-MM-DD` or `YYYY-MM` (the first day of an event of several days). Its year is the year of the entry. The home pages order the newest publications by this value. The list does not show it. |
+| `selected` | Optional. A whole number from 1. Marks the entry as a selected publication. The number is the place of the entry in the block "Selected publications" of the home pages, and each number is used once. With a marked entry, the publications page offers the filter "Selected". |
 | `doi` | Optional. The DOI without the address part, for example `10.1109/T-AFFC.2010.3`. BibTeX reads the DOI from this field only. |
 | `image` | The cover of the book or of the journal issue, or a photograph, or `null`. A badge is never a cover. |
 | `links` | A list of `{label, url}` with the links of the entry itself. A link that received the official free PDF in place of a local copy also has the keys `local`, `pdf_source` and `checked`, and sometimes `local_label` (see "The keys of a changed link" below). The page prints only `label` and `url`. |
@@ -212,6 +219,7 @@ The script prints every test with its result. The last line starts with `RESULT:
 | `--add-limit NAME` | Stores the present value as the first limit of the counter `NAME`, which has no limit yet. `--add-limit all` does this for every such counter. |
 | `--root DIR` | Checks the copy of the site in the folder `DIR`. |
 | `--built DIR` | Tests the built site in the folder `DIR` in place of the source files (see "The build"). |
+| `--cv` | With `--built`: the three CV files must be in the built site. |
 | `--test-run` | For the test of a workflow on a work branch: skips the test of the push triggers, and allows `links.yml` and `open-pdfs.yml` the temporary trigger `push`. |
 
 The script reads the list of files from git (tracked files and new files outside the patterns of `.gitignore`). Outside a git clone, the script reads the folder itself and skips the test of the unpublished folders.
@@ -222,6 +230,8 @@ A hard test must always pass.
 
 - `assets/publications.json` parses. Every entry has the fields `id`, `type`, `year`, `authors`, `title`, `venue`, `image` and `links`. The list is not empty. Every id has the form `p0000` and is used once. Every type is one of `book`, `journal`, `conference`, `local`, `talk`, `patent`, `dissertation` and `other`. Every link has a `label` and a `url`. A link has no further key apart from `local`, `local_label`, `pdf_source` and `checked`, each of which is filled with text when it is present, and a link without `local` has none of the other three. Each of the optional fields `authors_alt`, `title_alt`, `note`, `doi` and `bibtex` is either absent or filled with text. A `doi` has the form `10.1234/abc` and ends without a punctuation mark, and a `bibtex` value begins with a record such as `@article{`. The fields `authors`, `title` and `venue` begin and end without white space. White space includes the characters U+0085, U+200B and U+FEFF, which a copied text can contain. The admin page removes the same characters. A title and a parallel title stand without quotation marks around them. A title with two quoted words (`"Smile" and "Laugh"`) passes, and a quoted title that contains a quoted word in another kind of mark fails. A note has no empty part before or after a semicolon. An entry has no field outside the fields of the table above. The counters read only the entries that pass this test.
 - `publications.htm` draws a section for every type of the list above (`TYPE_ORDER` in the page).
+- `assets/site.js` names the same types in the same order (`PUB_TYPE_ORDER`). The search of the site and the list use this order.
+- A `date` has the form `YYYY-MM-DD` or `YYYY-MM` and is a real day or month. A `selected` is a whole number from 1, and no two entries have the same number.
 - `assets/search-index.json` parses and contains at least one address.
 - `feed.xml` parses and is an RSS feed with at least one item.
 - Every HTML file is UTF-8, every tag that needs an end tag is closed, and every end tag has a start tag.
@@ -257,6 +267,7 @@ Counters over `assets/publications.json`:
 | `shared_url` | an address that more than one entry uses and that is absent from `shared_links_allow.txt` |
 | `shared_image` | a cover that more than one entry uses and that is absent from `shared_links_allow.txt` |
 | `link_twice_in_entry` | an address that one entry lists more than once |
+| `date_year_differs` | an entry whose `date` lies in another year than its `year` |
 | `jsonld_authors_unsplit` | an entry whose author line the build cannot split into names (see "The build") |
 | `label_twice_in_entry` | a label that one entry gives to more than one link, so that the reader cannot tell the links apart |
 | `venue_double_pipe` | an entry with `\|\|` in its venue |
@@ -573,6 +584,10 @@ node scripts/bibtex_check.js
 | `--root DIR` | Checks the copy of the site in the folder `DIR`. |
 
 The last line starts with `RESULT: pass` or `RESULT: FAIL`. GitHub runs this check after `check_site.py`.
+
+The button "Download .bib" of `publications.htm` writes the records of the entries that the list shows into one file, with the function `file()` of `assets/bibtex.js`. The file begins with comment lines for the source, the filter, the date and the number of entries. `bibtex_check.js` tests this file for the whole list and for one type.
+
+The rules of the search (comparison without capitals, diacritics and hyphens, every word of the query must occur) are in `assets/site.js` as `window.sitePubs`. The list of `publications.htm` and the search of the site both use them. The search of the site loads `assets/publications.json` when it is first opened, shows up to eight matching publications after the pages, newest first, and one row that opens the publications page with the same query.
 
 ### How a record is built
 

@@ -2,6 +2,32 @@
 
 All notable changes to the personal homepage.
 
+## 2026-12-31: Features for visitors
+
+- Home pages: a block "Newest publications" with the five newest books,
+  journal papers and conference papers, in the three languages. A second
+  block, "Selected publications", shows the entries that carry the new
+  field `selected`. It appears once an entry is marked. Each line links
+  to its entry in the list.
+- Publications page: the button "Download .bib" saves the BibTeX records
+  of the entries that the list shows at the moment (all, one type, one
+  year, a search, or one entry). The filter "Selected" appears once an
+  entry is marked.
+- Search of the site: from every page, the search now also finds
+  publications by title, author, venue, year and type. Pages come first,
+  then up to eight publications, newest first, then one row that opens
+  the full list of matches.
+- CV: each profile page has the button "Download CV (PDF)" in the
+  published site. The three files are the profile pages printed on A4,
+  written by the build (`scripts/build.py --cv`). The print style of the
+  profile pages hides the bars, fixes the portrait and adds the number of
+  publications per type with the address of the list.
+- Data: the new optional fields `date` and `selected` of an entry. The
+  entries of 2025 and 2026 have their date. The admin page has both
+  fields.
+- Checks: tests of the new fields, of the lists of the home pages and of
+  the CV files.
+
 ## 2026-12-31: Generator, publishing workflow and search engines
 
 - Build: `scripts/build.py` copies the hand-written site to `_site/` and

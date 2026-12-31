@@ -253,6 +253,16 @@ if (dump) {
 	const lines = pubs.map((p) => "% " + p.id + " (" + p.type + ")\n" + built.records[p.id]);
 	fs.writeFileSync(dump, lines.join("\n\n") + "\n", "utf8");
 }
+// The file of the button "Download .bib": the whole list, and one part of it.
+[pubs, pubs.filter((p) => p.type === "journal")].forEach((part) => {
+	const text = Bib.file(part, built, { filter: "test", date: "2000-01-01" });
+	const count = (text.match(/^@\w+\{/gm) || []).length;
+	if (count !== part.length) problems.push("the .bib file of " + part.length + " entries has " + count + " records");
+	if (!text.startsWith("% ") || text.charCodeAt(0) === 0xFEFF) problems.push("the .bib file does not begin with a comment line");
+	if (text.indexOf("% Entries: " + part.length + "\n") < 0) problems.push("the .bib file does not state its number of entries");
+	if (/undefined|\[object /.test(text)) problems.push("the .bib file contains a value that is no text");
+	if (!text.endsWith("}\n")) problems.push("the .bib file does not end with a record and a line break");
+});
 const show = option("--show");
 if (show) {
 	console.log(built.records[show] || "No entry with the id " + show);

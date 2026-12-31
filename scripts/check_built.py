@@ -11,7 +11,9 @@ import json
 import os
 import posixpath
 import re
+import shutil
 import struct
+import subprocess
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 
@@ -24,6 +26,14 @@ PUB_TYPES = ("book", "journal", "conference", "local", "talk", "patent", "disser
 SHARE_SIZE = (1200, 630)
 SHARE_MAX_BYTES = 300 * 1024
 PAGE_MAX_BYTES = 1000 * 1000
+HOME_PAGES = {"en": "index.html", "ja": "ja/index.html", "pl": "pl/index.html"}
+CV_PAGES = {"en": "profile.htm", "ja": "ja/profile.htm", "pl": "pl/profile.htm"}
+CV_FILES = {"en": "cv/ptaszynski-cv-en.pdf", "ja": "cv/ptaszynski-cv-ja.pdf", "pl": "cv/ptaszynski-cv-pl.pdf"}
+CV_NAMES = {"en": "Ptaszynski", "ja": "プタシンスキ", "pl": "Ptaszyński"}
+CV_MAX_BYTES = 2 * 1000 * 1000
+A4_POINTS = (595.28, 841.89)
+NEWEST_TYPES = ("book", "journal", "conference")
+NEWEST_COUNT = 5
 
 
 class Head(HTMLParser):
@@ -187,7 +197,89 @@ def ld_nodes(block):
     return found
 
 
-def run_built(root, res, source_root=None):
+def expected_home_lists(entries):
+    """The ids of the selected and of the newest publications, computed here and
+    not taken from the build: the marked entries by their numbers, then the five
+    newest books, journal papers and conference papers that are not marked, by
+    the year, then by the field date, then by the place in the file."""
+    def marked(e):
+        return isinstance(e.get("selected"), int) and not isinstance(e.get("selected"), bool) and e["selected"] > 0
+    selected = [e["id"] for e in sorted((e for e in entries if marked(e)), key=lambda e: e["selected"])]
+    rows = []
+    for place, e in enumerate(entries):
+        if e.get("type") in NEWEST_TYPES and not marked(e):
+            date = str(e.get("date") or "")
+            if len(date) == 7:
+                date += "-00"
+            rows.append((-(e.get("year") or 0), [-ord(c) for c in date.ljust(10, "\0")], place, e["id"]))
+    rows.sort()
+    return selected, [r[3] for r in rows[:NEWEST_COUNT]]
+
+
+def home_blocks(page):
+    """kind -> the ids of one home page, in the order of the page, with the link problems."""
+    found, problems = {}, []
+    for m in re.finditer(r'<section class="home-pubs" id="(selected|newest)-publications"(.*?)</section>', page, re.S):
+        ids = []
+        for item in re.finditer(r'<li data-pub="([^"]*)">(.*?)</li>', m.group(2), re.S):
+            ids.append(item.group(1))
+            if not re.search(r'href="(?:\.\./)?publications\.htm\?id=%s"' % re.escape(item.group(1)), item.group(2)):
+                problems.append("the line of %s does not link to publications.htm?id=%s" % (item.group(1), item.group(1)))
+        if m.group(1) in found:
+            problems.append("two blocks of the kind %s" % m.group(1))
+        found[m.group(1)] = ids
+    return found, problems
+
+
+def squeeze(text):
+    """A text without spaces and in small letters, to compare a heading with the text of a PDF."""
+    return re.sub(r"\s+", "", text).casefold()
+
+
+def cv_problems(root, lang, rel, page):
+    """The problems of one CV file: a PDF of A4 pages below the size limit, whose text
+    has the name and the section headings of the profile page in its language."""
+    problems = []
+    path = os.path.join(root, rel)
+    try:
+        with open(path, "rb") as f:
+            data = f.read()
+    except OSError:
+        return ["%s is missing" % rel], False
+    if not data.startswith(b"%PDF-"):
+        problems.append("%s is not a PDF file" % rel)
+    if len(data) > CV_MAX_BYTES:
+        problems.append("%s has %d bytes, more than %d" % (rel, len(data), CV_MAX_BYTES))
+    boxes = set(re.findall(rb"/MediaBox\s*\[\s*0\s+0\s+([\d.]+)\s+([\d.]+)\s*\]", data))
+    if not boxes:
+        problems.append("%s: no page size was found" % rel)
+    for w, h in boxes:
+        if abs(float(w) - A4_POINTS[0]) > 2 or abs(float(h) - A4_POINTS[1]) > 2:
+            problems.append("%s: a page of %s x %s points, not A4" % (rel, w.decode(), h.decode()))
+    tool = shutil.which("pdftotext")
+    if not tool:
+        return problems, False
+    try:
+        text = subprocess.run([tool, "-enc", "UTF-8", path, "-"], stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                              timeout=120, check=True).stdout.decode("utf-8", "replace")
+    except (OSError, subprocess.SubprocessError) as exc:
+        return problems + ["%s: pdftotext failed: %s" % (rel, exc)], True
+    flat = squeeze(text)
+    if squeeze(CV_NAMES[lang]) not in flat:
+        problems.append("%s: the text does not contain the name %s" % (rel, CV_NAMES[lang]))
+    headings = [re.sub(r"<[^>]+>", "", h) for h in re.findall(r'<h2 class="section-heading"[^>]*>(.*?)</h2>', page, re.S)]
+    if len(headings) < 5:
+        problems.append("%s: the profile page has fewer than five section headings" % CV_PAGES[lang])
+    for h in headings:
+        h = h.replace("&amp;", "&")
+        if squeeze(h) not in flat:
+            problems.append("%s: the text does not contain the heading \"%s\"" % (rel, h.strip()))
+    if lang == "ja" and len(re.findall(r"[\u3040-\u30ff\u4e00-\u9fff]", text)) < 500:
+        problems.append("%s: the text has almost no Japanese characters" % rel)
+    return problems, True
+
+
+def run_built(root, res, source_root=None, with_cv=False):
     """Adds the hard tests of the built site in the folder root to res."""
     root = os.path.abspath(root)
     files = set()
@@ -481,5 +573,60 @@ def run_built(root, res, source_root=None):
             if any(host in v for v in values):
                 problems.append("%s: a generated tag contains the address %s" % (rel, host))
     res.hard_test("built: feed.xml, the BibTeX code and every generated tag use the address of build.json", problems)
+    # The publication lists of the home pages.
+    problems = []
+    want_selected, want_newest = expected_home_lists(entries)
+    for lang, rel in HOME_PAGES.items():
+        try:
+            found, bad = home_blocks(read(root, rel))
+        except OSError as exc:
+            problems.append("%s cannot be read: %s" % (rel, exc))
+            continue
+        problems += ["%s: %s" % (rel, b) for b in bad]
+        if found.get("newest") != want_newest:
+            problems.append("%s: the newest publications are %s, expected %s" % (rel, found.get("newest"), want_newest))
+        if found.get("selected", []) != want_selected:
+            problems.append("%s: the selected publications are %s, expected %s" % (rel, found.get("selected"), want_selected))
+        if not want_selected and "selected" in found:
+            problems.append("%s: has a block of selected publications, and no entry is marked" % rel)
+    stated = info.get("home") if isinstance(info.get("home"), dict) else {}
+    if stated.get("selected") != want_selected or stated.get("newest") != want_newest:
+        problems.append("build.json states other lists than the data file gives")
+    res.hard_test("built: the three home pages show the selected publications in the order of their numbers "
+                  "(no block when none is marked) and the same five newest ones, each linked to its entry", problems)
+
+    # The CV: the button of the profile pages and the three PDF files.
+    problems = []
+    cv_files = info.get("cv") if isinstance(info.get("cv"), list) else []
+    if with_cv and sorted(cv_files) != sorted(CV_FILES.values()):
+        problems.append("build.json does not list the three CV files (the build ran without --cv)")
+    read_text = None
+    for lang, rel in CV_PAGES.items():
+        try:
+            page = read(root, rel)
+        except OSError as exc:
+            problems.append("%s cannot be read: %s" % (rel, exc))
+            continue
+        if page.count('<div class="cv-print">') != 1:
+            problems.append("%s: the lines for the printed CV are missing" % rel)
+        link = 'href="%s%s"' % ("" if lang == "en" else "../", CV_FILES[lang])
+        if cv_files:
+            if page.count(link) != 1:
+                problems.append("%s: the button does not lead to %s" % (rel, CV_FILES[lang]))
+            bad, could_read = cv_problems(root, lang, CV_FILES[lang], page)
+            problems += bad
+            read_text = could_read if read_text is None else (read_text and could_read)
+        elif "cv-button" in page or CV_FILES[lang] in files:
+            problems.append("%s: a CV button or a CV file exists, and build.json lists no CV" % rel)
+    if cv_files and read_text is False:
+        if with_cv or os.environ.get("GITHUB_ACTIONS"):
+            problems.append("pdftotext is not installed, so the text of the CV files was not read")
+        else:
+            res.notes.append("pdftotext is not installed: the text of the CV files was not read")
+    if not cv_files:
+        res.notes.append("the build has no CV files (scripts/build.py --cv prints them)")
+    res.hard_test("built: the profile pages have the lines for print, and with CV files: the button leads to "
+                  "the file of its language, and each file is an A4 PDF below 2 MB with the name and the section headings", problems)
+
     res.notes.append("built site: %d files, %d pages for search engines, %d entries, address %s, commit %s"
                      % (len(files), len(indexable), len(entries), base, str(info.get("commit"))[:7]))
