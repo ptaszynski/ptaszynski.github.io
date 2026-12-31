@@ -1352,6 +1352,26 @@ def check_protected(site, res):
     return total
 
 
+def check_galleries(site, res):
+    """The tests of scripts/galleries.py check, without the image files, which are stored elsewhere."""
+    name = "assets/galleries.json is well formed, and photos.htm and the site search list its galleries"
+    if "assets/galleries.json" not in site.files:
+        res.hard_test(name, ["assets/galleries.json is missing"])
+        return
+    try:
+        import galleries
+        galleries.ROOT = site.root
+        galleries.DATA = os.path.join(site.root, "assets", "galleries.json")
+        galleries.PAGE = os.path.join(site.root, "photos.htm")
+        galleries.INDEX = os.path.join(site.root, "assets", "search-index.json")
+        problems, counts = galleries.problems()
+    except Exception as exc:                                  # a fault of the helper is a failed test
+        res.hard_test(name, ["scripts/galleries.py failed: %s" % exc])
+        return
+    res.hard_test(name, problems)
+    res.notes.append("galleries: %d local galleries, %d external albums, %d photos" % counts)
+
+
 def check_reserved(site, res):
     if not site.from_git:
         res.notes.append("The files were listed without git, so the test of the unpublished folders was skipped.")
@@ -1774,6 +1794,7 @@ def run(root, test_run=False):
     check_site(site, res, entries)
     total = check_protected(site, res)
     check_reserved(site, res)
+    check_galleries(site, res)
     check_workflows(site, res, test_run)
     check_impact_factors(site, res, entries)
     check_tokens(site, res)
