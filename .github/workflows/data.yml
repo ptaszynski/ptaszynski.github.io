@@ -4,9 +4,6 @@
 name: Update citation counts
 
 on:
-  push:
-    branches:
-      - claude/project-thread-bnsxyb
   schedule:
     # 04:43 UTC on the 6th day of every month
     - cron: '43 4 6 * *'
@@ -38,13 +35,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      MODE: ${{ inputs.mode || 'report' }}
+      MODE: ${{ inputs.mode || 'update' }}
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v7
 
       - name: Test the rules against the saved answers
-        run: echo skipped
+        run: python3 scripts/fetch_data.py citations --mode selftest
 
       - name: Ask the sources
         env:
