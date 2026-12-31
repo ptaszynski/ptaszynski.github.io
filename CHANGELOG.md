@@ -2,6 +2,30 @@
 
 All notable changes to the personal homepage.
 
+## 2026-12-31: Catalogue of datasets and code
+
+- Demos pages: the cards of the sections "Datasets & lexicons" and
+  "Code releases" now come from one data file. Each card shows the
+  licence, the DOI where the resource has one, and a line "How to cite"
+  with the paper to cite and links to its entry in the publication
+  list. The cards exist in English, Japanese and Polish.
+- New card: the Polish cyberbullying dataset (CC BY 4.0), with its
+  record at Zenodo (DOI 10.5281/zenodo.7188178), the copy at Hugging
+  Face and the model trained on it.
+- Data: `assets/datasets.json` contains the nine items with their
+  texts, links, creators, licence, version, DOI and related entries.
+  `scripts/build_data_pages.py` writes the cards from the file.
+- Search engines: the build writes structured data (JSON-LD) for each
+  dataset and code release that states a licence: `Dataset` or
+  `SoftwareSourceCode` with name, description, creators, licence,
+  address, version and citation. The YACIS card states no licence, so
+  it keeps its card and gets no structured data.
+- Checks: a hard test for the data file (required fields, description
+  of 50 to 5000 characters, form of a DOI, address of a licence,
+  existing entries) and for the cards, and a test of the structured
+  data in the built pages.
+- Site search: entries for the Polish dataset and for the catalogue.
+
 ## 2026-12-31: Citation counts
 
 - Publications page: an entry with a record on the Google Scholar
