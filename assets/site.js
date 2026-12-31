@@ -38,6 +38,19 @@
 			linksMonthly: "Links are checked once a month.",
 			linksReport: "Report",
 			linksHistory: "History of the checks",
+			gallery: {
+				photos: "{n} photos", photo: "1 photo",
+				back: "All galleries",
+				open: "Open photo {n} of {total}",
+				alt: "Photo {n} of {total}: {title}",
+				counter: "{n} / {total}",
+				prev: "Previous photo", next: "Next photo", close: "Close",
+				viewer: "Photo viewer",
+				unknown: "This page has no gallery with the address “{id}”. All galleries are listed below.",
+				noData: "The list of the galleries could not be loaded.",
+				external: "external album",
+				months: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+			},
 		},
 		ja: {
 			brand: "ミハウ・プタシンスキ",
@@ -60,6 +73,19 @@
 			linksMonthly: "リンクは月に一度確認されます。",
 			linksReport: "レポート",
 			linksHistory: "確認の履歴",
+			gallery: {
+				photos: "写真{n}枚", photo: "写真1枚",
+				back: "ギャラリー一覧",
+				open: "写真 {n} / {total} を開く",
+				alt: "写真 {n} / {total}：{title}",
+				counter: "{n} / {total}",
+				prev: "前の写真", next: "次の写真", close: "閉じる",
+				viewer: "写真ビューア",
+				unknown: "「{id}」というアドレスのギャラリーはありません。以下に全ギャラリーを表示します。",
+				noData: "ギャラリーの一覧を読み込めませんでした。",
+				external: "外部アルバム",
+				months: null,
+			},
 		},
 		pl: {
 			brand: "Michał Ptaszyński",
@@ -82,6 +108,19 @@
 			linksMonthly: "Linki są sprawdzane raz w miesiącu.",
 			linksReport: "Raport",
 			linksHistory: "Historia sprawdzeń",
+			gallery: {
+				photos: "Zdjęć: {n}", photo: "1 zdjęcie",
+				back: "Wszystkie galerie",
+				open: "Otwórz zdjęcie {n} z {total}",
+				alt: "Zdjęcie {n} z {total}: {title}",
+				counter: "{n} / {total}",
+				prev: "Poprzednie zdjęcie", next: "Następne zdjęcie", close: "Zamknij",
+				viewer: "Przeglądarka zdjęć",
+				unknown: "Na tej stronie nie ma galerii o adresie „{id}”. Poniżej znajduje się lista wszystkich galerii.",
+				noData: "Nie udało się wczytać listy galerii.",
+				external: "album zewnętrzny",
+				months: ["sty", "lut", "mar", "kwi", "maj", "cze", "lip", "sie", "wrz", "paź", "lis", "gru"],
+			},
 		},
 	};
 
@@ -117,6 +156,10 @@
 	}
 
 	function t() { return I18N[currentLang()]; }
+
+	// Strings for the scripts of single pages (photos.htm reads the "gallery" block).
+	window.siteStrings = function (lang) { return I18N[lang] || t(); };
+	window.siteLang = currentLang;
 
 	function currentPageName() {
 		const p = location.pathname.split("/").pop();
