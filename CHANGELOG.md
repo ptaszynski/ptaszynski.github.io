@@ -2,6 +2,19 @@
 
 All notable changes to the personal homepage.
 
+## 2026-12-31: Photo galleries switched on
+
+- Photos page: the cards, the thumbnails and the viewer are switched on
+  for all 25 galleries with 1,373 photos (key `online` of
+  `assets/galleries.json`), and the site search finds the galleries again.
+- The image files are kept in the second repository `ptaszynski/photos`,
+  which GitHub Pages publishes at `/photos/`. The photos appear once that
+  repository is public.
+- The viewer shows a caption under 202 photos of three galleries. The
+  captions come from the file names of the old homepage, and captions
+  with a name of a person are left out (key `captions`).
+- The sentence that offered the removal of a photo on request is gone
+  from the page.
 ## 2026-12-31: Visitor statistics switched on, and the file for Search Console
 
 - The count of page views is switched on with the code of the site at

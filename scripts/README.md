@@ -182,7 +182,7 @@ After a deposit at Zenodo, write the version DOI into `doi` and the DOI for all 
 
 `assets/galleries.json` is the only source of the photo galleries. `photos.htm` reads the file in the browser. The page shows one card per gallery, the thumbnails of a gallery at `photos.htm?g=<id>`, and one photo in the viewer at `photos.htm?g=<id>&p=<number>`.
 
-The image files are stored outside the lists of this file, in the folder whose address is the value of `base` (as seen from `photos.htm`, with a closing slash). A photo is `<base><id>/<number>.jpg`, and its thumbnail is `<base><id>/thumbs/<number>.webp`, with three-digit numbers. The site repository never tracks a folder named `photos/`.
+The image files are stored outside the lists of this file, in the folder whose address is the value of `base` (as seen from `photos.htm`, with a closing slash). A photo is `<base><id>/<number>.jpg`, and its thumbnail is `<base><id>/thumbs/<number>.webp`, with three-digit numbers. The site repository never tracks a folder named `photos/`. The files are kept in the second repository `ptaszynski/photos`, with one folder per gallery at its top level. GitHub Pages publishes that repository at `https://ptaszynski.github.io/photos/`, so `base` is `photos/`. The photos are public from the moment at which that repository is public and its Pages are switched on.
 
 The key `online` is `true` when the image files are published at the address of `base`. With `false`, `photos.htm` lists the galleries without links and states that the photos are not online. Set it to `true` and run `render` in the commit that follows the publication of the files.
 
@@ -195,6 +195,7 @@ The key `online` is `true` when the image files are published at the address of 
 | `cover` | Number of the photo on the card, or `0` for a card without a photo. A cover shows a place or a hall, and no person who can be recognised. |
 | `alt` | Optional. Replaces the title in the alternative texts of the photos, when the title contains names of people. |
 | `photos` | One list `[number, width, height]` per photo. `scan` writes these lists. |
+| `captions` | Optional. Texts under single photos in the viewer, as `{"<number>": "<text>"}`. A caption contains no name of a person. |
 | `url` | Only for an album on another site: its `https://` address. Such an entry has no `cover` and no `photos`. |
 
 ```bash
@@ -522,6 +523,7 @@ Some publishers answer a home network and refuse GitHub's network. Their papers 
 
 | Key | Content |
 |---|---|
+| `captions` | Optional. Texts under single photos in the viewer, as `{"<number>": "<text>"}`. A caption contains no name of a person. |
 | `url` | The official address, an `https://` address on a host of the class `official`. |
 | `label` | `PDF`. |
 | `local` | The earlier address in `data/`. `revert` restores the link from this key. |

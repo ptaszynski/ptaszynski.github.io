@@ -280,6 +280,11 @@ def problems(folder=None):
         cover = g.get("cover", 0)
         if not isinstance(cover, int) or (cover and cover not in numbers):
             out.append("%s: 'cover' must be 0 or the number of a listed photo" % where)
+        captions = g.get("captions", {})
+        if not isinstance(captions, dict) or any(
+                not (k.isdigit() and int(k) in numbers and str(int(k)) == k and isinstance(v, str) and v.strip() == v and v)
+                for k, v in captions.items()):
+            out.append("%s: 'captions' maps the number of a listed photo to a text" % where)
         n_photos += len(photos)
         if folder:
             out.extend(file_problems(folder, g, photos))
