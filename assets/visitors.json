@@ -1,0 +1,6 @@
+{
+  "_comment": "Monthly copy of the visitor statistics, so that the numbers stay if the counting service closes. scripts/visitor_stats.py writes this file in the workflow .github/workflows/visitors.yml, once a month, with one object per complete month (UTC). visits is the number of visits that the service counted in the month, and pages gives the number per page of the site. A path with an unusual form, and the paths beyond the first 2000, are added up under (other). No page of the site reads this file. See scripts/README.md, part 'Visitor statistics'.",
+  "service": "goatcounter",
+  "updated": null,
+  "months": {}
+}

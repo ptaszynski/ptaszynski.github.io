@@ -1,0 +1,127 @@
+# Requests the candidate addresses of the free PDF of every paper and stores
+# the report on the branch `reports`. The workflow runs only when it is started
+# by hand. See scripts/README.md, part "open_pdfs.py and the search for free PDFs".
+name: Search free PDFs
+
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: 'Test: check only these entries, separated by commas (empty: all papers)'
+        required: false
+        default: ''
+      addresses:
+        description: 'Hand check: prove these addresses, separated by spaces. An id such as p0001 before an address names its entry'
+        required: false
+        default: ''
+      update:
+        description: 'Second pass: with ids, write "yes" to replace the records of these entries in the report of the branch'
+        required: false
+        default: 'no'
+      branch:
+        description: 'Branch that receives the report files'
+        required: false
+        default: 'reports'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: open-pdfs
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    name: search free PDFs
+    # Only in the repository of the site itself, never in a fork.
+    if: github.repository == 'ptaszynski/ptaszynski.github.io'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      REPORT_BRANCH: ${{ inputs.branch || 'reports' }}
+      IDS: ${{ inputs.ids || '' }}
+      ADDRESSES: ${{ inputs.addresses || '' }}
+      UPDATE: ${{ inputs.update || 'no' }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Choose the report branch
+        run: |
+          # A run can write only to `reports` or to a branch that begins with
+          # `reports-`. A test or a hand check never writes to `reports`. A
+          # second pass (ids with update "yes") replaces the records of its
+          # entries in the report of the branch.
+          case "$REPORT_BRANCH" in
+            *[!a-z0-9-]*) echo "The name of the report branch may contain only small letters, digits and hyphens." >&2; exit 1 ;;
+          esac
+          case "$REPORT_BRANCH" in
+            reports|reports-?*) ;;
+            *) echo "The report branch must be 'reports' or begin with 'reports-'." >&2; exit 1 ;;
+          esac
+          case "$IDS" in
+            *[!p0-9,]*) echo "The ids are written as p0001,p0002 without spaces." >&2; exit 1 ;;
+          esac
+          if [ "$UPDATE" = "yes" ]; then
+            if [ -z "$IDS" ] || [ -n "$ADDRESSES" ]; then
+              echo "A second pass needs ids and no addresses." >&2; exit 1
+            fi
+          elif [ -n "$IDS$ADDRESSES" ] && [ "$REPORT_BRANCH" = "reports" ]; then
+            REPORT_BRANCH=reports-test
+          fi
+          echo "REPORT_BRANCH=$REPORT_BRANCH" >> "$GITHUB_ENV"
+
+      - name: Install pdfinfo and pdftotext
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq poppler-utils
+
+      - name: Request the candidate addresses
+        run: |
+          set -eu
+          mkdir -p "$RUNNER_TEMP/report"
+          if [ -n "$ADDRESSES" ]; then
+            printf '%s\n' "$ADDRESSES" > "$RUNNER_TEMP/addresses.txt"
+            python3 scripts/open_pdfs.py probe --out "$RUNNER_TEMP/report" --addresses "$RUNNER_TEMP/addresses.txt"
+          fi
+          if [ "$UPDATE" = "yes" ]; then
+            git fetch --quiet --depth 1 origin "+refs/heads/$REPORT_BRANCH:refs/remotes/origin/$REPORT_BRANCH"
+            git show "origin/$REPORT_BRANCH:open_pdfs.json" > "$RUNNER_TEMP/earlier.json"
+            python3 scripts/open_pdfs.py scan --out "$RUNNER_TEMP/report" --ids "$IDS" --update "$RUNNER_TEMP/earlier.json"
+          elif [ -n "$IDS" ]; then
+            python3 scripts/open_pdfs.py scan --out "$RUNNER_TEMP/report" --ids "$IDS"
+          elif [ -z "$ADDRESSES" ]; then
+            python3 scripts/open_pdfs.py scan --out "$RUNNER_TEMP/report"
+          fi
+
+      - name: Commit the report to the report branch
+        run: |
+          set -eu
+          out="$RUNNER_TEMP/report-branch"
+          if git ls-remote --exit-code --heads origin "$REPORT_BRANCH" > /dev/null; then
+            git fetch --quiet --depth 1 origin "+refs/heads/$REPORT_BRANCH:refs/remotes/origin/$REPORT_BRANCH"
+            git worktree add --quiet -B "$REPORT_BRANCH" "$out" "origin/$REPORT_BRANCH"
+          else
+            # The first run creates the branch from an empty tree, so that it
+            # shares no commit and no file with the branches of the site.
+            git worktree add --quiet --detach "$out"
+            git -C "$out" switch --quiet --orphan "$REPORT_BRANCH"
+          fi
+          cp "$RUNNER_TEMP"/report/open_pdfs*.json "$RUNNER_TEMP"/report/open_pdfs*.md "$out/"
+          cd "$out"
+          git add open_pdfs*.json open_pdfs*.md
+          if git diff --cached --quiet; then
+            echo "The report is unchanged."
+            exit 0
+          fi
+          # The commit has the identity of the owner of the repository, built at run time.
+          owner="$GITHUB_REPOSITORY_OWNER"
+          git -c user.name="$owner" -c user.email="$owner@users.noreply.github.com" \
+            commit --quiet -m "Search for free PDFs of $(date -u +%Y-%m-%d)"
+          git push --quiet origin "HEAD:refs/heads/$REPORT_BRANCH"
+
+      - name: Show the short report
+        if: always()
+        run: |
+          for f in "$RUNNER_TEMP"/report/open_pdfs*.md; do
+            if [ -f "$f" ]; then cat "$f" >> "$GITHUB_STEP_SUMMARY"; fi
+          done

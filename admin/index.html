@@ -8,6 +8,7 @@
 	<meta name="robots" content="noindex, nofollow">
 
 	<link rel="icon" href="../images/favico.ico" type="image/x-icon">
+	<script>/* The theme, before the page is drawn: the stored choice of the visitor, or the system setting. */(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
 	<link rel="stylesheet" href="../assets/site.css">
 	<script src="../assets/site.js" defer></script>
 
@@ -52,7 +53,8 @@
 			outline-offset: 1px;
 			border-color: var(--accent);
 		}
-		.admin-row .hint {
+		.admin-row .hint,
+		#preview-out .hint {
 			font-family: var(--font-sans);
 			font-size: .75rem;
 			color: var(--muted);
@@ -75,6 +77,7 @@
 		}
 		.btn-primary { background: var(--accent); color: #fff; }
 		.btn-primary:hover { background: var(--accent-soft); }
+		:root[data-theme="dark"] .btn-primary { color: var(--bg); }
 		.btn-primary:disabled { background: var(--muted); cursor: not-allowed; }
 		.btn-secondary { background: transparent; color: var(--ink-soft); border-color: var(--line-strong); }
 		.btn-secondary:hover { color: var(--accent); border-color: var(--accent-soft); }
@@ -142,7 +145,7 @@
 
 <body>
 
-<div data-include="header"></div>
+<div data-include="header"><noscript><nav class="noscript-nav" aria-label="Main menu"><a href="../index.html">Home</a><a href="../profile.htm">Profile</a><a href="../research.htm">Research</a><a href="../publications.htm">Publications</a><a href="../demos.htm">Demos</a><a href="../photos.htm">Photos</a><a href="../contact.htm">Contact</a></nav></noscript></div>
 
 <main id="main" class="page">
 
@@ -197,7 +200,7 @@
 			<label for="branch">Branch</label>
 			<div>
 				<input type="text" id="branch" value="main">
-				<p class="hint">Usually <code>main</code>.</p>
+				<p class="hint">Usually <code>main</code>. A save to <code>main</code> changes the live site.</p>
 			</div>
 		</div>
 
@@ -219,6 +222,7 @@
 				<option value="journal" selected>Journal article</option>
 				<option value="conference">International conference</option>
 				<option value="local">Local conference / workshop</option>
+				<option value="talk">Talk / lecture</option>
 				<option value="patent">Patent / standard</option>
 				<option value="dissertation">Dissertation</option>
 				<option value="other">Other</option>
@@ -229,21 +233,71 @@
 			<input id="f-year" type="number" min="1980" max="2100" placeholder="2026" required>
 		</div>
 		<div class="admin-row">
+			<label for="f-date">Date</label>
+			<div>
+				<input id="f-date" type="text" placeholder="2026-11-09 or 2026-11 (optional)" pattern="\d{4}-\d{2}(-\d{2})?" spellcheck="false">
+				<p class="hint">Optional. The day or the month of the publication, or the first day of the event, as <code>YYYY-MM-DD</code> or <code>YYYY-MM</code>. Its year is the year above. The home pages order the newest publications by this value. The list does not show it.</p>
+			</div>
+		</div>
+		<div class="admin-row">
 			<label for="f-title">Title</label>
 			<textarea id="f-title" rows="2" required placeholder="Paper title (no surrounding quotes)"></textarea>
+		</div>
+		<div class="admin-row">
+			<label for="f-title-alt">Parallel title</label>
+			<div>
+				<textarea id="f-title-alt" rows="2" placeholder="The title in the other language (optional)"></textarea>
+				<p class="hint">Optional. For a publication that prints its title in two languages. The page shows this title under the main title.</p>
+			</div>
 		</div>
 		<div class="admin-row">
 			<label for="f-authors">Authors</label>
 			<div>
 				<textarea id="f-authors" rows="2" required placeholder="First Last, First Middle Last, …"></textarea>
-				<p class="hint">Comma-separated. Each author as <em>First Middle Last</em>. The BibTeX generator converts to <em>Last, First</em>.</p>
+				<p class="hint">Comma-separated, as printed in the publication. BibTeX reads the last word of a name as the family name. Where the family name comes first, write it in capitals (<em>PTASZYNSKI Michal</em>). A name in Japanese script stays whole.</p>
+			</div>
+		</div>
+		<div class="admin-row">
+			<label for="f-authors-alt">Authors, second script</label>
+			<div>
+				<textarea id="f-authors-alt" rows="2" placeholder="The author line in the second script (optional)"></textarea>
+				<p class="hint">Optional. For a publication that prints its author line in two scripts. The page shows this line under the authors.</p>
 			</div>
 		</div>
 		<div class="admin-row">
 			<label for="f-venue">Venue</label>
 			<div>
 				<textarea id="f-venue" rows="3" placeholder="Journal name, Vol., Issue, pages, ISBN/DOI, dates"></textarea>
-				<p class="hint">Anything that goes after the title. Include vol/issue, pages, DOI, ISBN, dates, impact factor, etc.</p>
+				<p class="hint">Bibliographic text only: journal or event, volume, issue, pages, date, place, publisher, ISBN. The DOI and the notes have their own fields, and every link goes into the list of links.</p>
+			</div>
+		</div>
+		<div class="admin-row">
+			<label for="f-journal">Journal</label>
+			<div>
+				<input id="f-journal" type="text" list="f-journal-list" placeholder="Information Processing &amp; Management (optional)">
+				<datalist id="f-journal-list"></datalist>
+				<p class="hint">Optional, for a journal article. The name of the journal as the table <code>assets/impact_factors.json</code> writes it. The page then shows the impact factor of the journal beside the entry. A journal that is new to the table is added with <code>python3 scripts/impact_factors.py add</code>, and shows no value until then.</p>
+			</div>
+		</div>
+		<div class="admin-row">
+			<label for="f-note">Notes</label>
+			<div>
+				<input id="f-note" type="text" placeholder="Best Paper Award; In Japanese (optional)">
+				<p class="hint">Optional. Award, invited talk or paper, reprint, language of the paper. Separate two or more notes with a semicolon and a space. The page shows each note as a small label, and BibTeX receives them as <code>note</code>.</p>
+			</div>
+		</div>
+		<div class="admin-row">
+			<label for="f-doi">DOI</label>
+			<div>
+				<input id="f-doi" type="text" placeholder="10.1109/T-AFFC.2010.3 (optional)" spellcheck="false">
+				<p class="hint">Optional. The DOI without the address part. BibTeX reads the DOI from this field only.</p>
+			</div>
+		</div>
+		<div class="admin-row">
+			<label for="f-selected">Selected, place</label>
+			<div>
+				<input id="f-selected" type="number" min="1" step="1" placeholder="(optional)">
+				<p class="hint">Optional. A whole number from 1 marks the entry as a selected publication. The number is its place in the block "Selected publications" of the home pages, and each number is used once. The marked entries are not repeated among the newest publications.</p>
 			</div>
 		</div>
 		<div class="admin-row">
@@ -256,8 +310,11 @@
 
 		<div class="admin-row" style="grid-template-columns:160px 1fr;">
 			<label>Links</label>
-			<div id="links-rows">
-				<!-- one starter row -->
+			<div>
+				<div id="links-rows">
+					<!-- one starter row -->
+				</div>
+				<p class="hint">A label and an address for each link. In the data file, a link that <code>scripts/open_pdfs.py</code> changed from a local file to the official free PDF has more keys: <code>local</code> (the earlier address in <code>data/</code>), <code>local_label</code>, <code>pdf_source</code> and <code>checked</code>. This form does not write these four keys, and it preserves them when it saves the file. The public page does not print the four keys.</p>
 			</div>
 		</div>
 		<div class="admin-row" style="grid-template-columns:160px 1fr;">
@@ -269,7 +326,7 @@
 			<label>BibTeX override</label>
 			<div>
 				<textarea id="f-bibtex" rows="4" placeholder="Leave blank to auto-generate from the fields above"></textarea>
-				<p class="hint">Optional. If you paste a BibTeX entry here, it'll override the auto-generator on the public page.</p>
+				<p class="hint">Optional. If you paste a BibTeX entry here, it'll override the auto-generator on the public page. “Preview JSON” shows the record that the generator builds from the fields above.</p>
 			</div>
 		</div>
 
@@ -283,6 +340,9 @@
 		<div id="preview-out" hidden>
 			<h3>Preview</h3>
 			<div class="preview-box" id="preview-json"></div>
+			<h3>BibTeX</h3>
+			<div class="preview-box" id="preview-bibtex"></div>
+			<p class="hint">The key receives an ending such as <code>-2</code> when an older entry has the same key.</p>
 		</div>
 	</section>
 
@@ -290,6 +350,7 @@
 
 <div data-include="footer"></div>
 
+<script src="../assets/bibtex.js"></script>
 <script>
 (function () {
 	"use strict";
@@ -306,14 +367,34 @@
 		return el;
 	};
 
-	// The banner takes HTML, so every value from outside goes through esc().
-	const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-
-	function setBanner(elSel, kind, msg) {
+	// A message is written as text. The parts of a message are strings and
+	// nodes (see strong(), code(), link() and br()), so a value from GitHub or
+	// from a field can never become HTML.
+	function setBanner(elSel, kind, ...parts) {
 		const wrap = $(elSel);
-		wrap.innerHTML = `<div class="status-banner ${kind}">${msg}</div>`;
+		const box = document.createElement("div");
+		box.className = "status-banner " + (["ok", "err", "warn"].includes(kind) ? kind : "warn");
+		box.setAttribute("role", kind === "err" ? "alert" : "status");
+		parts.flat().forEach((part) => {
+			if (part == null || part === "") return;
+			box.appendChild(part instanceof Node ? part : document.createTextNode(String(part)));
+		});
+		wrap.replaceChildren(box);
 	}
-	function clearBanner(elSel) { $(elSel).innerHTML = ""; }
+	function clearBanner(elSel) { $(elSel).replaceChildren(); }
+	const node = (tag, text) => { const n = document.createElement(tag); n.textContent = String(text); return n; };
+	const strong = (text) => node("strong", text);
+	const code = (text) => node("code", text);
+	const br = () => document.createElement("br");
+	// A link of a message: only an https address or an address inside the site.
+	function link(href, text) {
+		const a = node("a", text);
+		if (/^https:\/\//.test(href) || /^\.\.\/[\w.?=&-]+$/.test(href)) a.href = href;
+		a.rel = "noopener";
+		a.target = "_blank";
+		return a;
+	}
+	const lines = (list) => list.flatMap((text, i) => (i ? [br(), text] : [text]));
 
 	// ---------- Default repo guess ----------
 	function guessRepo() {
@@ -328,18 +409,24 @@
 	// The token is kept for this tab only (sessionStorage). Every page of this
 	// address can read localStorage, so a token that an earlier version of this
 	// page saved there is removed when the page opens.
-	try { localStorage.removeItem("admin_gh_token"); } catch (_) { /* storage is off */ }
+	const TOKEN_KEY = "admin_gh_token";
+	const store = (kind) => { try { return window[kind]; } catch (_) { return null; } };
+	const read = (kind, key) => { try { return store(kind).getItem(key) || ""; } catch (_) { return ""; } };
+	const write = (kind, key, value) => { try { store(kind).setItem(key, value); } catch (_) { /* storage is switched off */ } };
+	const drop = (kind, key) => { try { store(kind).removeItem(key); } catch (_) { /* storage is switched off */ } };
+	drop("localStorage", TOKEN_KEY);
 	const LS = {
-		token:  () => sessionStorage.getItem("admin_gh_token") || "",
-		repo:   () => localStorage.getItem("admin_gh_repo")  || guessRepo(),
-		branch: () => localStorage.getItem("admin_gh_branch") || "main",
+		token:  () => read("sessionStorage", TOKEN_KEY),
+		repo:   () => read("localStorage", "admin_gh_repo")  || guessRepo(),
+		branch: () => read("localStorage", "admin_gh_branch") || "main",
 		set:    (t, r, b) => {
-			if (t) sessionStorage.setItem("admin_gh_token", t);
-			if (r) localStorage.setItem("admin_gh_repo", r);
-			if (b) localStorage.setItem("admin_gh_branch", b);
+			if (t) write("sessionStorage", TOKEN_KEY, t);
+			if (r) write("localStorage", "admin_gh_repo", r);
+			if (b) write("localStorage", "admin_gh_branch", b);
 		},
 		clear:  () => {
-			sessionStorage.removeItem("admin_gh_token");
+			drop("sessionStorage", TOKEN_KEY);
+			drop("localStorage", TOKEN_KEY);
 			// keep repo/branch — they're not secret
 		},
 	};
@@ -390,8 +477,12 @@
 			body: JSON.stringify(body),
 		});
 		if (!r.ok) {
-			const err = await r.text();
-			throw new Error(`PUT ${path}: HTTP ${r.status} – ${err.slice(0, 200)}`);
+			// GitHub answers 409 when the file changed after it was read.
+			let detail = "";
+			try { detail = String((await r.json()).message || ""); } catch (_) { detail = ""; }
+			const error = new Error(`PUT ${path}: HTTP ${r.status}${detail ? " – " + detail.slice(0, 200) : ""}`);
+			error.status = r.status;
+			throw error;
 		}
 		return r.json();
 	}
@@ -428,23 +519,43 @@
 		$("#links-rows").appendChild(row);
 	}
 
+	const TYPE_ORDER = ["book", "journal", "conference", "local", "talk", "patent", "dissertation", "other"];
+	const WS = "\\s\\u001c-\\u001f\\u0085\\u200b\\ufeff";
+	const WS_RUN = new RegExp("[" + WS + "]+", "g");
+	const WS_ENDS = new RegExp("^[" + WS + "]+|[" + WS + "]+$", "g");
+
 	function readForm() {
 		const links = [];
 		$("#links-rows").querySelectorAll(".links-row").forEach(row => {
 			const inputs = row.querySelectorAll("input");
 			const label = inputs[0].value.trim();
 			const url   = inputs[1].value.trim();
-			if (url) links.push({ label: label || "Link", url });
+			if (url || label) links.push({ label: label || "Link", url });
 		});
-		const e = {
-			type:    $("#f-type").value,
-			year:    parseInt($("#f-year").value, 10) || null,
-			authors: $("#f-authors").value.trim().replace(/\s+/g, " "),
-			title:   $("#f-title").value.trim().replace(/\s+/g, " "),
-			venue:   $("#f-venue").value.trim().replace(/\s+/g, " "),
-			image:   $("#f-image").value.trim() || null,
-			links,
-		};
+		// The same class of white space as in scripts/check_site.py: trim() and
+		// Python's strip() do not remove the same characters.
+		const text = (sel) => $(sel).value.replace(WS_RUN, " ").replace(WS_ENDS, "");
+		// The fields in the order of the data file. An optional field that is empty is left out.
+		const e = { type: $("#f-type").value, year: parseInt($("#f-year").value, 10) || null };
+		const date = $("#f-date").value.replace(WS_RUN, "");
+		if (date) e.date = date;
+		e.authors = text("#f-authors");
+		if (text("#f-authors-alt")) e.authors_alt = text("#f-authors-alt");
+		e.title = text("#f-title");
+		if (text("#f-title-alt")) e.title_alt = text("#f-title-alt");
+		e.venue = text("#f-venue");
+		// The name of the journal joins the entry to the table of impact factors.
+		if (e.type === "journal" && text("#f-journal")) e.journal = text("#f-journal");
+		// Two or more notes are divided by "; ". An empty part is left out.
+		const note = text("#f-note").split(";").map((part) => part.replace(WS_ENDS, "")).filter(Boolean).join("; ");
+		if (note) e.note = note;
+		// "https://doi.org/10.1/x" and "doi:10.1/x" are stored as "10.1/x".
+		const doi = $("#f-doi").value.replace(WS_RUN, "").replace(/^(?:https?:\/\/(?:dx\.)?doi\.org\/|doi:)/i, "");
+		if (doi) e.doi = doi;
+		const place = $("#f-selected").value.trim();
+		if (place) e.selected = /^[1-9]\d*$/.test(place) ? parseInt(place, 10) : place;
+		e.image = $("#f-image").value.trim() || null;
+		e.links = links;
 		const bib = $("#f-bibtex").value.trim();
 		if (bib) e.bibtex = bib;
 		return e;
@@ -452,10 +563,103 @@
 
 	function validateEntry(e) {
 		const errs = [];
+		// The date: a real day or month, in the year of the entry. A selected place: a whole number from 1.
+		if (e.date !== undefined) {
+			const m = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(e.date);
+			const day = m && new Date(Date.UTC(+m[1], +m[2] - 1, m[3] ? +m[3] : 1));
+			if (!m || day.getUTCMonth() !== +m[2] - 1 || (m[3] && day.getUTCDate() !== +m[3])) errs.push("The date must be a real day or month, written as YYYY-MM-DD or YYYY-MM.");
+			else if (e.year && +m[1] !== e.year) errs.push("The year of the date differs from the year of the entry.");
+		}
+		if (e.selected !== undefined && !Number.isInteger(e.selected)) errs.push("The place among the selected publications must be a whole number from 1.");
+		// The whole text in one pair of quotation marks: the first and the last
+		// character are a pair, and neither of these two marks stands between them.
+		// A quoted word in another kind of mark inside the pair changes nothing.
+		// One final full stop is left out, a straight and a curly mark are a pair,
+		// and an apostrophe between two letters is no mark (scripts/check_site.py
+		// has the same rule).
+		const pairs = { '"': '"”', "'": "'’", "“": "”\"", "”": "”", "„": "”“\"", "‘": "’'", "’": "’", "«": "»", "»": "«", "「": "」", "『": "』", "《": "》", "〈": "〉", "＂": "＂" };
+		const quotedWhole = (text) => {
+			let t = String(text || "").replace(WS_ENDS, "");
+			if (/[.。．]$/.test(t)) t = t.slice(0, -1).replace(WS_ENDS, "");
+			if (t.length < 2 || !pairs[t[0]] || !pairs[t[0]].includes(t[t.length - 1])) return false;
+			const inner = Array.from(t.slice(1, -1));
+			return !inner.some((c, i) => (c === t[0] || c === t[t.length - 1]) &&
+				!(/['’]/.test(c) && i > 0 && i < inner.length - 1 && /\p{L}/u.test(inner[i - 1]) && /\p{L}/u.test(inner[i + 1])));
+		};
 		if (!e.title) errs.push("Title is required.");
+		else if (quotedWhole(e.title)) errs.push("Write the title without quotation marks around it.");
+		if (quotedWhole(e.title_alt)) errs.push("Write the parallel title without quotation marks around it.");
 		if (!e.authors) errs.push("Authors is required.");
 		if (!e.year || e.year < 1980 || e.year > 2100) errs.push("Year must be between 1980 and 2100.");
+		if (e.doi && !/^10\.\d{4,9}\/\S+$/.test(e.doi)) errs.push("The DOI must have the form 10.1234/abc.");
+		else if (e.doi && (/[.,;:]$/.test(e.doi) || (e.doi.endsWith(")") && e.doi.split("(").length < e.doi.split(")").length))) {
+			errs.push("The DOI ends with a punctuation mark that is no part of it.");
+		}
+		if (/\|\|/.test(e.venue)) errs.push("Write the venue without “||”.");
+		if (e.bibtex && !/^@[A-Za-z]+\s*\{/.test(e.bibtex)) errs.push("The BibTeX override must begin with a record such as @article{.");
+		if (!TYPE_ORDER.includes(e.type)) errs.push("Choose a type from the list.");
+		// A link: an https or http address, or a file of the site (papers/…, slides/…), without white space.
+		(e.links || []).forEach((l) => {
+			if (!l.url) errs.push(`The link “${l.label}” has no address.`);
+			else if (new RegExp("[" + WS + "]").test(l.url)) errs.push(`The address of the link “${l.label}” contains white space.`);
+			else if (!/^https?:\/\/[^/]+/i.test(l.url) && !/^(?:papers|slides|images|repository)\/[^?#]+$/.test(l.url)) {
+				errs.push(`The address of the link “${l.label}” must begin with https:// or be a file of the site (papers/…, slides/…).`);
+			}
+		});
+		if (e.image && !/^https:\/\/[^/]+/i.test(e.image) && !/^images\/[^?#\s]+$/.test(e.image)) {
+			errs.push("The cover image must begin with https:// or be a file in images/.");
+		}
 		return errs;
+	}
+
+	// An entry of the list with the same DOI or the same title as the new one.
+	// Titles are compared without capitals, punctuation and spaces.
+	const plainTitle = (text) => String(text || "").normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
+	function findDuplicates(pubs, e) {
+		const found = [];
+		const doi = (e.doi || "").toLowerCase();
+		const title = plainTitle(e.title);
+		pubs.forEach((p) => {
+			if (!p || typeof p !== "object") return;
+			if (doi && String(p.doi || "").toLowerCase() === doi) found.push(`${p.id} has the same DOI: ${p.title}`);
+			else if (title && plainTitle(p.title) === title) found.push(`${p.id} has the same title (${p.year || "no year"}, ${p.type})`);
+		});
+		return found;
+	}
+
+	// The place of a new entry in the file: above the first entry of its type
+	// that is not newer. Every other entry keeps its place. The page shows the
+	// types in the order of TYPE_ORDER and sorts each type by year.
+	// The names of the journals in the table of impact factors, as suggestions for the field Journal.
+	fetch("../assets/impact_factors.json", { cache: "no-cache" })
+		.then((r) => (r.ok ? r.json() : { journals: [] }))
+		.then((table) => {
+			const list = document.getElementById("f-journal-list");
+			(table.journals || []).forEach((j) => {
+				const option = document.createElement("option");
+				option.value = j.name;
+				list.appendChild(option);
+			});
+		})
+		.catch(() => {});
+
+	function insertEntry(pubs, entry) {
+		const list = pubs.slice();
+		let at = list.findIndex(p => p.type === entry.type && (p.year || 0) <= entry.year);
+		if (at < 0) {
+			// Older than every entry of its type: below the last entry of the type.
+			let last = -1;
+			list.forEach((p, i) => { if (p.type === entry.type) last = i; });
+			if (last >= 0) at = last + 1;
+		}
+		if (at < 0) {
+			// The first entry of its type: above the first entry of a later type.
+			const rank = TYPE_ORDER.indexOf(entry.type);
+			at = list.findIndex(p => TYPE_ORDER.indexOf(p.type) > rank);
+			if (at < 0) at = list.length;
+		}
+		list.splice(at, 0, entry);
+		return list;
 	}
 
 	// ---------- UI binding ----------
@@ -473,18 +677,20 @@
 		const r = $("#repo").value.trim();
 		const b = $("#branch").value.trim() || "main";
 		if (!t)  { setBanner("#auth-status", "err", "Paste a GitHub PAT first."); return; }
-		if (!r || !r.includes("/")) { setBanner("#auth-status", "err", 'Repo must be in form "owner/repo".'); return; }
+		if (!/^[\w.-]+\/[\w.-]+$/.test(r)) { setBanner("#auth-status", "err", 'Repo must be in form "owner/repo".'); return; }
 		setBanner("#auth-status", "warn", "Verifying token…");
 		ghWhoAmI(t)
 			.then(u => ghGet(r, PUB_PATH, b, t).then(_ => u))
 			.then(u => {
 				LS.set(t, r, b);
 				setBanner("#auth-status", "ok",
-					`Signed in as <strong>${esc(u.login)}</strong>. Repo <code>${esc(r)}@${esc(b)}</code> is reachable.`);
+					"Signed in as ", strong(u.login), ". Repo ", code(`${r}@${b}`), " is reachable.",
+					b === "main" ? " A save to main changes the live site." : "");
 				paint();
 			})
 			.catch(err => setBanner("#auth-status", "err",
-				`Couldn't authenticate or access <code>${PUB_PATH}</code> in <code>${esc(r)}</code>: ${esc(err.message)}.<br>Token needs <em>Contents: Read and write</em> on that repo.`));
+				"Couldn't authenticate or access ", code(PUB_PATH), " in ", code(r), ": ", err.message, ".", br(),
+				"Token needs ", node("em", "Contents: Read and write"), " on that repo."));
 	}
 
 	function onSignOut() {
@@ -493,18 +699,29 @@
 		clearBanner("#auth-status");
 	}
 
+	// The entry in the order of the fields of the data file: ..., image, links, id, bibtex.
+	function withId(e, id) {
+		const { bibtex, ...rest } = e;
+		return Object.assign({}, rest, { id }, bibtex ? { bibtex } : {});
+	}
+
 	function onPreview() {
 		const e = readForm();
 		const errs = validateEntry(e);
-		if (errs.length) { setBanner("#form-status", "err", errs.join("<br>")); return; }
+		if (errs.length) { setBanner("#form-status", "err", lines(errs)); return; }
 		clearBanner("#form-status");
-		const preview = { id: "p????", ...e };
+		const preview = withId(e, "p????");
 		$("#preview-out").hidden = false;
 		$("#preview-json").textContent = JSON.stringify(preview, null, 2);
+		// The record that the public page builds for this entry (assets/bibtex.js).
+		let record = "";
+		try { record = window.PubBibtex ? window.PubBibtex.build([preview]).records[preview.id] : ""; } catch (_) { record = ""; }
+		$("#preview-bibtex").textContent = record || "The BibTeX generator (assets/bibtex.js) did not load.";
 	}
 
-	function onReset() {
-		if (!confirm("Reset all fields?")) return;
+	// After a save, the form is reset and the message about the save stays.
+	function onReset(keepStatus) {
+		if (keepStatus !== true && !confirm("Reset all fields?")) return;
 		document.querySelectorAll("#form-section input, #form-section textarea, #form-section select").forEach(f => {
 			if (f.id === "f-type") f.value = "journal";
 			else if (f.type === "number") f.value = "";
@@ -513,53 +730,117 @@
 		$("#links-rows").innerHTML = "";
 		addLinkRow();
 		$("#preview-out").hidden = true;
-		clearBanner("#form-status");
+		if (keepStatus !== true) clearBanner("#form-status");
 	}
 
 	async function onSubmit() {
 		const e = readForm();
 		const errs = validateEntry(e);
-		if (errs.length) { setBanner("#form-status", "err", errs.join("<br>")); return; }
+		if (errs.length) { setBanner("#form-status", "err", lines(errs)); return; }
 		const t = LS.token();
 		const r = LS.repo();
 		const b = LS.branch();
 		const btn = $("#submit-btn"); btn.disabled = true;
 		setBanner("#form-status", "warn", "Reading current publications.json…");
 		try {
-			const { sha, text } = await ghGet(r, PUB_PATH, b, t);
-			let payload;
-			try { payload = JSON.parse(text); }
-			catch (_) { throw new Error(`Couldn't parse remote JSON — it may have been edited manually with a syntax error.`); }
-			payload.publications = payload.publications || [];
-			const id = nextId(payload.publications);
-			const entry = { id, ...e };
+			// When the file changed on GitHub between the reading and the save
+			// (answer 409), the file is read again and the entry is added to the
+			// new version. Three attempts, then the message asks to try again.
+			let saved = null;
+			let asked = false;
+			for (let attempt = 1; attempt <= 3 && !saved; attempt++) {
+				const { sha, text } = await ghGet(r, PUB_PATH, b, t);
+				let payload;
+				try { payload = JSON.parse(text); }
+				catch (_) { throw new Error(`Couldn't parse remote JSON — it may have been edited manually with a syntax error.`); }
+				payload.publications = payload.publications || [];
+				if (!asked) {
+					asked = true;
+					const same = findDuplicates(payload.publications, e);
+					if (same.length && !confirm("The list may already contain this publication:\n\n" + same.slice(0, 5).join("\n") + "\n\nSave the new entry anyway?")) {
+						setBanner("#form-status", "warn", "Not saved. ", lines(same.slice(0, 5)));
+						return;
+					}
+				}
+				const id = nextId(payload.publications);
+				const entry = withId(e, id);
 
-			// Insert newest-first within the same type
-			const sameType = payload.publications.filter(p => p.type === entry.type);
-			const others   = payload.publications.filter(p => p.type !== entry.type);
-			sameType.unshift(entry);
-			payload.publications = [...others.filter(p => p.type < entry.type),
-			                        ...sameType,
-			                        ...others.filter(p => p.type > entry.type)];
-			// Simpler: just prepend, the runtime sorts by year anyway via filter chips.
-			// Re-prepend to keep top-of-file readable:
-			payload.publications = [entry, ...payload.publications.filter(p => p.id !== id)];
+				payload.publications = insertEntry(payload.publications, entry);
 
-			const newText = JSON.stringify(payload, null, 2) + "\n";
-			setBanner("#form-status", "warn", `Committing as <code>${id}</code>…`);
-			const res = await ghPut(r, PUB_PATH, b, t, newText, sha,
-				`Add publication ${id}: ${entry.title.slice(0, 60)}`);
-			const commitUrl = res.commit && res.commit.html_url;
-			setBanner("#form-status", "ok",
-				`Saved as <strong>${id}</strong>. ` +
-				(commitUrl ? `<a href="${esc(commitUrl)}" rel="noopener" target="_blank">View commit ↗</a>` : "") +
-				` &middot; <a href="../publications.htm#t-${entry.type}">View publications page ↗</a>`);
-			onReset();
+				// The file keeps its form: two spaces, and the end of the file as it was.
+				const newText = JSON.stringify(payload, null, 2) + (text.endsWith("\n") ? "\n" : "");
+				setBanner("#form-status", "warn", "Committing as ", code(id), "…");
+				try {
+					const res = await ghPut(r, PUB_PATH, b, t, newText, sha,
+						`Add publication ${id}: ${entry.title.slice(0, 60)}`);
+					saved = {
+						id,
+						commitUrl: res && res.commit && res.commit.html_url,
+						sha: res && res.commit && res.commit.sha,
+						time: Date.parse(res && res.commit && res.commit.committer && res.commit.committer.date) || Date.now(),
+					};
+				} catch (err) {
+					if (err.status !== 409 || attempt === 3) {
+						if (err.status === 409) throw new Error("The file changed on GitHub during each of three attempts. Please press “Save to GitHub” again.");
+						throw err;
+					}
+					setBanner("#form-status", "warn", "The file changed on GitHub in the meantime. Reading it again…");
+				}
+			}
+			const savedParts = [
+				"Saved as ", strong(saved.id), ". ",
+				saved.commitUrl ? link(saved.commitUrl, "View commit ↗") : "",
+				" · ", link(`../publications.htm?id=${saved.id}`, "View the entry on the publications page ↗"),
+			];
+			if (b === "main") {
+				setBanner("#form-status", "ok", savedParts,
+					" The publication takes about two minutes. Waiting for the live site…");
+				waitForPublication(r, saved, savedParts);
+			} else {
+				setBanner("#form-status", "ok", savedParts);
+			}
+			onReset(true);
 		} catch (err) {
-			setBanner("#form-status", "err", `Save failed: ${esc(err.message)}`);
+			setBanner("#form-status", "err", "Save failed: ", err.message);
 		} finally {
 			btn.disabled = false;
 		}
+	}
+
+	// After a save to the live branch, the workflow publish.yml builds and publishes
+	// the site. The built site contains build.json with the commit that it was built
+	// from. This function reads that file every 15 seconds for five minutes.
+	const PUBLISH_WAIT_MS = 5 * 60 * 1000;
+	const PUBLISH_STEP_MS = 15 * 1000;
+	let publishWait = 0;
+	async function waitForPublication(repo, saved, savedParts) {
+		const mine = ++publishWait;
+		const started = Date.now();
+		const shown = () => mine === publishWait && $("#form-status").textContent.includes(saved.id);
+		while (Date.now() - started < PUBLISH_WAIT_MS) {
+			await new Promise((done) => setTimeout(done, PUBLISH_STEP_MS));
+			if (!shown()) return;
+			let info = null;
+			try {
+				const r = await fetch(`../build.json?t=${Date.now()}`, { cache: "no-store" });
+				if (r.status === 404) {
+					// GitHub publishes the branch itself, without the workflow.
+					setBanner("#form-status", "ok", savedParts,
+						" The live site shows it after the next build of the pages (about a minute).");
+					return;
+				}
+				if (r.ok) info = await r.json();
+			} catch (_) { info = null; }
+			if (!shown()) return;
+			if (info && (info.commit === saved.sha || Date.parse(info.commit_time) >= saved.time)) {
+				setBanner("#form-status", "ok", savedParts, " Published: the live site shows the entry.");
+				return;
+			}
+		}
+		if (!shown()) return;
+		setBanner("#form-status", "warn", savedParts,
+			" The live site does not show the entry after five minutes. ",
+			link(`https://github.com/${repo}/actions/workflows/publish.yml`, "See the runs of the publishing workflow ↗"));
 	}
 
 	function init() {

@@ -1,0 +1,162 @@
+# Checks the site, builds the published site, and publishes it.
+#
+#   check    the tests of the source files (scripts/check_site.py and the others)
+#   build    scripts/build.py writes _site/ with the three CV files, and the tests of _site/ run
+#   deploy   publishes _site/ to GitHub Pages
+#   verify   reads the live site and compares it with the commit of the run
+#
+# check and build run on every pull request, on every push to the work branch
+# and to the live branch, and when the workflow is started by hand. deploy and
+# verify run only on the live branch, and only when the source of GitHub Pages
+# is set to "GitHub Actions" (Settings, Pages, Build and deployment, Source).
+# While that setting is "Deploy from a branch", GitHub publishes the branch
+# itself, as before, and this workflow only checks. See README.md, part
+# "Publication", and scripts/README.md, part "The build".
+name: Publish site
+
+on:
+  pull_request:
+  push:
+    branches:
+      - improvement
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One publication at a time. A run that waits is not cancelled.
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: check (Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # 3.9 is the oldest version that the scripts support. ubuntu-24.04 is
+          # the newest image for which setup-python offers a build of Python 3.9.
+          - python: '3.9'
+            os: ubuntu-24.04
+          - python: '3.x'
+            os: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Run scripts/check_site.py
+        run: python3 scripts/check_site.py
+      # Node is part of the runner images. The script needs no package.
+      - name: Run scripts/bibtex_check.js
+        run: node scripts/bibtex_check.js
+      # The rules of the HTML standard for every page. The script fetches one
+      # fixed version of html-validate from npm.
+      - name: Run scripts/validate_html.sh
+        run: sh scripts/validate_html.sh
+
+  build:
+    name: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      deploy: ${{ steps.setting.outputs.deploy }}
+      base_url: ${{ steps.site.outputs.base_url }}
+    steps:
+      # The whole history: the dates of sitemap.xml come from the commits.
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      # The build prints the three profile pages to PDF with the Chrome of the
+      # runner. The Japanese file needs a Japanese font, and the test of the
+      # files reads their text with pdftotext.
+      - name: Install a Japanese font and pdftotext
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk poppler-utils
+      - name: Run scripts/build.py
+        run: python3 scripts/build.py --out _site --cv
+      - name: Test the built site
+        run: python3 scripts/check_site.py --built _site --cv
+      - name: Validate the HTML of the built site
+        run: sh scripts/validate_html.sh _site
+      - name: Read the address of the site
+        id: site
+        run: echo "base_url=$(python3 -c "import json; print(json.load(open('_site/build.json'))['base_url'])")" >> "$GITHUB_OUTPUT"
+      # GitHub publishes the site from the branch itself ("legacy") or from this
+      # workflow ("workflow"). Only the owner changes this setting.
+      - name: Read the source of GitHub Pages
+        id: setting
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          build_type="$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)" || build_type=unknown
+          echo "::notice title=Source of GitHub Pages::build_type=$build_type"
+          if [ "$build_type" = "workflow" ]; then
+            echo "deploy=yes" >> "$GITHUB_OUTPUT"
+          else
+            echo "deploy=no" >> "$GITHUB_OUTPUT"
+            echo "GitHub Pages publishes the branch itself (build_type=$build_type), so this run does not deploy." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Store the built site for the deployment
+        if: steps.setting.outputs.deploy == 'yes'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site/
+
+  deploy:
+    name: deploy
+    needs: [check, build]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.build.outputs.deploy == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
+
+  verify:
+    name: verify
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: {}
+    env:
+      BASE: ${{ needs.build.outputs.base_url }}
+    steps:
+      - name: Wait until the live site shows the commit of this run
+        run: |
+          set -u
+          for attempt in 1 2 3 4 5 6 7 8 9 10 11 12; do
+            commit="$(curl -fsS "$BASE/build.json?run=$GITHUB_RUN_ID-$attempt" | python3 -c "import json, sys; print(json.load(sys.stdin).get('commit', ''))" || true)"
+            if [ "$commit" = "$GITHUB_SHA" ]; then echo "build.json shows $commit"; exit 0; fi
+            echo "attempt $attempt: build.json shows '$commit', expected $GITHUB_SHA"
+            sleep 15
+          done
+          echo "::error::The live site does not show the commit of this run."
+          exit 1
+      - name: Read the sitemap, the robots file and one page per language
+        run: |
+          set -eu
+          curl -fsS "$BASE/sitemap.xml" | grep -q "<loc>$BASE/</loc>"
+          curl -fsS "$BASE/robots.txt" | grep -q "^Sitemap: $BASE/sitemap.xml"
+          for folder in "" "ja/" "pl/"; do
+            curl -fsS "$BASE/$folder" | grep -q "<link rel=\"canonical\" href=\"$BASE/$folder\">"
+          done
+          echo "The live site has the sitemap, the robots file and the three home pages of this build."

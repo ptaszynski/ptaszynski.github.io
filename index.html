@@ -7,66 +7,22 @@
 	<title>Michal Ptaszynski</title>
 
 	<meta name="author" content="Michal Ptaszynski">
-	<meta name="description" content="Homepage of Michal Ptaszynski — Professor at Kitami Institute of Technology, Japan. Research in affect analysis, cyberbullying detection, and natural language processing for low-resource languages (Ainu, Japanese).">
+	<meta name="description" content="Homepage of Michal Ptaszynski — Professor at Kitami Institute of Technology, Japan. Research in affect analysis, cyberbullying detection, and natural language processing for Japanese and for low-resource languages such as Ainu.">
+	<!-- build:head  scripts/build.py writes the canonical address, the links between the language versions, the tags for shared links and the structured data here. -->
 	<meta name="keywords" content="Affect Analysis, Sentiment Analysis, Emotion Recognition, Cyberbullying Detection, NLP, Natural Language Processing, Affective Computing, Ainu language, Japanese, Kitami Institute of Technology">
 	<meta name="robots" content="index, follow">
 
-	<!-- Open Graph -->
-	<meta property="og:type" content="profile">
-	<meta property="og:title" content="Michal Ptaszynski">
-	<meta property="og:description" content="Professor at Kitami Institute of Technology — affect analysis, cyberbullying detection, NLP for low-resource languages.">
-	<meta property="og:image" content="images/ptaszynski.jpg">
-	<meta property="profile:first_name" content="Michal">
-	<meta property="profile:last_name" content="Ptaszynski">
-
-	<!-- Twitter card -->
-	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Michal Ptaszynski">
-	<meta name="twitter:description" content="Professor — affect analysis, cyberbullying detection, NLP for low-resource languages.">
-	<meta name="twitter:image" content="images/ptaszynski.jpg">
-
-	<!-- JSON-LD for Google knowledge panel -->
-	<script type="application/ld+json">
-	{
-		"@context": "https://schema.org",
-		"@type": "Person",
-		"name": "Michal Ptaszynski",
-		"jobTitle": "Professor",
-		"affiliation": {
-			"@type": "CollegeOrUniversity",
-			"name": "Kitami Institute of Technology",
-			"address": "Kitami, Hokkaido, Japan"
-		},
-		"url": "./",
-		"image": "images/ptaszynski.jpg",
-		"sameAs": [
-			"https://orcid.org/0000-0002-1910-9183",
-			"https://scholar.google.com/citations?hl=en&user=LX94fE4AAAAJ",
-			"https://www.semanticscholar.org/author/1731034",
-			"https://dblp.org/pid/77/3761",
-			"https://github.com/ptaszynski/",
-			"https://huggingface.co/ptaszynski",
-			"https://www.linkedin.com/in/michalptaszynski/",
-			"https://twitter.com/mich_ptaszynski",
-			"https://bsky.app/profile/ptaszynski.bsky.social"
-		]
-	}
-	</script>
-
-	<link rel="alternate" hreflang="en" href="index.html">
-	<link rel="alternate" hreflang="ja" href="ja/index.html">
-	<link rel="alternate" hreflang="pl" href="pl/index.html">
-	<link rel="alternate" hreflang="x-default" href="index.html">
 	<link rel="alternate" type="application/rss+xml" title="Michal Ptaszynski — News" href="feed.xml">
 
 	<link rel="icon" href="images/favico.ico" type="image/x-icon">
+	<script>/* The theme, before the page is drawn: the stored choice of the visitor, or the system setting. */(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
 	<link rel="stylesheet" href="assets/site.css">
 	<script src="assets/site.js" defer></script>
 </head>
 
 <body>
 
-<div data-include="header"></div>
+<div data-include="header"><noscript><nav class="noscript-nav" aria-label="Main menu"><a href="index.html">Home</a><a href="profile.htm">Profile</a><a href="research.htm">Research</a><a href="publications.htm">Publications</a><a href="demos.htm">Demos</a><a href="photos.htm">Photos</a><a href="contact.htm">Contact</a></nav></noscript></div>
 
 <main id="main" class="page">
 
@@ -74,14 +30,14 @@
 	<section class="hero">
 		<div class="hero__text">
 			<h1>Michal Ptaszynski</h1>
-			<p class="hero__role">Professor · Faculty of Engineering, Kitami Institute of Technology · Kitami, Japan</p>
+			<p class="hero__role">Professor · Faculty of Engineering, <a href="https://www.kitami-it.ac.jp/en/">Kitami Institute of Technology</a> · Kitami, Japan</p>
 			<p class="hero__lede">
 				I work on <strong>affect &amp; sentiment analysis</strong>, <strong>automatic cyberbullying detection</strong>,
-				and <strong>natural-language processing for low-resource languages</strong> — including Ainu and Japanese.
+				and <strong>natural-language processing</strong> for Japanese and for <strong>low-resource languages</strong> such as Ainu.
 			</p>
 		</div>
 		<div class="hero__portrait">
-			<img src="images/ptaszynski.jpg" alt="Portrait of Michal Ptaszynski">
+			<img src="images/ptaszynski.jpg" width="128" height="160" alt="Portrait of Michal Ptaszynski">
 		</div>
 	</section>
 
@@ -102,26 +58,51 @@
 	</section>
 
 	<!-- ============== NEWS / LATEST ==============
-	     EDIT ME: keep the most recent 3–5 items.
-	     Newest goes on top. Use <time datetime="YYYY-MM"> for the date column.
+	     The items come from assets/news.json (newest on top, keep the most recent 3–5).
+	     After an edit of that file run: python3 scripts/build_news.py
+	     The script writes this list, the lists of ja/ and pl/, and feed.xml.
 	-->
 	<section aria-labelledby="news-heading">
 		<h2 class="section-heading" id="news-heading">Latest <a href="feed.xml" class="news-rss" title="RSS feed">RSS</a></h2>
 		<ul class="news-list">
-			<li>
+			<li id="news-2026-12-propaganda-memes">
+				<time datetime="2026-12">Dec 2026</time>
+				<p>New journal paper <em>“Retrieval-augmented attention focused multimodal learning for propaganda detection in memes”</em> appeared in the <i>Natural Language Processing Journal</i>.</p>
+			</li>
+			<li id="news-2026-11-talks-language-similarity">
+				<time datetime="2026-11">Nov 2026</time>
+				<p>Plenary talk at GRPI 2026 (Kyiv, online) and invited talk at the MOST 2026 mini-conference of IPI PAN (Warsaw), both on measuring the similarity of languages for multilingual AI.</p>
+			</li>
+			<li id="news-2026-10-wmt26">
+				<time datetime="2026-10">Oct 2026</time>
+				<p>Two papers at the Eleventh Conference on Machine Translation (WMT26) in Budapest, on Indic languages and on Ainu–Japanese translation.</p>
+			</li>
+			<li id="news-2026-09-lau2026">
+				<time datetime="2026-09">Sep 2026</time>
+				<p>The Hokkaido NLP Meeting / LAU 2026 took place in Sapporo, with eight papers of the laboratory and an invited talk.</p>
+			</li>
+			<li id="news-2026-04-espresso">
 				<time datetime="2026-04">Apr 2026</time>
 				<p>New Book Chapter <em>“Causal Analysis of Machine Deviations on Espresso Sensory Quality”</em> appeared in Springer’s <i>AI for Sustainability and Global Security</i>.</p>
 			</li>
-			<li>
+			<li id="news-2025-professor">
 				<time datetime="2025">2025</time>
 				<p>Promoted to <strong>Professor</strong> at Kitami Institute of Technology.</p>
 			</li>
-			<li>
+			<li id="news-2023-12-ainu-dziady">
 				<time datetime="2023-12">Dec 2023</time>
 				<p>Book chapter on AI-assisted research into the Ainu language published in <i>Forefathers’ Eve — How Mickiewicz travelled to the Ainu</i>.</p>
 			</li>
 		</ul>
 	</section>
+
+	<!-- ============== PUBLICATIONS ==============
+	     The two lists come from assets/publications.json. scripts/build.py writes them when the
+	     site is published: the entries with the field "selected", and the five newest books,
+	     journal papers and conference papers. The source page shows neither list.
+	-->
+	<!-- build:home-selected  scripts/build.py writes the selected publications here, when an entry is marked. -->
+	<!-- build:home-newest  scripts/build.py writes the newest publications here. -->
 
 	<!-- ============== ABOUT ============== -->
 	<section aria-labelledby="about-heading">
@@ -139,6 +120,7 @@
 			<a href="https://en.wikipedia.org/wiki/Artificial_intelligence">Artificial Intelligence</a>, and
 			<a href="https://en.wikipedia.org/wiki/Human%E2%80%93computer_interaction">Human–Computer Interaction</a>.
 			See <a href="profile.htm#interests">the full list</a> on the profile page.
+			The courses that I teach are listed on <a href="teaching.htm">the teaching page</a>.
 		</p>
 	</section>
 
@@ -149,37 +131,37 @@
 		<div class="profile-group">
 			<h3>Research profiles</h3>
 			<ul class="profile-icons">
-				<li><a href="https://orcid.org/0000-0002-1910-9183" title="ORCID"><img src="images/ORCID_iD.png" alt="ORCID"></a></li>
-				<li><a href="https://scholar.google.com/citations?hl=en&amp;user=LX94fE4AAAAJ" title="Google Scholar"><img src="images/google_scholar_icon_square.webp" alt="Google Scholar"></a></li>
-				<li><a href="https://www.semanticscholar.org/author/1731034" title="Semantic Scholar"><img class="theme-img-light" src="images/Semantic_scholar_logo-square.jpeg" alt="Semantic Scholar"><img class="theme-img-dark" src="images/semantic-scholar-icon-dark.png" alt="Semantic Scholar"></a></li>
-				<li><a href="https://dblp.org/pid/77/3761" title="DBLP"><img class="theme-img-light" src="images/dblp-300x300.png" alt="DBLP"><img class="theme-img-dark" src="images/dblp-300x300-dark.png" alt="DBLP"></a></li>
-				<li><a href="https://www.webofscience.com/wos/author/record/GFR-1246-2022" title="Web of Science"><img src="images/web-of-science.png" alt="Web of Science"></a></li>
-				<li><a href="https://www.scopus.com/authid/detail.uri?authorId=25960287400" title="Scopus"><img class="theme-img-light" src="images/scopus.png" alt="Scopus"><img class="theme-img-dark" src="images/scopus-dark.png" alt="Scopus"></a></li>
-				<li><a href="http://www.researchgate.net/profile/Michal_Ptaszynski/" title="ResearchGate"><img class="theme-img-light" src="images/rg-dark.avif" alt="ResearchGate"><img class="theme-img-dark" src="images/rg-white.png" alt="ResearchGate"></a></li>
-				<li><a href="http://kitami-it.academia.edu/MichalPtaszynski/" title="Academia.edu"><img src="images/academiaedu.png" alt="Academia.edu"></a></li>
-				<li><a href="https://researchmap.jp/ptaszynski" title="researchmap (Japan)"><img class="theme-img-light" src="images/icon_researchmap.png" alt="researchmap"><img class="theme-img-dark" src="images/icon_researchmap-dark.png" alt="researchmap"></a></li>
+				<li><a href="https://orcid.org/0000-0002-1910-9183" title="ORCID"><img src="images/icons/ORCID_iD.webp" width="64" height="64" loading="lazy" decoding="async" alt="ORCID"></a></li>
+				<li><a href="https://scholar.google.com/citations?hl=en&amp;user=LX94fE4AAAAJ" title="Google Scholar"><img src="images/icons/google_scholar_icon_square.webp" width="64" height="64" loading="lazy" decoding="async" alt="Google Scholar"></a></li>
+				<li><a href="https://www.semanticscholar.org/author/1731034" title="Semantic Scholar"><img class="theme-img-light" src="images/icons/Semantic_scholar_logo-square.webp" width="64" height="64" loading="lazy" decoding="async" alt="Semantic Scholar"><img class="theme-img-dark" src="images/icons/semantic-scholar-icon-dark.webp" width="64" height="64" loading="lazy" decoding="async" alt="Semantic Scholar"></a></li>
+				<li><a href="https://dblp.org/pid/77/3761" title="DBLP"><img class="theme-img-light" src="images/icons/dblp-300x300.webp" width="64" height="64" loading="lazy" decoding="async" alt="DBLP"><img class="theme-img-dark" src="images/icons/dblp-300x300-dark.webp" width="64" height="64" loading="lazy" decoding="async" alt="DBLP"></a></li>
+				<li><a href="https://www.webofscience.com/wos/author/record/GFR-1246-2022" title="Web of Science"><img src="images/icons/web-of-science.webp" width="58" height="64" loading="lazy" decoding="async" alt="Web of Science"></a></li>
+				<li><a href="https://www.scopus.com/authid/detail.uri?authorId=25960287400" title="Scopus"><img class="theme-img-light" src="images/icons/scopus.webp" width="64" height="64" loading="lazy" decoding="async" alt="Scopus"><img class="theme-img-dark" src="images/icons/scopus-dark.webp" width="64" height="64" loading="lazy" decoding="async" alt="Scopus"></a></li>
+				<li><a href="https://www.researchgate.net/profile/Michal_Ptaszynski/" title="ResearchGate"><img class="theme-img-light" src="images/icons/rg-dark.webp" width="64" height="64" loading="lazy" decoding="async" alt="ResearchGate"><img class="theme-img-dark" src="images/icons/rg-white.webp" width="64" height="64" loading="lazy" decoding="async" alt="ResearchGate"></a></li>
+				<li><a href="https://kitami-it.academia.edu/MichalPtaszynski/" title="Academia.edu"><img src="images/icons/academiaedu.webp" width="64" height="64" loading="lazy" decoding="async" alt="Academia.edu"></a></li>
+				<li><a href="https://researchmap.jp/ptaszynski" title="researchmap (Japan)"><img class="theme-img-light" src="images/icons/icon_researchmap.webp" width="64" height="64" loading="lazy" decoding="async" alt="researchmap"><img class="theme-img-dark" src="images/icons/icon_researchmap-dark.webp" width="64" height="64" loading="lazy" decoding="async" alt="researchmap"></a></li>
 			</ul>
 		</div>
 
 		<div class="profile-group">
 			<h3>Code &amp; AI</h3>
 			<ul class="profile-icons">
-				<li><a href="https://github.com/ptaszynski/" title="GitHub"><img class="theme-img-light" src="images/github-light.png" alt="GitHub"><img class="theme-img-dark" src="images/github-logo-square.webp" alt="GitHub"></a></li>
-				<li><a href="https://huggingface.co/ptaszynski" title="Hugging Face"><img src="images/hf.png" alt="Hugging Face"></a></li>
-				<li><a href="https://g.dev/ptaszynski" title="Google Developers"><img src="images/google-developers.svg" alt="Google Developers"></a></li>
+				<li><a href="https://github.com/ptaszynski/" title="GitHub"><img class="theme-img-light" src="images/icons/github-light.webp" width="64" height="64" loading="lazy" decoding="async" alt="GitHub"><img class="theme-img-dark" src="images/icons/github-logo-square.webp" width="64" height="64" loading="lazy" decoding="async" alt="GitHub"></a></li>
+				<li><a href="https://huggingface.co/ptaszynski" title="Hugging Face"><img src="images/icons/hf.webp" width="64" height="64" loading="lazy" decoding="async" alt="Hugging Face"></a></li>
+				<li><a href="https://g.dev/ptaszynski" title="Google Developers"><img src="images/google-developers.svg" width="64" height="64" loading="lazy" decoding="async" alt="Google Developers"></a></li>
 			</ul>
 		</div>
 
 		<div class="profile-group">
 			<h3>Social</h3>
 			<ul class="profile-icons">
-				<li><a href="https://www.linkedin.com/in/michalptaszynski/" title="LinkedIn"><img src="images/linkedinlogo.png" alt="LinkedIn"></a></li>
-				<li><a rel="me" href="https://bsky.app/profile/ptaszynski.bsky.social" title="Bluesky"><img class="theme-img-light" src="images/bluesky-social-white.png" alt="Bluesky"><img class="theme-img-dark" src="images/bluesky-social-dark.png" alt="Bluesky"></a></li>
-				<li><a rel="me" href="https://mastodon.online/@ptaszynski@sigmoid.social" title="Mastodon"><img src="images/mastodon_logo.png" alt="Mastodon"></a></li>
-				<li><a rel="me" href="https://eyou.social/u/ptaszynski" title="eYou"><img src="images/eYou-logo-neutral.png" alt="eYou"></a></li>
-				<li><a href="https://twitter.com/mich_ptaszynski" title="X / Twitter"><img class="theme-img-light" src="images/twitterlogo.png" alt="X / Twitter"><img class="theme-img-dark" src="images/twitterlogo-dark.avif" alt="X / Twitter"></a></li>
-				<li><a rel="me" href="https://www.reddit.com/user/ptashynsky/" title="Reddit"><img class="theme-img-light" src="images/Reddit_light.webp" alt="Reddit"><img class="theme-img-dark" src="images/reddit-logo-dark.webp" alt="Reddit"></a></li>
-				<li><a href="https://www.facebook.com/AutomaticCyberbullyingDetection/" title="Facebook — Automatic Cyberbullying Detection"><img src="images/facebooklogo.png" alt="Facebook"></a></li>
+				<li><a href="https://www.linkedin.com/in/michalptaszynski/" title="LinkedIn"><img src="images/icons/linkedinlogo.webp" width="64" height="64" loading="lazy" decoding="async" alt="LinkedIn"></a></li>
+				<li><a rel="me" href="https://bsky.app/profile/ptaszynski.bsky.social" title="Bluesky"><img class="theme-img-light" src="images/icons/bluesky-social-white.webp" width="64" height="56" loading="lazy" decoding="async" alt="Bluesky"><img class="theme-img-dark" src="images/icons/bluesky-social-dark.webp" width="64" height="64" loading="lazy" decoding="async" alt="Bluesky"></a></li>
+				<li><a rel="me" href="https://mastodon.online/@ptaszynski@sigmoid.social" title="Mastodon"><img src="images/icons/mastodon_logo.webp" width="59" height="64" loading="lazy" decoding="async" alt="Mastodon"></a></li>
+				<li><a rel="me" href="https://eyou.social/u/ptaszynski" title="eYou"><img src="images/icons/eYou-logo-neutral.webp" width="64" height="64" loading="lazy" decoding="async" alt="eYou"></a></li>
+				<li><a href="https://twitter.com/mich_ptaszynski" title="X / Twitter"><img class="theme-img-light" src="images/icons/twitterlogo.webp" width="64" height="64" loading="lazy" decoding="async" alt="X / Twitter"><img class="theme-img-dark" src="images/icons/twitterlogo-dark.webp" width="64" height="64" loading="lazy" decoding="async" alt="X / Twitter"></a></li>
+				<li><a rel="me" href="https://www.reddit.com/user/ptashynsky/" title="Reddit"><img class="theme-img-light" src="images/icons/Reddit_light.webp" width="64" height="64" loading="lazy" decoding="async" alt="Reddit"><img class="theme-img-dark" src="images/icons/reddit-logo-dark.webp" width="64" height="64" loading="lazy" decoding="async" alt="Reddit"></a></li>
+				<li><a href="https://www.facebook.com/AutomaticCyberbullyingDetection/" title="Facebook — Automatic Cyberbullying Detection"><img src="images/icons/facebooklogo.webp" width="64" height="64" loading="lazy" decoding="async" alt="Facebook"></a></li>
 			</ul>
 		</div>
 
@@ -188,11 +170,11 @@
 			<h3>Support me on</h3>
 			<div class="support__links">
 				<a href="https://www.buymeacoffee.com/ptaszynski" target="_blank" rel="noopener" title="Buy Me a Coffee"><span class="support-badge support-badge--bmc">☕ Buy me a coffee</span></a>
-				<a rel="me" href="https://suppi.pl/ptaszynski" title="Suppi"><img src="images/suppi.png" alt="Suppi"></a>
-				<a rel="me" href="https://www.patreon.com/ptaszynski" title="Patreon"><img class="theme-img-light" src="images/patreon-logo-lite.png" alt="Patreon"><img class="theme-img-dark" src="images/patreon-logo-dark.png" alt="Patreon"></a>
-				<a rel="me" href="https://gumroad.com/michalptaszynski" title="Gumroad"><img class="theme-img-light" src="images/gumroad-lite.png" alt="Gumroad"><img class="theme-img-dark" src="images/gumroad-dark.png" alt="Gumroad"></a>
-				<a rel="me" href="https://patronite.pl/ptaszynski" title="Patronite"><img class="theme-img-light" src="images/patronite-lite.png" alt="Patronite"><img class="theme-img-dark" src="images/patronite-dark.png" alt="Patronite"></a>
-				<a href="https://ko-fi.com/X7L61ZU4Q9" target="_blank" rel="noopener" title="Support me on Ko-fi"><span class="support-badge support-badge--kofi">☕ Support me on Ko-fi</span></a>
+				<a rel="me" href="https://suppi.pl/ptaszynski" title="Suppi"><img src="images/icons/suppi.webp" width="193" height="68" loading="lazy" decoding="async" alt="Suppi"></a>
+				<a rel="me" href="https://www.patreon.com/ptaszynski" title="Patreon"><img class="theme-img-light" src="images/icons/patreon-logo-lite.webp" width="288" height="68" loading="lazy" decoding="async" alt="Patreon"><img class="theme-img-dark" src="images/icons/patreon-logo-dark.webp" width="297" height="68" loading="lazy" decoding="async" alt="Patreon"></a>
+				<a rel="me" href="https://gumroad.com/michalptaszynski" title="Gumroad"><img class="theme-img-light" src="images/icons/gumroad-lite.webp" width="412" height="68" loading="lazy" decoding="async" alt="Gumroad"><img class="theme-img-dark" src="images/icons/gumroad-dark.webp" width="227" height="68" loading="lazy" decoding="async" alt="Gumroad"></a>
+				<a rel="me" href="https://patronite.pl/ptaszynski" title="Patronite"><img class="theme-img-light" src="images/icons/patronite-lite.webp" width="206" height="68" loading="lazy" decoding="async" alt="Patronite"><img class="theme-img-dark" src="images/icons/patronite-dark.webp" width="225" height="68" loading="lazy" decoding="async" alt="Patronite"></a>
+								<a href="https://ko-fi.com/X7L61ZU4Q9" target="_blank" rel="noopener" title="Support me on Ko-fi"><span class="support-badge support-badge--kofi">☕ Support me on Ko-fi</span></a>
 			</div>
 		</div>
 

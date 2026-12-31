@@ -1,0 +1,61 @@
+{
+	"_comment": "The news of the three home pages and of feed.xml. Newest item first. Fields: id (permanent, used in the address of the item), date (YYYY-MM or YYYY), title (title of the item in the feed, English, plain text), en, ja, pl (the text as HTML). After an edit run: python3 scripts/build_news.py",
+	"items": [
+		{
+			"id": "2026-12-propaganda-memes",
+			"date": "2026-12",
+			"title": "New journal paper on propaganda detection in memes (Natural Language Processing Journal)",
+			"en": "New journal paper <em>“Retrieval-augmented attention focused multimodal learning for propaganda detection in memes”</em> appeared in the <i>Natural Language Processing Journal</i>.",
+			"ja": "論文「<em lang=\"en\">Retrieval-augmented attention focused multimodal learning for propaganda detection in memes</em>」が<em lang=\"en\">Natural Language Processing Journal</em>に掲載。",
+			"pl": "Nowy artykuł „<em lang=\"en\">Retrieval-augmented attention focused multimodal learning for propaganda detection in memes</em>” ukazał się w czasopiśmie <em lang=\"en\">Natural Language Processing Journal</em>."
+		},
+		{
+			"id": "2026-11-talks-language-similarity",
+			"date": "2026-11",
+			"title": "Plenary talk at GRPI 2026 and invited talk at the MOST 2026 mini-conference of IPI PAN",
+			"en": "Plenary talk at GRPI 2026 (Kyiv, online) and invited talk at the MOST 2026 mini-conference of IPI PAN (Warsaw), both on measuring the similarity of languages for multilingual AI.",
+			"ja": "<span lang=\"en\">GRPI 2026</span>（キーウ、オンライン）にて基調講演、<span lang=\"en\">IPI PAN</span>（ワルシャワ）の<span lang=\"en\">MOST 2026</span>ミニカンファレンスにて招待講演。いずれも多言語AIのための言語類似度の測定について。",
+			"pl": "Wykład plenarny na konferencji GRPI 2026 (Kijów, online) oraz wykład zaproszony na minikonferencji MOST 2026 w IPI PAN (Warszawa), oba o mierzeniu podobieństwa języków na potrzeby wielojęzycznej sztucznej inteligencji."
+		},
+		{
+			"id": "2026-10-wmt26",
+			"date": "2026-10",
+			"title": "Two papers at the Eleventh Conference on Machine Translation (WMT26)",
+			"en": "Two papers at the Eleventh Conference on Machine Translation (WMT26) in Budapest, on Indic languages and on Ainu–Japanese translation.",
+			"ja": "第11回機械翻訳会議（<span lang=\"en\">WMT26</span>、ブダペスト）にて論文2件を発表（インド諸語、アイヌ語・日本語翻訳）。",
+			"pl": "Dwa artykuły na jedenastej konferencji <span lang=\"en\">Conference on Machine Translation</span> (WMT26) w Budapeszcie: o językach indyjskich i o tłumaczeniu ajnusko-japońskim."
+		},
+		{
+			"id": "2026-09-lau2026",
+			"date": "2026-09",
+			"title": "Hokkaido NLP Meeting / LAU 2026 in Sapporo",
+			"en": "The Hokkaido NLP Meeting / LAU 2026 took place in Sapporo, with eight papers of the laboratory and an invited talk.",
+			"ja": "北海道NLPミーティング／<span lang=\"en\">LAU 2026</span>を札幌で開催。研究室から論文8件と招待講演。",
+			"pl": "W Sapporo odbyło się spotkanie <span lang=\"en\">Hokkaido NLP Meeting</span> / LAU 2026, z ośmioma artykułami laboratorium i wykładem zaproszonym."
+		},
+		{
+			"id": "2026-04-espresso",
+			"date": "2026-04",
+			"title": "New book chapter on causal analysis of espresso quality (Springer)",
+			"en": "New Book Chapter <em>“Causal Analysis of Machine Deviations on Espresso Sensory Quality”</em> appeared in Springer’s <i>AI for Sustainability and Global Security</i>.",
+			"ja": "共著章「<em lang=\"en\">Causal Analysis of Machine Deviations on Espresso Sensory Quality</em>」がSpringer『<em lang=\"en\">AI for Sustainability and Global Security</em>』に掲載。",
+			"pl": "Nowy rozdział „<em lang=\"en\">Causal Analysis of Machine Deviations on Espresso Sensory Quality</em>” ukazał się w monografii Springera <em lang=\"en\">AI for Sustainability and Global Security</em>."
+		},
+		{
+			"id": "2025-professor",
+			"date": "2025",
+			"title": "Promoted to Professor at Kitami Institute of Technology",
+			"en": "Promoted to <strong>Professor</strong> at Kitami Institute of Technology.",
+			"ja": "北見工業大学にて<strong>教授</strong>に昇進。",
+			"pl": "Awans na stanowisko <strong>profesora</strong> w Kitami Institute of Technology."
+		},
+		{
+			"id": "2023-12-ainu-dziady",
+			"date": "2023-12",
+			"title": "Book chapter on AI-assisted research into the Ainu language",
+			"en": "Book chapter on AI-assisted research into the Ainu language published in <i>Forefathers’ Eve — How Mickiewicz travelled to the Ainu</i>.",
+			"ja": "アイヌ語のAI研究に関する共著章が『<em lang=\"pl\">Inne, a jednak Dziady</em>』に掲載。",
+			"pl": "Rozdział współautorski o badaniach nad językiem ajnuskim z wykorzystaniem AI ukazał się w tomie <em>Inne, a jednak Dziady</em>."
+		}
+	]
+}
