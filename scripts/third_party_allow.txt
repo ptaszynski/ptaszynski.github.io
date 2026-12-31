@@ -13,7 +13,7 @@
 # A link in the HTML of a page (<a href>) needs no line.
 
 # Link check and admin page
-raw.githubusercontent.com  load  the summary of the weekly link check, read by the line "Links last checked" on the publications page
+raw.githubusercontent.com  load  the summary of the monthly link check, read by the line "Links last checked" on the publications page
 api.github.com             load  the admin page reads and saves assets/publications.json, only after a sign-in with a token
 
 # Covers on the publications page that are stored at the publisher (10 entries)

@@ -67,7 +67,7 @@ Two builds of the same commit are identical, byte for byte. The CV files of `--c
 - Into the three profile pages: a few lines that only print shows (the number of publications per type, the address of the list, the address of the contact page, and a last line with the address of the page and the date of the commit).
 - With `--cv`: the folder `cv/` with `ptaszynski-cv-en.pdf`, `ptaszynski-cv-ja.pdf` and `ptaszynski-cv-pl.pdf`, and the button "Download CV (PDF)" on each profile page. The files are the built profile pages, printed on A4 by the Chrome of the machine with the print style of `assets/site.css`. The build looks for Chrome under the usual names; the variable `CHROME` names another program. The Japanese file needs a Japanese font on the machine. Without `--cv` the build writes no button and no file, so a machine without Chrome can still build and test the site. `build.json` lists the files under `cv`. A folder `cv/` in the repository stops the build.
 
-The build leaves out `scripts/`, `.github/`, `page-template.html`, `README.md`, `CHANGELOG.md` and the hidden files apart from `.nojekyll`.
+The build leaves out `scripts/`, `.github/`, `page-template.html`, `README.md`, `CHANGELOG.md`, `MAINTENANCE.md` and the hidden files apart from `.nojekyll`.
 
 ### Slots
 
