@@ -389,7 +389,7 @@
 	   script of the counter is loaded and no cookie is set. The footer shows
 	   the note only while the count is active. See scripts/README.md, part
 	   "Visitor statistics". */
-	const COUNTER_CODE = "";
+	const COUNTER_CODE = "ptaszynski";
 	const COUNTER_SKIP_KEY = "skipgc";
 	const COUNTER_SITE = "https://www.goatcounter.com";
 

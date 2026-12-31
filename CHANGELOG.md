@@ -2,6 +2,14 @@
 
 All notable changes to the personal homepage.
 
+## 2026-12-31: Visitor statistics switched on, and the file for Search Console
+
+- The count of page views is switched on with the code of the site at
+  GoatCounter. Every page outside `admin/` sends one request per page
+  view, and the footer shows the note on the visitor statistics.
+- New file `google33033307a0e2219a.html`: the verification file of
+  Google Search Console. The build copies it unchanged.
+
 ## 2026-12-31: Visitor statistics, prepared and switched off
 
 - The pages can count page views with GoatCounter. The count stays

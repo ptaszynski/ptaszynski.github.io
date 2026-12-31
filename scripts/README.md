@@ -53,7 +53,7 @@ Two builds of the same commit are identical, byte for byte. The CV files of `--c
 | `site_name` | The name of the site for shared links, per language. |
 | `share_image` | The share image of each language (1200 x 630 px, PNG). |
 | `person` | The name, the other spellings of the name, the position, the university, the portrait and the profile addresses (`sameAs`) for the structured data. |
-| `kept_as_written` | Folders whose pages the build copies unchanged (the old demo under `repository/demo/`). |
+| `kept_as_written` | Folders and files that the build copies unchanged (the old demo under `repository/demo/`, and the verification file of Google Search Console). |
 
 ### What the build writes
 
@@ -700,7 +700,7 @@ The check tests every record, generated or written by hand:
 
 ## Visitor statistics
 
-The site can count page views with GoatCounter (https://www.goatcounter.com). The count is switched off while `counter.code` of `assets/site.json` is empty. In that state, a page sends no request to the service and the footer shows no note.
+The site counts page views with GoatCounter (https://www.goatcounter.com). The count is switched off while `counter.code` of `assets/site.json` is empty. In that state, a page sends no request to the service and the footer shows no note.
 
 ### How a page view is counted
 
@@ -715,6 +715,8 @@ A page sends no request in these cases:
 - the visitor pressed "Do not count my visits" in the note of the footer. The browser then stores the key `skipgc` in its local storage, the key that the service itself uses for this purpose.
 
 While the count is active, the footer of every page outside `admin/` shows the note "Visitor statistics" in the language of the page. The note states what is counted and by which service, and it contains the button that switches the count off for the browser. The texts are in `COUNTER_I18N` of `assets/site.js`.
+
+The count is on since 2026-12-31 with the code `ptaszynski` (dashboard: https://ptaszynski.goatcounter.com). The steps below are the record of how the count is switched on.
 
 ### Switching the count on
 
@@ -738,7 +740,7 @@ The workflow `.github/workflows/visitors.yml` runs the program on the 3rd day of
 
 ### Google Search Console
 
-Search Console adds no script to the pages. To verify the site there, Michal chooses the method "HTML file" and sends the file `google<...>.html`. The file is committed to the root of the repository unchanged. The address of the sitemap for Search Console is `https://ptaszynski.github.io/sitemap.xml`.
+Search Console adds no script to the pages. The site is verified there by the method "HTML file": the file `google33033307a0e2219a.html` in the root of the repository contains one line of text and must stay in place, because Google reads it again from time to time. The file is listed under `kept_as_written` in `assets/site.json`, so the build copies it unchanged, and `check_site.py` does not treat it as a page. The address of the sitemap for Search Console is `https://ptaszynski.github.io/sitemap.xml`.
 
 ## Outside hosts
 
