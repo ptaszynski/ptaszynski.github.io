@@ -11,6 +11,12 @@
     "ja": "images/share/share-ja.png",
     "pl": "images/share/share-pl.png"
   },
+  "counter": {
+    "_comment": "Visitor statistics. While code is empty, no page sends a request and the footer shows no note. code is the code of the site at GoatCounter (the part before .goatcounter.com), and since is the day on which the count started (YYYY-MM-DD). The same code stands in COUNTER_CODE of assets/site.js. See scripts/README.md, part 'Visitor statistics'.",
+    "service": "goatcounter",
+    "code": "",
+    "since": ""
+  },
   "kept_as_written": [
     "repository/demo/"
   ],

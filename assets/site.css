@@ -735,6 +735,21 @@ hr {
 .site-footer__quote { margin: 0; max-width: 540px; text-align: right; }
 .site-footer__cite { display: inline-block; margin-left: .35rem; color: var(--muted); }
 .site-footer__copy { margin: 0; }
+/* The note on the visitor statistics. site.js writes it only while the count is active. */
+.site-footer__stats { flex-basis: 100%; max-width: 46rem; }
+.site-footer__stats summary { cursor: pointer; width: fit-content; }
+.site-footer__stats p { margin: .4rem 0 0; }
+.site-footer__stats a { color: inherit; text-decoration: underline; }
+.site-footer__stats-button {
+	font: inherit;
+	color: var(--ink);
+	background: none;
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	padding: .1rem .5rem;
+	cursor: pointer;
+}
+.site-footer__stats-button:hover { border-color: var(--accent); }
 
 /* ============================================================
    Responsive

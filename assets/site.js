@@ -7,6 +7,8 @@
    - window.sitePubs: the search rules of the publication list, shared with
      publications.htm
    - Keeps copyright year fresh
+   - Visitor statistics: one request per page view to the counter, switched
+     off while COUNTER_CODE is empty, with a note in the footer
    - Multilingual (EN / JA / PL) — the page declares its language
      via <html lang="…">. The language switch finds the other versions
      from the folder of the page (root, ja/, pl/) and TRANSLATED_PAGES.
@@ -368,9 +370,150 @@
 				<p class="site-footer__quote">
 					<em lang="en">“${QUOTE_TEXT}”</em>
 					<span class="site-footer__cite">${s.quoteCite}</span>
-				</p>
+				</p>${renderCounterNote()}
 			</div>
 		</footer>`;
+	}
+
+	/* ----- Visitor statistics -----
+	   The count of page views is switched off while COUNTER_CODE is empty.
+	   The value is the code of the site at GoatCounter and must equal
+	   counter.code in assets/site.json (scripts/check_site.py compares them).
+	   With a code, a page view sends one request to the counter. No request
+	   is sent when the browser sends Do Not Track or Global Privacy Control,
+	   on the pages under admin/, on localhost and from a local file, inside a
+	   frame, and after the visitor has switched the count off in the note of
+	   the footer. The request carries the path of the page without its query,
+	   the title, the page that the visitor came from (without its query, and
+	   only when it belongs to another site), and the width of the screen. No
+	   script of the counter is loaded and no cookie is set. The footer shows
+	   the note only while the count is active. See scripts/README.md, part
+	   "Visitor statistics". */
+	const COUNTER_CODE = "";
+	const COUNTER_SKIP_KEY = "skipgc";
+	const COUNTER_SITE = "https://www.goatcounter.com";
+
+	const COUNTER_I18N = {
+		en: {
+			title: "Visitor statistics",
+			text: "This site counts page views with {service}. The count sets no cookie. The service records the address and the title of the page, the page that the visitor came from, the browser, the system, the language, the screen width and the country. A browser that sends Do Not Track or Global Privacy Control is not counted.",
+			counted: "Visits from this browser are counted.",
+			notCounted: "Visits from this browser are not counted.",
+			turnOff: "Do not count my visits",
+			turnOn: "Count my visits again",
+		},
+		ja: {
+			title: "アクセス統計",
+			text: "このサイトでは {service} でページの閲覧数を数えています。クッキーは使いません。記録されるのは、ページのアドレスとタイトル、参照元のページ、ブラウザ、OS、言語、画面の幅、国です。Do Not Track または Global Privacy Control を送信するブラウザからの閲覧は数えません。",
+			counted: "このブラウザからの閲覧は数えられています。",
+			notCounted: "このブラウザからの閲覧は数えられていません。",
+			turnOff: "自分の閲覧を数えない",
+			turnOn: "自分の閲覧をもう一度数える",
+		},
+		pl: {
+			title: "Statystyki odwiedzin",
+			text: "Ta strona liczy odsłony za pomocą {service}. Licznik nie zapisuje plików cookie. Usługa rejestruje adres i tytuł strony, stronę, z której przyszedł odwiedzający, przeglądarkę, system, język, szerokość ekranu i kraj. Przeglądarka, która wysyła sygnał Do Not Track lub Global Privacy Control, nie jest liczona.",
+			counted: "Odwiedziny z tej przeglądarki są liczone.",
+			notCounted: "Odwiedziny z tej przeglądarki nie są liczone.",
+			turnOff: "Nie licz moich odwiedzin",
+			turnOn: "Licz ponownie moje odwiedziny",
+		},
+	};
+
+	function counterCode() {
+		return /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(COUNTER_CODE) ? COUNTER_CODE : "";
+	}
+
+	function counterAdminPage() {
+		return /(^|\/)admin(\/|$)/.test(location.pathname);
+	}
+
+	function counterLocal() {
+		return location.protocol === "file:" ||
+			/(^localhost$|\.localhost$|^127\.|^10\.|^172\.(1[6-9]|2[0-9]|3[01])\.|^192\.168\.|^0\.0\.0\.0$|^\[?::1\]?$)/.test(location.hostname);
+	}
+
+	function counterSignal() {
+		const n = navigator;
+		return n.doNotTrack === "1" || window.doNotTrack === "1" || n.msDoNotTrack === "1" || n.globalPrivacyControl === true;
+	}
+
+	function counterSwitchedOff() {
+		try { return localStorage.getItem(COUNTER_SKIP_KEY) === "t"; } catch (e) { return false; }
+	}
+
+	function counterActive() {
+		return !!counterCode() && !counterAdminPage();
+	}
+
+	function renderCounterNote() {
+		if (!counterActive()) return "";
+		const c = COUNTER_I18N[currentLang()];
+		const service = `<a href="${COUNTER_SITE}" rel="noopener">GoatCounter</a>`;
+		return `
+				<details class="site-footer__stats">
+					<summary>${c.title}</summary>
+					<p>${c.text.replace("{service}", service)}</p>
+					<p><span data-counter="state"></span> <button type="button" class="site-footer__stats-button" data-counter="toggle" hidden></button></p>
+				</details>`;
+	}
+
+	function bindCounterNote() {
+		const state = document.querySelector('[data-counter="state"]');
+		const button = document.querySelector('[data-counter="toggle"]');
+		if (!state || !button) return;
+		const c = COUNTER_I18N[currentLang()];
+		const draw = () => {
+			const off = counterSwitchedOff();
+			const signal = counterSignal() || counterLocal();
+			state.textContent = (off || signal) ? c.notCounted : c.counted;
+			button.textContent = off ? c.turnOn : c.turnOff;
+			button.hidden = signal;
+		};
+		button.addEventListener("click", () => {
+			try {
+				if (counterSwitchedOff()) localStorage.removeItem(COUNTER_SKIP_KEY);
+				else localStorage.setItem(COUNTER_SKIP_KEY, "t");
+			} catch (e) { /* private mode: the choice cannot be stored */ }
+			draw();
+		});
+		draw();
+	}
+
+	function countPageView() {
+		const code = counterCode();
+		if (!code || counterAdminPage() || counterLocal() || counterSignal() || counterSwitchedOff()) return;
+		if (window !== window.parent) return;
+		const send = () => {
+			let from = "";
+			try {
+				const r = new URL(document.referrer);
+				if (r.host !== location.host) from = r.origin + r.pathname;
+			} catch (e) { /* no referrer */ }
+			const data = {
+				// "/ja/" and "/ja/index.html" are one page.
+				p: location.pathname.replace(/(^|\/)index\.html$/, "$1").slice(0, 200) || "/",
+				t: document.title.slice(0, 200),
+				r: from.slice(0, 300),
+				s: window.screen ? window.screen.width : "",
+				b: navigator.webdriver ? 153 : "",
+				rnd: Math.random().toString(36).slice(2, 7),
+			};
+			const query = Object.keys(data)
+				.filter((k) => data[k] !== "" && data[k] !== null && data[k] !== undefined)
+				.map((k) => k + "=" + encodeURIComponent(data[k])).join("&");
+			const img = new Image();
+			img.referrerPolicy = "no-referrer";
+			img.src = "https://" + code + ".goatcounter.com/count?" + query;
+		};
+		// A page that the browser loads ahead of a visit is counted when it is shown.
+		if (!("visibilityState" in document) || document.visibilityState === "visible") { send(); return; }
+		const wait = () => {
+			if (document.visibilityState !== "visible") return;
+			document.removeEventListener("visibilitychange", wait);
+			send();
+		};
+		document.addEventListener("visibilitychange", wait);
 	}
 
 	/* ----- Theme -----
@@ -1070,6 +1213,8 @@
 		bindPortraitRotator();
 		bindLinkCheck();
 		bindNews();
+		bindCounterNote();
+		countPageView();
 	}
 
 	initTheme(); // the <head> of the page has set the palette already; this call also follows a change of the system
