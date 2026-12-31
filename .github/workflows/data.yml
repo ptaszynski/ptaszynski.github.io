@@ -4,9 +4,6 @@
 name: Update citation counts
 
 on:
-  push:
-    branches:
-      - claude/project-thread-bnsxyb
   schedule:
     # 04:43 UTC on the 6th day of every month
     - cron: '43 4 6 * *'
@@ -38,7 +35,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      MODE: ${{ inputs.mode || 'report' }}
+      MODE: ${{ inputs.mode || 'update' }}
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v7
@@ -47,14 +44,19 @@ jobs:
         run: python3 scripts/fetch_data.py citations --mode selftest
 
       - name: Ask the sources
+        env:
+          # Optional keys. The program works without them and never prints one.
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          S2_API_KEY: ${{ secrets.S2_API_KEY }}
         run: |
-          mkdir -p "$RUNNER_TEMP/report/scholar"
-          # One request to the profile page that the robots file of the service allows.
-          code=$(curl -sS -o "$RUNNER_TEMP/report/scholar/profile.html" -w '%{http_code} %{url_effective} %{size_download}' \
-            -A 'site-citation-counts/1.0' -L --max-time 60 \
-            'https://scholar.google.com/citations?user=LX94fE4AAAAJ&hl=en&pagesize=100' || true)
-          echo "$code" > "$RUNNER_TEMP/report/scholar/status.txt"
-          cat "$RUNNER_TEMP/report/scholar/status.txt"
+          set -u
+          case "$MODE" in
+            update|report) ;;
+            *) echo "The mode must be update or report." >&2; exit 1 ;;
+          esac
+          mkdir -p "$RUNNER_TEMP/report"
+          python3 scripts/fetch_data.py citations --mode "$MODE" --quiet \
+            --report "$RUNNER_TEMP/report" --save "$RUNNER_TEMP/report/answers"
 
       - name: Check the site with the new counts
         if: env.MODE == 'update'
