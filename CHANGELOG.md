@@ -2,6 +2,27 @@
 
 All notable changes to the personal homepage.
 
+## 2026-12-31: Citation counts
+
+- Publications page: an entry with a record at Semantic Scholar shows
+  the label "Cited by N", which links to that record. An entry without a
+  record shows no label. One line above the list shows the total of the
+  citations, the h-index, the number of entries with a record, the
+  source and the date, and links to the Google Scholar profile, where
+  the counts are higher. The new order "Most cited" lists the entries by
+  their count. The strings exist in English, Japanese and Polish.
+- Data: `assets/citations.json` contains the counts, and
+  `scripts/citation_map.json` ties each entry to its records. A record
+  is tied to an entry by an equal DOI, or by an equal title with the
+  year at most one apart.
+- Program: `scripts/fetch_data.py citations` reads Semantic Scholar and,
+  once the site has a key, OpenAlex. The requests contain only the
+  public author ids of the home page.
+- Workflow: "Update citation counts" (`data.yml`) reads the counts on
+  the 6th day of every month and on request, and writes them to the
+  site.
+- Checks: tests of the map, of the counts and of the workflow.
+
 ## 2026-12-31: Features for visitors
 
 - Home pages: a block "Newest publications" with the five newest books,

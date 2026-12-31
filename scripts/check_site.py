@@ -1429,6 +1429,12 @@ def check_reserved(site, res):
 # --------------------------------------------------------------------------
 
 WORKFLOW_DIR = ".github/workflows"
+DATA_WORKFLOW = WORKFLOW_DIR + "/data.yml"
+DATA_SECRETS = {"OPENALEX_API_KEY", "S2_API_KEY"}
+MAIL_RE = re.compile(r"([\w.$+-]+)@[\w-]+(?:\.[\w-]+)+")
+CITATIONS_FILE = "assets/citations.json"
+CITATION_MAP = "scripts/citation_map.json"
+FETCH_SCRIPT = "scripts/fetch_data.py"
 LINKS_WORKFLOW = WORKFLOW_DIR + "/links.yml"
 PDFS_WORKFLOW = WORKFLOW_DIR + "/open-pdfs.yml"
 IMPACT_WORKFLOW = WORKFLOW_DIR + "/impact-factors.yml"
@@ -1695,6 +1701,43 @@ def check_workflows(site, res, test_run):
                   "GitHub's own actions, and only its job deploy can write, on main only" % PUBLISH_WORKFLOW,
                   problems)
 
+    # The monthly update of the citation counts.
+    problems = []
+    if DATA_WORKFLOW not in triggers:
+        problems.append("%s is missing" % DATA_WORKFLOW)
+    else:
+        found, text = triggers[DATA_WORKFLOW]
+        allowed = {"schedule", "workflow_dispatch"} | ({"push"} if test_run else set())
+        if not ({"schedule", "workflow_dispatch"} <= set(found) <= allowed):
+            problems.append("the triggers are %s, expected schedule and workflow_dispatch"
+                            % (", ".join(sorted(found)) or "(not found)"))
+        code = "\n".join(line for _, line in yaml_lines(text))
+        named = set(re.findall(r"\bsecrets\b\s*(?:\.\s*(\w+))?", code, re.I))
+        if not named <= DATA_SECRETS:
+            problems.append("the file reads a secret other than %s" % " and ".join(sorted(DATA_SECRETS)))
+        permissions = workflow_permissions(text)
+        if permissions != {"contents": "write", "pages": "write", "actions": "write"}:
+            problems.append("the permissions are %s, expected contents, pages and actions: write only"
+                            % (json.dumps(permissions, sort_keys=True)))
+        if workflow_inner_permissions(text):
+            problems.append("a job or a step sets permissions of its own, and only the top level may set them")
+        if "github.repository == 'ptaszynski/ptaszynski.github.io'" not in code:
+            problems.append("the job does not test that it runs in the repository of the site")
+        for match in MAIL_RE.finditer(code):
+            if match.group(1) not in ("$owner", "owner"):
+                problems.append("the file contains an e-mail address as text (%s...)" % match.group(0)[:12])
+        for number, line in enumerate(code.split("\n"), 1):
+            if re.search(r"git\s+push\b", line) and "main" in line:
+                problems.append("a push names the branch main as a fixed target: %s" % line.strip())
+        steps = re.split(r"\n\s*- name:", code)
+        for step in steps:
+            if "Commit the counts to the live branch" in step.split("\n")[0] or "Publish the new counts" in step.split("\n")[0]:
+                if "github.ref == 'refs/heads/main'" not in step:
+                    problems.append("the step '%s' lacks the condition that the run is on main" % step.split("\n")[0].strip())
+    res.hard_test("%s has the triggers schedule and workflow_dispatch only, the permissions contents, pages and "
+                  "actions: write only, reads no secret but the two optional keys, contains no e-mail address, "
+                  "and commits only in a run on main" % DATA_WORKFLOW, problems)
+
     # A push trigger starts a workflow only for the work branch and the live branch.
     if test_run:
         res.notes.append("--test-run: the test of the push triggers was skipped, and %s and %s may have "
@@ -1732,6 +1775,33 @@ def check_impact_factors(site, res, entries):
     res.hard_test(name, failures + more_failures)
     for line in warnings + more_warnings:
         res.notes.append("impact factors: " + line)
+
+
+def check_citations(site, res, entries):
+    """The map of the citation sources, the counts, and the program that reads them."""
+    name = ("every automatic row of %s holds again (equal DOI, or equal title and year), %s has a count only "
+            "for a mapped entry, and %s contains no e-mail address" % (CITATION_MAP, CITATIONS_FILE, FETCH_SCRIPT))
+    problems = []
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import fetch_data
+        table = json.loads(site.read(CITATION_MAP).decode("utf-8"))
+        problems += fetch_data.map_problems(table, entries)
+        # Without the file of the counts, the page shows no count. That is a valid state.
+        if CITATIONS_FILE in site.files or os.path.isfile(os.path.join(site.root, CITATIONS_FILE)):
+            data = json.loads(site.read(CITATIONS_FILE).decode("utf-8"))
+            problems += fetch_data.citations_problems(data, table, entries)
+        source = site.text(FETCH_SCRIPT)
+        for match in MAIL_RE.finditer(source):
+            problems.append("%s contains an e-mail address (%s...)" % (FETCH_SCRIPT, match.group(0)[:12]))
+        if re.search(r"mailto\s*=|[?&]email=", source, re.I):
+            problems.append("%s sends an e-mail parameter to a source" % FETCH_SCRIPT)
+    except Exception as error:
+        problems.append("%s, %s or %s cannot be read: %s" % (CITATION_MAP, CITATIONS_FILE, FETCH_SCRIPT, error))
+    res.hard_test(name, problems)
+    if not problems:
+        rows = sum(len(rows) for block in table["entries"].values() for rows in block.values())
+        res.notes.append("citation counts: %d entries are mapped (%d rows)" % (len(table["entries"]), rows))
 
 
 PROFILE_PAGES = ("profile.htm", "ja/profile.htm", "pl/profile.htm")
@@ -2008,6 +2078,7 @@ def run(root, test_run=False):
     check_galleries(site, res)
     check_workflows(site, res, test_run)
     check_impact_factors(site, res, entries)
+    check_citations(site, res, entries)
     check_tokens(site, res)
     check_profile(site, res)
     check_link_check_block(site, res)

@@ -77,7 +77,9 @@ def norm_title(text):
     text = re.sub(r"<[^>]+>", "", str(text or ""))
     text = unicodedata.normalize("NFKD", text)
     text = "".join(c for c in text if not unicodedata.combining(c))
-    return "".join(c for c in text.lower() if c.isalnum())
+    # Letters that Unicode does not split into a letter and a mark.
+    text = text.lower().translate(str.maketrans({"ł": "l", "ø": "o", "đ": "d", "ß": "ss", "æ": "ae", "œ": "oe"}))
+    return "".join(c for c in text if c.isalnum())
 
 
 def norm_doi(text):
@@ -161,7 +163,7 @@ class Fetcher:
                 body = error.read(300).decode("utf-8", "replace").replace("\n", " ")
                 last = "HTTP %s %s" % (error.code, body)
                 # A full pool or a fault of the server: wait and ask again.
-                if error.code not in (429, 500, 502, 503, 504):
+                if error.code not in (429, 500, 502, 503, 504) or "budget" in body.lower():
                     break
             except (urllib.error.URLError, OSError, ValueError) as error:
                 last = "%s: %s" % (type(error).__name__, error)
@@ -340,6 +342,11 @@ def match_source(entries, works, approved):
                     candidates.append((e, how))
         if len(candidates) == 1:
             found.setdefault(candidates[0][0]["id"], []).append((wid, candidates[0][1]))
+        elif len(candidates) > 1 and all(how == "doi" for _, how in candidates):
+            # Two entries with the DOI of the work: a paper that the list shows twice,
+            # for example as a conference paper and as a chapter of the proceedings.
+            for e, how in candidates:
+                found.setdefault(e["id"], []).append((wid, how))
         elif len(candidates) > 1:
             cases.append({"kind": "two entries", "work": wid, "entries": [e["id"] for e, _ in candidates]})
         else:
@@ -420,7 +427,7 @@ def map_problems(table, entries):
                     problems.append(where + ": 'how' must be doi, title or approved")
                     continue
                 other = owners.setdefault((source, row["id"]), eid)
-                if other != eid and row["how"] != "approved":
+                if other != eid and row["how"] == "title":
                     problems.append(where + ": the work is also mapped to %s" % other)
                 if row["how"] != "approved" and auto_rule(entry, row) != row["how"]:
                     problems.append(where + ": the rule '%s' does not hold (equal DOI, or equal normalised "
@@ -472,8 +479,9 @@ def empty_map():
     return {"_comment": "Ties each entry of assets/publications.json to its records at the citation sources. "
                         "Written by scripts/fetch_data.py. A row with how 'doi' or 'title' was matched by rule, "
                         "a row with how 'approved' was approved by hand and is never changed by the program. "
-                        "See scripts/README.md, part 'Citation counts'.",
-            "main": "openalex", "sources": list(SOURCES), "entries": {}}
+                        "'sources' lists the sources that a run asks, and 'main' is the one whose count the "
+                        "page shows first. See scripts/README.md, part 'Citation counts'.",
+            "main": "s2", "sources": ["s2"], "entries": {}}
 
 
 def collect(args, table, entries, sources, strict):
