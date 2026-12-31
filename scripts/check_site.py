@@ -1786,6 +1786,137 @@ def write_limits(root, limits):
         fh.write("\n")
 
 
+THIRD_PARTY_LIST = "scripts/third_party_allow.txt"
+# Attributes whose address the browser loads without a click.
+LOADING_ATTR_RE = re.compile(
+    r"""<(?:img|script|iframe|source|video|audio|embed|track|input)\b[^>]*?\s(?:src|poster)\s*=\s*["']([^"']+)["']""", re.I | re.S)
+SRCSET_ATTR_RE = re.compile(r"""<(?:img|source)\b[^>]*?\ssrcset\s*=\s*["']([^"']+)["']""", re.I | re.S)
+OBJECT_ATTR_RE = re.compile(r"""<object\b[^>]*?\sdata\s*=\s*["']([^"']+)["']""", re.I | re.S)
+LINK_TAG_RE = re.compile(r"<link\b[^>]*>", re.I | re.S)
+LOADING_RELS = {"stylesheet", "icon", "preload", "modulepreload", "prefetch", "preconnect", "dns-prefetch",
+                "manifest", "apple-touch-icon", "mask-icon"}
+CSS_URL_RE = re.compile(r"""(?:url\(\s*["']?|@import\s+["'])((?:https?:)?//[^"')\s]+)""", re.I)
+ABSOLUTE_RE = re.compile(r"""https?://([A-Za-z0-9.-]+)""")
+SCRIPT_TAG_RE = re.compile(r"<script\b([^>]*)>(.*?)</script>", re.I | re.S)
+STYLE_TAG_RE = re.compile(r"<style\b[^>]*>(.*?)</style>", re.I | re.S)
+THEME_SCRIPT_RE = re.compile(r"<script>/\* The theme, before the page is drawn.*?</script>", re.S)
+
+
+def host_of(address):
+    """The host of an absolute address ("https://host/…" or "//host/…"), or None."""
+    m = re.match(r"^(?:https?:)?//([^/?#\s]+)", address.strip(), re.I)
+    return m.group(1).lower().split("@")[-1].split(":")[0].rstrip(".") if m else None
+
+
+def read_third_party(site):
+    """The lines of scripts/third_party_allow.txt: {host: kind}, and the problems of the file."""
+    hosts, problems = {}, []
+    if THIRD_PARTY_LIST not in site.files:
+        return hosts, ["%s is missing" % THIRD_PARTY_LIST]
+    for n, line in enumerate(site.text(THIRD_PARTY_LIST).splitlines(), 1):
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        parts = stripped.split(None, 2)
+        if len(parts) < 3 or parts[1] not in ("load", "link"):
+            problems.append("%s:%d: a line needs a host, the kind 'load' or 'link', and a reason" % (THIRD_PARTY_LIST, n))
+            continue
+        host = parts[0].lower()
+        if not re.match(r"^[a-z0-9-]+(?:\.[a-z0-9-]+)+$", host):
+            problems.append("%s:%d: '%s' is no host name" % (THIRD_PARTY_LIST, n, parts[0]))
+        elif host in hosts:
+            problems.append("%s:%d: the host %s stands twice" % (THIRD_PARTY_LIST, n, host))
+        else:
+            hosts[host] = parts[1]
+    return hosts, problems
+
+
+def check_third_party(site, res, entries):
+    """Every host outside the site that a page loads from, or that a script names, is on the list."""
+    allowed, problems = read_third_party(site)
+    loads, names = {}, {}             # host -> the places that load from it / that name it in a script
+
+    def load(address, where):
+        host = host_of(address)
+        if host:
+            loads.setdefault(host, set()).add(where)
+
+    def script(source, where):
+        for m in ABSOLUTE_RE.finditer(source):
+            names.setdefault(m.group(1).lower().rstrip("."), set()).add(where)
+
+    def style(source, where):
+        for m in CSS_URL_RE.finditer(source):
+            load(m.group(1), where)
+
+    theme_scripts = {}
+    for rel in site.pages():
+        try:
+            text = site.text(rel)
+        except Stop:
+            continue                  # reported by the test of the HTML files
+        visible = re.sub(r"<!--.*?-->", " ", text, flags=re.S)
+        markup = SCRIPT_TAG_RE.sub(lambda m: "<script%s></script>" % m.group(1), visible)
+        for m in LOADING_ATTR_RE.finditer(markup):
+            load(m.group(1), rel)
+        for m in OBJECT_ATTR_RE.finditer(markup):
+            load(m.group(1), rel)
+        for m in SRCSET_ATTR_RE.finditer(markup):
+            for part in m.group(1).split(","):
+                if part.strip():
+                    load(part.strip().split()[0], rel)
+        for m in LINK_TAG_RE.finditer(markup):
+            rels = re.search(r"""\srel\s*=\s*["']([^"']*)["']""", m.group(0), re.I)
+            href = re.search(r"""\shref\s*=\s*["']([^"']*)["']""", m.group(0), re.I)
+            if rels and href and set(rels.group(1).lower().split()) & LOADING_RELS:
+                load(href.group(1), rel)
+        for m in re.finditer(r"""\sstyle\s*=\s*["']([^"']*)["']""", markup, re.I):
+            style(m.group(1), rel)
+        for m in STYLE_TAG_RE.finditer(visible):
+            style(m.group(1), rel)
+        for m in SCRIPT_TAG_RE.finditer(visible):
+            if "ld+json" not in m.group(1).lower():      # structured data is text, not a program
+                script(m.group(2), rel)
+        # The page of a redirect (links.htm) has no theme and no style sheet.
+        if "assets/site.css" in text:
+            found = THEME_SCRIPT_RE.findall(text)
+            head = text.split("</head>")[0]
+            if len(found) != 1 or found[0] not in head or head.index(found[0]) > head.index("assets/site.css"):
+                problems.append("%s: the script that sets the theme must stand once in the <head>, before the style sheet" % rel)
+            else:
+                theme_scripts.setdefault(found[0], []).append(rel)
+    if len(theme_scripts) > 1:
+        groups = sorted(theme_scripts.values(), key=len)
+        problems.append("the script that sets the theme differs between pages: %s differ from the other pages"
+                        % ", ".join(groups[0][:5]))
+    for rel in sorted(site.files):
+        if rel.startswith("scripts/") or rel.startswith(".github/"):
+            continue                  # tools of the repository, which no page loads
+        if rel.endswith(".css"):
+            style(site.text(rel), rel)
+        elif rel.endswith(".js"):
+            script(site.text(rel), rel)
+    for e in entries:
+        if isinstance(e.get("image"), str):
+            load(e["image"], "assets/publications.json (cover of %s)" % e.get("id"))
+    for host in sorted(names):
+        if host not in allowed:
+            problems.append("a script names the host %s, which is not in %s: %s"
+                            % (host, THIRD_PARTY_LIST, ", ".join(sorted(names[host])[:3])))
+    for host in sorted(loads):
+        if allowed.get(host) != "load":
+            problems.append("a page loads from the host %s, which is not in %s with the kind 'load': %s"
+                            % (host, THIRD_PARTY_LIST, ", ".join(sorted(loads[host])[:3])))
+    for host, kind in sorted(allowed.items()):
+        if host not in loads and host not in names:
+            problems.append("%s: the host %s is no longer used. Remove the line." % (THIRD_PARTY_LIST, host))
+        elif kind == "link" and host in loads:
+            problems.append("%s: the host %s has the kind 'link', but a page loads from it" % (THIRD_PARTY_LIST, host))
+    res.hard_test("every outside host that a page loads from or a script names is in %s (%d hosts), "
+                  "and every page sets the theme with the same script in the <head>"
+                  % (THIRD_PARTY_LIST, len(allowed)), problems)
+
+
 def run(root, test_run=False):
     site = Site(root)
     res = Results()
@@ -1800,6 +1931,7 @@ def run(root, test_run=False):
     check_tokens(site, res)
     check_profile(site, res)
     check_link_check_block(site, res)
+    check_third_party(site, res, entries)
     summary = {"pages": len(site.pages()), "entries": len(entries),
                "links": sum(len(links_of(e)) for e in entries), "protected_strings": total,
                "files": len(site.files), "files_from_git": site.from_git}

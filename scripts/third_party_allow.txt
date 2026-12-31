@@ -1,0 +1,34 @@
+# Hosts outside the site that a visitor's browser contacts, or that a script names.
+# One host per line: the host, its kind, and the reason.
+#
+#   load   a page loads something from this host without a click: a script, an
+#          image, a style sheet, a font, data, or a request of a script
+#   link   a script writes an address on this host into a link or into text. The
+#          browser contacts the host only after a click.
+#
+# scripts/check_site.py fails when a page, a style sheet, a script or the data of
+# the publications names a host that is missing here, and when a host of the kind
+# "load" is no longer used. The render check compares the hosts that the browser
+# really contacts with the lines of the kind "load".
+# A link in the HTML of a page (<a href>) needs no line.
+
+# Support buttons
+storage.ko-fi.com          load  the script and the image of the Ko-fi button (home and contact pages)
+cdn.buymeacoffee.com       load  the image of the Buy Me a Coffee button (home and contact pages)
+
+# Link check and admin page
+raw.githubusercontent.com  load  the summary of the weekly link check, read by the line "Links last checked" on the publications page
+api.github.com             load  the admin page reads and saves assets/publications.json, only after a sign-in with a token
+
+# Covers on the publications page that are stored at the publisher (10 entries)
+media.springernature.com   load  covers of 6 Springer books and proceedings
+coverimages.igi-global.com load  cover of 1 IGI Global book
+ecx.images-amazon.com      load  cover of 1 book
+images.tandf.co.uk         load  cover of 1 Taylor & Francis book
+www.kitami-it.ac.jp        load  cover of 1 entry, stored at the Kitami Institute of Technology
+
+# Addresses that a script writes as a link or as text
+doi.org                    link  the admin page strips this address from a pasted DOI
+orcid.org                  link  the publications page links to ORCID when the list cannot load
+scholar.google.com         link  the publications page links to Google Scholar when the list cannot load
+ptaszynski.github.io       link  the address of the site itself in a BibTeX record

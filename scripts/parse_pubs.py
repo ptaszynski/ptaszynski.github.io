@@ -35,8 +35,8 @@ def _guarded_out(argv):
             "correction made since.\n"
             "A known fault of the script copies links and covers from "
             "neighbouring entries.\n"
-            f"To study its output, run it with --out <new file outside the "
-            "folder of the site>."
+            f"To study its output, run it with --src <old file> and --out <new "
+            "file outside the folder of the site>."
         )
     path = Path(out).expanduser().resolve()
     site_root = Path(__file__).resolve().parent.parent
@@ -49,10 +49,29 @@ def _guarded_out(argv):
     return path
 
 
-SRC = Path("/Users/michalptaszynski/nlp/strona_backup/publications.htm")
-# The output file comes from --out. The check stands before the import of
-# bs4, so that the explanation appears also where bs4 is not installed.
+def _source(argv):
+    """Return the path given with --src: the old publications.htm."""
+    src = None
+    for i, arg in enumerate(argv):
+        if arg == "--src" and i + 1 < len(argv):
+            src = argv[i + 1]
+        elif arg.startswith("--src="):
+            src = arg.split("=", 1)[1]
+    name = Path(__file__).name
+    if not src:
+        sys.exit(f"{name}: name the source file with --src <file>: "
+                 "the old publications.htm.")
+    path = Path(src).expanduser()
+    if not path.is_file():
+        sys.exit(f"{name}: the source file {path} does not exist.")
+    return path
+
+
+# The output file comes from --out and the source file from --src. The checks
+# stand before the import of bs4, so that the explanation appears also where
+# bs4 is not installed.
 OUT = _guarded_out(sys.argv[1:]) if __name__ == "__main__" else None
+SRC = _source(sys.argv[1:]) if __name__ == "__main__" else None
 
 from bs4 import BeautifulSoup, NavigableString, Tag  # noqa: E402
 
