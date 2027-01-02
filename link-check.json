@@ -1,13 +1,13 @@
 {
-  "checked": "2026-12-31",
-  "checked_at": "2026-12-31T18:14:29Z",
+  "checked": "2027-01-02",
+  "checked_at": "2027-01-02T10:23:46Z",
   "complete": true,
   "addresses": 579,
   "counts": {
-    "ok": 436,
+    "ok": 496,
     "dead": 0,
-    "refused": 126,
-    "error": 17,
+    "refused": 74,
+    "error": 9,
     "blocked": 0
   },
   "plain_http": 1,
@@ -18,8 +18,8 @@
   },
   "official_pdfs": {
     "links": 30,
-    "pdf": 24
+    "pdf": 28
   },
-  "run": "https://github.com/ptaszynski/ptaszynski.github.io/actions/runs/53012690689",
-  "commit": "5c72ddedc424e889123ccef47a9c67129c9da308"
+  "run": "https://github.com/ptaszynski/ptaszynski.github.io/actions/runs/53283518226",
+  "commit": "0fe3d78c71007acb736aed2bd4ec703a8868f84a"
 }
